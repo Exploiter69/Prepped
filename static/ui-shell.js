@@ -127,8 +127,19 @@
   /* --- Profile & Memory quick actions --- */
   $("#dashboard-career-button")?.addEventListener("click", () => $("#career-toggle")?.click());
   $("#feedback-save-memory")?.addEventListener("click", () => {
-    $("#memory-toggle")?.click();
-    window.setTimeout(() => $("#memory-open-editor")?.click(), 120);
+    const fb = window.PreppedApp?.getActiveFeedback?.();
+    const firstAns = (fb?.question_feedback || []).find((q) => (q.answer_text || "").trim());
+    document.dispatchEvent(new CustomEvent("prepped:memory-save", {
+      detail: {
+        stayInView: true,
+        item_type: "phrase",
+        front: "",
+        back: "",
+        source_type: "practice",
+        source_title: fb ? "Project explanation · Attempt " + fb.attempt_number : "Practice feedback",
+        source_excerpt: firstAns ? firstAns.answer_text.slice(0, 600) : "",
+      },
+    }));
   });
 
   /* --- Mobile Bottom Navigation & More Sheet --- */
@@ -462,14 +473,25 @@
     if (skipBtn) skipBtn.classList.toggle("hidden", onboardStep === 1 || onboardStep === 6);
     if (nextBtn) nextBtn.textContent = onboardStep === 1 ? "Get started →" : onboardStep === 6 ? "Save and start learning →" : "Continue →";
 
+    const mk = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined && text !== null) n.textContent = String(text);
+      return n;
+    };
+    body.replaceChildren();
+
     if (onboardStep === 1) {
-      body.innerHTML = `
-        <div class="onboarding-welcome">
-          <span class="chip t">Private · Stored on this device</span>
-          <h2 id="onboarding-title">Speak with confidence, one practice at a time.</h2>
-          <p>English, interviews, and project communication in a calm space where mistakes are welcome.</p>
-          <p class="onboarding-note">Prepped does not store raw voice recordings.</p>
-        </div>`;
+      const wrap = mk("div", "onboarding-welcome");
+      const h2 = mk("h2", "", "Speak with confidence, one practice at a time.");
+      h2.id = "onboarding-title";
+      wrap.append(
+        mk("span", "chip t", "Private · Stored on this device"),
+        h2,
+        mk("p", "", "English, interviews, and project communication in a calm space where mistakes are welcome."),
+        mk("p", "onboarding-note", "Prepped does not store raw voice recordings.")
+      );
+      body.append(wrap);
     } else if (onboardStep === 2) {
       const opts = [
         ["english_fluency", "English fluency", "Speak more naturally"],
@@ -477,81 +499,132 @@
         ["professional_communication", "Professional communication", "Emails, meetings, workplace"],
         ["project_communication", "Project explanations", "College and portfolio talks"],
       ];
-      body.innerHTML = `
-        <h2 id="onboarding-title">What do you want to improve?</h2>
-        <p class="section-help">Choose all that apply. You can change this later in Profile.</p>
-        <div class="opt-stack">${opts.map(([val, title, desc]) => {
-          const on = onboardData.goals.includes(val);
-          return `<button type="button" class="opt ${on ? "on" : ""}" data-goal="${val}" aria-pressed="${on}"><span class="bx ${on ? "on" : ""}" aria-hidden="true">${on ? "✓" : ""}</span><span><strong>${title}</strong><small>${desc}</small></span></button>`;
-        }).join("")}</div>`;
-      for (const btn of body.querySelectorAll("[data-goal]")) {
+      const h2 = mk("h2", "", "What do you want to improve?");
+      h2.id = "onboarding-title";
+      const stack = mk("div", "opt-stack");
+      for (const [val, title, desc] of opts) {
+        const on = onboardData.goals.includes(val);
+        const btn = mk("button", "opt" + (on ? " on" : ""));
+        btn.type = "button";
+        btn.dataset.goal = val;
+        btn.setAttribute("aria-pressed", String(on));
+        const bx = mk("span", "bx" + (on ? " on" : ""), on ? "✓" : "");
+        bx.setAttribute("aria-hidden", "true");
+        const copy = mk("span");
+        copy.append(mk("strong", "", title), mk("small", "", desc));
+        btn.append(bx, copy);
         btn.addEventListener("click", () => {
-          const v = btn.dataset.goal;
-          if (onboardData.goals.includes(v)) onboardData.goals = onboardData.goals.filter((g) => g !== v);
-          else onboardData.goals.push(v);
+          if (onboardData.goals.includes(val)) onboardData.goals = onboardData.goals.filter((g) => g !== val);
+          else onboardData.goals.push(val);
           saveOnboardDraft();
           renderOnboardingStep();
         });
+        stack.append(btn);
       }
+      body.append(h2, mk("p", "section-help", "Choose all that apply. You can change this later in Profile."), stack);
     } else if (onboardStep === 3) {
       const levels = [
         ["beginner", "Just starting", "Short sentences feel hard"],
         ["developing", "Comfortable", "I can talk, but pause often"],
         ["confident", "Confident", "I want polish and precision"],
       ];
-      body.innerHTML = `
-        <h2 id="onboarding-title">Where are you starting?</h2>
-        <p class="section-help">No wrong answer. You can change this any time.</p>
-        <div class="opt-stack">${levels.map(([val, title, desc]) => {
-          const on = onboardData.confidence === val;
-          return `<button type="button" class="opt ${on ? "on" : ""}" data-level="${val}" aria-pressed="${on}"><span class="bx rd ${on ? "on" : ""}" aria-hidden="true"></span><span><strong>${title}</strong><small>${desc}</small></span></button>`;
-        }).join("")}</div>`;
-      for (const btn of body.querySelectorAll("[data-level]")) {
+      const h2 = mk("h2", "", "Where are you starting?");
+      h2.id = "onboarding-title";
+      const stack = mk("div", "opt-stack");
+      for (const [val, title, desc] of levels) {
+        const on = onboardData.confidence === val;
+        const btn = mk("button", "opt" + (on ? " on" : ""));
+        btn.type = "button";
+        btn.dataset.level = val;
+        btn.setAttribute("aria-pressed", String(on));
+        const bx = mk("span", "bx rd" + (on ? " on" : ""));
+        bx.setAttribute("aria-hidden", "true");
+        const copy = mk("span");
+        copy.append(mk("strong", "", title), mk("small", "", desc));
+        btn.append(bx, copy);
         btn.addEventListener("click", () => {
-          onboardData.confidence = btn.dataset.level;
+          onboardData.confidence = val;
           saveOnboardDraft();
           renderOnboardingStep();
         });
+        stack.append(btn);
       }
+      body.append(h2, mk("p", "section-help", "No wrong answer. You can change this any time."), stack);
     } else if (onboardStep === 4) {
-      body.innerHTML = `
-        <h2 id="onboarding-title">How much time each day?</h2>
-        <p class="section-help">Small and steady works best. Used as a personal target only.</p>
-        <div class="time-choice-row">${[5, 10, 20].map((m) => `<button type="button" class="button ${onboardData.dailyMinutes === m ? "button-primary" : "button-secondary"}" data-mins="${m}">${m} min</button>`).join("")}</div>`;
-      for (const btn of body.querySelectorAll("[data-mins]")) {
+      const h2 = mk("h2", "", "How much time each day?");
+      h2.id = "onboarding-title";
+      const row = mk("div", "time-choice-row");
+      for (const m of [5, 10, 20]) {
+        const btn = mk("button", "button " + (onboardData.dailyMinutes === m ? "button-primary" : "button-secondary"), m + " min");
+        btn.type = "button";
+        btn.dataset.mins = String(m);
         btn.addEventListener("click", () => {
-          onboardData.dailyMinutes = Number(btn.dataset.mins);
+          onboardData.dailyMinutes = m;
           saveOnboardDraft();
           renderOnboardingStep();
         });
+        row.append(btn);
       }
+      body.append(h2, mk("p", "section-help", "Small and steady works best. Used as a personal target only."), row);
     } else if (onboardStep === 5) {
       const ans = onboardData.quickAnswer;
-      body.innerHTML = `
-        <span class="chip t">Quick warm-up</span>
-        <h2 id="onboarding-title">Choose the clearer sentence.</h2>
-        <div class="opt-stack">
-          <button type="button" class="opt ${ans === "a" ? "on" : ""}" data-q="a"><span class="bx rd ${ans === "a" ? "on" : ""}"></span><span><strong>“I am having 2 years of experience.”</strong></span></button>
-          <button type="button" class="opt ${ans === "b" ? "on" : ""}" data-q="b"><span class="bx rd ${ans === "b" ? "on" : ""}"></span><span><strong>“I have two years of experience.”</strong></span></button>
-        </div>
-        ${ans === "b" ? '<div class="al al-success"><div><strong>Correct.</strong> Use “have” for experience, not “am having”.</div></div>' : ""}
-        ${ans === "a" ? '<div class="al al-attention"><div><strong>Try the other phrasing.</strong> In standard workplace English, use “I have…” rather than “I am having…” for experience.</div></div>' : ""}`;
-      for (const btn of body.querySelectorAll("[data-q]")) {
+      const h2 = mk("h2", "", "Choose the clearer sentence.");
+      h2.id = "onboarding-title";
+      const stack = mk("div", "opt-stack");
+      for (const [key, sentence] of [
+        ["a", "“I am having 2 years of experience.”"],
+        ["b", "“I have two years of experience.”"],
+      ]) {
+        const on = ans === key;
+        const btn = mk("button", "opt" + (on ? " on" : ""));
+        btn.type = "button";
+        btn.dataset.q = key;
+        const bx = mk("span", "bx rd" + (on ? " on" : ""));
+        const copy = mk("span");
+        copy.append(mk("strong", "", sentence));
+        btn.append(bx, copy);
         btn.addEventListener("click", () => {
-          onboardData.quickAnswer = btn.dataset.q;
+          onboardData.quickAnswer = key;
           saveOnboardDraft();
           renderOnboardingStep();
         });
+        stack.append(btn);
+      }
+      body.append(mk("span", "chip t", "Quick warm-up"), h2, stack);
+      if (ans === "b" || ans === "a") {
+        const al = mk("div", ans === "b" ? "al al-success" : "al al-attention");
+        const inner = mk("div");
+        inner.append(
+          mk("strong", "", ans === "b" ? "Correct. " : "Try the other phrasing. "),
+          document.createTextNode(
+            ans === "b"
+              ? "Use “have” for experience, not “am having”."
+              : "In standard workplace English, use “I have…” rather than “I am having…” for experience."
+          )
+        );
+        al.append(inner);
+        body.append(al);
       }
     } else {
-      body.innerHTML = `
-        <div class="onboarding-ready">
-          <span class="chip g">Your path is ready</span>
-          <h2 id="onboarding-title">Ready to begin</h2>
-          <p class="section-help">Your primary focus and confidence level will be saved to your local profile. Progress is never deleted when you change goals.</p>
-          <div class="opt"><span><strong>1. Explore your recommended lessons</strong><small>Short, step-by-step practice in Learn</small></span></div>
-          <div class="opt"><span><strong>2. Try a calm voice or text rehearsal</strong><small>Project Practice or Career Studios</small></span></div>
-        </div>`;
+      const wrap = mk("div", "onboarding-ready");
+      const h2 = mk("h2", "", "Ready to begin");
+      h2.id = "onboarding-title";
+      const opt1 = mk("div", "opt");
+      const s1 = mk("span");
+      s1.append(mk("strong", "", "1. Explore your recommended lessons"), mk("small", "", "Short, step-by-step practice in Learn"));
+      opt1.append(s1);
+      const opt2 = mk("div", "opt");
+      const s2 = mk("span");
+      s2.append(mk("strong", "", "2. Try a calm voice or text rehearsal"), mk("small", "", "Project Practice or Career Studios"));
+      opt2.append(s2);
+      wrap.append(
+        mk("span", "chip g", "Your path is ready"),
+        h2,
+        mk("p", "section-help", "Your primary focus and confidence level will be saved to your local profile. Progress is never deleted when you change goals."),
+        opt1,
+        opt2
+      );
+      body.append(wrap);
     }
   }
 

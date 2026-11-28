@@ -1,15 +1,31 @@
-/* Prepped Service Worker (Pack B6)
+/* Prepped Service Worker (Pack B6 + Phase 1 Full Shell Precache)
    Privacy-strict cache strategy:
-   - Caches ONLY static application shell assets (HTML/CSS/JS/SVG/manifest).
+   - Caches ONLY static application shell assets (HTML/CSS/JS/SVG/PNG/manifest).
    - NEVER caches /api/* requests, learner transcripts, audio, or personal data. */
-const CACHE_NAME = "prepped-shell-v2";
+const CACHE_NAME = "prepped-shell-v3";
+const ASSET_V = "phase1-maturity-1";
 const SHELL_ASSETS = [
   "/",
   "/manifest.webmanifest",
-  "/static/style.css?v=sci-curriculum-1",
-  "/static/motion.css?v=sci-curriculum-1",
-  "/static/enhancements.css?v=sci-curriculum-1",
+  `/static/style.css?v=${ASSET_V}`,
+  `/static/motion.css?v=${ASSET_V}`,
+  `/static/enhancements.css?v=${ASSET_V}`,
+  `/static/voice.js?v=${ASSET_V}`,
+  `/static/app.js?v=${ASSET_V}`,
+  `/static/learning.js?v=${ASSET_V}`,
+  `/static/memory.js?v=${ASSET_V}`,
+  `/static/career.js?v=${ASSET_V}`,
+  `/static/progress.js?v=${ASSET_V}`,
+  `/static/history-memory.js?v=${ASSET_V}`,
+  `/static/intelligence.js?v=${ASSET_V}`,
+  `/static/dashboard.js?v=${ASSET_V}`,
+  `/static/ui-shell.js?v=${ASSET_V}`,
+  `/static/motion.js?v=${ASSET_V}`,
+  `/static/enhancements.js?v=${ASSET_V}`,
   "/static/assets/prepped-icon.svg",
+  "/static/assets/prepped-icon-192.png",
+  "/static/assets/prepped-icon-512.png",
+  "/static/assets/prepped-icon-maskable-512.png",
   "/static/assets/prepped-owl-welcome.svg",
   "/static/assets/prepped-owl-thinking.svg",
   "/static/assets/prepped-owl-support.svg",

@@ -1,27 +1,33 @@
-"""Optional, provider-neutral cloud AI adapter with explicit consent and free-tier awareness (Pack D).
+"""Optional, provider-neutral cloud AI adapter with explicit consent, local PII redaction,
+native structured JSON output, local caching, and free-tier awareness (Pack D + Phase 1).
 
 Security and privacy guarantees:
 - Prepped works 100% locally without any cloud AI provider configured.
 - API keys are never returned to frontend JS, never exported in backups, and never logged.
 - Every cloud request requires explicit `consent_confirmed=True` from the learner.
+- Local PII redaction scrubs emails, Indian mobile numbers, roll IDs, URLs, and declared name before preview.
 - Raw audio recordings are never sent by this module.
 - Never silently switches to another provider or promises permanent free-tier availability.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
+import re
 import stat
+import threading
 import time
 import urllib.error
 import urllib.request
+from collections import OrderedDict
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from prepped.database import connect_database
 
@@ -37,6 +43,7 @@ DEFAULT_MODELS: dict[str, str] = {
 
 MAX_INPUT_CHARS = 6_000
 REQUEST_TIMEOUT_SECONDS = 25.0
+RESPONSE_CACHE_MAX_ENTRIES = 64
 
 AI_SETTINGS_TABLE = """
 CREATE TABLE IF NOT EXISTS ai_settings (
@@ -51,6 +58,197 @@ CREATE TABLE IF NOT EXISTS ai_settings (
     updated_at TEXT NOT NULL
 );
 """
+
+_PII_EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+_PII_URL_RE = re.compile(r'(?:https?://|www\.)[^\s<>"\'\)\]]+', re.I)
+_PII_PHONE_RE = re.compile(r"(?<!\d)(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)")
+_PII_ROLL_CODE_RE = re.compile(r"\b\d{2}[A-Z]{2,5}\d[A-Z]{1,3}\d{2,4}\b")
+_PII_LABELED_ID_RE = re.compile(
+    r"\b((?:roll|enrol+ment|erp|reg(?:istration)?|student)\s*(?:no\.?|number|id)?\s*[:#-]?\s*)([A-Za-z0-9-]{4,20})\b",
+    re.I,
+)
+
+COACHING_JSON_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "strengths": {
+            "type": "array",
+            "items": {"type": "string"},
+        },
+        "clarifications": {
+            "type": "array",
+            "items": {"type": "string"},
+        },
+        "rewrites": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "original": {"type": "string"},
+                    "clearer": {"type": "string"},
+                    "why": {"type": "string"},
+                },
+                "required": ["original", "clearer", "why"],
+                "additionalProperties": False,
+            },
+        },
+        "followup_question": {"type": "string"},
+    },
+    "required": ["strengths", "clarifications", "rewrites", "followup_question"],
+    "additionalProperties": False,
+}
+
+QUESTIONS_JSON_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "questions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "topic": {"type": "string"},
+                    "prompt": {"type": "string"},
+                    "tip": {"type": "string"},
+                },
+                "required": ["topic", "prompt", "tip"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["questions"],
+    "additionalProperties": False,
+}
+
+
+def redact_pii(text: str, *, learner_name: str | None = None) -> dict[str, Any]:
+    """Deterministically scrub common PII locally before previewing or sending to Cloud AI."""
+    scrubbed = str(text or "")
+    counts: dict[str, int] = {}
+
+    def _apply(kind: str, pattern: re.Pattern[str], replacement: str) -> None:
+        nonlocal scrubbed
+        scrubbed, n = pattern.subn(replacement, scrubbed)
+        if n > 0:
+            counts[kind] = counts.get(kind, 0) + n
+
+    _apply("email", _PII_EMAIL_RE, "[EMAIL]")
+    _apply("url", _PII_URL_RE, "[URL]")
+    _apply("phone", _PII_PHONE_RE, "[PHONE]")
+    _apply("roll_no", _PII_ROLL_CODE_RE, "[ROLL_NO]")
+
+    scrubbed, labeled_n = _PII_LABELED_ID_RE.subn(r"\1[ROLL_NO]", scrubbed)
+    if labeled_n > 0:
+        counts["roll_no"] = counts.get("roll_no", 0) + labeled_n
+
+    clean_name = (learner_name or "").strip()
+    if len(clean_name) >= 3:
+        name_parts = [clean_name] + [part for part in clean_name.split() if len(part) >= 3]
+        seen_parts: set[str] = set()
+        for part in name_parts:
+            key = part.casefold()
+            if key in seen_parts:
+                continue
+            seen_parts.add(key)
+            _apply("name", re.compile(r"\b" + re.escape(part) + r"\b", re.I), "[NAME]")
+
+    redactions = [{"kind": k, "count": v} for k, v in counts.items()]
+    return {
+        "redacted_text": scrubbed,
+        "redactions": redactions,
+        "total_redacted": sum(counts.values()),
+    }
+
+
+def _schema_for_task(task: AssistTask) -> dict[str, Any]:
+    return QUESTIONS_JSON_SCHEMA if task == "generate_questions" else COACHING_JSON_SCHEMA
+
+
+def _gemini_schema(schema: dict[str, Any]) -> dict[str, Any]:
+    """Strip additionalProperties for Gemini generationConfig.responseSchema compatibility."""
+    if not isinstance(schema, dict):
+        return schema
+    out: dict[str, Any] = {}
+    for key, val in schema.items():
+        if key == "additionalProperties":
+            continue
+        if isinstance(val, dict):
+            out[key] = _gemini_schema(val)
+        elif isinstance(val, list):
+            out[key] = [_gemini_schema(item) if isinstance(item, dict) else item for item in val]
+        else:
+            out[key] = val
+    return out
+
+
+class AIRewriteItem(BaseModel):
+    original: str = Field(default="", max_length=600)
+    clearer: str = Field(min_length=1, max_length=600)
+    why: str = Field(default="", max_length=400)
+
+
+class AIGeneratedQuestion(BaseModel):
+    topic: str = Field(default="Interview prompt", max_length=80)
+    prompt: str = Field(min_length=5, max_length=500)
+    tip: str = Field(default="Answer with one concrete example from your work.", max_length=240)
+
+
+class StructuredCoachingPayload(BaseModel):
+    strengths: list[str] = Field(default_factory=list)
+    clarifications: list[str] = Field(default_factory=list)
+    rewrites: list[AIRewriteItem] = Field(default_factory=list)
+    followup_question: str = Field(default="", max_length=500)
+
+
+class StructuredQuestionsPayload(BaseModel):
+    questions: list[AIGeneratedQuestion] = Field(default_factory=list)
+
+
+def _format_structured_response(task: AssistTask, structured: dict[str, Any]) -> str:
+    if task == "generate_questions":
+        lines = []
+        for idx, q in enumerate(structured.get("questions", []), start=1):
+            lines.append(f"{idx}. {q['prompt']}")
+        return "\n".join(lines).strip()
+    parts: list[str] = []
+    strengths = structured.get("strengths") or []
+    if strengths:
+        parts.append("Strengths:\n" + "\n".join(f"- {s}" for s in strengths))
+    clarifications = structured.get("clarifications") or []
+    if clarifications:
+        parts.append("What to clarify:\n" + "\n".join(f"- {c}" for c in clarifications))
+    rewrites = structured.get("rewrites") or []
+    if rewrites:
+        rw_lines = []
+        for rw in rewrites:
+            rw_lines.append(f"- Clearer: {rw['clearer']}" + (f" ({rw['why']})" if rw.get("why") else ""))
+        parts.append("Clearer rewrites:\n" + "\n".join(rw_lines))
+    followup = (structured.get("followup_question") or "").strip()
+    if followup:
+        parts.append(f"Follow-up question:\n- {followup}")
+    return "\n\n".join(parts).strip()
+
+
+def parse_structured_ai_output(raw_text: str, task: AssistTask) -> tuple[str, dict[str, Any] | None]:
+    """Validate structured JSON output into typed cards, gracefully falling back to plain text."""
+    candidate = (raw_text or "").strip()
+    if candidate.startswith("```"):
+        candidate = re.sub(r"^```(?:json)?\s*", "", candidate)
+        candidate = re.sub(r"\s*```$", "", candidate).strip()
+    try:
+        parsed = json.loads(candidate)
+    except json.JSONDecodeError:
+        return raw_text.strip(), None
+    if not isinstance(parsed, dict):
+        return raw_text.strip(), None
+    try:
+        if task == "generate_questions":
+            validated = StructuredQuestionsPayload.model_validate(parsed).model_dump()
+        else:
+            validated = StructuredCoachingPayload.model_validate(parsed).model_dump()
+        formatted = _format_structured_response(task, validated) or raw_text.strip()
+        return formatted, validated
+    except ValidationError:
+        return raw_text.strip(), None
 
 
 class AIProviderError(Exception):
@@ -165,7 +363,7 @@ def load_ai_settings(db_path: Path) -> dict[str, Any]:
             "groq": {"default_model": DEFAULT_MODELS["groq"], "has_key": bool(groq_key), "key_source": groq_src},
         },
         "privacy_notice": (
-            "Cloud AI is strictly optional. Requests send only the text you review and confirm to your chosen provider. "
+            "Cloud AI is strictly optional. Requests automatically redact common PII locally before preview and send only the text you confirm. "
             "Raw audio recordings are never sent. Free-tier quotas and availability can change at any time; local practice always works offline."
         ),
     }
@@ -238,6 +436,7 @@ def call_cloud_provider(
     system_prompt: str,
     user_prompt: str,
     *,
+    response_schema: dict[str, Any] | None = None,
     http_post=_http_post_json,
 ) -> str:
     chosen_model = (model or DEFAULT_MODELS.get(provider, "")).strip()
@@ -249,10 +448,14 @@ def call_cloud_provider(
     if provider == "gemini":
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{chosen_model}:generateContent"
         headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
+        gen_cfg: dict[str, Any] = {"temperature": 0.35, "maxOutputTokens": 900}
+        if response_schema is not None:
+            gen_cfg["responseMimeType"] = "application/json"
+            gen_cfg["responseSchema"] = _gemini_schema(response_schema)
         payload = {
             "system_instruction": {"parts": [{"text": system_prompt}]},
             "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-            "generationConfig": {"temperature": 0.35, "maxOutputTokens": 700},
+            "generationConfig": gen_cfg,
         }
     elif provider == "groq":
         url = "https://api.groq.com/openai/v1/chat/completions"
@@ -264,8 +467,17 @@ def call_cloud_provider(
                 {"role": "user", "content": user_prompt},
             ],
             "temperature": 0.35,
-            "max_tokens": 700,
+            "max_tokens": 900,
         }
+        if response_schema is not None:
+            payload["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "prepped_structured_coaching",
+                    "strict": True,
+                    "schema": response_schema,
+                },
+            }
     else:
         raise AIProviderError(400, "Cloud AI provider is disabled.", "disabled")
 
@@ -308,19 +520,27 @@ def call_cloud_provider(
 
 
 def _build_task_prompts(task: AssistTask, content: str, context: str) -> tuple[str, str]:
+    if task == "generate_questions":
+        system = (
+            "You are a calm, respectful engineering placement coach for college students. "
+            "Return strict JSON matching the provided schema with 5 tailored interview questions grounded strictly in the learner's notes. "
+            "Never assign scores, CEFR levels, or hiring predictions."
+        )
+        user = f"Learner background / project material:\n{content}\n\nGenerate 5 practical interview questions with topic and one short tip each."
+        return system, user
+
     system = (
         "You are a calm, encouraging English and engineering placement coach for college students. "
         "Be concrete, brief, and honest. Never assign CEFR levels, numeric scores, or placement predictions. "
-        "Structure your response cleanly with short bullet points: Strengths, What to clarify (max 3), and One clearer rewrite."
+        "Return strict JSON matching the provided schema: strengths (1-3 items), clarifications (max 3 items), "
+        "rewrites (1-2 objects with original, clearer, why), and one realistic followup_question."
     )
     if task == "transcript_feedback":
-        user = f"Prompt context: {context or 'Project explanation'}\n\nLearner transcript:\n{content}\n\nGive specific grammar/clarity feedback and one clearer spoken rewrite."
+        user = f"Prompt context: {context or 'Project explanation'}\n\nLearner transcript:\n{content}\n\nGive specific phrasing/clarity coaching and 1-2 clearer spoken rewrites."
     elif task == "project_feedback":
-        user = f"Project notes ({context or 'Student project'}):\n{content}\n\nReview clarity of Problem, Role, Trade-offs, and Outcome, and suggest 2 likely interviewer follow-up questions."
-    elif task == "interview_feedback":
-        user = f"Interview question: {context or 'General placement question'}\n\nLearner answer:\n{content}\n\nGive concise coaching on clarity and one realistic follow-up question."
+        user = f"Project notes ({context or 'Student project'}):\n{content}\n\nReview clarity of Problem, Role, Trade-offs, and Outcome, with 1-2 sharper phrasings and a realistic follow-up question."
     else:
-        user = f"Learner background / project material:\n{content}\n\nGenerate 5 practical, respectful interview questions tailored strictly to this material (numbered 1 to 5)."
+        user = f"Interview question: {context or 'General placement question'}\n\nLearner answer:\n{content}\n\nGive concise coaching on clarity, 1-2 sharper spoken rewrites, and one realistic follow-up question."
     return system, user
 
 
@@ -337,6 +557,11 @@ class AIKeyUpdate(BaseModel):
     api_key: str = Field(default="", max_length=300)
 
 
+class AIRedactRequest(BaseModel):
+    text: str = Field(default="", max_length=MAX_INPUT_CHARS)
+    learner_name: str | None = Field(default=None, max_length=120)
+
+
 class AIAssistRequest(BaseModel):
     task: AssistTask
     content: str = Field(min_length=5, max_length=MAX_INPUT_CHARS)
@@ -344,8 +569,21 @@ class AIAssistRequest(BaseModel):
     consent_confirmed: bool = False
 
 
+def _declared_learner_name(db_path: Path) -> str | None:
+    try:
+        with connect_database(Path(db_path)) as conn:
+            row = conn.execute("SELECT display_name FROM learner_profile WHERE id = 1").fetchone()
+            if row and row["display_name"]:
+                return str(row["display_name"])
+    except Exception:
+        return None
+    return None
+
+
 def create_ai_router(db_path: Path, *, http_post=_http_post_json) -> APIRouter:
     router = APIRouter(prefix="/api/ai", tags=["ai"])
+    response_cache: OrderedDict[str, dict[str, Any]] = OrderedDict()
+    cache_lock = threading.Lock()
 
     @router.get("/config")
     def get_ai_config() -> dict[str, Any]:
@@ -390,6 +628,11 @@ def create_ai_router(db_path: Path, *, http_post=_http_post_json) -> APIRouter:
             "ai": load_ai_settings(Path(db_path)),
         }
 
+    @router.post("/redact")
+    def redact_preview(payload: AIRedactRequest) -> dict[str, Any]:
+        name = payload.learner_name if payload.learner_name is not None else _declared_learner_name(Path(db_path))
+        return redact_pii(payload.text, learner_name=name)
+
     @router.post("/test")
     def test_ai_connection() -> dict[str, Any]:
         cfg = load_ai_settings(Path(db_path))
@@ -424,24 +667,56 @@ def create_ai_router(db_path: Path, *, http_post=_http_post_json) -> APIRouter:
                 status_code=400,
                 detail="Optional cloud AI is currently off. Enable it in Profile -> Cloud AI or continue with offline feedback.",
             )
-        if cfg["requests_today"] >= cfg["daily_request_limit"]:
-            raise HTTPException(
-                status_code=429,
-                detail=f"You reached your local daily cloud AI cap ({cfg['daily_request_limit']} requests). Local offline practice remains fully available.",
-            )
         api_key, _ = resolve_api_key(Path(db_path), cfg["provider"])
         if not api_key:
             raise HTTPException(
                 status_code=400,
                 detail="No API key is configured for the selected cloud AI provider. Add a key or continue offline.",
             )
-        system_prompt, user_prompt = _build_task_prompts(payload.task, payload.content.strip(), payload.context.strip())
+
+        clean_content = payload.content.strip()
+        clean_context = payload.context.strip()
+        norm_key_input = "|".join([
+            cfg["provider"],
+            cfg["model"],
+            payload.task,
+            " ".join(clean_content.split()),
+            " ".join(clean_context.split()),
+        ])
+        cache_key = hashlib.sha256(norm_key_input.encode("utf-8")).hexdigest()
+        with cache_lock:
+            cached_entry = response_cache.get(cache_key)
+            if cached_entry is not None:
+                response_cache.move_to_end(cache_key)
+                return {
+                    **cached_entry,
+                    "cached": True,
+                    "requests_today": cfg["requests_today"],
+                    "daily_request_limit": cfg["daily_request_limit"],
+                }
+
+        if cfg["requests_today"] >= cfg["daily_request_limit"]:
+            raise HTTPException(
+                status_code=429,
+                detail=f"You reached your local daily cloud AI cap ({cfg['daily_request_limit']} requests). Local offline practice remains fully available.",
+            )
+
+        system_prompt, user_prompt = _build_task_prompts(payload.task, clean_content, clean_context)
+        schema = _schema_for_task(payload.task)
         try:
-            response_text = call_cloud_provider(
-                cfg["provider"], cfg["model"], api_key, system_prompt, user_prompt, http_post=http_post
+            raw_text = call_cloud_provider(
+                cfg["provider"],
+                cfg["model"],
+                api_key,
+                system_prompt,
+                user_prompt,
+                response_schema=schema,
+                http_post=http_post,
             )
         except AIProviderError as exc:
             raise HTTPException(status_code=exc.status_code, detail=exc.public_message) from exc
+
+        formatted_text, structured = parse_structured_ai_output(raw_text, payload.task)
 
         today = _today_iso()
         with connect_database(Path(db_path)) as conn:
@@ -450,14 +725,21 @@ def create_ai_router(db_path: Path, *, http_post=_http_post_json) -> APIRouter:
                 (today, today, _now()),
             )
         updated = load_ai_settings(Path(db_path))
-        return {
+        result = {
             "provider": cfg["provider"],
             "model": cfg["model"],
             "task": payload.task,
-            "response": response_text,
+            "response": formatted_text,
+            "structured": structured,
+            "cached": False,
             "requests_today": updated["requests_today"],
             "daily_request_limit": updated["daily_request_limit"],
             "note": "Generated by your configured cloud AI provider after explicit consent. Review critically; this is not a graded assessment.",
         }
+        with cache_lock:
+            response_cache[cache_key] = result
+            while len(response_cache) > RESPONSE_CACHE_MAX_ENTRIES:
+                response_cache.popitem(last=False)
+        return result
 
     return router

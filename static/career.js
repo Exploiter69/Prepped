@@ -58,10 +58,14 @@
   }
   async function loadWorkspace() {
     try {
-      const [catalog, history] = await Promise.all([api("/api/career/studios"), api("/api/career/sessions")]);
+      const [catalog, history, mocksData] = await Promise.all([
+        api("/api/career/studios"),
+        api("/api/career/sessions"),
+        api("/api/career/mocks").catch(() => ({ mocks: [] })),
+      ]);
       state.studios = catalog.studios;
       renderStudios();
-      renderHistory(history.sessions);
+      renderHistory(history.sessions, mocksData.mocks || []);
       status("Three interview studios · local practice");
     } catch (error) { status(error.message, true); }
   }
@@ -333,32 +337,63 @@
   }
 
   async function loadHistory() {
-    const result = await api("/api/career/sessions");
-    renderHistory(result.sessions);
+    const [result, mocksData] = await Promise.all([
+      api("/api/career/sessions"),
+      api("/api/career/mocks").catch(() => ({ mocks: [] })),
+    ]);
+    renderHistory(result.sessions || [], mocksData.mocks || []);
   }
-  function renderHistory(sessions) {
+  function renderHistory(sessions, mocks = []) {
     const list = $("#career-history-list");
     list.replaceChildren();
-    if (!sessions.length) { list.append(make("p", "No interview sessions yet. Start with any studio above.", "section-help")); return; }
-    for (const session of sessions.slice(0, 12)) {
+    const unified = [
+      ...(sessions || []).map((s) => ({ kind: "studio", created_at: s.created_at || "", data: s })),
+      ...(mocks || []).map((m) => ({ kind: "mock", created_at: m.created_at || "", data: m })),
+    ].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+    if (!unified.length) {
+      list.append(make("p", "No interview sessions or timed mocks yet. Start with any studio or drill above.", "section-help"));
+      return;
+    }
+    for (const entry of unified.slice(0, 20)) {
       const row = make("div", null, "career-history-row");
       const info = make("div");
-      info.append(make("strong", session.studio_title));
-      info.append(make("p", new Date(session.created_at).toLocaleString() + " · " + session.status.replace("_", " ") + " · attempt " + session.attempt_number, "section-help"));
-      row.append(info);
-      const open = make("button", "Open", "button button-quiet");
-      open.type = "button";
-      open.dataset.sessionId = session.id;
-      open.addEventListener("click", () => openSession(session.id));
-      row.append(open);
-      const remove = make("button", "Delete", "button button-quiet");
-      remove.type = "button";
-      remove.addEventListener("click", async () => {
-        if (!window.confirm("Delete this interview and its answers from this device?")) return;
-        try { await api("/api/career/sessions/" + session.id, { method: "DELETE" }); await loadHistory(); }
-        catch (error) { status(error.message, true); }
-      });
-      row.append(remove);
+      if (entry.kind === "studio") {
+        const session = entry.data;
+        info.append(make("strong", session.studio_title));
+        info.append(make("p", "Studio · " + new Date(session.created_at).toLocaleString() + " · " + session.status.replace("_", " ") + " · attempt " + session.attempt_number, "section-help"));
+        row.append(info);
+        const open = make("button", "Open", "button button-quiet");
+        open.type = "button";
+        open.dataset.sessionId = session.id;
+        open.addEventListener("click", () => openSession(session.id));
+        row.append(open);
+        const remove = make("button", "Delete", "button button-quiet");
+        remove.type = "button";
+        remove.addEventListener("click", async () => {
+          if (!window.confirm("Delete this interview and its answers from this device?")) return;
+          try { await api("/api/career/sessions/" + session.id, { method: "DELETE" }); await loadHistory(); }
+          catch (error) { status(error.message, true); }
+        });
+        row.append(remove);
+      } else {
+        const mock = entry.data;
+        info.append(make("strong", mock.title + " (" + mock.answered_count + "/" + mock.question_count + " answered)"));
+        info.append(make("p", "Timed Mock / Drill · " + new Date(mock.created_at).toLocaleString() + " · " + mock.status.replace("_", " "), "section-help"));
+        row.append(info);
+        const openMock = make("button", mock.status === "completed" ? "View debrief" : "Resume mock", "button button-quiet");
+        openMock.type = "button";
+        openMock.dataset.mockId = mock.id;
+        openMock.addEventListener("click", () => window.PreppedOpenMockById?.(mock.id));
+        row.append(openMock);
+        const removeMock = make("button", "Delete", "button button-quiet");
+        removeMock.type = "button";
+        removeMock.addEventListener("click", async () => {
+          if (!window.confirm("Delete this mock round from this device?")) return;
+          try { await api("/api/career/mocks/" + encodeURIComponent(mock.id), { method: "DELETE" }); await loadHistory(); }
+          catch (error) { status(error.message, true); }
+        });
+        row.append(removeMock);
+      }
       list.append(row);
     }
   }
@@ -677,6 +712,16 @@
         await loadHistory();
       }
     });
+    const leaveActiveRoundTo = async (targetStage) => {
+      stopRecording(true);
+      stopPrompt(false);
+      setCareerStage(targetStage);
+      status("Round saved locally. You can resume it anytime from History.");
+      if (targetStage === "history") await loadHistory();
+    };
+    $("#career-active-exit-top")?.addEventListener("click", () => leaveActiveRoundTo("history"));
+    $("#career-active-switch-mock")?.addEventListener("click", () => leaveActiveRoundTo("mock"));
+    $("#career-active-switch-studios")?.addEventListener("click", () => leaveActiveRoundTo("studios"));
     $("#career-back").addEventListener("click", () => {
       setCareerStage("studios");
       $("#career-studio-list")?.scrollIntoView({ behavior: "smooth" });

@@ -48,6 +48,10 @@
     }
     if(item.type==="interview") {
       $("#career-toggle").click();
+      if(item.subtype==="mock" && window.PreppedOpenMockById) {
+        window.PreppedOpenMockById(item.id);
+        return;
+      }
       window.PreppedCareerStage?.("history");
       const button=await wait("#career-history-list [data-session-id]",item.id);
       button?.click(); return;

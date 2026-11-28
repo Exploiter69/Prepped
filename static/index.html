@@ -6,23 +6,24 @@
     <meta name="theme-color" content="#F6F2EA">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/style.css?v=sci-curriculum-1">
+    <link rel="stylesheet" href="/static/style.css?v=phase1-maturity-1">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/static/motion.css?v=sci-curriculum-1">
-    <link rel="stylesheet" href="/static/enhancements.css?v=sci-curriculum-1">
-    <script src="/static/voice.js?v=sci-curriculum-1" defer></script>
-    <script src="/static/app.js?v=sci-curriculum-1" defer></script>
-    <script src="/static/learning.js?v=sci-curriculum-1" defer></script>
-    <script src="/static/memory.js?v=sci-curriculum-1" defer></script>
-    <script src="/static/career.js?v=sci-curriculum-1" defer></script>
-    <script src="/static/progress.js?v=sci-curriculum-1" defer></script>
-    <script src="/static/history-memory.js?v=sci-curriculum-1" defer></script>
-    <script src="/static/intelligence.js?v=sci-curriculum-1" defer></script>
-    <script src="/static/dashboard.js?v=sci-curriculum-1" defer></script>
-    <script src="/static/ui-shell.js?v=sci-curriculum-1" defer></script>
-    <script src="/static/motion.js?v=sci-curriculum-1" defer></script>
-    <script src="/static/enhancements.js?v=sci-curriculum-1" defer></script>
+    <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
+    <link rel="stylesheet" href="/static/motion.css?v=phase1-maturity-1">
+    <link rel="stylesheet" href="/static/enhancements.css?v=phase1-maturity-1">
+    <script src="/static/voice.js?v=phase1-maturity-1" defer></script>
+    <script src="/static/app.js?v=phase1-maturity-1" defer></script>
+    <script src="/static/learning.js?v=phase1-maturity-1" defer></script>
+    <script src="/static/memory.js?v=phase1-maturity-1" defer></script>
+    <script src="/static/career.js?v=phase1-maturity-1" defer></script>
+    <script src="/static/progress.js?v=phase1-maturity-1" defer></script>
+    <script src="/static/history-memory.js?v=phase1-maturity-1" defer></script>
+    <script src="/static/intelligence.js?v=phase1-maturity-1" defer></script>
+    <script src="/static/dashboard.js?v=phase1-maturity-1" defer></script>
+    <script src="/static/ui-shell.js?v=phase1-maturity-1" defer></script>
+    <script src="/static/motion.js?v=phase1-maturity-1" defer></script>
+    <script src="/static/enhancements.js?v=phase1-maturity-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -428,6 +429,13 @@
         </section>
 
         <section id="career-active" class="career-active hidden" aria-labelledby="career-prompt-title">
+          <div class="career-active-topbar" role="region" aria-label="Active round quick navigation">
+            <button id="career-active-exit-top" class="button button-quiet" type="button">← Exit &amp; save round</button>
+            <div class="career-active-switch-group">
+              <button id="career-active-switch-mock" class="button button-quiet" type="button">Switch to Timed Mock</button>
+              <button id="career-active-switch-studios" class="button button-quiet" type="button">All Career tools</button>
+            </div>
+          </div>
           <div class="career-session-top"><div><span id="career-turn-label" class="eyebrow">MAIN QUESTION 1</span><span id="career-progress" class="career-progress-copy"></span></div><span class="career-session-chip">YOUR TURN</span></div>
           <div id="career-progress-track" class="career-progress-track" role="progressbar" aria-label="Main questions completed" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-valuetext="Getting started"><span id="career-progress-fill"></span></div>
           <div class="career-prompt-card"><span class="meta-label">INTERVIEWER PROMPT</span><h3 id="career-prompt-title" class="career-prompt"></h3>
@@ -553,6 +561,7 @@
               <button id="mock-start-btn" class="button button-primary" type="button">Start timed mock →</button>
               <button id="warmup-start-btn" class="button button-secondary" type="button">Start 5-minute warm-up</button>
               <button id="fluency-432-start-btn" class="button button-secondary" type="button">4/3/2 Fluency drill (90s → 60s → 45s)</button>
+              <button id="precision-3x60-start-btn" class="button button-secondary" type="button">3×60 Precision polish (60s → 60s → 60s)</button>
             </div>
             <div class="divider"></div>
             <h4>Recent mock interviews &amp; warm-ups</h4>
@@ -560,6 +569,10 @@
           </div>
 
           <div id="mock-active-panel" class="career-form-card hidden">
+            <div class="career-active-topbar" role="region" aria-label="Active mock quick navigation">
+              <button id="mock-active-exit-top" class="button button-quiet" type="button">← Exit &amp; switch Career tool</button>
+              <span class="section-help">Progress is saved after each submitted prompt</span>
+            </div>
             <div class="mock-timer-banner">
               <div><strong id="mock-active-title">Timed Mock</strong> <span id="mock-active-progress">Question 1 of 5</span></div>
               <span id="mock-timer-clock" class="mock-timer-clock" aria-live="off">10:00</span>
@@ -843,9 +856,20 @@
               <div id="rubric-feedback" class="feedback-list"></div>
             </section>
             <div id="feedback-ai-output" class="ai-response-panel hidden" role="status" aria-live="polite"></div>
-            <section class="feedback-decision-row" aria-label="Additional analysis notes">
-              <div class="dash-card"><span class="chip">Not yet built</span><strong>Grammar feedback</strong><p class="section-help">Prepped currently reports checklist signals grounded in your own words rather than automated grammar grading.</p></div>
-              <div class="dash-card"><span class="chip">Not yet built</span><strong>Vocabulary feedback</strong><p class="section-help">Save useful phrases to Memory to build your own phrasing list over time.</p></div>
+            <section class="feedback-decision-row" aria-label="Local phrasing and vocabulary signals">
+              <div id="feedback-grammar-card" class="dash-card">
+                <span class="chip t">Local phrasing signals</span>
+                <strong>Workplace phrasing &amp; L1-transfer checks</strong>
+                <p id="feedback-grammar-summary" class="section-help">Deterministic checks for tense, articles, prepositions, and workplace phrasing appear here.</p>
+                <div id="feedback-grammar-list" class="feedback-signal-list"></div>
+              </div>
+              <div id="feedback-vocab-card" class="dash-card">
+                <span class="chip t">Lexical &amp; structure signals</span>
+                <strong>Engineering vocabulary, MATTR &amp; STAR beats</strong>
+                <p id="feedback-vocab-summary" class="section-help">Detected engineering terms, signposting markers, and length-independent lexical variety appear here.</p>
+                <div id="feedback-vocab-chips" class="feedback-signal-chips"></div>
+                <div id="feedback-star-beats" class="star-beats-row"></div>
+              </div>
             </section>
             <section id="comparison-section" class="comparison-section hidden" aria-labelledby="comparison-title"><div class="divider"></div><h3 id="comparison-title">Attempt comparison</h3><p id="comparison-note" class="section-help"></p><div id="comparison-content"></div></section>
           </div>
@@ -1048,6 +1072,7 @@
         <div class="al al-attention">
           <div><strong id="ai-consent-provider-label">External provider</strong><br>This text will leave your local device and be sent to your configured cloud provider. Raw audio is never sent. You can edit or redact the text below first.</div>
         </div>
+        <p id="ai-consent-redaction-note" class="section-help ai-redaction-note" role="status" aria-live="polite"></p>
         <label for="ai-consent-preview">Text to send (editable)</label>
         <textarea id="ai-consent-preview" rows="6" maxlength="6000"></textarea>
         <label class="settings-inline-row" style="margin-top:10px">

@@ -156,6 +156,18 @@ def _recent_activity(conn: sqlite3.Connection, limit: int = 30) -> list[dict[str
     names = {"project-explanation": "Project explanation", "hr-behavioural": "HR & behavioural", "technical-fundamentals": "Technical fundamentals"}
     for row in conn.execute("SELECT id, studio_id, status, created_at, completed_at FROM career_sessions ORDER BY COALESCE(completed_at, created_at) DESC LIMIT 100"):
         items.append({"id": row["id"], "type": "interview", "title": names.get(row["studio_id"], row["studio_id"]) + " interview " + ("completed" if row["status"] == "completed" else "started"), "occurred_at": row["completed_at"] or row["created_at"]})
+    try:
+        for row in conn.execute("SELECT id, title, mode, status, created_at, completed_at FROM mock_interviews ORDER BY COALESCE(completed_at, created_at) DESC LIMIT 100"):
+            items.append({
+                "id": row["id"],
+                "type": "interview",
+                "subtype": "mock",
+                "mode": row["mode"],
+                "title": row["title"] + " (" + ("completed" if row["status"] == "completed" else "in progress") + ")",
+                "occurred_at": row["completed_at"] or row["created_at"],
+            })
+    except sqlite3.OperationalError:
+        pass
     for row in conn.execute("SELECT id, rating, reviewed_at FROM learning_memory_reviews ORDER BY reviewed_at DESC LIMIT 100"):
         items.append({"id": row["id"], "type": "review", "title": "Learning memory reviewed · " + row["rating"].title(), "occurred_at": row["reviewed_at"]})
     items.sort(key=lambda item: item["occurred_at"] or "", reverse=True)

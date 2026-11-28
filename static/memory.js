@@ -345,7 +345,7 @@
   $("#memory-refresh").addEventListener("click", load);
   document.addEventListener("prepped:memory-save", (event) => {
     const detail = event.detail || {};
-    if ($("#memory-view")?.classList.contains("hidden")) {
+    if (!detail.stayInView && $("#memory-view")?.classList.contains("hidden")) {
       window.PreppedApp?.showView("memory-view", { focus: false });
       load();
     }

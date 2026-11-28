@@ -129,6 +129,39 @@ def build_fluency_432_rounds(topic_prompt: str | None = None) -> list[dict[str, 
     ]
 
 
+def build_precision_3x60_rounds(topic_prompt: str | None = None) -> list[dict[str, Any]]:
+    """Build a 3x60 constant-time Precision Polish drill (Thai & Boers 2015/2016).
+
+    Unlike shrinking-time 4/3/2 drills that maximise speed fluency, holding time
+    constant at 60s across three passes gives learners cognitive headroom to refine
+    grammatical accuracy, phrasing clarity, and technical trade-off complexity.
+    """
+    prompt = (topic_prompt or FLUENCY_432_PROMPTS[0]).strip()
+    return [
+        {
+            "id": "precision_3x60_r1",
+            "topic": "Round 1 of 3 · 60s Baseline Clarity (3×60 Precision Polish)",
+            "prompt": prompt,
+            "tip": "Round 1 (60s): Deliver a clear baseline answer at an unhurried pace. Focus on Problem -> Personal Role -> Outcome.",
+            "suggested_seconds": 60,
+        },
+        {
+            "id": "precision_3x60_r2",
+            "topic": "Round 2 of 3 · 60s Phrasing & Tense Check (Same Topic)",
+            "prompt": prompt,
+            "tip": "Round 2 (60s): Keep the SAME 60s budget. Tighten verb tenses, replace filler words with silent pauses, and separate 'I' vs 'we'.",
+            "suggested_seconds": 60,
+        },
+        {
+            "id": "precision_3x60_r3",
+            "topic": "Round 3 of 3 · 60s Structural Polish (Same Topic)",
+            "prompt": prompt,
+            "tip": "Round 3 (60s): Keep the SAME 60s budget. Add one crisp engineering trade-off or verification detail using clear signposting.",
+            "suggested_seconds": 60,
+        },
+    ]
+
+
 MOCK_QUESTION_BANK: dict[str, list[dict[str, Any]]] = {
     "project": [
         {"id": "mock_proj_1", "topic": "Project overview", "prompt": "Walk me through your strongest project: what problem did it solve and who was it for?", "tip": "Start with one clear sentence on the problem before listing tech."},
@@ -374,6 +407,17 @@ def _build_mock_debrief(record: dict[str, Any]) -> dict[str, Any]:
                 strengths.append(f"4/3/2 Fluency Drill: filler words dropped by {abs(filler_diff)} from Round 1 to Round 3.")
             if r1["wpm"] is not None and r3["wpm"] is not None:
                 strengths.append(f"4/3/2 Pace progression: Round 1 ({r1['wpm']} WPM) -> Round 3 ({r3['wpm']} WPM) on the same topic.")
+    elif len(question_reviews) == 3 and question_reviews[0]["question_id"] == "precision_3x60_r1":
+        r1 = question_reviews[0]["speaking_analytics"]
+        r3 = question_reviews[2]["speaking_analytics"]
+        if r1["word_count"] > 0 and r3["word_count"] > 0:
+            hint_diff = len(r3["grammar_observations"]) - len(r1["grammar_observations"])
+            if hint_diff < 0:
+                strengths.append(f"3×60 Precision Polish: phrasing review hints dropped by {abs(hint_diff)} from Round 1 to Round 3.")
+            elif len(r3["grammar_observations"]) == 0:
+                strengths.append("3×60 Precision Polish: Round 3 finished with zero deterministic phrasing review hints.")
+            if r1.get("mattr") is not None and r3.get("mattr") is not None:
+                strengths.append(f"3×60 Lexical variety (MATTR): Round 1 ({r1['mattr']}) -> Round 3 ({r3['mattr']}) across constant 60s passes.")
 
     return {
         "mock_id": record["id"],
@@ -423,7 +467,7 @@ class ResumeParsePayload(BaseModel):
 
 
 class MockStartPayload(BaseModel):
-    mode: Literal["timed_mock", "warmup", "project_studio", "resume_prep", "fluency_432"] = "timed_mock"
+    mode: Literal["timed_mock", "warmup", "project_studio", "resume_prep", "fluency_432", "precision_3x60"] = "timed_mock"
     focus: Literal["mixed", "project", "hr", "technical", "workplace"] = "mixed"
     question_count: int = Field(default=5, ge=2, le=6)
     time_limit_seconds: int | None = Field(default=600, ge=60, le=3600)
@@ -580,10 +624,14 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
         title = (payload.title or "").strip()
         time_limit = payload.time_limit_seconds
 
-        persisted_mode = "warmup" if payload.mode == "fluency_432" else payload.mode
+        persisted_mode = "warmup" if payload.mode in {"fluency_432", "precision_3x60"} else payload.mode
         if payload.mode == "fluency_432":
             questions = build_fluency_432_rounds(payload.fluency_prompt)
             title = title or "4/3/2 Oral Fluency Drill (90s -> 60s -> 45s)"
+            time_limit = payload.time_limit_seconds or 240
+        elif payload.mode == "precision_3x60":
+            questions = build_precision_3x60_rounds(payload.fluency_prompt)
+            title = title or "3×60 Precision Polish Drill (60s -> 60s -> 60s)"
             time_limit = payload.time_limit_seconds or 240
         elif payload.mode == "warmup":
             questions = list(WARMUP_QUESTIONS)

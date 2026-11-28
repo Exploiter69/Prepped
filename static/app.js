@@ -354,8 +354,9 @@ function buildHighlightedTranscript(text, analytics) {
   const metaBits = [
     analytics.word_count + " words",
     analytics.duration_seconds ? analytics.duration_seconds + "s · " + analytics.wpm + " WPM (" + analytics.pace_label + ")" : "Typed response",
+    analytics.mattr != null ? "MATTR " + analytics.mattr : null,
     analytics.readability_observation,
-  ];
+  ].filter(Boolean);
   const metaLine = document.createElement("p");
   metaLine.className = "section-help";
   metaLine.textContent = metaBits.join(" · ");
@@ -377,7 +378,44 @@ function buildHighlightedTranscript(text, analytics) {
       why.textContent = "Why it matters: " + h.why;
       const next = document.createElement("small");
       next.textContent = "What to practise next: " + h.practice;
-      li.append(badge, strong, why, next);
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "button button-quiet inline-save-btn";
+      saveBtn.textContent = "+ Save to Memory";
+      saveBtn.addEventListener("click", async () => {
+        const front = (h.text || h.what || "").trim().slice(0, 220);
+        const back = [h.why, h.practice].filter(Boolean).join(" ").slice(0, 1800);
+        if (!front || !back) return;
+        saveBtn.disabled = true;
+        try {
+          const res = await fetch("/api/memory/items", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              item_type: h.category === "grammar_hint" ? "correction" : "phrase",
+              front,
+              back,
+              source_type: "practice",
+              source_id: activeSession?.id || null,
+              source_title: "Practice transcript evidence",
+              source_excerpt: text.slice(0, 600),
+            }),
+          });
+          if (res.ok) {
+            saveBtn.textContent = "Saved to Memory ✓";
+            window.PreppedToast?.("Saved phrasing note to Memory without leaving review.");
+          } else if (res.status === 409) {
+            saveBtn.textContent = "Already in Memory";
+            window.PreppedToast?.("This phrasing is already in your Memory deck.");
+          } else {
+            throw new Error("Could not save card.");
+          }
+        } catch {
+          saveBtn.disabled = false;
+          window.PreppedToast?.("Could not save card right now.");
+        }
+      });
+      li.append(badge, strong, why, next, saveBtn);
       ul.append(li);
     }
     wrapper.append(ul);
@@ -413,6 +451,7 @@ function renderFeedback(feedback) {
       [d.average_wpm != null ? d.average_wpm + " WPM" : "—", d.pace_label || "Pace"],
       [d.total_fillers ?? 0, "Detected fillers"],
       [d.total_repeated ?? 0, "Repeated words"],
+      [d.average_mattr != null ? String(d.average_mattr) : "—", "Lexical variety (MATTR)"],
       [d.total_pauses != null ? String(d.total_pauses) : "—", d.total_silence_seconds != null ? d.total_silence_seconds + "s quiet pauses" : "Voice pauses"],
     ];
     for (const [val, label] of cards) {
@@ -427,6 +466,63 @@ function renderFeedback(feedback) {
     }
     const audioNote = $("#feedback-audio-retention-note");
     if (audioNote && d.audio_note) audioNote.textContent = d.audio_note;
+
+    const gramSummary = $("#feedback-grammar-summary");
+    const gramList = $("#feedback-grammar-list");
+    if (gramSummary && gramList) {
+      gramList.replaceChildren();
+      const obs = d.grammar_observations || [];
+      gramSummary.textContent = obs.length
+        ? obs.length + " phrasing pattern(s) flagged for self-review (not a graded grammar score)."
+        : "No common workplace phrasing or L1-transfer slips flagged across your answers.";
+      for (const item of obs.slice(0, 4)) {
+        const row = document.createElement("div");
+        row.className = "feedback-signal-item";
+        const ex = document.createElement("strong");
+        ex.textContent = "“" + item.excerpt + "”";
+        const tip = document.createElement("small");
+        tip.textContent = item.practice;
+        row.append(ex, tip);
+        gramList.append(row);
+      }
+    }
+
+    const vocabSummary = $("#feedback-vocab-summary");
+    const vocabChips = $("#feedback-vocab-chips");
+    const starRow = $("#feedback-star-beats");
+    if (vocabSummary && vocabChips) {
+      vocabChips.replaceChildren();
+      const terms = d.relevant_vocabulary || [];
+      const signposts = d.signposting_markers || [];
+      const bits = [];
+      bits.push(terms.length ? terms.length + " engineering term(s)" : "No tracked engineering terms yet");
+      if (signposts.length) bits.push(signposts.length + " signpost(s)");
+      if (d.average_mattr != null) bits.push("MATTR " + d.average_mattr);
+      if (d.average_mtld != null) bits.push("MTLD " + d.average_mtld);
+      vocabSummary.textContent = bits.join(" · ") + ".";
+      for (const term of terms.slice(0, 8)) {
+        const chip = document.createElement("span");
+        chip.className = "chip t";
+        chip.textContent = term;
+        vocabChips.append(chip);
+      }
+      for (const sp of signposts.slice(0, 4)) {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.textContent = "Signpost: " + sp;
+        vocabChips.append(chip);
+      }
+    }
+    if (starRow) {
+      starRow.replaceChildren();
+      for (const beat of d.star_beats_summary || []) {
+        const pill = document.createElement("span");
+        pill.className = beat.found ? "star-beat-pill is-found" : "star-beat-pill";
+        pill.textContent = (beat.found ? "✓ " : "○ ") + beat.label;
+        if (beat.quote) pill.title = beat.quote;
+        starRow.append(pill);
+      }
+    }
   }
 
   const aiOut = $("#feedback-ai-output");
@@ -533,6 +629,39 @@ async function renderComparison(feedback) {
         recBox.append(recUl);
         notes.append(impBox, recBox);
         compWrap.append(notes);
+      }
+      if (Array.isArray(cmp.word_diffs) && cmp.word_diffs.length) {
+        const diffSection = document.createElement("div");
+        diffSection.className = "attempt-diff-section";
+        const diffHeading = document.createElement("h4");
+        diffHeading.textContent = "Word-level diff (Attempt " + cmp.previous_attempt + " → Attempt " + cmp.current_attempt + ")";
+        diffSection.append(diffHeading);
+        for (const qDiff of cmp.word_diffs) {
+          const card = document.createElement("article");
+          card.className = "diff-card";
+          const qTitle = document.createElement("strong");
+          qTitle.textContent = qDiff.prompt || qDiff.question_id || "Question";
+          const line = document.createElement("p");
+          line.className = "diff-line";
+          for (const seg of qDiff.segments || []) {
+            if (seg.op === "delete") {
+              const delEl = document.createElement("del");
+              delEl.className = "diff-del";
+              delEl.textContent = seg.text;
+              line.append(delEl, document.createTextNode(" "));
+            } else if (seg.op === "insert") {
+              const insEl = document.createElement("ins");
+              insEl.className = "diff-ins";
+              insEl.textContent = seg.text;
+              line.append(insEl, document.createTextNode(" "));
+            } else {
+              line.append(document.createTextNode(seg.text + " "));
+            }
+          }
+          card.append(qTitle, line);
+          diffSection.append(card);
+        }
+        compWrap.append(diffSection);
       }
     }
   } catch (_) {}

@@ -146,43 +146,52 @@
   /* -----------------------------------------------------------------------
      3. Living Inline SVG Owl Hydrator (Preserves static .svg assets untouched)
      ----------------------------------------------------------------------- */
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  function svgNode(tag, attrs = {}, children = []) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    for (const child of children) el.append(child);
+    return el;
+  }
+
   function hydrateLivingOwl() {
     const wrap = $(".dashboard-mascot-wrap");
     const img = wrap?.querySelector("img.dashboard-mascot");
     if (!wrap || !img || wrap.querySelector(".living-owl")) return;
 
-    const svgNS = "http://www.w3.org/2000/svg";
-    const wrapper = document.createElement("div");
-    wrapper.innerHTML = `<svg class="living-owl" xmlns="${svgNS}" viewBox="0 0 184 184" role="img" aria-label="Prepped owl mascot">
-      <defs>
-        <linearGradient id="preppedOwlBody" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#4F9671"/>
-          <stop offset="1" stop-color="#245B45"/>
-        </linearGradient>
-      </defs>
-      <ellipse class="owl-shadow" cx="92" cy="165" rx="54" ry="9" fill="#0B2522" opacity=".2"/>
-      <g class="owl-body-group">
-        <path class="owl-wing-left" d="M43 77 Q24 61 33 37 Q55 42 66 58" fill="#B8E4C9" stroke="#245B45" stroke-width="4" stroke-linejoin="round"/>
-        <path class="owl-wing-right" d="M118 58 Q132 40 153 37 Q160 61 141 78" fill="#B8E4C9" stroke="#245B45" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M47 91 Q42 53 69 37 Q91 22 115 37 Q143 53 137 91 L132 137 Q127 160 92 161 Q57 160 52 137z" fill="url(#preppedOwlBody)" stroke="#173D32" stroke-width="4"/>
-        <path d="M55 100 Q58 69 91 65 Q124 69 129 100 Q130 139 92 145 Q54 139 55 100" fill="#F6F2E8"/>
-        <path d="M74 43 Q90 27 106 43" fill="none" stroke="#F5B942" stroke-width="8" stroke-linecap="round"/>
-        <g class="owl-eyes-group">
-          <circle cx="70" cy="83" r="19" fill="#FFFDF6"/>
-          <circle cx="114" cy="83" r="19" fill="#FFFDF6"/>
-          <circle cx="70" cy="83" r="7" fill="#173D32"/>
-          <circle cx="114" cy="83" r="7" fill="#173D32"/>
-          <circle cx="73" cy="80" r="2.2" fill="#FFFFFF"/>
-          <circle cx="117" cy="80" r="2.2" fill="#FFFFFF"/>
-          <path d="M60 76 Q70 64 80 76 M104 76 Q114 64 124 76" fill="none" stroke="#173D32" stroke-width="4" stroke-linecap="round"/>
-        </g>
-        <path d="M87 96 L97 96 L92 105z" fill="#D98A5C"/>
-        <path d="M88 94 Q96 101 104 94" fill="none" stroke="#C46F52" stroke-width="4" stroke-linecap="round"/>
-        <path d="M60 142 Q47 151 43 164 M124 142 Q137 151 141 164" stroke="#D6A45E" stroke-width="7" stroke-linecap="round"/>
-        <path d="M72 158 Q92 165 112 158" fill="none" stroke="#173D32" stroke-width="4" stroke-linecap="round"/>
-      </g>
-    </svg>`;
-    const svgEl = wrapper.firstElementChild;
+    const svgEl = svgNode(
+      "svg",
+      { class: "living-owl", viewBox: "0 0 184 184", role: "img", "aria-label": "Prepped owl mascot" },
+      [
+        svgNode("defs", {}, [
+          svgNode("linearGradient", { id: "preppedOwlBody", x1: 0, y1: 0, x2: 1, y2: 1 }, [
+            svgNode("stop", { offset: "0", "stop-color": "#4F9671" }),
+            svgNode("stop", { offset: "1", "stop-color": "#245B45" }),
+          ]),
+        ]),
+        svgNode("ellipse", { class: "owl-shadow", cx: 92, cy: 165, rx: 54, ry: 9, fill: "#0B2522", opacity: ".2" }),
+        svgNode("g", { class: "owl-body-group" }, [
+          svgNode("path", { class: "owl-wing-left", d: "M43 77 Q24 61 33 37 Q55 42 66 58", fill: "#B8E4C9", stroke: "#245B45", "stroke-width": 4, "stroke-linejoin": "round" }),
+          svgNode("path", { class: "owl-wing-right", d: "M118 58 Q132 40 153 37 Q160 61 141 78", fill: "#B8E4C9", stroke: "#245B45", "stroke-width": 4, "stroke-linejoin": "round" }),
+          svgNode("path", { d: "M47 91 Q42 53 69 37 Q91 22 115 37 Q143 53 137 91 L132 137 Q127 160 92 161 Q57 160 52 137z", fill: "url(#preppedOwlBody)", stroke: "#173D32", "stroke-width": 4 }),
+          svgNode("path", { d: "M55 100 Q58 69 91 65 Q124 69 129 100 Q130 139 92 145 Q54 139 55 100", fill: "#F6F2E8" }),
+          svgNode("path", { d: "M74 43 Q90 27 106 43", fill: "none", stroke: "#F5B942", "stroke-width": 8, "stroke-linecap": "round" }),
+          svgNode("g", { class: "owl-eyes-group" }, [
+            svgNode("circle", { cx: 70, cy: 83, r: 19, fill: "#FFFDF6" }),
+            svgNode("circle", { cx: 114, cy: 83, r: 19, fill: "#FFFDF6" }),
+            svgNode("circle", { cx: 70, cy: 83, r: 7, fill: "#173D32" }),
+            svgNode("circle", { cx: 114, cy: 83, r: 7, fill: "#173D32" }),
+            svgNode("circle", { cx: 73, cy: 80, r: 2.2, fill: "#FFFFFF" }),
+            svgNode("circle", { cx: 117, cy: 80, r: 2.2, fill: "#FFFFFF" }),
+            svgNode("path", { d: "M60 76 Q70 64 80 76 M104 76 Q114 64 124 76", fill: "none", stroke: "#173D32", "stroke-width": 4, "stroke-linecap": "round" }),
+          ]),
+          svgNode("path", { d: "M87 96 L97 96 L92 105z", fill: "#D98A5C" }),
+          svgNode("path", { d: "M88 94 Q96 101 104 94", fill: "none", stroke: "#C46F52", "stroke-width": 4, "stroke-linecap": "round" }),
+          svgNode("path", { d: "M60 142 Q47 151 43 164 M124 142 Q137 151 141 164", stroke: "#D6A45E", "stroke-width": 7, "stroke-linecap": "round" }),
+          svgNode("path", { d: "M72 158 Q92 165 112 158", fill: "none", stroke: "#173D32", "stroke-width": 4, "stroke-linecap": "round" }),
+        ]),
+      ]
+    );
     img.classList.add("hidden");
     img.after(svgEl);
   }
@@ -193,21 +202,30 @@
   function buildCompletionSeal(titleText, subtitleText) {
     const wrap = document.createElement("div");
     wrap.className = "motion-seal-wrap";
-    wrap.innerHTML = `<svg class="motion-seal" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <g class="seal-ticks" stroke="#F5B942" stroke-width="2.4" stroke-linecap="round">
-        <line x1="32" y1="3" x2="32" y2="8"/>
-        <line x1="32" y1="56" x2="32" y2="61"/>
-        <line x1="3" y1="32" x2="8" y2="32"/>
-        <line x1="56" y1="32" x2="61" y2="32"/>
-        <line x1="11.5" y1="11.5" x2="15" y2="15"/>
-        <line x1="49" y1="49" x2="52.5" y2="52.5"/>
-      </g>
-      <circle class="seal-ring" cx="32" cy="32" r="24" fill="#DCEFEA" stroke="#0F766E" stroke-width="2.8"/>
-      <path class="seal-check" d="M21.5 32.5L28.5 39.5L43 24.5" stroke="#0F5C57" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div class="motion-seal-copy"><strong></strong><span></span></div>`;
-    wrap.querySelector("strong").textContent = titleText;
-    wrap.querySelector("span").textContent = subtitleText;
+    const sealSvg = svgNode(
+      "svg",
+      { class: "motion-seal", viewBox: "0 0 64 64", fill: "none", "aria-hidden": "true" },
+      [
+        svgNode("g", { class: "seal-ticks", stroke: "#F5B942", "stroke-width": "2.4", "stroke-linecap": "round" }, [
+          svgNode("line", { x1: 32, y1: 3, x2: 32, y2: 8 }),
+          svgNode("line", { x1: 32, y1: 56, x2: 32, y2: 61 }),
+          svgNode("line", { x1: 3, y1: 32, x2: 8, y2: 32 }),
+          svgNode("line", { x1: 56, y1: 32, x2: 61, y2: 32 }),
+          svgNode("line", { x1: 11.5, y1: 11.5, x2: 15, y2: 15 }),
+          svgNode("line", { x1: 49, y1: 49, x2: 52.5, y2: 52.5 }),
+        ]),
+        svgNode("circle", { class: "seal-ring", cx: 32, cy: 32, r: 24, fill: "#DCEFEA", stroke: "#0F766E", "stroke-width": "2.8" }),
+        svgNode("path", { class: "seal-check", d: "M21.5 32.5L28.5 39.5L43 24.5", stroke: "#0F5C57", "stroke-width": "3.2", "stroke-linecap": "round", "stroke-linejoin": "round" }),
+      ]
+    );
+    const copy = document.createElement("div");
+    copy.className = "motion-seal-copy";
+    const strong = document.createElement("strong");
+    strong.textContent = titleText;
+    const span = document.createElement("span");
+    span.textContent = subtitleText;
+    copy.append(strong, span);
+    wrap.append(sealSvg, copy);
     return wrap;
   }
 

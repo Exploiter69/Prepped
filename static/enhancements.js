@@ -227,7 +227,125 @@
     }
   });
 
-  function openAiConsentModal({ task, content, context, outputEl, onSuccess }) {
+  function renderStructuredAiOutput(outputEl, res) {
+    outputEl.replaceChildren();
+    const header = document.createElement("div");
+    header.className = "ai-structured-header";
+    const title = document.createElement("strong");
+    title.textContent = `Cloud AI (${res.provider} · ${res.model})` + (res.cached ? " · Cached locally" : "");
+    header.append(title);
+    outputEl.append(header);
+
+    const s = res.structured;
+    if (!s || typeof s !== "object" || res.task === "generate_questions") {
+      const body = document.createElement("p");
+      body.className = "ai-plain-text";
+      body.textContent = res.response || "";
+      const note = document.createElement("small");
+      note.className = "section-help";
+      note.textContent = res.note || "";
+      outputEl.append(body, note);
+      return;
+    }
+
+    const addBullets = (heading, items) => {
+      if (!Array.isArray(items) || !items.length) return;
+      const box = document.createElement("div");
+      box.className = "ai-structured-section";
+      const h = document.createElement("strong");
+      h.textContent = heading;
+      const ul = document.createElement("ul");
+      for (const item of items) {
+        const li = document.createElement("li");
+        li.textContent = String(item);
+        ul.append(li);
+      }
+      box.append(h, ul);
+      outputEl.append(box);
+    };
+
+    addBullets("Strengths", s.strengths);
+    addBullets("What to clarify", s.clarifications);
+
+    if (Array.isArray(s.rewrites) && s.rewrites.length) {
+      const rwSection = document.createElement("div");
+      rwSection.className = "ai-structured-section";
+      const h = document.createElement("strong");
+      h.textContent = "Clearer spoken rewrites";
+      rwSection.append(h);
+      for (const rw of s.rewrites) {
+        const card = document.createElement("div");
+        card.className = "ai-rewrite-item";
+        if (rw.original) {
+          const orig = document.createElement("small");
+          orig.className = "section-help";
+          orig.textContent = "Original: " + rw.original;
+          card.append(orig);
+        }
+        const clearer = document.createElement("p");
+        clearer.textContent = rw.clearer;
+        card.append(clearer);
+        if (rw.why) {
+          const why = document.createElement("small");
+          why.className = "section-help";
+          why.textContent = "Why: " + rw.why;
+          card.append(why);
+        }
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "button button-quiet inline-save-btn";
+        saveBtn.textContent = "+ Save rewrite to Memory";
+        saveBtn.addEventListener("click", async () => {
+          saveBtn.disabled = true;
+          try {
+            const resp = await fetch("/api/memory/items", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                item_type: "phrase",
+                front: String(rw.clearer || "").slice(0, 220),
+                back: [rw.why, rw.original ? "Replaces: " + rw.original : ""].filter(Boolean).join(" · ").slice(0, 1800) || "Clearer interview phrasing.",
+                source_type: "practice",
+                source_title: "Cloud AI rewrite",
+              }),
+            });
+            if (resp.ok) {
+              saveBtn.textContent = "Saved to Memory ✓";
+              window.PreppedToast?.("Saved rewrite to Memory.");
+            } else if (resp.status === 409) {
+              saveBtn.textContent = "Already in Memory";
+            } else {
+              throw new Error("Save failed");
+            }
+          } catch {
+            saveBtn.disabled = false;
+            window.PreppedToast?.("Could not save rewrite right now.");
+          }
+        });
+        card.append(saveBtn);
+        rwSection.append(card);
+      }
+      outputEl.append(rwSection);
+    }
+
+    if (s.followup_question) {
+      const fBox = document.createElement("div");
+      fBox.className = "ai-structured-section";
+      const fh = document.createElement("strong");
+      fh.textContent = "Likely follow-up question";
+      const fp = document.createElement("p");
+      fp.textContent = s.followup_question;
+      fBox.append(fh, fp);
+      outputEl.append(fBox);
+    }
+
+    const note = document.createElement("small");
+    note.className = "section-help";
+    note.textContent = res.note || "";
+    outputEl.append(note);
+  }
+
+  async function openAiConsentModal({ task, content, context, outputEl, onSuccess }) {
     if (!aiConfig || !aiConfig.enabled || aiConfig.provider === "none") {
       window.PreppedToast?.("Optional Cloud AI is off. Enable it in Profile to use cloud coaching.");
       return;
@@ -237,7 +355,28 @@
     if ($("#ai-consent-provider-label")) {
       $("#ai-consent-provider-label").textContent = "Destination: " + providerLabel + " (" + (aiConfig.model || "default") + ")";
     }
-    if ($("#ai-consent-preview")) $("#ai-consent-preview").value = String(content || "").slice(0, 6000);
+    const rawPreview = String(content || "").slice(0, 6000);
+    let previewText = rawPreview;
+    let redactionMsg = "Automatic local PII check ran before preview. Review or edit freely before sending.";
+    try {
+      const scrubbed = await api("/api/ai/redact", {
+        method: "POST",
+        body: JSON.stringify({ text: rawPreview }),
+      });
+      if (scrubbed && typeof scrubbed.redacted_text === "string") {
+        previewText = scrubbed.redacted_text;
+        if (scrubbed.total_redacted > 0) {
+          const summary = (scrubbed.redactions || []).map((r) => `${r.count} ${r.kind}`).join(", ");
+          redactionMsg = `Auto-redacted locally before preview (${summary}). Inspect and edit freely below.`;
+        } else {
+          redactionMsg = "Local PII check found no emails, phone numbers, URLs, roll numbers, or profile name.";
+        }
+      }
+    } catch {
+      redactionMsg = "Review and redact any personal details below before sending.";
+    }
+    if ($("#ai-consent-redaction-note")) $("#ai-consent-redaction-note").textContent = redactionMsg;
+    if ($("#ai-consent-preview")) $("#ai-consent-preview").value = previewText;
     if ($("#ai-consent-checkbox")) $("#ai-consent-checkbox").checked = false;
     if ($("#ai-consent-error")) $("#ai-consent-error").textContent = "";
     window.PreppedUI?.openModal?.("ai-consent-modal");
@@ -270,7 +409,7 @@
       });
       window.PreppedUI?.closeModal?.("ai-consent-modal");
       if (pendingAiTask.outputEl) {
-        pendingAiTask.outputEl.textContent = `Cloud AI (${res.provider} · ${res.model})\n\n${res.response}\n\n— ${res.note}`;
+        renderStructuredAiOutput(pendingAiTask.outputEl, res);
         pendingAiTask.outputEl.classList.remove("hidden");
       }
       if (typeof pendingAiTask.onSuccess === "function") pendingAiTask.onSuccess(res);
@@ -511,12 +650,23 @@
       content,
       context: "Tailored placement interview questions",
       onSuccess: (res) => {
-        const lines = String(res.response || "").split("\n").map((l) => l.replace(/^\s*\d+[\).\-\s]+/, "").trim()).filter((l) => l.length > 12);
-        if (lines.length) {
-          extractedResumeQuestions = lines.slice(0, 5).map((prompt, idx) => ({
-            id: "ai_resume_" + (idx + 1), topic: "AI-assisted prompt", prompt, tip: "Answer with one real example from your work.",
+        const structuredQs = res.structured?.questions;
+        if (Array.isArray(structuredQs) && structuredQs.length) {
+          extractedResumeQuestions = structuredQs.slice(0, 5).map((q, idx) => ({
+            id: "ai_resume_" + (idx + 1),
+            topic: q.topic || "AI-assisted prompt",
+            prompt: q.prompt,
+            tip: q.tip || "Answer with one real example from your work.",
           }));
-          window.PreppedToast?.("Updated practice prompts with Cloud AI suggestions.");
+          window.PreppedToast?.("Updated practice prompts with structured Cloud AI suggestions.");
+        } else {
+          const lines = String(res.response || "").split("\n").map((l) => l.replace(/^\s*\d+[\).\-\s]+/, "").trim()).filter((l) => l.length > 12);
+          if (lines.length) {
+            extractedResumeQuestions = lines.slice(0, 5).map((prompt, idx) => ({
+              id: "ai_resume_" + (idx + 1), topic: "AI-assisted prompt", prompt, tip: "Answer with one real example from your work.",
+            }));
+            window.PreppedToast?.("Updated practice prompts with Cloud AI suggestions.");
+          }
         }
       },
     });
@@ -691,6 +841,30 @@
   });
   $("#warmup-start-btn")?.addEventListener("click", () => startMockSession({ mode: "warmup", time_limit_seconds: 300 }));
   $("#fluency-432-start-btn")?.addEventListener("click", () => startMockSession({ mode: "fluency_432", time_limit_seconds: 240 }));
+  $("#precision-3x60-start-btn")?.addEventListener("click", () => startMockSession({ mode: "precision_3x60", time_limit_seconds: 240 }));
+  $("#mock-active-exit-top")?.addEventListener("click", () => {
+    stopMockTimer();
+    stopMockRecording(true);
+    showMockPanel("setup");
+    loadMockHistory();
+    window.PreppedToast?.("Saved your submitted mock responses locally.");
+  });
+  window.PreppedOpenMockById = async (mockId) => {
+    window.PreppedApp?.showView?.("career-view");
+    window.PreppedCareerStage?.("mock");
+    try {
+      const data = await api("/api/career/mocks");
+      const found = (data.mocks || []).find((m) => m.id === mockId);
+      if (!found) return;
+      if (found.status === "completed") {
+        const d = await api("/api/career/mocks/" + encodeURIComponent(found.id) + "/debrief");
+        renderMockDebrief(d.debrief);
+      } else {
+        activeMock = found;
+        renderActiveMock();
+      }
+    } catch {}
+  };
   $("#dashboard-warmup-button")?.addEventListener("click", () => startMockSession({ mode: "warmup", time_limit_seconds: 300 }));
 
   $("#mock-submit-answer-btn")?.addEventListener("click", async () => {

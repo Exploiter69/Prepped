@@ -23,15 +23,8 @@ def _contrast_ratio(first: str, second: str) -> float:
 
 
 def test_learner_content_is_not_written_through_html_string_sinks() -> None:
-    scripts = (
-        "app.js",
-        "voice.js",
-        "learning.js",
-        "memory.js",
-        "career.js",
-        "progress.js",
-        "intelligence.js",
-    )
+    scripts = sorted(p.name for p in (ROOT / "static").glob("*.js"))
+    assert len(scripts) >= 12, "Expected all static JS bundles to be audited"
     forbidden = re.compile(
         r"\.(?:innerHTML|outerHTML)\s*(?:=|\+=)|"
         r"\binsertAdjacentHTML\s*\(|\bdocument\.write\s*\("
@@ -39,6 +32,33 @@ def test_learner_content_is_not_written_through_html_string_sinks() -> None:
     for filename in scripts:
         source = (ROOT / "static" / filename).read_text(encoding="utf-8")
         assert not forbidden.search(source), f"Unsafe HTML string sink found in {filename}"
+
+
+def test_pwa_manifest_icons_sw_js_precache_and_no_stale_feedback_cards() -> None:
+    import importlib.util
+    import json
+
+    manifest = json.loads((ROOT / "static" / "manifest.webmanifest").read_text(encoding="utf-8"))
+    png_icons = [icon for icon in manifest.get("icons", []) if icon.get("type") == "image/png"]
+    sizes = {icon.get("sizes") for icon in png_icons}
+    assert {"192x192", "512x512"}.issubset(sizes)
+    assert any("maskable" in str(icon.get("purpose", "")) for icon in png_icons)
+
+    spec = importlib.util.spec_from_file_location("gen_icons", ROOT / "scripts" / "generate_pwa_icons.py")
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    png_bytes = mod.render_prepped_icon_png(192)
+    assert png_bytes.startswith(b"\x89PNG\r\n\x1a\n")
+
+    sw_source = (ROOT / "static" / "sw.js").read_text(encoding="utf-8")
+    non_sw_scripts = sorted(p.name for p in (ROOT / "static").glob("*.js") if p.name != "sw.js")
+    for script_name in non_sw_scripts:
+        assert f"/static/{script_name}" in sw_source, f"sw.js SHELL_ASSETS missing {script_name}"
+    assert 'url.pathname.startsWith("/api/")' in sw_source
+
+    index_html = (ROOT / "static" / "index.html").read_text(encoding="utf-8")
+    assert "Not yet built" not in index_html
 
 
 def test_local_secrets_databases_backups_and_models_are_git_ignored() -> None:
