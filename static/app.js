@@ -40,6 +40,12 @@ const viewTitles = {
 
 function showView(viewId, { focus = true } = {}) {
   if (!views.includes(viewId)) return;
+  const dirtyBar = $("#settings-unsaved-bar");
+  const leavingSettings = viewId !== "profile-view" && !$("#profile-view")?.classList.contains("hidden") && dirtyBar && !dirtyBar.classList.contains("hidden");
+  if (leavingSettings) {
+    dirtyBar.classList.add("hidden");
+    window.PreppedToast?.("Left Settings with unsaved preference edits — return to Profile to save.");
+  }
   if (viewId !== "practice-view") window.PreppedVoice?.stopAll();
   for (const id of views) {
     const el = $("#" + id);
@@ -315,7 +321,35 @@ function renderQuestion(session) {
   $("#answer-form").classList.remove("hidden");
   $("#practice-title").textContent = "Question " + currentNumber;
   $("#question-prompt").textContent = current.prompt;
+  renderPreviousTurnsAccordion(session);
   window.PreppedVoice?.setQuestion(current.prompt);
+}
+
+function renderPreviousTurnsAccordion(session) {
+  const details = $("#practice-previous-turns");
+  const summary = $("#practice-previous-turns-summary");
+  const list = $("#practice-previous-turns-list");
+  if (!details || !summary || !list) return;
+  const prior = Array.isArray(session?.answers) ? session.answers : [];
+  if (!prior.length) {
+    details.classList.add("hidden");
+    list.replaceChildren();
+    return;
+  }
+  details.classList.remove("hidden");
+  summary.textContent = "Previous turns in this session (" + prior.length + ")";
+  list.replaceChildren();
+  prior.forEach((ans, idx) => {
+    const item = document.createElement("div");
+    item.className = "previous-turn-item";
+    const h = document.createElement("strong");
+    h.textContent = "Turn " + (idx + 1) + (ans.skipped ? " · Skipped" : "");
+    const p = document.createElement("p");
+    p.className = "section-help";
+    p.textContent = ans.skipped ? "Skipped this prompt." : String(ans.answer_text || "").slice(0, 180);
+    item.append(h, p);
+    list.append(item);
+  });
 }
 async function startPractice() {
   if (busy) return;
@@ -437,6 +471,7 @@ function buildHighlightedTranscript(text, analytics) {
     if (h.start > cursor) para.append(document.createTextNode(text.slice(cursor, h.start)));
     const mark = document.createElement("mark");
     mark.className = "hl-span hl-" + h.category;
+    mark.dataset.hlWord = text.slice(h.start, h.end).trim().toLowerCase();
     mark.title = h.what + " " + h.practice;
     mark.textContent = text.slice(h.start, h.end);
     para.append(mark);
@@ -455,6 +490,32 @@ function buildHighlightedTranscript(text, analytics) {
   metaLine.className = "section-help";
   metaLine.textContent = metaBits.join(" · ");
   wrapper.append(metaLine);
+  const fillerEntries = Object.entries(analytics?.filler_counts || {}).filter(([, count]) => Number(count) > 0);
+  if (fillerEntries.length) {
+    const chipBar = document.createElement("div");
+    chipBar.className = "filler-chip-bar";
+    chipBar.setAttribute("role", "group");
+    chipBar.setAttribute("aria-label", "Highlight filler occurrences in transcript");
+    for (const [word, count] of fillerEntries) {
+      const chipBtn = document.createElement("button");
+      chipBtn.type = "button";
+      chipBtn.className = "chip a filler-toggle-chip";
+      chipBtn.setAttribute("aria-pressed", "false");
+      chipBtn.textContent = word + " ×" + count;
+      chipBtn.addEventListener("click", () => {
+        const active = chipBtn.classList.toggle("is-active");
+        chipBtn.setAttribute("aria-pressed", String(active));
+        const targetWord = word.toLowerCase();
+        for (const m of para.querySelectorAll("mark.hl-filler")) {
+          if ((m.dataset.hlWord || "") === targetWord) {
+            m.classList.toggle("is-filler-focused", active);
+          }
+        }
+      });
+      chipBar.append(chipBtn);
+    }
+    wrapper.append(chipBar);
+  }
 
   const obs = (analytics.highlights || []).filter((h) => h.category !== "vocabulary").slice(0, 4);
   if (obs.length) {
@@ -571,12 +632,49 @@ function renderFeedback(feedback) {
         : "No common workplace phrasing or L1-transfer slips flagged across your answers.";
       for (const item of obs.slice(0, 4)) {
         const row = document.createElement("div");
-        row.className = "feedback-signal-item";
+        row.className = "feedback-signal-item phrasing-3part-card";
+        const origLine = document.createElement("div");
+        origLine.className = "phrasing-part";
+        const origLbl = document.createElement("span");
+        origLbl.className = "phrasing-tag";
+        origLbl.textContent = "You said";
         const ex = document.createElement("strong");
         ex.textContent = "“" + item.excerpt + "”";
-        const tip = document.createElement("small");
-        tip.textContent = item.practice;
-        row.append(ex, tip);
+        origLine.append(origLbl, ex);
+
+        const betterLine = document.createElement("div");
+        betterLine.className = "phrasing-part";
+        const betterLbl = document.createElement("span");
+        betterLbl.className = "phrasing-tag is-better";
+        betterLbl.textContent = "Try saying";
+        const tip = document.createElement("span");
+        tip.textContent = item.practice || "";
+        betterLine.append(betterLbl, tip);
+
+        row.append(origLine, betterLine);
+        if (item.what) {
+          const whyLine = document.createElement("small");
+          whyLine.textContent = "Why: " + item.what;
+          row.append(whyLine);
+        }
+        const savePhraseBtn = document.createElement("button");
+        savePhraseBtn.type = "button";
+        savePhraseBtn.className = "button button-quiet inline-save-btn";
+        savePhraseBtn.textContent = "Save phrasing to Memory";
+        savePhraseBtn.addEventListener("click", () => {
+          document.dispatchEvent(new CustomEvent("prepped:memory-save", {
+            detail: {
+              item_type: "correction",
+              front: String(item.excerpt || "").slice(0, 240),
+              back: [item.practice, item.what].filter(Boolean).join("\n\n").slice(0, 2000),
+              source_type: "practice",
+              source_id: activeSession?.id || "",
+              source_title: "Phrasing reflection · Attempt " + (activeFeedback?.attempt_number || ""),
+              source_excerpt: String(item.excerpt || "").slice(0, 600),
+            },
+          }));
+        });
+        row.append(savePhraseBtn);
         if (item.hindi_hint) {
           const hiToggle = document.createElement("button");
           hiToggle.type = "button";
@@ -638,18 +736,69 @@ function renderFeedback(feedback) {
   const aiOut = $("#feedback-ai-output");
   if (aiOut) { aiOut.textContent = ""; aiOut.classList.add("hidden"); }
 
+  const turnTabs = $("#feedback-turn-tabs");
   const questionTarget = $("#question-feedback");
   questionTarget.replaceChildren();
-  for (const item of feedback.question_feedback) {
+  feedback.question_feedback.forEach((item, turnIdx) => {
     const sourceResponse = item.answer_text || activeSession?.answers?.find((answer) => answer.question_id === item.question_id)?.answer_text || "";
     const card = makeFeedbackCard(
       item.prompt, item.status, item.message, item.evidence, item.next_action,
       item.word_count + " words", sourceResponse
     );
+    card.dataset.turnIndex = String(turnIdx);
     if (sourceResponse && item.speaking_analytics) {
       card.append(buildHighlightedTranscript(sourceResponse, item.speaking_analytics));
     }
     questionTarget.append(card);
+  });
+
+  if (turnTabs) {
+    turnTabs.replaceChildren();
+    const mkTab = (key, label, active) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "seg-tab" + (active ? " is-active" : "");
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(active));
+      b.dataset.turnTab = key;
+      b.textContent = label;
+      b.addEventListener("click", () => {
+        for (const t of turnTabs.querySelectorAll("[data-turn-tab]")) {
+          const on = t === b;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", String(on));
+        }
+        for (const c of questionTarget.querySelectorAll(".feedback-card")) {
+          c.classList.toggle("hidden", key !== "all" && c.dataset.turnIndex !== key);
+        }
+      });
+      return b;
+    };
+    turnTabs.append(mkTab("all", "Full Summary", true));
+    feedback.question_feedback.forEach((_, idx) => {
+      turnTabs.append(mkTab(String(idx), "Turn " + (idx + 1), false));
+    });
+  }
+
+  const topFixEl = $("#feedback-top-fix");
+  if (topFixEl) {
+    topFixEl.replaceChildren();
+    const priorityItem =
+      (feedback.rubric_feedback || []).find((r) => r.status !== "evidence_found" && r.next_action) ||
+      (feedback.question_feedback || []).find((q) => q.next_action);
+    if (priorityItem && priorityItem.next_action) {
+      topFixEl.classList.remove("hidden");
+      const badge = document.createElement("span");
+      badge.className = "chip a";
+      badge.textContent = "1 Focused Next Fix";
+      const heading = document.createElement("strong");
+      heading.textContent = priorityItem.label || "Highest-impact next retry focus";
+      const body = document.createElement("p");
+      body.textContent = priorityItem.next_action;
+      topFixEl.append(badge, heading, body);
+    } else {
+      topFixEl.classList.add("hidden");
+    }
   }
   const rubricTarget = $("#rubric-feedback");
   rubricTarget.replaceChildren();

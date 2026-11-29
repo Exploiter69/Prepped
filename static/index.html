@@ -7,28 +7,28 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p6">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p6">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p7">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p7">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p6">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p6">
-    <script src="/static/audio-visualizer.js?v=atelier-p6" defer></script>
-    <script src="/static/voice.js?v=atelier-p6" defer></script>
-    <script src="/static/app.js?v=atelier-p6" defer></script>
-    <script src="/static/learning.js?v=atelier-p6" defer></script>
-    <script src="/static/memory.js?v=atelier-p6" defer></script>
-    <script src="/static/career.js?v=atelier-p6" defer></script>
-    <script src="/static/charts.js?v=atelier-p6" defer></script>
-    <script src="/static/progress.js?v=atelier-p6" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p6" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p6" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p6" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p6" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p6" defer></script>
-    <script src="/static/motion.js?v=atelier-p6" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p6" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p7">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p7">
+    <script src="/static/audio-visualizer.js?v=atelier-p7" defer></script>
+    <script src="/static/voice.js?v=atelier-p7" defer></script>
+    <script src="/static/app.js?v=atelier-p7" defer></script>
+    <script src="/static/learning.js?v=atelier-p7" defer></script>
+    <script src="/static/memory.js?v=atelier-p7" defer></script>
+    <script src="/static/career.js?v=atelier-p7" defer></script>
+    <script src="/static/charts.js?v=atelier-p7" defer></script>
+    <script src="/static/progress.js?v=atelier-p7" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p7" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p7" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p7" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p7" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p7" defer></script>
+    <script src="/static/motion.js?v=atelier-p7" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p7" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -64,6 +64,8 @@
         </button>
         </div>
         <div class="app-topbar-actions">
+          <button id="topbar-mobile-progress" class="button button-quiet topbar-util-btn mobile-only-util" type="button" aria-label="Open Progress"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12.5 16V8M17 16v-6"/></svg></button>
+          <button id="topbar-mobile-settings" class="button button-quiet topbar-util-btn mobile-only-util" type="button" aria-label="Open Settings"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/></svg></button>
           <button id="theme-quick-toggle" class="button button-quiet topbar-util-btn theme-toggle-btn" type="button" aria-label="Switch appearance theme" title="Switch theme: Atelier Paper / Obsidian Spruce / System (Ctrl+Shift+D)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span id="theme-quick-label">Light</span></button>
           <button id="sound-toggle-btn" class="button button-quiet topbar-util-btn sound-toggle-btn" type="button" aria-pressed="false" title="Toggle subtle interface sound effects"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6"/></svg><span>Sound off</span></button>
           <button id="onboarding-open-btn" class="button button-quiet topbar-util-btn" type="button" aria-haspopup="dialog" aria-controls="onboarding-modal">Quick setup</button>
@@ -233,6 +235,7 @@
             <a class="settings-anchor-link" href="#settings-voice-card">Voice &amp; Local Engines</a>
             <a class="settings-anchor-link" href="#settings-ai-card">Optional Cloud AI</a>
             <a class="settings-anchor-link" href="#settings-privacy-card">Privacy &amp; Backups</a>
+            <a class="settings-anchor-link" href="#settings-offline-card">Offline &amp; Help</a>
           </nav>
           <div class="settings-cards-column">
         <div class="profile-settings-grid">
@@ -347,6 +350,28 @@
           <p class="section-help">Export your full learning record as unencrypted JSON or perform a validated full-replacement restore inside Progress → Backup &amp; Data.</p>
           <div class="career-project-actions">
             <button id="settings-open-backup-btn" class="button button-secondary" type="button">Open Backup &amp; Restore →</button>
+          </div>
+          <div id="settings-purge-zone" class="settings-purge-zone">
+            <div>
+              <strong>Purge all local data</strong>
+              <p class="section-help">Permanently wipes your local profile, practice history, lessons, memory cards, and goals from this device. Download a backup first.</p>
+            </div>
+            <button id="settings-purge-open-btn" class="button button-quiet button-danger-text" type="button" aria-haspopup="dialog" aria-controls="purge-confirm-dialog">Purge all local data…</button>
+          </div>
+        </section>
+
+        <section id="settings-offline-card" class="settings-card settings-full-card" aria-labelledby="settings-offline-title">
+          <div class="settings-inline-row">
+            <div>
+              <div class="lab">OFFLINE READINESS &amp; SUPPORT</div>
+              <h3 id="settings-offline-title">PWA cache &amp; troubleshooting</h3>
+            </div>
+            <span id="settings-sw-badge" class="chip t">Checking cache…</span>
+          </div>
+          <p id="settings-sw-detail" class="section-help">Verifying local service worker and offline shell status…</p>
+          <div class="career-project-actions">
+            <button id="settings-open-shortcuts-btn" class="button button-secondary" type="button">Keyboard shortcuts (?)</button>
+            <button id="settings-open-help-btn" class="button button-quiet" type="button">Privacy &amp; recovery guide</button>
           </div>
         </section>
 
@@ -483,6 +508,15 @@
         </div>
 
         <div id="memory-stats" class="memory-compact-stats" aria-label="Memory summary"></div>
+        <div id="memory-mode-tabs" class="seg-tabs memory-mode-tabs" role="tablist" aria-label="Memory workspace focus">
+          <button class="seg-tab is-active" type="button" role="tab" aria-selected="true" data-memory-mode="all">Review &amp; Library</button>
+          <button class="seg-tab" type="button" role="tab" aria-selected="false" data-memory-mode="queue">Review Queue Only</button>
+          <button class="seg-tab" type="button" role="tab" aria-selected="false" data-memory-mode="library">Library Only</button>
+        </div>
+        <div id="memory-undo-bar" class="al al-info memory-undo-bar hidden" role="status" aria-live="polite">
+          <span id="memory-undo-text">Card deleted from memory.</span>
+          <button id="memory-undo-btn" class="button button-secondary" type="button">Undo delete</button>
+        </div>
 
         <div class="memory-review-grid">
           <section class="memory-review-section" aria-labelledby="memory-review-title">
@@ -846,6 +880,40 @@
               <button id="mock-stop-record-btn" class="button button-quiet" type="button" disabled>Stop recording</button>
               <span id="mock-voice-status" class="voice-status" role="status" aria-live="polite">Voice optional · text always works</span>
             </div>
+            <div id="mock-gd-entry-bar" class="gd-entry-window-bar hidden" role="region" aria-label="Group Discussion 20-second entry window">
+              <div class="gd-entry-copy">
+                <strong>20-second polite entry window</strong>
+                <span class="section-help">Practice entering concisely: “Building on that point…”, “One constraint to weigh is…”</span>
+              </div>
+              <div class="gd-entry-controls">
+                <span id="gd-entry-clock" class="gd-entry-clock">00:20</span>
+                <button id="gd-entry-start-btn" class="button button-secondary" type="button">Start 20s window</button>
+                <button id="gd-entry-reset-btn" class="button button-quiet" type="button">Reset</button>
+              </div>
+            </div>
+            <details id="mock-dsa-scratchpad" class="studio-domain-pane hidden" open>
+              <summary>DSA Think-Aloud Scratchpad (Constraints · Brute Force · Bottleneck · Optimal · Complexity)</summary>
+              <div class="studio-pane-body">
+                <div class="dsa-stage-pills" aria-hidden="true">
+                  <span class="chip">1. Clarify constraints</span>
+                  <span class="chip">2. Brute force</span>
+                  <span class="chip">3. Bottleneck</span>
+                  <span class="chip">4. Optimal idea</span>
+                  <span class="chip">5. Time &amp; Space O(·)</span>
+                </div>
+                <label for="dsa-scratchpad-input" class="sr-only">Monospace pseudocode and complexity scratchpad</label>
+                <textarea id="dsa-scratchpad-input" class="dsa-mono-textarea" rows="5" maxlength="3000" placeholder="// Pseudocode, invariants, edge cases, Time O(...) / Space O(...)&#10;// Stays local while you think aloud."></textarea>
+              </div>
+            </details>
+            <details id="mock-sd-notes" class="studio-domain-pane hidden" open>
+              <summary>System Design 4-Block Architecture Notes (Requirements · API/Data · Core Flow · Bottlenecks)</summary>
+              <div class="sd-4block-grid">
+                <div><label for="sd-note-req">1. Requirements &amp; scale</label><textarea id="sd-note-req" rows="2" maxlength="800" placeholder="Functional goals, QPS, latency target…"></textarea></div>
+                <div><label for="sd-note-api">2. API &amp; data model</label><textarea id="sd-note-api" rows="2" maxlength="800" placeholder="Endpoints, tables, indexes, caching…"></textarea></div>
+                <div><label for="sd-note-flow">3. Core architecture flow</label><textarea id="sd-note-flow" rows="2" maxlength="800" placeholder="Client → Gateway → Service → DB/Queue…"></textarea></div>
+                <div><label for="sd-note-tradeoff">4. Bottlenecks &amp; trade-offs</label><textarea id="sd-note-tradeoff" rows="2" maxlength="800" placeholder="Single points of failure, rejected alternatives…"></textarea></div>
+              </div>
+            </details>
             <label for="mock-answer-input">Your response</label>
             <textarea id="mock-answer-input" rows="6" maxlength="6000" placeholder="Speak or type your response here…"></textarea>
             <details id="mock-peer-rubric-panel" class="peer-rubric-box">
@@ -1101,6 +1169,7 @@
                   <button id="record-button" class="button button-primary" type="button" disabled>Start recording</button>
                   <button id="pause-recording-button" class="button button-secondary hidden" type="button" disabled>Pause</button>
                   <button id="stop-recording-button" class="button button-quiet" type="button" disabled>Stop recording</button>
+                  <button id="rerecord-button" class="button button-quiet hidden" type="button">Re-record</button>
                   <button id="cancel-transcribe-button" class="button button-quiet hidden" type="button">Cancel</button>
                 </div>
               </div>
@@ -1140,6 +1209,10 @@
                   <span><strong>4. Verification</strong> — How was the outcome tested?</span>
                 </div>
               </details>
+              <details id="practice-previous-turns" class="structure-cue-hud hidden">
+                <summary id="practice-previous-turns-summary">Previous turns in this session (0)</summary>
+                <div id="practice-previous-turns-list" class="previous-turns-list"></div>
+              </details>
               <div class="practice-transcript-heading"><label for="answer-input">Your answer</label><span id="response-draft-state" class="response-draft-state">Nothing saved for this question yet.</span></div>
               <textarea id="answer-input" name="answer" rows="7" maxlength="6000" placeholder="Speak to transcribe here, or type directly. Add specific details from your own work." aria-describedby="answer-help answer-count response-draft-state"></textarea>
               <div class="input-meta"><span id="answer-help">Up to 6,000 characters. Review and edit before saving.</span><span id="answer-count">0 / 6000</span></div>
@@ -1154,6 +1227,7 @@
       <section id="feedback-view" class="practice-review scenario-panel hidden" aria-labelledby="feedback-title" tabindex="-1">
         <div class="panel-topline"><span class="eyebrow">EVIDENCE REFLECTION</span><span id="attempt-label" class="status"></span></div>
         <div class="practice-review-heading"><span class="practice-review-mark" aria-hidden="true">✦</span><div><h2 id="feedback-title">Review your attempt</h2><p id="feedback-summary" class="scenario-description"></p></div></div>
+        <div id="feedback-turn-tabs" class="seg-tabs feedback-turn-tabs" role="tablist" aria-label="Filter feedback by turn"></div>
         <div id="feedback-mobile-tabs" class="seg-tabs feedback-mobile-tabs" role="tablist" aria-label="Feedback view sections">
           <button class="seg-tab is-active" type="button" role="tab" aria-selected="true" data-fb-tab="all">All</button>
           <button class="seg-tab" type="button" role="tab" aria-selected="false" data-fb-tab="evidence">Observed Evidence</button>
@@ -1190,6 +1264,7 @@
               <span class="chip a epistemic-badge">Heuristic Suggestions</span>
               <span class="section-help">Optional phrasing &amp; structure prompts — not automated scores or accent grades</span>
             </div>
+            <section id="feedback-top-fix" class="feedback-top-fix hidden" data-fb-zone="coaching" aria-label="Top focused next improvement"></section>
             <div id="feedback-ai-output" class="ai-response-panel hidden" data-fb-zone="coaching" role="status" aria-live="polite"></div>
             <section class="feedback-decision-row feedback-heuristic-zone" data-fb-zone="coaching" aria-label="Local phrasing and vocabulary signals">
               <div id="feedback-grammar-card" class="dash-card feedback-heuristic-card">
@@ -1404,7 +1479,7 @@
             <tr><td><kbd class="kbd">1</kbd> <kbd class="kbd">2</kbd> <kbd class="kbd">3</kbd> <kbd class="kbd">4</kbd> (in Memory review)</td><td>Rate card: Again, Hard, Good, Easy</td></tr>
             <tr><td><kbd class="kbd">E</kbd> (in Memory review)</td><td>Edit active flashcard without losing queue position</td></tr>
             <tr><td><kbd class="kbd">1</kbd>–<kbd class="kbd">4</kbd> / <kbd class="kbd">R</kbd> (in Lesson runner)</td><td>Select choice option / replay listening audio</td></tr>
-            <tr><td><kbd class="kbd">Alt</kbd> + <kbd class="kbd">R</kbd> (in Practice)</td><td>Start or stop voice recording</td></tr>
+            <tr><td><kbd class="kbd">Space</kbd> / <kbd class="kbd">R</kbd> or <kbd class="kbd">Alt</kbd>+<kbd class="kbd">R</kbd> (in Practice)</td><td>Start or stop voice recording (when outside text box)</td></tr>
             <tr><td><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">Enter</kbd></td><td>Submit active practice or lesson answer</td></tr>
             <tr><td><kbd class="kbd">Esc</kbd></td><td>Close active dialog</td></tr>
           </tbody>
@@ -1436,6 +1511,25 @@
       </div>
     </div>
 
-    <div id="app-toast" class="app-toast hidden" role="status" aria-live="polite"></div>
+    <div id="purge-confirm-dialog" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="purge-dialog-title" aria-describedby="purge-dialog-desc">
+      <div class="modal-dialog confirm-dialog">
+        <div class="modal-header">
+          <h3 id="purge-dialog-title">Purge all local Prepped data?</h3>
+          <button class="button button-quiet modal-close" type="button" data-close-modal="purge-confirm-dialog" aria-label="Cancel purge">Cancel</button>
+        </div>
+        <div class="al al-error">
+          <div id="purge-dialog-desc">This permanently removes your profile, practice answers, lesson history, memory cards, interviews, goals, and plans from this device. This cannot be undone unless you have a downloaded JSON backup.</div>
+        </div>
+        <label for="purge-confirm-input">Type <strong>DELETE</strong> to confirm</label>
+        <input id="purge-confirm-input" type="text" autocomplete="off" placeholder="DELETE">
+        <p id="purge-confirm-error" class="inline-error" role="alert"></p>
+        <div class="modal-footer-actions">
+          <button id="purge-cancel-btn" class="button button-secondary" type="button" data-close-modal="purge-confirm-dialog">Cancel</button>
+          <button id="purge-execute-btn" class="button button-danger-solid" type="button" disabled>Purge all local data</button>
+        </div>
+      </div>
+    </div>
+
+        <div id="app-toast" class="app-toast hidden" role="status" aria-live="polite"></div>
   </body>
 </html>

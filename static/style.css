@@ -4273,3 +4273,286 @@ body.sidebar-collapsed .sidebar-footer-top {
     background: var(--bg-surface);
   }
 }
+
+
+/* ==========================================================================
+   Prepped Atelier — Phase 7 Complete Fidelity Layer
+   Turn Switcher, Clickable Filler Chips, 3-Part Phrasing Cards, Previous Turns,
+   DSA/SD/GD Domain Panes, 3-Domain 4-Stage Skill Matrix, Purge Danger Zone.
+   ========================================================================== */
+
+/* Mobile-Only Topbar Utility Icons (Progress & Settings) */
+.mobile-only-util {
+  display: none;
+}
+@media (max-width: 720px) {
+  .mobile-only-util {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px !important;
+  }
+}
+
+/* Practice Previous Turns Accordion */
+.previous-turns-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.previous-turn-item {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+.previous-turn-item strong {
+  display: block;
+  font-size: 12px;
+  color: var(--primary-text);
+}
+.previous-turn-item p {
+  margin: 2px 0 0;
+}
+
+/* Feedback Turn Switcher, 1 Focused Next Fix, Clickable Filler Chips & 3-Part Cards */
+.feedback-turn-tabs {
+  margin: 0 0 14px;
+}
+.feedback-top-fix {
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--warning-soft);
+  border: 1px solid var(--border-default);
+  border-left: 3px solid var(--warning);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.feedback-top-fix strong {
+  font-size: var(--type-ui);
+  color: var(--text-primary);
+}
+.feedback-top-fix p {
+  margin: 0;
+  font-size: var(--type-body);
+  color: var(--text-secondary);
+}
+.filler-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.filler-toggle-chip {
+  cursor: pointer;
+  min-height: 30px !important;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+}
+.filler-toggle-chip.is-active {
+  border-color: var(--warning);
+  box-shadow: 0 0 0 2px var(--warning-soft);
+}
+.hl-filler.is-filler-focused {
+  outline: 2px solid var(--warning);
+  outline-offset: 1px;
+  border-bottom-style: dotted;
+  border-bottom-width: 2.5px;
+  font-weight: 600;
+}
+.phrasing-3part-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+}
+.phrasing-part {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.phrasing-tag {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--error-soft);
+  color: var(--error);
+  flex: none;
+}
+.phrasing-tag.is-better {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Memory Mode Switcher & Undo Delete Bar */
+.memory-mode-tabs {
+  margin: 0 0 16px;
+}
+.memory-undo-bar {
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* Specialized Engineering Studio Panes (DSA, System Design, GD 20s Window) */
+.gd-entry-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+  border-left: 3px solid var(--primary);
+}
+.gd-entry-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gd-entry-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gd-entry-clock {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--primary-text);
+  min-width: 56px;
+  text-align: center;
+}
+.studio-domain-pane {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+.studio-domain-pane summary {
+  font-size: var(--type-small);
+  font-weight: 600;
+  color: var(--primary-text);
+}
+.studio-pane-body {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dsa-stage-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dsa-mono-textarea {
+  font-family: var(--font-mono) !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  min-height: 112px !important;
+}
+.sd-4block-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.sd-4block-grid label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.sd-4block-grid textarea {
+  min-height: 68px !important;
+  font-size: var(--type-small) !important;
+}
+@media (max-width: 720px) {
+  .sd-4block-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Progress 3-Domain 4-Stage 14-Skill Matrix */
+#progress-skills.progress-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.skill-domain-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.skill-domain-heading {
+  margin: 0;
+  font-size: var(--type-ui);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.skill-domain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  .skill-domain-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.skill-card-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.skill-stage-pill.stage-not-started { background: var(--bg-surface-subtle); color: var(--text-muted); }
+.skill-stage-pill.stage-practiced { background: var(--info-soft); color: var(--info); }
+.skill-stage-pill.stage-reinforced { background: var(--primary-soft); color: var(--primary-text); }
+.skill-stage-pill.stage-evidenced { background: var(--success-soft); color: var(--success); }
+
+/* Settings Purge All Local Data Danger Zone & Solid Destructive Button */
+.settings-purge-zone {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.settings-purge-zone strong {
+  display: block;
+  font-size: var(--type-ui);
+  color: var(--error);
+}
+.settings-purge-zone p {
+  margin: 2px 0 0;
+}
+.button-danger-solid {
+  background: var(--error);
+  border-color: var(--error);
+  color: var(--on-error);
+  font-weight: 600;
+}
+.button-danger-solid:hover:not(:disabled) {
+  background: var(--record-hover);
+  border-color: var(--record-hover);
+}

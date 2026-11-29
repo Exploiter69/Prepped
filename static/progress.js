@@ -54,40 +54,68 @@
     }
   }
 
+  function skillCoverageStage(skill) {
+    const done = Number(skill.completed_lessons || 0);
+    const pct = Number(skill.completion_percent || 0);
+    if (done <= 0) return { label: "Not Started", cls: "stage-not-started" };
+    if (pct >= 100 || done >= 3) return { label: "Evidenced", cls: "stage-evidenced" };
+    if (done >= 2 || pct >= 50) return { label: "Reinforced", cls: "stage-reinforced" };
+    return { label: "Practiced", cls: "stage-practiced" };
+  }
+
   function renderSkills(skills) {
     const target = $("#progress-skills");
     target.replaceChildren();
-    for (const skill of skills) {
-      const card = node("article", "progress-skill");
-      const title = node("h4", "", skill.title);
-      const bandLabel = skill.band_label || (skill.completed_lessons > 0 ? "Lesson evidence recorded" : "Evidence not yet recorded");
-      const stateLabel = node("span", "progress-skill-state olm-band-" + (skill.evidence_band || "not_yet_evidenced"), bandLabel);
-      const description = node("p", "", skill.description);
-      const count = node("p", "", skill.completed_lessons + " of " + skill.available_lessons + " linked lessons completed");
-      const track = node("div", "progress-track-small");
-      track.setAttribute("role", "progressbar");
-      track.setAttribute("aria-label", skill.title + " lesson coverage");
-      track.setAttribute("aria-valuemin", "0");
-      track.setAttribute("aria-valuemax", "100");
-      track.setAttribute("aria-valuenow", String(skill.completion_percent));
-      const fill = node("span");
-      fill.style.width = skill.completion_percent + "%";
-      track.append(fill);
-      const evidence = node("p", "progress-skill-evidence", skill.evidence.length
-        ? "Completed lesson evidence: " + skill.evidence.map(item => item.title).join(", ")
-        : "No completed lesson evidence yet. Try a linked lesson to begin a record.");
-      card.append(stateLabel, title, description, count, track, evidence);
-      if (skill.evidence.length) {
-        const links = node("div", "olm-evidence-links");
-        for (const ev of skill.evidence.slice(0, 3)) {
-          const btn = node("button", "button button-quiet inline-save-btn", "Open: " + ev.title);
-          btn.type = "button";
-          btn.addEventListener("click", () => window.dispatchEvent(new CustomEvent("prepped:start-lesson", { detail: { lessonId: ev.lesson_id } })));
-          links.append(btn);
+    const domainDefs = [
+      { key: "english", title: "English Foundations", match: (id) => String(id).startsWith("english.") },
+      { key: "communication", title: "Communication & Clarity", match: (id) => String(id).startsWith("communication.") },
+      { key: "interview", title: "Interview & Placement", match: (id) => String(id).startsWith("interview.") },
+    ];
+    for (const domain of domainDefs) {
+      const groupSkills = (skills || []).filter((s) => domain.match(s.skill_id || s.id || ""));
+      if (!groupSkills.length) continue;
+      const groupWrap = node("div", "skill-domain-group");
+      groupWrap.dataset.skillDomain = domain.key;
+      const heading = node("h4", "skill-domain-heading", domain.title + " (" + groupSkills.length + ")");
+      const grid = node("div", "skill-domain-grid");
+      for (const skill of groupSkills) {
+        const card = node("article", "progress-skill");
+        const title = node("h4", "", skill.title);
+        const stage = skillCoverageStage(skill);
+        const bandLabel = skill.band_label || (skill.completed_lessons > 0 ? "Lesson evidence recorded" : "Evidence not yet recorded");
+        const headerRow = node("div", "skill-card-badges");
+        const stateLabel = node("span", "progress-skill-state olm-band-" + (skill.evidence_band || "not_yet_evidenced"), bandLabel);
+        const stagePill = node("span", "chip skill-stage-pill " + stage.cls, stage.label);
+        headerRow.append(stateLabel, stagePill);
+        const description = node("p", "", skill.description);
+        const count = node("p", "", skill.completed_lessons + " of " + skill.available_lessons + " linked lessons completed");
+        const track = node("div", "progress-track-small");
+        track.setAttribute("role", "progressbar");
+        track.setAttribute("aria-label", skill.title + " lesson coverage");
+        track.setAttribute("aria-valuemin", "0");
+        track.setAttribute("aria-valuemax", "100");
+        track.setAttribute("aria-valuenow", String(skill.completion_percent));
+        const fill = node("span");
+        fill.style.width = skill.completion_percent + "%";
+        track.append(fill);
+        const evidence = node("p", "progress-skill-evidence", skill.evidence.length
+          ? "Completed lesson evidence: " + skill.evidence.map((item) => item.title).join(", ")
+          : "No completed lesson evidence yet. Try a linked lesson to begin a record.");
+        card.append(headerRow, title, description, count, track, evidence);
+        if (skill.evidence.length) {
+          const links = node("div", "olm-evidence-links");
+          for (const ev of skill.evidence.slice(0, 3)) {
+            const btn = node("button", "button button-quiet inline-save-btn", "Open: " + ev.title);
+            btn.type = "button";
+            btn.addEventListener("click", () => window.dispatchEvent(new CustomEvent("prepped:start-lesson", { detail: { lessonId: ev.lesson_id } })));
+            links.append(btn);
+          }
+          card.append(links);
         }
-        card.append(links);
+        grid.append(card);
       }
-      target.append(card);
+      groupWrap.append(heading, grid);
+      target.append(groupWrap);
     }
   }
 

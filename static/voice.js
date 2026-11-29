@@ -47,6 +47,7 @@
     ui.record = document.getElementById("record-button");
     ui.pauseRecord = document.getElementById("pause-recording-button");
     ui.stopRecord = document.getElementById("stop-recording-button");
+    ui.rerecord = document.getElementById("rerecord-button");
     ui.cancelTranscribe = document.getElementById("cancel-transcribe-button");
     ui.groqDisclosureCard = document.getElementById("groq-pre-permission-card");
     ui.waveformCanvas = document.getElementById("recording-waveform-canvas");
@@ -314,6 +315,12 @@
     }
     ui.stopRecord.disabled = state.busy || !state.recording;
     ui.stopRecord.textContent = state.transcribing ? "Transcribing…" : state.paused ? "Finish & transcribe" : "Stop recording";
+    if (ui.rerecord) {
+      const hasDraft = Boolean(ui.answer?.value?.trim()) || Boolean(state.ephemeralUrl);
+      const showRerecord = sttReady && hasDraft && !recordingOrTranscribing;
+      ui.rerecord.classList.toggle("hidden", !showRerecord);
+      ui.rerecord.disabled = state.busy || !showRerecord;
+    }
     if (ui.cancelTranscribe) {
       const canCancel = state.transcribing || state.permissionPending;
       ui.cancelTranscribe.classList.toggle("hidden", !canCancel);
@@ -949,6 +956,34 @@
     }
     ui.pauseRecord?.addEventListener("click", togglePauseRecording);
     ui.stopRecord.addEventListener("click", () => stopRecording(false));
+    ui.rerecord?.addEventListener("click", () => {
+      clearEphemeralReplay();
+      if (ui.answer) {
+        ui.answer.value = "";
+        ui.answer.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      startRecording();
+    });
+    ui.answer?.addEventListener("input", updateControls);
+    document.addEventListener("keydown", (event) => {
+      const practice = document.getElementById("practice-view");
+      if (!practice || practice.classList.contains("hidden")) return;
+      if (document.querySelector(".modal-backdrop:not(.hidden)")) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const el = document.activeElement;
+      const tag = (el?.tagName || "").toUpperCase();
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el?.isContentEditable) return;
+      if (tag === "BUTTON" && event.key === " ") return;
+      if (event.key === " " || event.key.toLowerCase() === "r") {
+        if (!state.recording && ui.record && !ui.record.disabled) {
+          event.preventDefault();
+          startRecording();
+        } else if (state.recording) {
+          event.preventDefault();
+          stopRecording(false);
+        }
+      }
+    });
     ui.cancelTranscribe?.addEventListener("click", cancelActiveVoiceRequest);
     const speedBar = document.getElementById("practice-tts-speed-bar");
     if (speedBar) {

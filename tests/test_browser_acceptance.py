@@ -1814,7 +1814,7 @@ def test_phase6_settings_engine_status_unsaved_bar_and_reduced_motion(
     # Settings two-column anchor rail, live engine status cards, and sticky unsaved-changes bar work.
     page.locator("#profile-nav-toggle").click()
     page.locator("#profile-view").wait_for(state="visible")
-    assert page.locator(".settings-anchor-rail .settings-anchor-link").count() == 5
+    assert page.locator(".settings-anchor-rail .settings-anchor-link").count() == 6
     page.wait_for_function("() => document.querySelectorAll('#settings-voice-engine-list .engine-status-card').length >= 3")
 
     page.locator("#pref-text-size").select_option("large")
@@ -1827,3 +1827,63 @@ def test_phase6_settings_engine_status_unsaved_bar_and_reduced_motion(
     page.locator("#progress-toggle").click()
     page.locator("#progress-view").wait_for(state="visible")
     assert "never assigns a single composite fluency" in page.locator("#progress-view").inner_text()
+
+
+def test_phase7_complete_atelier_fidelity_features(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.goto(local_app_url)
+
+    # 1. Speaking Studio Previous Turns accordion + Feedback Turn Switcher + Focused Next Fix.
+    page.locator("#practice-toggle").click()
+    page.locator("#start-button").click()
+    page.locator("#practice-view").wait_for(state="visible")
+    for idx in range(5):
+        page.locator("#answer-input").fill(
+            f"Basically for example in turn {idx + 1}, I built and tested the API because reliability mattered."
+        )
+        page.locator("#submit-button").click()
+        if idx == 0:
+            page.locator("#practice-previous-turns").wait_for(state="visible")
+        if idx < 4:
+            page.wait_for_function(f"() => document.querySelector('#practice-progress').textContent.includes('{idx + 2}')")
+
+    page.locator("#feedback-view").wait_for(state="visible")
+    assert page.locator("#feedback-turn-tabs .seg-tab").count() == 6
+    page.locator('#feedback-turn-tabs button[data-turn-tab="0"]').click()
+    assert page.locator("#question-feedback .feedback-card:not(.hidden)").count() == 1
+    page.locator('#feedback-turn-tabs button[data-turn-tab="all"]').click()
+    assert page.locator("#question-feedback .feedback-card:not(.hidden)").count() == 5
+
+    # 2. Specialized Studio Panes: DSA scratchpad, System Design 4-block notes, GD 20s entry window.
+    page.locator("#career-toggle").click()
+    page.locator('#career-stage-tabs button[data-career-nav="mock"]').click()
+    page.locator("#dsa-think-aloud-btn").click()
+    page.locator("#mock-dsa-scratchpad").wait_for(state="visible")
+    page.locator("#mock-active-exit-top").click()
+    page.locator("#system-design-btn").click()
+    page.locator("#mock-sd-notes").wait_for(state="visible")
+    page.locator("#mock-active-exit-top").click()
+    page.locator("#gd-studio-start-btn").click()
+    page.locator("#mock-gd-entry-bar").wait_for(state="visible")
+    page.locator("#mock-active-exit-top").click()
+
+    # 3. Progress 3-domain 4-stage 14-skill matrix.
+    page.locator("#progress-toggle").click()
+    page.locator('#progress-tabs button[data-progress-tab="skills"]').click()
+    page.locator("#progress-view [data-progress-panel=\"skills\"] details.learn-secondary-disclosure summary").click()
+    page.wait_for_function("() => document.querySelectorAll('#progress-skills .skill-domain-group').length === 3")
+    assert page.locator("#progress-skills .skill-domain-group").count() == 3
+
+    # 4. Settings Offline SW Card + Typed-DELETE Purge AlertDialog guard.
+    page.locator("#profile-nav-toggle").click()
+    page.locator("#settings-offline-card").wait_for(state="visible")
+    page.locator("#settings-purge-open-btn").click()
+    page.locator("#purge-confirm-dialog").wait_for(state="visible")
+    assert page.locator("#purge-execute-btn").is_disabled()
+    page.locator("#purge-confirm-input").fill("DELETE")
+    assert not page.locator("#purge-execute-btn").is_disabled()
+    page.locator("#purge-cancel-btn").click()
+    assert page.locator("#purge-confirm-dialog").is_hidden()

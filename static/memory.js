@@ -275,12 +275,32 @@
     } catch (error) { setStatus(error.message, true); }
   }
 
+  let lastDeletedItem = null;
+  let undoHideTimer = null;
+
   async function deleteItem(item) {
-    if (!window.confirm("Delete this saved item and its review history? This cannot be undone.")) return;
+    if (!window.confirm("Delete this saved item and its review history? You can undo right after deleting.")) return;
     try {
       await request("/api/memory/items/" + encodeURIComponent(item.id), { method: "DELETE" });
+      lastDeletedItem = {
+        item_type: item.item_type || "phrase",
+        front: item.front || "",
+        back: item.back || "",
+        source_type: item.source_type || "manual",
+        source_id: item.source_id || null,
+        source_title: item.source_title || null,
+        source_excerpt: item.source_excerpt || null,
+      };
       if (state.editingId === item.id) resetForm();
       await load();
+      const undoBar = $("#memory-undo-bar");
+      const undoText = $("#memory-undo-text");
+      if (undoBar && undoText) {
+        undoText.textContent = "Deleted “" + lastDeletedItem.front.slice(0, 60) + "”.";
+        undoBar.classList.remove("hidden");
+        window.clearTimeout(undoHideTimer);
+        undoHideTimer = window.setTimeout(() => { undoBar.classList.add("hidden"); lastDeletedItem = null; }, 8000);
+      }
     } catch (error) { setStatus(error.message, true); }
   }
 
@@ -525,7 +545,33 @@
   document.addEventListener("DOMContentLoaded", () => {
     if ($("#memory-view")) load();
     $("#memory-toggle")?.addEventListener("click", () => load());
-    $("#memory-calm-batch-btn")?.addEventListener("click", () => {
+    $("#memory-mode-tabs")?.addEventListener("click", (event) => {
+      const tab = event.target.closest("[data-memory-mode]");
+      if (!tab) return;
+      const mode = tab.dataset.memoryMode || "all";
+      for (const b of document.querySelectorAll("#memory-mode-tabs [data-memory-mode]")) {
+        const on = b === tab;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", String(on));
+      }
+      $(".memory-review-grid")?.classList.toggle("hidden", mode === "library");
+      $(".memory-library-section")?.classList.toggle("hidden", mode === "queue");
+    });
+    $("#memory-undo-btn")?.addEventListener("click", async () => {
+      if (!lastDeletedItem) return;
+      const restoreCopy = lastDeletedItem;
+      lastDeletedItem = null;
+      window.clearTimeout(undoHideTimer);
+      $("#memory-undo-bar")?.classList.add("hidden");
+      try {
+        await request("/api/memory/items", { method: "POST", body: JSON.stringify(restoreCopy) });
+        await load();
+        window.PreppedToast?.("Card restored to Memory.");
+      } catch (err) {
+        setStatus(err.message, true);
+      }
+    });
+        $("#memory-calm-batch-btn")?.addEventListener("click", () => {
       state.calmBatchLimit = 15;
       renderQueue();
       window.PreppedToast?.("Calm review batch set to 15 cards.");

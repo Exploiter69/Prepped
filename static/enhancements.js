@@ -885,6 +885,18 @@
         peerBox.classList.add("hidden");
       }
     }
+    const qId = String(q.id || "");
+    const mode = String(activeMock.mode || "");
+    const isDsa = mode === "dsa_think_aloud" || qId.startsWith("dsa_");
+    const isSd = mode === "system_design" || qId.startsWith("sd_");
+    const isGd = mode === "gd_studio" || qId.startsWith("gd_");
+    $("#mock-dsa-scratchpad")?.classList.toggle("hidden", !isDsa);
+    $("#mock-sd-notes")?.classList.toggle("hidden", !isSd);
+    const gdEntryBar = $("#mock-gd-entry-bar");
+    if (gdEntryBar) {
+      gdEntryBar.classList.toggle("hidden", !isGd);
+      resetGdEntryTimer();
+    }
     $("#mock-answer-input").value = "";
     $("#mock-error").textContent = "";
     $("#mock-submit-answer-btn").textContent = qNum >= activeMock.question_count ? "Finish & view debrief →" : "Next question →";
@@ -1372,7 +1384,133 @@
   window.addEventListener("prepped:viewchange", (e) => {
     if (e.detail?.view === "profile-view") refreshSettingsVoiceCard();
   });
-  refreshSettingsVoiceCard();
+  /* Phase 7: GD 20-Second Polite Entry Window Timer */
+  let gdEntryInterval = null;
+  let gdEntryRemaining = 20;
+  function resetGdEntryTimer() {
+    if (gdEntryInterval) {
+      window.clearInterval(gdEntryInterval);
+      gdEntryInterval = null;
+    }
+    gdEntryRemaining = 20;
+    const clock = $("#gd-entry-clock");
+    if (clock) clock.textContent = "00:20";
+    const startBtn = $("#gd-entry-start-btn");
+    if (startBtn) startBtn.textContent = "Start 20s window";
+  }
+  $("#gd-entry-start-btn")?.addEventListener("click", () => {
+    if (gdEntryInterval) {
+      resetGdEntryTimer();
+      return;
+    }
+    gdEntryRemaining = 20;
+    const clock = $("#gd-entry-clock");
+    const startBtn = $("#gd-entry-start-btn");
+    if (startBtn) startBtn.textContent = "Stop window";
+    gdEntryInterval = window.setInterval(() => {
+      gdEntryRemaining = Math.max(0, gdEntryRemaining - 1);
+      if (clock) clock.textContent = "00:" + String(gdEntryRemaining).padStart(2, "0");
+      if (gdEntryRemaining <= 0) {
+        window.clearInterval(gdEntryInterval);
+        gdEntryInterval = null;
+        if (startBtn) startBtn.textContent = "Restart 20s window";
+        window.PreppedToast?.("20-second GD entry window complete — finish your closing point.");
+      }
+    }, 1000);
+  });
+  $("#gd-entry-reset-btn")?.addEventListener("click", resetGdEntryTimer);
+
+  /* Phase 7: Mobile Topbar Quick Utility Icons */
+  $("#topbar-mobile-progress")?.addEventListener("click", () => $("#progress-toggle")?.click());
+  $("#topbar-mobile-settings")?.addEventListener("click", () => $("#profile-nav-toggle")?.click());
+
+  /* Phase 7: Live PWA / Service Worker Cache Status Card in Settings */
+  async function refreshOfflineStatusCard() {
+    const badge = $("#settings-sw-badge");
+    const detail = $("#settings-sw-detail");
+    if (!badge || !detail) return;
+    const onlineText = navigator.onLine === false ? "Offline right now" : "Online (local loopback)";
+    if (!("serviceWorker" in navigator)) {
+      badge.textContent = onlineText;
+      detail.textContent = "Service Worker API unavailable in this browser context. Local SQLite and server assets remain fully functional.";
+      return;
+    }
+    try {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg && reg.active) {
+        badge.className = "chip g";
+        badge.textContent = "Offline shell cached";
+        detail.textContent = onlineText + " · Service Worker active. Static app shell is cached locally; /api/* personal data is never cached.";
+      } else {
+        badge.className = "chip t";
+        badge.textContent = onlineText;
+        detail.textContent = "Service Worker registering for offline shell support. Reload once if you want offline static caching active.";
+      }
+    } catch {
+      badge.textContent = onlineText;
+      detail.textContent = "Local application is running on 127.0.0.1 with SQLite storage.";
+    }
+  }
+  $("#settings-open-shortcuts-btn")?.addEventListener("click", (e) => window.PreppedUI?.openModal?.("shortcuts-modal", e.currentTarget));
+  $("#settings-open-help-btn")?.addEventListener("click", (e) => window.PreppedUI?.openModal?.("help-modal", e.currentTarget));
+
+  /* Phase 7: Typed-DELETE Purge All Local Data (Uses Validated Empty Schema-6 Restore) */
+  $("#settings-purge-open-btn")?.addEventListener("click", (e) => {
+    const inp = $("#purge-confirm-input");
+    const err = $("#purge-confirm-error");
+    const exec = $("#purge-execute-btn");
+    if (inp) inp.value = "";
+    if (err) err.textContent = "";
+    if (exec) exec.disabled = true;
+    window.PreppedUI?.openModal?.("purge-confirm-dialog", e.currentTarget);
+    $("#purge-cancel-btn")?.focus();
+  });
+  $("#purge-confirm-input")?.addEventListener("input", (e) => {
+    const ok = String(e.target.value || "").trim() === "DELETE";
+    const exec = $("#purge-execute-btn");
+    if (exec) exec.disabled = !ok;
+  });
+  $("#purge-execute-btn")?.addEventListener("click", async () => {
+    const inp = $("#purge-confirm-input");
+    const err = $("#purge-confirm-error");
+    if (String(inp?.value || "").trim() !== "DELETE") return;
+    try {
+      const emptyTables = {};
+      for (const tbl of [
+        "learner_profile", "sessions", "answers", "learning_attempts", "learning_events",
+        "learning_memory", "learning_memory_reviews", "career_sessions", "career_turns",
+        "learner_goals", "recommendation_dismissals", "adaptive_plans", "adaptive_plan_items",
+        "learner_preferences", "learner_projects", "mock_interviews", "ai_settings",
+      ]) {
+        emptyTables[tbl] = [];
+      }
+      await api("/api/data/restore", {
+        method: "POST",
+        body: JSON.stringify({
+          format: "prepped-local-backup",
+          format_version: 1,
+          database_schema_version: 6,
+          app_version: "0.3.0",
+          exported_at: new Date().toISOString(),
+          tables: emptyTables,
+          confirm_replace: true,
+        }),
+      });
+      try { localStorage.clear(); sessionStorage.clear(); } catch {}
+      window.PreppedUI?.closeModal?.("purge-confirm-dialog");
+      window.PreppedToast?.("All local data purged. Reloading fresh workspace…");
+      window.setTimeout(() => window.location.reload(), 450);
+    } catch (error) {
+      if (err) err.textContent = error.message || "Could not purge local data.";
+    }
+  });
+
+  window.addEventListener("prepped:viewchange", (e) => {
+    if (e.detail?.view === "profile-view") refreshOfflineStatusCard();
+  });
+  refreshOfflineStatusCard();
+
+    refreshSettingsVoiceCard();
 
     loadPreferences();
   loadAiConfig();
