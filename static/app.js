@@ -532,6 +532,22 @@ function renderFeedback(feedback) {
         const tip = document.createElement("small");
         tip.textContent = item.practice;
         row.append(ex, tip);
+        if (item.hindi_hint) {
+          const hiToggle = document.createElement("button");
+          hiToggle.type = "button";
+          hiToggle.className = "button button-quiet inline-save-btn";
+          hiToggle.textContent = "हिंदी सहायता";
+          hiToggle.setAttribute("aria-expanded", "false");
+          const hiP = document.createElement("p");
+          hiP.className = "learning-hindi-hint hidden";
+          hiP.setAttribute("lang", "hi");
+          hiP.textContent = item.hindi_hint;
+          hiToggle.addEventListener("click", () => {
+            const open = hiP.classList.toggle("hidden") === false;
+            hiToggle.setAttribute("aria-expanded", String(open));
+          });
+          row.append(hiToggle, hiP);
+        }
         gramList.append(row);
       }
     }

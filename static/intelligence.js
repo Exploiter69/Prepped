@@ -62,7 +62,9 @@
       card.append(node("h5", skill.title));
       card.append(node("p", skill.description));
       const meta = node("div", undefined, "intelligence-skill-meta");
+      const olmPill = node("span", skill.band_label || skill.state_label, "olm-band-pill olm-band-" + (skill.evidence_band || "not_yet_evidenced"));
       meta.append(
+        olmPill,
         node("span", skill.state_label),
         ...(skill.curriculum_status === "planned" ? [node("span", "Career skill · curriculum content planned")] : []),
         node("span", skill.freshness === "unknown" ? "No dated evidence" :

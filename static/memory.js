@@ -87,6 +87,11 @@
       const p = prefsRes.preferences || {};
       if ($("#memory-target-date")) $("#memory-target-date").value = p.placement_target_date || "";
       if ($("#memory-daily-cap")) $("#memory-daily-cap").value = String(p.daily_review_cap || 30);
+      if ($("#memory-enable-fuzz")) $("#memory-enable-fuzz").checked = p.enable_fuzz !== false;
+      const easySet = new Set(Array.isArray(p.easy_days) ? p.easy_days : []);
+      for (const cb of document.querySelectorAll('input[name="memory-easy-day"]')) {
+        cb.checked = easySet.has(cb.value);
+      }
       renderStats(stats);
       renderStarterDecks();
       renderItems();
@@ -460,6 +465,8 @@
             ephemeral_audio_replay: cur.ephemeral_audio_replay !== false,
             placement_target_date: ($("#memory-target-date")?.value || "").trim() || null,
             daily_review_cap: Number($("#memory-daily-cap")?.value || 30),
+            easy_days: Array.from(document.querySelectorAll('input[name="memory-easy-day"]:checked')).map((el) => el.value),
+            enable_fuzz: Boolean($("#memory-enable-fuzz")?.checked),
           }),
         });
         if (st) st.textContent = "FSRS-6 schedule cap saved locally.";

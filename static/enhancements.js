@@ -930,10 +930,147 @@
   $("#warmup-start-btn")?.addEventListener("click", () => startMockSession({ mode: "warmup", time_limit_seconds: 300 }));
   $("#fluency-432-start-btn")?.addEventListener("click", () => startMockSession({ mode: "fluency_432", time_limit_seconds: 240 }));
   $("#precision-3x60-start-btn")?.addEventListener("click", () => startMockSession({ mode: "precision_3x60", time_limit_seconds: 240 }));
-  $("#gd-studio-start-btn")?.addEventListener("click", () => startMockSession({ mode: "gd_studio", time_limit_seconds: 300 }));
-  $("#dsa-think-aloud-btn")?.addEventListener("click", () => startMockSession({ mode: "dsa_think_aloud", time_limit_seconds: 480 }));
-  $("#system-design-btn")?.addEventListener("click", () => startMockSession({ mode: "system_design", time_limit_seconds: 600 }));
+  $("#interleaved-drill-btn")?.addEventListener("click", () => startMockSession({ mode: "interleaved_drill", time_limit_seconds: 360 }));
+  $("#gd-studio-start-btn")?.addEventListener("click", () => startMockSession({
+    mode: "gd_studio",
+    gd_topic_id: $("#gd-topic-select")?.value || "ai-fresher-roles",
+    time_limit_seconds: 300,
+  }));
+  $("#dsa-think-aloud-btn")?.addEventListener("click", () => startMockSession({
+    mode: "dsa_think_aloud",
+    dsa_problem_id: $("#dsa-problem-select")?.value || "two_sum",
+    time_limit_seconds: 480,
+  }));
+  $("#system-design-btn")?.addEventListener("click", () => startMockSession({
+    mode: "system_design",
+    system_design_id: $("#sd-prompt-select")?.value || "noticeboard_shorturl",
+    time_limit_seconds: 600,
+  }));
   $("#btech-viva-btn")?.addEventListener("click", () => startMockSession({ mode: "btech_viva", time_limit_seconds: 480 }));
+
+  /* 4b. Shadowing Micro-Studio (Hamada 5-Step Protocol) */
+  let shadowingPassages = [];
+  let shadowingPasses = 0;
+  let shadowingRecorder = null;
+  let shadowingStream = null;
+  let shadowingChunks = [];
+  let shadowingReplayUrl = null;
+
+  function renderShadowingPassage() {
+    const sel = $("#shadowing-passage-select");
+    const chosen = shadowingPassages.find((p) => p.id === sel?.value) || shadowingPassages[0];
+    if (!chosen) return;
+    if ($("#shadowing-meaning-note")) $("#shadowing-meaning-note").textContent = "Step 1 (Meaning check): " + chosen.meaning_check;
+    if ($("#shadowing-script-box")) $("#shadowing-script-box").textContent = chosen.script;
+    if ($("#shadowing-transfer-prompt")) $("#shadowing-transfer-prompt").textContent = chosen.transfer_prompt;
+    if ($("#shadowing-pass-badge")) $("#shadowing-pass-badge").textContent = `Pass ${shadowingPasses} / 6`;
+  }
+
+  async function loadShadowingPassages() {
+    const sel = $("#shadowing-passage-select");
+    if (!sel || shadowingPassages.length) return;
+    try {
+      const data = await api("/api/career/shadowing-passages");
+      shadowingPassages = data.passages || [];
+      sel.replaceChildren();
+      for (const p of shadowingPassages) {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.title + " (" + p.level + ")";
+        sel.append(opt);
+      }
+      renderShadowingPassage();
+    } catch {}
+  }
+
+  async function playShadowingAtSpeed(speed) {
+    const script = ($("#shadowing-script-box")?.textContent || "").trim();
+    const status = $("#shadowing-status");
+    if (!script) return;
+    if (shadowingPasses >= 6) {
+      if (status) status.textContent = "Reached the 6-pass cap (Hamada rule). Move on to the spontaneous transfer prompt below or reset passes.";
+      return;
+    }
+    try {
+      if (status) status.textContent = `Playing at ${speed}×… track the speaker's rhythm simultaneously.`;
+      const r = await fetch("/api/voice/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: script, speed }),
+      });
+      if (!r.ok) throw new Error("Local TTS unavailable. Read the passage aloud steadily.");
+      const blob = await r.blob();
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      audio.onended = () => URL.revokeObjectURL(url);
+      await audio.play();
+      shadowingPasses = Math.min(6, shadowingPasses + 1);
+      if ($("#shadowing-pass-badge")) $("#shadowing-pass-badge").textContent = `Pass ${shadowingPasses} / 6`;
+      if (status) status.textContent = shadowingPasses >= 5
+        ? `Pass ${shadowingPasses}/6 complete. Hide the script if still visible, then try Step 5 spontaneous speaking.`
+        : `Pass ${shadowingPasses}/6 complete (${speed}×).`;
+    } catch (err) {
+      if (status) status.textContent = err.message;
+    }
+  }
+
+  $("#shadowing-passage-select")?.addEventListener("change", () => {
+    shadowingPasses = 0;
+    renderShadowingPassage();
+  });
+  $("#shadowing-play-fast")?.addEventListener("click", () => playShadowingAtSpeed(1.5));
+  $("#shadowing-play-normal")?.addEventListener("click", () => playShadowingAtSpeed(1.0));
+  $("#shadowing-reset-passes")?.addEventListener("click", () => {
+    shadowingPasses = 0;
+    if ($("#shadowing-pass-badge")) $("#shadowing-pass-badge").textContent = "Pass 0 / 6";
+    if ($("#shadowing-status")) $("#shadowing-status").textContent = "Pass counter reset.";
+  });
+  $("#shadowing-toggle-script")?.addEventListener("click", () => {
+    const box = $("#shadowing-script-box");
+    const btn = $("#shadowing-toggle-script");
+    if (!box || !btn) return;
+    const hidden = box.classList.toggle("hidden");
+    btn.setAttribute("aria-pressed", String(hidden));
+    btn.textContent = hidden ? "Show script (Parallel Reading)" : "Hide script (Prosody mode)";
+  });
+  $("#shadowing-record-btn")?.addEventListener("click", async () => {
+    const status = $("#shadowing-status");
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      if (status) status.textContent = "Browser recording unavailable.";
+      return;
+    }
+    try {
+      shadowingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      shadowingChunks = [];
+      shadowingRecorder = new MediaRecorder(shadowingStream);
+      shadowingRecorder.ondataavailable = (ev) => { if (ev.data?.size) shadowingChunks.push(ev.data); };
+      shadowingRecorder.onstop = () => {
+        shadowingStream?.getTracks().forEach((t) => t.stop());
+        shadowingStream = null;
+        const blob = new Blob(shadowingChunks, { type: shadowingRecorder?.mimeType || "audio/webm" });
+        shadowingChunks = [];
+        const audio = $("#shadowing-replay-audio");
+        if (blob.size && audio) {
+          if (shadowingReplayUrl) URL.revokeObjectURL(shadowingReplayUrl);
+          shadowingReplayUrl = URL.createObjectURL(blob);
+          audio.src = shadowingReplayUrl;
+          audio.classList.remove("hidden");
+          if (status) status.textContent = "Ephemeral self-check ready (in memory only, never saved to disk).";
+        }
+      };
+      shadowingRecorder.start();
+      if ($("#shadowing-record-btn")) $("#shadowing-record-btn").disabled = true;
+      if ($("#shadowing-stop-btn")) $("#shadowing-stop-btn").disabled = false;
+      if (status) status.textContent = "Recording ephemeral self-check… click Stop when done.";
+    } catch {
+      if (status) status.textContent = "Microphone permission denied.";
+    }
+  });
+  $("#shadowing-stop-btn")?.addEventListener("click", () => {
+    if (shadowingRecorder && shadowingRecorder.state !== "inactive") shadowingRecorder.stop();
+    if ($("#shadowing-record-btn")) $("#shadowing-record-btn").disabled = false;
+    if ($("#shadowing-stop-btn")) $("#shadowing-stop-btn").disabled = true;
+  });
   $("#mock-active-exit-top")?.addEventListener("click", () => {
     stopMockTimer();
     stopMockRecording(true);
@@ -1094,7 +1231,7 @@
   window.addEventListener("prepped:career-stage", (e) => {
     const stage = e.detail?.stage;
     if (stage === "projects") loadProjects();
-    if (stage === "mock") { showMockPanel("setup"); loadMockHistory(); }
+    if (stage === "mock") { showMockPanel("setup"); loadMockHistory(); loadShadowingPassages(); }
     if (stage === "warmup") startMockSession({ mode: "warmup", time_limit_seconds: 300 });
   });
 

@@ -1,6 +1,7 @@
 """Learner-controlled local memory with FSRS-6 DSR spaced repetition, Placement Date Cap, and starter decks."""
 from __future__ import annotations
 
+import hashlib
 import math
 import sqlite3
 import unicodedata
@@ -134,6 +135,9 @@ def fsrs6_schedule(
     rating: Rating,
     desired_retention: float = 0.9,
     target_date_cap_days: int | None = None,
+    easy_days: list[str] | tuple[str, ...] | None = None,
+    ref_date: date | None = None,
+    fuzz_seed: str | None = None,
     w: tuple[float, ...] = FSRS6_DEFAULT_WEIGHTS,
 ) -> dict[str, Any]:
     """Pure-Python FSRS-6 DSR step with mean-reversion, partial lapse retention, and optional target-date cap."""
@@ -197,6 +201,23 @@ def fsrs6_schedule(
     interval = 1 if rating == "again" else fsrs6_interval_from_stability(new_s, desired_retention, w)
     if rating == "easy" and state == "new":
         interval = max(3, interval)
+    if fuzz_seed and interval >= 4:
+        # Deterministic ±5% interval fuzzing prevents backlog spikes while staying reproducible
+        delta = max(1, round(interval * 0.05))
+        h = int(hashlib.sha256(fuzz_seed.encode("utf-8")).hexdigest()[:8], 16)
+        offset = (h % (2 * delta + 1)) - delta
+        interval = max(2, interval + offset)
+    if easy_days and ref_date is not None and interval >= 3:
+        day_names = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+        easy_set = {d.strip().lower()[:3] for d in easy_days if d}
+        if easy_set and len(easy_set) < 7:
+            due_day = ref_date + timedelta(days=interval)
+            if day_names[due_day.weekday()] in easy_set:
+                for shift in (1, -1, 2, -2):
+                    cand = interval + shift
+                    if cand >= 2 and day_names[(ref_date + timedelta(days=cand)).weekday()] not in easy_set:
+                        interval = cand
+                        break
     if target_date_cap_days is not None and target_date_cap_days >= 1:
         cap = max(1, target_date_cap_days // 2) if target_date_cap_days > 2 else 1
         interval = min(interval, cap)
@@ -233,6 +254,18 @@ def _daily_review_cap(conn: sqlite3.Connection) -> int:
     except sqlite3.OperationalError:
         pass
     return 30
+
+
+def _memory_schedule_prefs(conn: sqlite3.Connection) -> tuple[list[str], bool]:
+    try:
+        row = conn.execute("SELECT easy_days, enable_fuzz FROM learner_preferences WHERE id = 1").fetchone()
+        if row:
+            easy = [d for d in str(row["easy_days"] or "").split(",") if d]
+            fuzz = bool(row["enable_fuzz"]) if row["enable_fuzz"] is not None else True
+            return easy, fuzz
+    except sqlite3.OperationalError:
+        pass
+    return [], True
 
 
 def _preview_intervals(row_dict: dict[str, Any], now: datetime, target_cap: int | None) -> dict[str, int]:
@@ -574,6 +607,7 @@ def create_memory_router(db_path: Path) -> APIRouter:
             row_dict = dict(row)
             last_dt = _parse_iso(row_dict.get("last_reviewed_at"))
             elapsed = max(0.0, (now - last_dt).total_seconds() / 86400.0) if last_dt else 0.0
+            easy_days, enable_fuzz = _memory_schedule_prefs(conn)
             scheduled = fsrs6_schedule(
                 stability=float(row_dict.get("fsrs_stability") or 0.0),
                 difficulty=float(row_dict.get("fsrs_difficulty") or 5.0),
@@ -583,6 +617,9 @@ def create_memory_router(db_path: Path) -> APIRouter:
                 rating=payload.rating,
                 desired_retention=float(row_dict.get("fsrs_desired_retention") or 0.9),
                 target_date_cap_days=target_cap,
+                easy_days=easy_days,
+                ref_date=now.date(),
+                fuzz_seed=f"{item_id}:{row_dict.get('repetitions', 0)}:{payload.rating}" if enable_fuzz else None,
             )
             interval = scheduled["interval_days"]
             repetitions = scheduled["repetitions"]

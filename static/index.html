@@ -6,24 +6,24 @@
     <meta name="theme-color" content="#F6F2EA">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/style.css?v=phase3-v3-1">
+    <link rel="stylesheet" href="/static/style.css?v=phase4-complete-1">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=phase3-v3-1">
-    <link rel="stylesheet" href="/static/enhancements.css?v=phase3-v3-1">
-    <script src="/static/voice.js?v=phase3-v3-1" defer></script>
-    <script src="/static/app.js?v=phase3-v3-1" defer></script>
-    <script src="/static/learning.js?v=phase3-v3-1" defer></script>
-    <script src="/static/memory.js?v=phase3-v3-1" defer></script>
-    <script src="/static/career.js?v=phase3-v3-1" defer></script>
-    <script src="/static/progress.js?v=phase3-v3-1" defer></script>
-    <script src="/static/history-memory.js?v=phase3-v3-1" defer></script>
-    <script src="/static/intelligence.js?v=phase3-v3-1" defer></script>
-    <script src="/static/dashboard.js?v=phase3-v3-1" defer></script>
-    <script src="/static/ui-shell.js?v=phase3-v3-1" defer></script>
-    <script src="/static/motion.js?v=phase3-v3-1" defer></script>
-    <script src="/static/enhancements.js?v=phase3-v3-1" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=phase4-complete-1">
+    <link rel="stylesheet" href="/static/enhancements.css?v=phase4-complete-1">
+    <script src="/static/voice.js?v=phase4-complete-1" defer></script>
+    <script src="/static/app.js?v=phase4-complete-1" defer></script>
+    <script src="/static/learning.js?v=phase4-complete-1" defer></script>
+    <script src="/static/memory.js?v=phase4-complete-1" defer></script>
+    <script src="/static/career.js?v=phase4-complete-1" defer></script>
+    <script src="/static/progress.js?v=phase4-complete-1" defer></script>
+    <script src="/static/history-memory.js?v=phase4-complete-1" defer></script>
+    <script src="/static/intelligence.js?v=phase4-complete-1" defer></script>
+    <script src="/static/dashboard.js?v=phase4-complete-1" defer></script>
+    <script src="/static/ui-shell.js?v=phase4-complete-1" defer></script>
+    <script src="/static/motion.js?v=phase4-complete-1" defer></script>
+    <script src="/static/enhancements.js?v=phase4-complete-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -387,7 +387,23 @@
               <input id="memory-target-date" type="date">
               <label for="memory-daily-cap">Daily review cap</label>
               <input id="memory-daily-cap" type="number" min="5" max="200" value="30">
-              <button id="memory-save-schedule-btn" class="button button-secondary" type="button">Save FSRS cap</button>
+              <fieldset class="easy-days-fieldset">
+                <legend>Exam-week Easy Days (lighter review load)</legend>
+                <div class="easy-days-row">
+                  <label><input type="checkbox" name="memory-easy-day" value="mon">Mon</label>
+                  <label><input type="checkbox" name="memory-easy-day" value="tue">Tue</label>
+                  <label><input type="checkbox" name="memory-easy-day" value="wed">Wed</label>
+                  <label><input type="checkbox" name="memory-easy-day" value="thu">Thu</label>
+                  <label><input type="checkbox" name="memory-easy-day" value="fri">Fri</label>
+                  <label><input type="checkbox" name="memory-easy-day" value="sat">Sat</label>
+                  <label><input type="checkbox" name="memory-easy-day" value="sun">Sun</label>
+                </div>
+              </fieldset>
+              <label class="settings-inline-row">
+                <span>Interval fuzzing (±5% anti-backlog spread)</span>
+                <input id="memory-enable-fuzz" type="checkbox" checked>
+              </label>
+              <button id="memory-save-schedule-btn" class="button button-secondary" type="button">Save FSRS schedule</button>
               <p id="memory-schedule-status" class="section-help" role="status" aria-live="polite">Caps long intervals as your target date approaches.</p>
             </div>
             <div class="feedback-side-card feedback-info-card">
@@ -596,11 +612,75 @@
               <button id="warmup-start-btn" class="button button-secondary" type="button">Start 5-minute warm-up</button>
               <button id="fluency-432-start-btn" class="button button-secondary" type="button">4/3/2 Fluency drill (90s → 60s → 45s)</button>
               <button id="precision-3x60-start-btn" class="button button-secondary" type="button">3×60 Precision polish (60s → 60s → 60s)</button>
-              <button id="gd-studio-start-btn" class="button button-secondary" type="button">Campus GD turn-taking studio</button>
-              <button id="dsa-think-aloud-btn" class="button button-secondary" type="button">DSA coding think-aloud</button>
-              <button id="system-design-btn" class="button button-secondary" type="button">System design curveball (6 phases)</button>
+              <button id="interleaved-drill-btn" class="button button-secondary" type="button">Interleaved placement drill (mixed frames)</button>
               <button id="btech-viva-btn" class="button button-secondary" type="button">B.Tech viva defense studio</button>
             </div>
+            <div class="divider"></div>
+            <div class="studio-topic-pickers">
+              <div class="studio-picker-card">
+                <label for="gd-topic-select">Campus GD Topic (5 Indian placement topics)</label>
+                <div class="studio-picker-row">
+                  <select id="gd-topic-select">
+                    <option value="ai-fresher-roles">AI and Fresher Engineering Roles in India</option>
+                    <option value="mandatory-coding">Should Coding Be Mandatory Across All Branches?</option>
+                    <option value="semiconductor-ev-push">India's Semiconductor &amp; EV Push</option>
+                    <option value="remote-vs-office">Remote vs. Office Work for Early-Career Engineers</option>
+                    <option value="data-localization-ethics">Data Localization and AI Ethics in India</option>
+                  </select>
+                  <button id="gd-studio-start-btn" class="button button-secondary" type="button">Start GD studio</button>
+                </div>
+              </div>
+              <div class="studio-picker-card">
+                <label for="dsa-problem-select">DSA Coding Think-Aloud Problem</label>
+                <div class="studio-picker-row">
+                  <select id="dsa-problem-select">
+                    <option value="two_sum">Two Sum (Hash Map Trade-Off)</option>
+                    <option value="lru_cache">LRU Cache (O(1) Get &amp; Put)</option>
+                    <option value="valid_parentheses">Balanced Brackets &amp; Parser Stack</option>
+                  </select>
+                  <button id="dsa-think-aloud-btn" class="button button-secondary" type="button">Start DSA think-aloud</button>
+                </div>
+              </div>
+              <div class="studio-picker-card">
+                <label for="sd-prompt-select">System Design Curveball Prompt</label>
+                <div class="studio-picker-row">
+                  <select id="sd-prompt-select">
+                    <option value="noticeboard_shorturl">Campus Placement Noticeboard &amp; Short-URL Service</option>
+                    <option value="rate_limited_api_gateway">Distributed Rate-Limited API Gateway</option>
+                    <option value="campus_chat_presence">Real-Time Hostel Study-Group Chat &amp; Presence</option>
+                  </select>
+                  <button id="system-design-btn" class="button button-secondary" type="button">Start 6-phase design</button>
+                </div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <details id="shadowing-micro-studio" class="shadowing-studio-box">
+              <summary>Shadowing Micro-Studio (Hamada 5-Step Protocol · 1.5× → 1.0× Speed Contrast)</summary>
+              <div class="shadowing-studio-body">
+                <p class="section-help">1) Check meaning → 2) Parallel Reading (script visible) → 3) Prosody Shadowing (script hidden) → 4) Cap at 5–6 passes → 5) Finish with spontaneous speaking output.</p>
+                <div class="studio-picker-row">
+                  <label for="shadowing-passage-select" class="sr-only">Choose shadowing passage</label>
+                  <select id="shadowing-passage-select"></select>
+                  <span id="shadowing-pass-badge" class="chip t">Pass 0 / 6</span>
+                </div>
+                <p id="shadowing-meaning-note" class="section-help"></p>
+                <blockquote id="shadowing-script-box" class="shadowing-script"></blockquote>
+                <div class="career-project-actions">
+                  <button id="shadowing-play-fast" class="button button-secondary" type="button">▶ Play 1.5× contrast</button>
+                  <button id="shadowing-play-normal" class="button button-primary" type="button">▶ Play 1.0× normal</button>
+                  <button id="shadowing-toggle-script" class="button button-quiet" type="button" aria-pressed="false">Hide script (Prosody mode)</button>
+                  <button id="shadowing-record-btn" class="button button-secondary" type="button">Record self-check</button>
+                  <button id="shadowing-stop-btn" class="button button-quiet" type="button" disabled>Stop</button>
+                  <button id="shadowing-reset-passes" class="button button-quiet" type="button">Reset passes</button>
+                </div>
+                <p id="shadowing-status" class="section-help" role="status" aria-live="polite"></p>
+                <audio id="shadowing-replay-audio" class="hidden" controls></audio>
+                <div class="shadowing-transfer-card">
+                  <strong>Step 5 · Spontaneous Transfer Prompt</strong>
+                  <p id="shadowing-transfer-prompt" class="section-help"></p>
+                </div>
+              </div>
+            </details>
             <div class="divider"></div>
             <h4>Recent mock interviews &amp; warm-ups</h4>
             <div id="mock-history-list" class="progress-list"></div>

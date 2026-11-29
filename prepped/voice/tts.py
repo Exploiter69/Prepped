@@ -219,3 +219,83 @@ class EspeakTTS(TextToSpeechEngine):
                 "Local spoken prompts failed. Read the question on screen instead."
             )
         return result.stdout
+
+
+
+class KokoroTTS(TextToSpeechEngine):
+    """Optional Kokoro-82M (q8f16/int8 ONNX, Apache 2.0) local desktop TTS tier.
+
+    Uses sentence-chunked synthesis to stay responsive on single-core/budget CPUs
+    without requiring a GPU. Strictly opt-in via PREPPED_TTS_ENGINE=kokoro.
+    """
+
+    name = "kokoro-82m"
+
+    def __init__(self, model_path: Path, voices_path: Path, *, voice: str = "af_heart") -> None:
+        self.model_path = Path(model_path)
+        self.voices_path = Path(voices_path)
+        self.voice = voice
+        self._engine = None
+        self._lock = threading.Lock()
+
+    def status(self) -> EngineStatus:
+        if not self.model_path.is_file() or not self.voices_path.is_file():
+            return EngineStatus(
+                kind="tts",
+                engine=self.name,
+                available=False,
+                model=self.model_path.name,
+                detail="Optional Kokoro-82M ONNX model not installed. Using Piper/espeak-ng default.",
+            )
+        if importlib.util.find_spec("kokoro_onnx") is None:
+            return EngineStatus(
+                kind="tts",
+                engine=self.name,
+                available=False,
+                model=self.model_path.name,
+                detail="kokoro-onnx package is not installed. Using Piper/espeak-ng default.",
+            )
+        return EngineStatus(
+            kind="tts",
+            engine=self.name,
+            available=True,
+            model=self.model_path.name,
+            detail="Optional Kokoro-82M ONNX local desktop TTS is ready.",
+        )
+
+    @staticmethod
+    def _split_sentences(text: str) -> list[str]:
+        import re
+
+        parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", text.strip()) if p.strip()]
+        return parts or [text.strip()]
+
+    def synthesize(self, text: str, *, speed: float = 1.0) -> bytes:
+        import io
+        import wave
+
+        if not self.status().available:
+            raise VoiceUnavailable("Kokoro-82M TTS is not available locally.")
+        from kokoro_onnx import Kokoro  # type: ignore
+        import numpy as np  # type: ignore
+
+        clamped = max(0.7, min(1.5, float(speed or 1.0)))
+        with self._lock:
+            if self._engine is None:
+                self._engine = Kokoro(str(self.model_path), str(self.voices_path))
+            chunks = []
+            sample_rate = 24_000
+            for sent in self._split_sentences(text):
+                samples, sr = self._engine.create(sent, voice=self.voice, speed=clamped, lang="en-us")
+                sample_rate = int(sr)
+                pcm16 = np.clip(samples * 32767.0, -32768, 32767).astype(np.int16)
+                chunks.append(pcm16.tobytes())
+
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as wav:
+            wav.setnchannels(1)
+            wav.setsampwidth(2)
+            wav.setframerate(sample_rate)
+            for raw in chunks:
+                wav.writeframes(raw)
+        return buf.getvalue()

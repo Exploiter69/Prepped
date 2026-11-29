@@ -53,9 +53,9 @@
 :root[data-theme="dark"] .memory-workspace .memory-review-card,
 :root[data-theme="dark"] details.learning-unit,
 :root[data-theme="dark"] summary.learning-unit-summary {
-  background: var(--surface) !important;
-  border-color: var(--line) !important;
-  color: var(--ink) !important;
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
 }
 :root[data-theme="dark"] .nav-button { color: #B8CCC6; }
 :root[data-theme="dark"] .nav-button:hover { background: #1D302D; color: #FFFFFF; }
@@ -66,9 +66,9 @@
 :root[data-theme="dark"] textarea,
 :root[data-theme="dark"] .practice-room textarea,
 :root[data-theme="dark"] #answer-input {
-  background: #101C1A !important;
-  color: #EEF4F1 !important;
-  border-color: #36544F !important;
+  background: #101C1A;
+  color: #EEF4F1;
+  border-color: #36544F;
 }
 :root[data-theme="dark"] .kbd { background: #1D302D; border-color: #3B5C56; color: #D7E7E2; }
 :root[data-theme="dark"] .seg-thumb { background: #223834; }
@@ -345,3 +345,32 @@
   font-size: 14.5px;
   line-height: 1.65;
 }
+
+
+/* Phase 4 Complete Roadmap Styles */
+.easy-days-fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 8px 0; }
+.easy-days-fieldset legend { font-size: 12px; color: var(--ink-2); padding: 0 4px; }
+.easy-days-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.easy-days-row label { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; cursor: pointer; }
+
+.studio-topic-pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.studio-picker-card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.studio-picker-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.studio-picker-row select { flex: 1; min-width: 170px; }
+
+.shadowing-studio-box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.shadowing-studio-box summary { cursor: pointer; font-weight: 700; color: var(--teal-ink); }
+.shadowing-studio-body { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.shadowing-script {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--teal-700);
+  background: var(--surface);
+  border-radius: 8px;
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.shadowing-transfer-card { padding: 10px 12px; border-radius: 10px; background: var(--teal-soft); border: 1px solid var(--line); }
+.olm-band-pill { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.olm-evidence-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }

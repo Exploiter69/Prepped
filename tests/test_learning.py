@@ -20,7 +20,7 @@ def test_curriculum_loads_with_unique_skills_tracks_lessons_and_supported_exerci
     assert len({item["id"] for item in data["tracks"]}) == len(data["tracks"])
     assert len({item["id"] for item in data["lessons"]}) == len(data["lessons"])
     assert {exercise["type"] for lesson in data["lessons"] for exercise in lesson["exercises"]} == {
-        "choice", "ordering", "reflection", "short_response", "vocabulary", "listening", "pronunciation"
+        "choice", "ordering", "reflection", "short_response", "vocabulary", "listening", "pronunciation", "cloze_completion"
     }
 
 

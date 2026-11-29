@@ -882,8 +882,8 @@ footer { margin-left: 232px; padding: 20px clamp(24px, 4vw, 64px); border-color:
 .button-secondary:hover:not(:disabled) { background: #EAE3D5; }
 .button-quiet { color: #5C6563; }
 .button-quiet:hover:not(:disabled) { background: #F0E9DC; color: var(--text); }
-input,select,textarea { color: var(--text); background: #FFFEFA; border-color: #D9D0BE !important; border-radius: 10px !important; }
-input:focus,select:focus,textarea:focus { border-color: #0F766E !important; box-shadow: 0 0 0 3px rgba(15,118,110,.12); outline: none; }
+input,select,textarea { color: var(--text); background: #FFFEFA; border-color: var(--line); border-radius: 10px !important; }
+input:focus,select:focus,textarea:focus { border-color: var(--teal-700); box-shadow: 0 0 0 3px rgba(15,118,110,.12); outline: none; }
 select { color-scheme: light; }
 textarea { min-height: 160px; }
 .profile-panel { margin-bottom: 22px; }
@@ -927,7 +927,7 @@ textarea { min-height: 160px; }
 .dashboard-kicker { color: #718078; }
 .text-link { border: 0; background: transparent; color: #176D61; font-weight: 650; font-size: .82rem; cursor: pointer; }
 .dashboard-path-preview,.dashboard-plan-preview { margin-top: 18px; }
-.dashboard-path-preview > *, .dashboard-plan-preview > * { border-color: var(--line) !important; }
+.dashboard-path-preview > *, .dashboard-plan-preview > * { border-color: var(--line); }
 .dashboard-muted,.dashboard-load-status { color: var(--muted); font-size: .86rem; }
 .dashboard-side-column { display: grid; gap: 16px; }
 .dashboard-plan-mark { color: #A66B00; background: #FCE6B4; border-radius: 12px; padding: 8px 10px; }
@@ -952,7 +952,7 @@ textarea { min-height: 160px; }
 .learning-feedback { background: #EAF3EF; border: 1px solid #D3E6DE; border-radius: 14px; padding: 16px; }
 .memory-review-section { background: #FFFCF7; }
 .memory-editor { background: #F0E9DC; }
-.memory-review-card,.memory-review,.memory-card { border-radius: 20px !important; border-color: var(--line) !important; background: #FFFCF7 !important; }
+.memory-review-card,.memory-review,.memory-card { border-radius: 20px !important; border-color: var(--line); background: var(--surface); }
 .career-heading { margin-bottom: 8px; }
 .career-heading h2 { font-size: clamp(1.8rem,3vw,2.5rem); }
 .career-local-note { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; padding: 12px 14px; background: #EAF3EF; border: 1px solid #D3E6DE; border-radius: 12px; color: #35554A; font-size: .78rem; }
@@ -1259,7 +1259,7 @@ textarea { min-height: 160px; }
   padding: clamp(28px, 5vw, 48px) 28px;
   text-align: center;
   border-radius: 22px !important;
-  background: #FFFCF7 !important;
+  background: var(--surface);
   box-shadow: 0 10px 0 -3px #E5DCC9, 0 20px 0 -6px #D9CFBC;
 }
 #learning-view.memory-focus .memory-review-card h3 {
@@ -2200,7 +2200,7 @@ details.learning-unit[open] > summary.learning-unit-summary {
 .practice-room textarea,
 .practice-answer-form textarea,
 #answer-input {
-  background: #FFFCF7 !important;
+  background: var(--surface);
   color: #16201F !important;
   border-color: #CFC6B4 !important;
   min-height: 210px;

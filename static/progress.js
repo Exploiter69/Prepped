@@ -77,6 +77,16 @@
         ? "Completed lesson evidence: " + skill.evidence.map(item => item.title).join(", ")
         : "No completed lesson evidence yet. Try a linked lesson to begin a record.");
       card.append(stateLabel, title, description, count, track, evidence);
+      if (skill.evidence.length) {
+        const links = node("div", "olm-evidence-links");
+        for (const ev of skill.evidence.slice(0, 3)) {
+          const btn = node("button", "button button-quiet inline-save-btn", "Open: " + ev.title);
+          btn.type = "button";
+          btn.addEventListener("click", () => window.dispatchEvent(new CustomEvent("prepped:start-lesson", { detail: { lessonId: ev.lesson_id } })));
+          links.append(btn);
+        }
+        card.append(links);
+      }
       target.append(card);
     }
   }

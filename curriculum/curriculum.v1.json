@@ -2201,6 +2201,26 @@
           ]
         },
         {
+          "id": "clauses-faded-cloze",
+          "type": "cloze_completion",
+          "prompt": "Worked-example fading: fill the two cause-and-contrast connectors before writing your own sentence.",
+          "template": "We chose SQLite ___ local latency mattered, ___ we kept a clean schema for future migration.",
+          "answer": [
+            "because",
+            "while"
+          ],
+          "explanation": "Pairing a cause connector ('because') with a contrast connector ('while') structures engineering trade-offs cleanly.",
+          "learning_outcome": "Complete faded cause-and-contrast clauses in a technical explanation.",
+          "estimated_minutes": 1,
+          "skill_ids": [
+            "english.sentence-structure"
+          ],
+          "source_ids": [
+            "nation-four-strands",
+            "swain-output-hypothesis"
+          ]
+        },
+        {
           "id": "cc-produce",
           "type": "short_response",
           "prompt": "Write one sentence about a study or project choice using both 'because' and 'although'.",
@@ -2507,6 +2527,27 @@
           "answer": "a",
           "explanation": "Present simple ('tracks') describes current behaviour; past simple ('built') describes completed past work.",
           "learning_outcome": "Select the clearest option for: Which sentence switches cleanly between what the app does today and what you built last semester?",
+          "estimated_minutes": 1,
+          "skill_ids": [
+            "english.grammar-in-context"
+          ],
+          "source_ids": [
+            "bc-present-simple",
+            "bc-past-simple",
+            "roediger-karpicke-2006"
+          ]
+        },
+        {
+          "id": "tense-faded-cloze",
+          "type": "cloze_completion",
+          "prompt": "Worked-example fading: complete standard international workplace verb forms.",
+          "template": "I ___ two years of Python experience, and I didn't ___ any external cloud server.",
+          "answer": [
+            "have",
+            "use"
+          ],
+          "explanation": "Use simple present 'have' (not 'am having') for experience, and the base verb 'use' after 'didn't'.",
+          "learning_outcome": "Apply standard workplace verb tenses and auxiliary forms in faded clauses.",
           "estimated_minutes": 1,
           "skill_ids": [
             "english.grammar-in-context"
@@ -2993,6 +3034,27 @@
           "answer": "b",
           "explanation": "Ending with the outcome + an invitation to probe ('happy to go deeper') sounds confident and natural.",
           "learning_outcome": "Choose precise wording in context: Choose the most composed closing line:",
+          "estimated_minutes": 1,
+          "skill_ids": [
+            "english.vocabulary-context",
+            "english.fluency"
+          ],
+          "source_ids": [
+            "nation-four-strands",
+            "dunlosky-2013-techniques"
+          ]
+        },
+        {
+          "id": "signpost-faded-cloze",
+          "type": "cloze_completion",
+          "prompt": "Worked-example fading: insert crisp spoken signposting transitions.",
+          "template": "___, I isolated the latency bottleneck; as a ___, query time dropped cleanly.",
+          "answer": [
+            "First",
+            "result"
+          ],
+          "explanation": "Clear signposting ('First', 'as a result') helps interviewers follow your spoken reasoning without filler words.",
+          "learning_outcome": "Complete faded signposting transitions for spoken answers.",
           "estimated_minutes": 1,
           "skill_ids": [
             "english.vocabulary-context",
@@ -4058,6 +4120,27 @@
           ]
         },
         {
+          "id": "ownership-faded-cloze",
+          "type": "cloze_completion",
+          "prompt": "Worked-example fading: separate your personal ownership from team context.",
+          "template": "While the team planned the UI, I personally ___ the SQLite API and ___ automated tests.",
+          "answer": [
+            "built",
+            "wrote"
+          ],
+          "explanation": "Following a brief team frame with 'I personally built/wrote...' makes individual ownership unmistakable.",
+          "learning_outcome": "Complete a faded personal-ownership engineering statement.",
+          "estimated_minutes": 1,
+          "skill_ids": [
+            "communication.project-summary",
+            "interview.project-explanation"
+          ],
+          "source_ids": [
+            "swain-output-hypothesis",
+            "roediger-karpicke-2006"
+          ]
+        },
+        {
           "id": "ppo-write",
           "type": "short_response",
           "prompt": "Rewrite your role in a real group or solo project in 2–3 sentences, naming at least two concrete artifacts you personally built or tested.",
@@ -4318,6 +4401,27 @@
           "explanation": "Constraint -> Choice -> Rejected Alternative -> Accepted Trade-off.",
           "learning_outcome": "Arrange parts into a coherent structure: Arrange these four beats of a trade-off answer.",
           "estimated_minutes": 2,
+          "skill_ids": [
+            "communication.clarity",
+            "interview.project-explanation"
+          ],
+          "source_ids": [
+            "dunlosky-2013-techniques",
+            "roediger-karpicke-2006"
+          ]
+        },
+        {
+          "id": "tradeoff-faded-cloze",
+          "type": "cloze_completion",
+          "prompt": "Worked-example fading: fill the alternative-and-constraint trade-off frame.",
+          "template": "I chose SQLite ___ PostgreSQL because zero-setup local privacy ___ our top constraint.",
+          "answer": [
+            "instead of",
+            "was"
+          ],
+          "explanation": "Naming the rejected alternative ('instead of') and the constraint ('was') demonstrates engineering judgement.",
+          "learning_outcome": "Complete a faded design trade-off statement.",
+          "estimated_minutes": 1,
           "skill_ids": [
             "communication.clarity",
             "interview.project-explanation"
@@ -6573,7 +6677,7 @@
       "id": "evidence-clarity",
       "title": "Evidence and clarity",
       "description": "Describe implementation and evidence without overclaiming.",
-      "level_id": "foundation",
+      "level_id": "developing",
       "track_ids": [
         "project-communication",
         "placement-communication"
@@ -6608,7 +6712,7 @@
       "id": "speaking-practice",
       "title": "Speaking with structure",
       "description": "Practise short descriptions, explanations, retelling, opinions, and follow-up responses.",
-      "level_id": "foundation",
+      "level_id": "developing",
       "track_ids": [
         "english-foundations"
       ],
@@ -6627,7 +6731,7 @@
       "id": "pronunciation-practice",
       "title": "Listen, repeat, and self-review",
       "description": "Practise clear model phrases at a comfortable pace and reflect on what is easy to understand. No pronunciation score is generated.",
-      "level_id": "foundation",
+      "level_id": "developing",
       "track_ids": [
         "english-foundations"
       ],
@@ -6646,7 +6750,7 @@
       "id": "workplace-communication",
       "title": "Workplace engineering communication",
       "description": "Practise crisp daily standups, constructive code reviews, and turning technical notes into concise spoken briefings.",
-      "level_id": "foundation",
+      "level_id": "developing",
       "track_ids": [
         "project-communication"
       ],
@@ -6665,7 +6769,7 @@
       "id": "engineering-persuasion",
       "title": "Stakeholders, scope, and live demos",
       "description": "Explain technical ideas to non-technical listeners, negotiate tight deadlines calmly, and lead a 3-minute demo or viva.",
-      "level_id": "foundation",
+      "level_id": "placement-ready",
       "track_ids": [
         "project-communication"
       ],
@@ -6684,7 +6788,7 @@
       "id": "hr-behavioural-mastery",
       "title": "HR & behavioural mastery",
       "description": "Build an authentic 60-second self-introduction, 20/60/20 STAR stories, and calm answers to conflict and failure prompts.",
-      "level_id": "foundation",
+      "level_id": "placement-ready",
       "track_ids": [
         "placement-communication"
       ],
@@ -6703,7 +6807,7 @@
       "id": "technical-explanation",
       "title": "Technical & CS explanation",
       "description": "Articulate data-structure trade-offs, database/API design, and live coding reasoning clearly aloud.",
-      "level_id": "foundation",
+      "level_id": "placement-ready",
       "track_ids": [
         "placement-communication"
       ],
@@ -6722,7 +6826,7 @@
       "id": "interview-fluency-drills",
       "title": "Recovery, follow-ups, and closing",
       "description": "Stay composed when stumped, answer deep probing concisely, and close interviews with thoughtful questions.",
-      "level_id": "foundation",
+      "level_id": "placement-ready",
       "track_ids": [
         "placement-communication"
       ],

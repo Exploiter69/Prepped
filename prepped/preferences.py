@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS learner_preferences (
     ephemeral_audio_replay INTEGER NOT NULL DEFAULT 1 CHECK (ephemeral_audio_replay IN (0, 1)),
     placement_target_date TEXT,
     daily_review_cap INTEGER NOT NULL DEFAULT 30 CHECK (daily_review_cap BETWEEN 5 AND 200),
+    easy_days TEXT NOT NULL DEFAULT '',
+    enable_fuzz INTEGER NOT NULL DEFAULT 1 CHECK (enable_fuzz IN (0, 1)),
     updated_at TEXT NOT NULL
 );
 """
@@ -33,6 +35,8 @@ DEFAULT_PREFERENCES: dict[str, Any] = {
     "ephemeral_audio_replay": True,
     "placement_target_date": None,
     "daily_review_cap": 30,
+    "easy_days": [],
+    "enable_fuzz": True,
 }
 
 
@@ -48,6 +52,10 @@ def initialize_preferences_database(db_path: Path) -> None:
             conn.execute("ALTER TABLE learner_preferences ADD COLUMN placement_target_date TEXT")
         if "daily_review_cap" not in cols:
             conn.execute("ALTER TABLE learner_preferences ADD COLUMN daily_review_cap INTEGER NOT NULL DEFAULT 30")
+        if "easy_days" not in cols:
+            conn.execute("ALTER TABLE learner_preferences ADD COLUMN easy_days TEXT NOT NULL DEFAULT ''")
+        if "enable_fuzz" not in cols:
+            conn.execute("ALTER TABLE learner_preferences ADD COLUMN enable_fuzz INTEGER NOT NULL DEFAULT 1")
 
 
 class PreferencesUpdate(BaseModel):
@@ -57,6 +65,19 @@ class PreferencesUpdate(BaseModel):
     ephemeral_audio_replay: bool = True
     placement_target_date: str | None = Field(default=None, max_length=20)
     daily_review_cap: int = Field(default=30, ge=5, le=200)
+    easy_days: list[str] = Field(default_factory=list, max_length=7)
+    enable_fuzz: bool = True
+
+    @field_validator("easy_days")
+    @classmethod
+    def validate_easy_days(cls, value: list[str]) -> list[str]:
+        valid = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
+        cleaned: list[str] = []
+        for item in value:
+            d = str(item).strip().lower()[:3]
+            if d in valid and d not in cleaned:
+                cleaned.append(d)
+        return cleaned
 
     @field_validator("placement_target_date")
     @classmethod
@@ -81,6 +102,8 @@ def load_preferences(db_path: Path) -> dict[str, Any]:
         "ephemeral_audio_replay": bool(row["ephemeral_audio_replay"]),
         "placement_target_date": row["placement_target_date"] if "placement_target_date" in row_keys else None,
         "daily_review_cap": int(row["daily_review_cap"]) if "daily_review_cap" in row_keys and row["daily_review_cap"] is not None else 30,
+        "easy_days": [d for d in str(row["easy_days"] if "easy_days" in row_keys and row["easy_days"] else "").split(",") if d],
+        "enable_fuzz": bool(row["enable_fuzz"]) if "enable_fuzz" in row_keys and row["enable_fuzz"] is not None else True,
         "updated_at": row["updated_at"],
     }
 
@@ -101,8 +124,8 @@ def create_preferences_router(db_path: Path) -> APIRouter:
                 """
                 INSERT INTO learner_preferences
                     (id, tts_speed, theme, text_size, ephemeral_audio_replay,
-                     placement_target_date, daily_review_cap, updated_at)
-                VALUES (1, ?, ?, ?, ?, ?, ?, ?)
+                     placement_target_date, daily_review_cap, easy_days, enable_fuzz, updated_at)
+                VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(id) DO UPDATE SET
                     tts_speed = excluded.tts_speed,
                     theme = excluded.theme,
@@ -110,6 +133,8 @@ def create_preferences_router(db_path: Path) -> APIRouter:
                     ephemeral_audio_replay = excluded.ephemeral_audio_replay,
                     placement_target_date = excluded.placement_target_date,
                     daily_review_cap = excluded.daily_review_cap,
+                    easy_days = excluded.easy_days,
+                    enable_fuzz = excluded.enable_fuzz,
                     updated_at = excluded.updated_at
                 """,
                 (
@@ -119,6 +144,8 @@ def create_preferences_router(db_path: Path) -> APIRouter:
                     int(payload.ephemeral_audio_replay),
                     payload.placement_target_date,
                     int(payload.daily_review_cap),
+                    ",".join(payload.easy_days),
+                    int(payload.enable_fuzz),
                     now,
                 ),
             )

@@ -21,7 +21,7 @@ from prepped.voice.errors import (
 )
 from prepped.voice.stt import GroqWhisperSTT, MoonshineSTT, VoskSTT, WhisperCppSTT
 from prepped.voice.vad import analyze_pcm_fluency
-from prepped.voice.tts import EspeakTTS, GroqOrpheusTTS, PiperTTS
+from prepped.voice.tts import EspeakTTS, GroqOrpheusTTS, KokoroTTS, PiperTTS
 
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -189,7 +189,14 @@ def build_voice_service(root: Path = ROOT) -> VoiceService:
     # spoken prompts working on a machine without the optional Piper model.
     tts: TextToSpeechEngine = piper if piper.status().available else espeak
     groq_api_key = os.environ.get("GROQ_API_KEY", "").strip()
-    local_tts: TextToSpeechEngine = piper if piper.status().available else espeak
+    kokoro_model = Path(os.environ.get("PREPPED_KOKORO_MODEL", root / "models" / "kokoro" / "kokoro-v1.0.int8.onnx"))
+    kokoro_voices = Path(os.environ.get("PREPPED_KOKORO_VOICES", root / "models" / "kokoro" / "voices-v1.0.bin"))
+    kokoro = KokoroTTS(kokoro_model, kokoro_voices)
+    preferred_local_tts = os.environ.get("PREPPED_TTS_ENGINE", "piper").strip().lower()
+    if preferred_local_tts == "kokoro" and kokoro.status().available:
+        local_tts: TextToSpeechEngine = kokoro
+    else:
+        local_tts = piper if piper.status().available else espeak
     remote_tts = GroqOrpheusTTS(groq_api_key)
     if groq_api_key and remote_tts.status().available:
         tts: TextToSpeechEngine = remote_tts

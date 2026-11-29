@@ -187,6 +187,22 @@ GD_TOPICS: tuple[dict[str, Any], ...] = (
             {"speaker": "Peer B (Caution)", "speed": 0.92, "text": "Hardware ecosystems take years to mature, so colleges must upgrade lab instrumentation and industry internships to bridge the skill gap."},
         ],
     },
+    {
+        "id": "remote-vs-office",
+        "title": "Remote vs. Office Work for Early-Career Engineers",
+        "peer_turns": [
+            {"speaker": "Peer A (Pro)", "speed": 1.0, "text": "In-office mentorship during the first year speeds up onboarding, informal code-review learning, and cross-team communication."},
+            {"speaker": "Peer B (Caution)", "speed": 0.92, "text": "Hybrid or remote roles widen access for talented graduates from Tier-2 and Tier-3 cities while cutting daily commute burnout."},
+        ],
+    },
+    {
+        "id": "data-localization-ethics",
+        "title": "Data Localization and AI Ethics in India",
+        "peer_turns": [
+            {"speaker": "Peer A (Pro)", "speed": 1.0, "text": "Storing sensitive citizen and student data locally with explicit consent strengthens digital sovereignty and reduces surprise third-party leaks."},
+            {"speaker": "Peer B (Caution)", "speed": 0.92, "text": "Overly rigid compliance rules can raise infrastructure costs for small student startups unless open-source local-first tooling bridges the gap."},
+        ],
+    },
 )
 
 GD_VARIED_ENTRY_MARKERS: tuple[str, ...] = (
@@ -238,10 +254,34 @@ def build_gd_studio_rounds(topic_id: str | None = None) -> tuple[str, list[dict[
     return f"Campus GD Studio · {topic_title}", rounds
 
 
-def build_dsa_think_aloud_rounds() -> list[dict[str, Any]]:
+DSA_PROBLEMS: tuple[dict[str, str], ...] = (
+    {
+        "id": "two_sum",
+        "title": "Two Sum (Hash Map Trade-Off)",
+        "statement": "Given an unsorted array of integers and a target sum K, find two indices whose values sum to K.",
+        "dry_run_example": "nums = [3, 2, 4], target = 6",
+    },
+    {
+        "id": "lru_cache",
+        "title": "LRU Cache (O(1) Get & Put)",
+        "statement": "Design a fixed-capacity Least Recently Used cache supporting O(1) get(key) and put(key, value).",
+        "dry_run_example": "capacity = 2; put(1,1), put(2,2), get(1), put(3,3)",
+    },
+    {
+        "id": "valid_parentheses",
+        "title": "Balanced Brackets & Parser Stack",
+        "statement": "Given a string containing (), {}, and [], verify whether every bracket closes in valid nested order.",
+        "dry_run_example": "s = '({[]})' vs '([)]'",
+    },
+)
+
+
+def build_dsa_think_aloud_rounds(problem_id: str | None = None) -> tuple[str, list[dict[str, Any]]]:
     """Structured 5-checkpoint DSA Coding Think-Aloud Studio (eliminates silent coding)."""
-    problem = "Given an unsorted array of integers and a target sum K, find two indices whose values sum to K."
-    return [
+    chosen = next((p for p in DSA_PROBLEMS if p["id"] == problem_id), DSA_PROBLEMS[0])
+    problem = chosen["statement"]
+    dry_ex = chosen["dry_run_example"]
+    rounds = [
         {
             "id": "dsa_clarify",
             "topic": "DSA Step 1 of 5 · Clarify Constraints",
@@ -273,17 +313,39 @@ def build_dsa_think_aloud_rounds() -> list[dict[str, Any]]:
         {
             "id": "dsa_dry_run",
             "topic": "DSA Step 5 of 5 · Spoken Dry Run",
-            "prompt": "Dry-run your solution aloud on nums = [3, 2, 4], target = 6, narrating map state at each index.",
-            "tip": "Keep it crisp: index 0 stores 3->0, index 1 stores 2->1, index 2 checks 6-4=2 -> found index 1, return [1, 2].",
+            "prompt": f"Dry-run your solution aloud on {dry_ex}, narrating your data structure state step by step.",
+            "tip": "State each step cleanly aloud without skipping state updates or return values.",
             "suggested_seconds": 45,
         },
     ]
+    return f"DSA Think-Aloud · {chosen['title']}", rounds
 
 
-def build_system_design_rounds() -> list[dict[str, Any]]:
+SYSTEM_DESIGN_PROMPTS: tuple[dict[str, str], ...] = (
+    {
+        "id": "noticeboard_shorturl",
+        "title": "Campus Placement Noticeboard & Short-URL Service",
+        "curveball": "Traffic spikes 10x during a major recruiter announcement and one database replica crashes.",
+    },
+    {
+        "id": "rate_limited_api_gateway",
+        "title": "Distributed Rate-Limited API Gateway",
+        "curveball": "A misbehaving client sends 50x burst traffic while your Redis rate-limit node restarts.",
+    },
+    {
+        "id": "campus_chat_presence",
+        "title": "Real-Time Hostel Study-Group Chat & Presence",
+        "curveball": "Wi-Fi drops across an entire hostel block and 2,000 students reconnect simultaneously.",
+    },
+)
+
+
+def build_system_design_rounds(prompt_id: str | None = None) -> tuple[str, list[dict[str, Any]]]:
     """6-Phase System Design Communication Studio with 10x Traffic / Node-Failure Curveball."""
-    prompt_topic = "Campus Placement Noticeboard & Short-URL Notification Service"
-    return [
+    chosen = next((s for s in SYSTEM_DESIGN_PROMPTS if s["id"] == prompt_id), SYSTEM_DESIGN_PROMPTS[0])
+    prompt_topic = chosen["title"]
+    curveball = chosen["curveball"]
+    rounds = [
         {
             "id": "sd_requirements",
             "topic": "System Design 1/6 · Requirements",
@@ -322,11 +384,12 @@ def build_system_design_rounds() -> list[dict[str, Any]]:
         {
             "id": "sd_curveball",
             "topic": "System Design 6/6 · 10x Traffic & Node-Failure Curveball",
-            "prompt": "Curveball: Traffic spikes 10x during a major recruiter announcement and one database replica crashes. What degrades first and how do you recover?",
+            "prompt": f"Curveball: {curveball} What degrades first and how do you recover?",
             "tip": "Discuss read-through caching, circuit breakers, connection pooling, and graceful degradation.",
             "suggested_seconds": 75,
         },
     ]
+    return f"System Design · {prompt_topic}", rounds
 
 
 def build_btech_viva_rounds() -> list[dict[str, Any]]:
@@ -375,6 +438,75 @@ def build_btech_viva_rounds() -> list[dict[str, Any]]:
             "suggested_seconds": 60,
         },
     ]
+
+SHADOWING_PASSAGES: tuple[dict[str, Any], ...] = (
+    {
+        "id": "shadow-project-pitch",
+        "title": "30-Second Local-First Architecture Pitch",
+        "level": "Foundation -> Developing",
+        "meaning_check": "Confirm you know why 'local-first', 'constraint', and 'verified' are stressed in this clip before shadowing.",
+        "script": "Students needed a private way to practise spoken interviews offline. Instead of sending raw audio to a cloud server, I built a local SQLite backend and verified every endpoint with automated tests.",
+        "transfer_prompt": "Now hide the script and explain YOUR OWN project in two spontaneous sentences using the same rhythm and pause after the first clause.",
+    },
+    {
+        "id": "shadow-tradeoff-defense",
+        "title": "Defending an Engineering Trade-Off Calmly",
+        "level": "Developing",
+        "meaning_check": "Check that 'bottleneck', 'trade-off', and 'migration' feel natural before starting Parallel Reading.",
+        "script": "We considered PostgreSQL first, but zero-setup offline reliability was our primary constraint. Using SQLite kept memory light on an eight-gigabyte laptop, while transactional migrations protect future upgrades.",
+        "transfer_prompt": "Now speak spontaneously for 30 seconds about one real design trade-off you made in a project or lab assignment.",
+    },
+    {
+        "id": "shadow-polite-recovery",
+        "title": "Polite Clarification & Recovery Under Pressure",
+        "level": "Placement-Ready",
+        "meaning_check": "Notice the calm pause after 'production yet'—avoid rushing when admitting a knowledge boundary.",
+        "script": "That is a fair question. I have not used Kubernetes in production yet, so let me reason from container fundamentals and explain how I would test scaling limits first.",
+        "transfer_prompt": "Now answer spontaneously: how would you respond if an interviewer asks about a distributed tool you haven't used yet?",
+    },
+)
+
+
+def build_interleaved_placement_rounds() -> list[dict[str, Any]]:
+    """Build an Interleaved Placement Drill mixing HR, Project, Technical, Clarification & Workplace frames (Rohrer 2015)."""
+    return [
+        {
+            "id": "interleaved_hr",
+            "topic": "Interleaved 1/5 · HR Frame (Present -> Past -> Future)",
+            "prompt": MOCK_QUESTION_BANK["hr"][0]["prompt"],
+            "tip": "Switch cleanly into an HR narrative frame—concise, concrete, zero 'Myself...' opening.",
+            "suggested_seconds": 60,
+        },
+        {
+            "id": "interleaved_tech",
+            "topic": "Interleaved 2/5 · Technical Trade-Off Frame",
+            "prompt": MOCK_QUESTION_BANK["technical"][2]["prompt"],
+            "tip": "Pivot straight from HR into technical precision: read speedup vs write/storage cost.",
+            "suggested_seconds": 60,
+        },
+        {
+            "id": "interleaved_clarify",
+            "topic": "Interleaved 3/5 · Clarification & Recovery Frame",
+            "prompt": MOCK_QUESTION_BANK["technical"][9]["prompt"],
+            "tip": "Switch into calm recovery: Honest boundary -> Known fundamental -> Verification step.",
+            "suggested_seconds": 45,
+        },
+        {
+            "id": "interleaved_project",
+            "topic": "Interleaved 4/5 · Personal Ownership Frame",
+            "prompt": MOCK_QUESTION_BANK["project"][2]["prompt"],
+            "tip": "Anchor in Problem -> Rejected Alternative -> Your Concrete Decision.",
+            "suggested_seconds": 60,
+        },
+        {
+            "id": "interleaved_workplace",
+            "topic": "Interleaved 5/5 · Workplace Standup / Escalation Frame",
+            "prompt": MOCK_QUESTION_BANK["workplace"][2]["prompt"],
+            "tip": "Use BLUF structure: Status -> Risk -> Two Options -> Recommendation.",
+            "suggested_seconds": 45,
+        },
+    ]
+
 
 
 
@@ -874,7 +1006,7 @@ class MockStartPayload(BaseModel):
     mode: Literal[
         "timed_mock", "warmup", "project_studio", "resume_prep",
         "fluency_432", "precision_3x60",
-        "gd_studio", "dsa_think_aloud", "system_design", "btech_viva",
+        "gd_studio", "dsa_think_aloud", "system_design", "btech_viva", "interleaved_drill",
     ] = "timed_mock"
     focus: Literal[
         "mixed", "project", "hr", "technical", "workplace",
@@ -887,6 +1019,8 @@ class MockStartPayload(BaseModel):
     title: str | None = Field(default=None, max_length=160)
     fluency_prompt: str | None = Field(default=None, max_length=400)
     gd_topic_id: str | None = Field(default=None, max_length=80)
+    dsa_problem_id: str | None = Field(default=None, max_length=80)
+    system_design_id: str | None = Field(default=None, max_length=80)
 
 
 class MockResponsePayload(BaseModel):
@@ -1044,6 +1178,27 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
                 saved_project = _project_from_row(row)
         return {**extracted, "saved_project": saved_project}
 
+    @router.get("/studios-catalog")
+    def get_studios_catalog() -> dict[str, Any]:
+        return {
+            "gd_topics": [{"id": t["id"], "title": t["title"]} for t in GD_TOPICS],
+            "dsa_problems": [{"id": p["id"], "title": p["title"]} for p in DSA_PROBLEMS],
+            "system_design_prompts": [{"id": s["id"], "title": s["title"]} for s in SYSTEM_DESIGN_PROMPTS],
+        }
+
+    @router.get("/shadowing-passages")
+    def get_shadowing_passages() -> dict[str, Any]:
+        return {
+            "passages": list(SHADOWING_PASSAGES),
+            "hamada_rules": [
+                "1. Check meaning before shadowing.",
+                "2. Start with Parallel Reading (script visible), then hide the script for Prosody Shadowing.",
+                "3. Cap repetitions at 5–6 passes per passage in 10–15 minute bursts.",
+                "4. Try 1.5x speed contrast before returning to 1.0x so normal pace feels relaxed.",
+                "5. Always finish with the spontaneous speaking transfer prompt.",
+            ],
+        }
+
     @router.get("/mocks")
     def list_mocks() -> dict[str, Any]:
         with connect_database(Path(db_path)) as conn:
@@ -1060,7 +1215,7 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
 
         persisted_mode = (
             "warmup" if payload.mode in {"fluency_432", "precision_3x60"}
-            else "timed_mock" if payload.mode in {"gd_studio", "dsa_think_aloud", "system_design", "btech_viva"}
+            else "timed_mock" if payload.mode in {"gd_studio", "dsa_think_aloud", "system_design", "btech_viva", "interleaved_drill"}
             else payload.mode
         )
         if payload.mode == "fluency_432":
@@ -1076,13 +1231,17 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
             title = title or gd_title
             time_limit = payload.time_limit_seconds or 300
         elif payload.mode == "dsa_think_aloud":
-            questions = build_dsa_think_aloud_rounds()
-            title = title or "DSA Coding Think-Aloud Studio (5 Checkpoints)"
+            dsa_title, questions = build_dsa_think_aloud_rounds(payload.dsa_problem_id)
+            title = title or dsa_title
             time_limit = payload.time_limit_seconds or 480
         elif payload.mode == "system_design":
-            questions = build_system_design_rounds()
-            title = title or "System Design Curveball Studio (6 Phases)"
+            sd_title, questions = build_system_design_rounds(payload.system_design_id)
+            title = title or sd_title
             time_limit = payload.time_limit_seconds or 600
+        elif payload.mode == "interleaved_drill":
+            questions = build_interleaved_placement_rounds()
+            title = title or "Interleaved Placement Drill (HR · Tech · Clarify · Project · Workplace)"
+            time_limit = payload.time_limit_seconds or 360
         elif payload.mode == "btech_viva":
             questions = build_btech_viva_rounds()
             title = title or "B.Tech TDP Viva & External Examiner Defense"

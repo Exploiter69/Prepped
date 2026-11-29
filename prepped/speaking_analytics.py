@@ -124,6 +124,21 @@ GRAMMAR_HEURISTICS: tuple[tuple[str, re.Pattern[str], str, str, str], ...] = (
     ),
 )
 
+
+L1_HINDI_HINTS: dict[str, str] = {
+    "progressive_have": "हिंदी में 'मेरे पास है' के कारण हम 'I am having' बोल देते हैं, लेकिन मानक अंग्रेज़ी में अनुभव या कौशल के लिए सीधा 'I have...' प्रयोग होता है।",
+    "stative_progressive": "स्थिति या विचार बताने वाली क्रियाएँ (believe, know, understand, want) मानक अंग्रेज़ी में '-ing' के बिना Simple Present में बोली जाती हैं।",
+    "myself_intro": "औपचारिक इंटरव्यू में 'Myself [Name]' के बजाय हमेशा 'I am [Name]' या 'My name is [Name]' से शुरुआत करें।",
+    "redundant_phrase": "दोहराए गए शब्दों (जैसे 'revert back', 'discuss about') को हटाकर छोटा और स्पष्ट रूप ('revert', 'discuss') बोलने से वाक्य ज़्यादा प्रभावी लगता है।",
+    "did_past_tense": "'did' या 'didn't' पहले से भूतकाल बता देते हैं, इसलिए उनके बाद हमेशा क्रिया का पहला रूप (base verb, जैसे 'didn't build') आता है।",
+    "invariant_question_tag": "हिंदी के 'है ना?' की तरह हर वाक्य के अंत में ', isn't it?' के बजाय मुख्य क्रिया के अनुसार टैग बदलें (जैसे 'We tested it, didn't we?')।",
+    "uninverted_question": "हाँ/ना वाले प्रश्न में सहायक क्रिया (Are/Have/Can) को कर्ता से पहले रखें—जैसे 'You are waiting?' की जगह 'Are you waiting?'।",
+    "missing_article": "हिंदी में 'a/an' अलग से नहीं होते, लेकिन अंग्रेज़ी में एकल पद या भूमिका से पहले 'a' या 'an' लगाना ज़रूरी है (जैसे 'I am a B.Tech student')।",
+    "subject_verb_tense": "बीते समय (Yesterday) के साथ क्रिया का भूतकाल रूप और एकवचन (he/she/it) के साथ '-s/-es' का ध्यान रखें।",
+    "preposition_transfer": "अंग्रेज़ी में कुछ शब्दों के साथ निश्चित preposition जुड़ते हैं—जैसे 'pay attention to', 'graduated from', और 'comprises' (बिना 'of')।",
+    "passive_team_only": "टीम ('we') का ज़िक्र करने के बाद तुरंत 'I built / I tested...' जोड़ें ताकि इंटरव्यूअर को आपका व्यक्तिगत योगदान स्पष्ट दिखे।",
+}
+
 SELF_REPAIR_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\b(?:wait\s+no|sorry\s+i\s+meant|or\s+rather|let\s+me\s+rephrase|no\s+wait)\b", re.I),
     re.compile(r"\b(i|we|it|they)\s+(?:was|were|is|are|did|have)\s+--?\s+\1\b", re.I),
@@ -438,6 +453,7 @@ def analyze_transcript(
                 "what": what,
                 "why": why,
                 "practice": practice,
+                "hindi_hint": L1_HINDI_HINTS.get(rule_id),
             })
             grammar_notes.append({
                 "rule_id": rule_id,
@@ -445,6 +461,7 @@ def analyze_transcript(
                 "what": what,
                 "why": why,
                 "practice": practice,
+                "hindi_hint": L1_HINDI_HINTS.get(rule_id, ""),
             })
 
     long_sentences: list[dict[str, Any]] = []
