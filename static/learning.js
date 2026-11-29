@@ -198,7 +198,9 @@
         const unit = units.get(unitId);
         const activeFilter = state.lessonFilter || "all";
         const allUnitLessons = track.lessons.filter((lesson) => lesson.unit_id === unitId);
+        const activeSkill = state.skillFilter || "all";
         const lessons = allUnitLessons.filter((lesson) => {
+          if (activeSkill !== "all" && !(lesson.skill_ids || []).includes(activeSkill)) return false;
           if (activeFilter === "unfinished") return !completed.has(lesson.id);
           if (activeFilter === "quick") return (lesson.estimated_minutes || 8) <= 5;
           return true;
@@ -288,6 +290,22 @@
   }
 
   function renderSkills(skills) {
+    const skillSelect = $("#learning-skill-filter");
+    if (skillSelect && Array.isArray(skills)) {
+      const currentVal = state.skillFilter || "all";
+      skillSelect.replaceChildren();
+      const allOpt = document.createElement("option");
+      allOpt.value = "all";
+      allOpt.textContent = "All " + skills.length + " skills";
+      skillSelect.append(allOpt);
+      for (const sk of skills) {
+        const opt = document.createElement("option");
+        opt.value = sk.id;
+        opt.textContent = sk.title;
+        if (sk.id === currentVal) opt.selected = true;
+        skillSelect.append(opt);
+      }
+    }
     const container = $("#learning-skill-list");
     container.replaceChildren();
     for (const skill of skills) {
@@ -501,7 +519,31 @@
       status.textContent = pronunciation
         ? "Listen-and-repeat practice uses the configured local text-to-speech engine when available. The phrase text is always available; no pronunciation score is calculated."
         : "Audio uses the configured local text-to-speech engine when available. The text alternative is always available.";
-      controls.append(play, stop, reveal, transcript, status);
+      const speedGroup = document.createElement("div");
+      speedGroup.className = "speed-pill-group";
+      speedGroup.setAttribute("role", "group");
+      speedGroup.setAttribute("aria-label", "Listening playback speed");
+      const currentRate = Number(window.PreppedPrefs?.ttsSpeed || 1.0);
+      for (const rate of [0.75, 1.0, 1.25]) {
+        const spBtn = document.createElement("button");
+        spBtn.type = "button";
+        const isCurrent = Math.abs(currentRate - rate) < 0.05;
+        spBtn.className = "speed-pill" + (isCurrent ? " is-active" : "");
+        spBtn.textContent = rate + "×";
+        spBtn.setAttribute("aria-pressed", String(isCurrent));
+        spBtn.addEventListener("click", () => {
+          if (window.PreppedPrefs) window.PreppedPrefs.ttsSpeed = rate;
+          if (state.audio) state.audio.playbackRate = rate;
+          for (const b of speedGroup.querySelectorAll(".speed-pill")) {
+            const on = b === spBtn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", String(on));
+          }
+        });
+        speedGroup.append(spBtn);
+      }
+      play.dataset.learnPlayAudio = "true";
+      controls.append(play, stop, speedGroup, reveal, transcript, status);
       $("#learning-exercise").append(controls);
     }
 
@@ -517,7 +559,11 @@
         input.type = "radio";
         input.name = "learning-choice";
         input.value = option.id;
-        label.append(input, document.createTextNode(option.label));
+        const keycap = document.createElement("kbd");
+        keycap.className = "kbd choice-keycap";
+        keycap.setAttribute("aria-hidden", "true");
+        keycap.textContent = String(group.querySelectorAll("label").length + 1);
+        label.append(input, keycap, document.createTextNode(option.label));
         group.append(label);
       }
       $("#learning-exercise").append(group);
@@ -544,7 +590,41 @@
           option.textContent = token.label;
           select.append(option);
         }
-        label.append(select);
+        const rowWrap = document.createElement("div");
+        rowWrap.className = "ordering-row-controls";
+        rowWrap.append(select);
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "button button-quiet ordering-swap-btn";
+        upBtn.textContent = "↑";
+        upBtn.setAttribute("aria-label", "Swap position " + (i + 1) + " up");
+        upBtn.disabled = i === 0;
+        upBtn.addEventListener("click", () => {
+          const allSelects = Array.from(group.querySelectorAll(".learning-order-select"));
+          if (i > 0 && allSelects[i - 1]) {
+            const tmp = allSelects[i - 1].value;
+            allSelects[i - 1].value = allSelects[i].value;
+            allSelects[i].value = tmp;
+            allSelects[i - 1].focus();
+          }
+        });
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "button button-quiet ordering-swap-btn";
+        downBtn.textContent = "↓";
+        downBtn.setAttribute("aria-label", "Swap position " + (i + 1) + " down");
+        downBtn.disabled = i === exercise.tokens.length - 1;
+        downBtn.addEventListener("click", () => {
+          const allSelects = Array.from(group.querySelectorAll(".learning-order-select"));
+          if (i + 1 < allSelects.length && allSelects[i + 1]) {
+            const tmp = allSelects[i + 1].value;
+            allSelects[i + 1].value = allSelects[i].value;
+            allSelects[i].value = tmp;
+            allSelects[i + 1].focus();
+          }
+        });
+        rowWrap.append(upBtn, downBtn);
+        label.append(rowWrap);
         group.append(label);
       }
       $("#learning-exercise").append(group);
@@ -1053,6 +1133,33 @@
       const open = hint.classList.toggle("hidden") === false;
       btn.setAttribute("aria-expanded", String(open));
       btn.textContent = open ? "Hide Hindi concept hint (हिंदी सहायता)" : "Show Hindi concept hint (हिंदी सहायता)";
+    });
+    $("#learning-skill-filter")?.addEventListener("change", (event) => {
+      state.skillFilter = event.target.value || "all";
+      if (state.catalog && state.progress) renderTracks(state.catalog.tracks, state.progress);
+    });
+    document.addEventListener("keydown", (event) => {
+      const runner = $("#learning-runner");
+      if (!runner || runner.classList.contains("hidden") || $("#learning-view")?.classList.contains("hidden")) return;
+      if (document.querySelector(".modal-backdrop:not(.hidden)")) return;
+      const tag = (document.activeElement?.tagName || "").toUpperCase();
+      if (tag === "TEXTAREA" || tag === "SELECT" || (tag === "INPUT" && document.activeElement?.type !== "radio")) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (["1", "2", "3", "4"].includes(event.key)) {
+        const radios = Array.from(document.querySelectorAll('#learning-exercise input[name="learning-choice"]'));
+        const idx = Number(event.key) - 1;
+        if (radios[idx]) {
+          event.preventDefault();
+          radios[idx].checked = true;
+          radios[idx].focus();
+        }
+      } else if (event.key.toLowerCase() === "r") {
+        const playBtn = document.querySelector('#learning-exercise [data-learn-play-audio="true"]');
+        if (playBtn) {
+          event.preventDefault();
+          playBtn.click();
+        }
+      }
     });
     $("#learning-submit")?.addEventListener("click", submitCurrent);
     window.addEventListener("beforeunload", () => {

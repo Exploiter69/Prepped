@@ -1,81 +1,144 @@
 /* ==========================================================================
-   Prepped Packs A–D Styles
+   Prepped Packs A–D Styles + Obsidian Spruce Dark Theme Layer
    - Pack A: Delivery metrics, evidence highlights, ephemeral replay, attempt diff
-   - Pack B: 12-week heatmap, shortcuts modal, preferences, Deep Forest Dark Mode,
+   - Pack B: 12-week heatmap, shortcuts modal, preferences, Obsidian Spruce Dark Mode,
              Large text mode, Memory TTS playback
    - Pack C: Project Studio, Resume Prep, Timed Mock, Debrief, Warm-up
    - Pack D: Optional Cloud AI config & explicit consent dialog
    ========================================================================== */
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0E1716;
-  --surface: #152321;
-  --surface-2: #1D302D;
-  --panel: #152321;
-  --raised: #1B2C29;
-  --line: #28403C;
-  --line-strong: #3B5C56;
-  --ink: #EEF4F1;
-  --ink-2: #A6BDB7;
-  --text: #EEF4F1;
-  --muted: #A6BDB7;
-  --teal-900: #0A221F;
-  --teal-700: #137A72;
-  --teal-500: #35B8A8;
-  --teal-100: #183B37;
-  --teal-soft: #16332F;
-  --teal-ink: #8FE4D2;
-  --accent: #35B8A8;
-  --accent-strong: #0D3530;
-  --accent-soft: #183B37;
-  --success-bg: #173826;
-  --success-ink: #9EE2B7;
-  --attention-bg: #3D2E12;
-  --attention-ink: #F9D98C;
-  --error-bg: #401C19;
-  --error-ink: #F8B6AD;
+:root[data-theme="dark"] .site-header {
+  background: var(--bg-sidebar);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
 }
-:root[data-theme="dark"] .site-header,
 :root[data-theme="dark"] .scenario-panel,
 :root[data-theme="dark"] .dashboard-card,
 :root[data-theme="dark"] .dashboard-stat,
+:root[data-theme="dark"] .career-panel,
 :root[data-theme="dark"] .career-studio-card,
+:root[data-theme="dark"] .career-setup,
+:root[data-theme="dark"] .career-active,
+:root[data-theme="dark"] .career-response-card,
+:root[data-theme="dark"] .career-form-card,
+:root[data-theme="dark"] .career-project-item,
+:root[data-theme="dark"] .debrief-card,
 :root[data-theme="dark"] .learning-card,
 :root[data-theme="dark"] .learning-track,
+:root[data-theme="dark"] .learning-skill,
 :root[data-theme="dark"] .memory-item,
 :root[data-theme="dark"] .feedback-card,
 :root[data-theme="dark"] .feedback-section-card,
 :root[data-theme="dark"] .feedback-side-card,
-:root[data-theme="dark"] .modal-dialog,
-:root[data-theme="dark"] .mobile-bottom-nav,
-:root[data-theme="dark"] .mobile-sheet-panel,
+:root[data-theme="dark"] .history-item,
+:root[data-theme="dark"] .history-timeline-entry,
+:root[data-theme="dark"] .progress-stat,
+:root[data-theme="dark"] .progress-skill,
+:root[data-theme="dark"] .intelligence-skill,
+:root[data-theme="dark"] .intelligence-plan,
 :root[data-theme="dark"] .memory-workspace .memory-review-card,
 :root[data-theme="dark"] details.learning-unit,
 :root[data-theme="dark"] summary.learning-unit-summary {
-  background: var(--surface);
-  border-color: var(--line);
-  color: var(--ink);
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
 }
-:root[data-theme="dark"] .nav-button { color: #B8CCC6; }
-:root[data-theme="dark"] .nav-button:hover { background: #1D302D; color: #FFFFFF; }
-:root[data-theme="dark"] .nav-button.is-active { background: #137A72; color: #FFFFFF; }
-:root[data-theme="dark"] .wordmark { color: #EEF4F1; }
-:root[data-theme="dark"] input,
+:root[data-theme="dark"] .modal-dialog,
+:root[data-theme="dark"] .mobile-sheet-panel,
+:root[data-theme="dark"] .srch-trigger {
+  background: var(--bg-elevated);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+:root[data-theme="dark"] .mobile-bottom-nav {
+  background: var(--bg-glass);
+  border-color: var(--border-subtle);
+}
+:root[data-theme="dark"] .nav-button { color: var(--text-secondary); }
+:root[data-theme="dark"] .nav-button:hover { background: var(--bg-surface-subtle); color: var(--text-primary); }
+:root[data-theme="dark"] .nav-button.is-active { background: var(--primary-soft); color: var(--primary-text); }
+:root[data-theme="dark"] .nav-button.is-active > span:first-child { color: var(--primary-text); }
+:root[data-theme="dark"] .wordmark { color: var(--text-primary); }
+:root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
 :root[data-theme="dark"] select,
 :root[data-theme="dark"] textarea,
 :root[data-theme="dark"] .practice-room textarea,
-:root[data-theme="dark"] #answer-input {
-  background: #101C1A;
-  color: #EEF4F1;
-  border-color: #36544F;
+:root[data-theme="dark"] #answer-input,
+:root[data-theme="dark"] #career-answer {
+  background: var(--bg-canvas) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+  color-scheme: dark;
 }
-:root[data-theme="dark"] .kbd { background: #1D302D; border-color: #3B5C56; color: #D7E7E2; }
-:root[data-theme="dark"] .seg-thumb { background: #223834; }
-:root[data-theme="dark"] .sidebar-footer { background: #16332F; color: #CBE6DF; }
-:root[data-theme="dark"] .sidebar-footer-copy { color: #9CBDB5; }
-:root[data-theme="dark"] .progress-summary-stage5 .progress-stat { background: #152321; border-color: #28403C; }
-:root[data-theme="dark"] .progress-summary-stage5 .progress-stat strong { color: #8FE4D2; }
+:root[data-theme="dark"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23B4C2BF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] details > summary::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23B4C2BF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] .kbd { background: var(--bg-surface-subtle); border-color: var(--border-default); color: var(--text-secondary); }
+:root[data-theme="dark"] .seg-thumb { background: var(--bg-elevated); }
+:root[data-theme="dark"] .sidebar-footer { background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary); }
+:root[data-theme="dark"] .sidebar-footer-copy { color: var(--text-muted); }
+:root[data-theme="dark"] .progress-summary-stage5 .progress-stat { background: var(--bg-surface); border-color: var(--border-subtle); }
+:root[data-theme="dark"] .progress-summary-stage5 .progress-stat strong { color: var(--primary-text); }
+:root[data-theme="dark"] .dashboard-lesson,
+:root[data-theme="dark"] .search-result-item,
+:root[data-theme="dark"] .opt,
+:root[data-theme="dark"] .learning-choice-list label {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+:root[data-theme="dark"] .opt.on,
+:root[data-theme="dark"] .learning-choice-list label:has(input:checked) {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+:root[data-theme="dark"] .memory-workspace .memory-review-section {
+  background: var(--bg-surface-subtle);
+  border-color: var(--border-subtle);
+}
+:root[data-theme="dark"] .memory-workspace .memory-review-card {
+  box-shadow: 0 8px 0 -3px var(--bg-canvas), 0 16px 0 -6px #070B0A;
+}
+:root[data-theme="dark"] .memory-workspace .memory-ratings .button:nth-child(1) { background: var(--error-soft); color: var(--error); }
+:root[data-theme="dark"] .memory-workspace .memory-ratings .button:nth-child(2) { background: var(--warning-soft); color: var(--warning); }
+:root[data-theme="dark"] .memory-workspace .memory-ratings .button:nth-child(3) { background: var(--primary-soft); color: var(--primary-text); }
+:root[data-theme="dark"] .memory-workspace .memory-ratings .button:nth-child(4) { background: var(--success-soft); color: var(--success); }
+:root[data-theme="dark"] .heatmap-cell { background: var(--heat-0); border-color: var(--border-subtle); }
+:root[data-theme="dark"] .heatmap-cell[data-level="1"] { background: var(--heat-1); border-color: var(--heat-1); }
+:root[data-theme="dark"] .heatmap-cell[data-level="2"] { background: var(--heat-2); border-color: var(--heat-2); }
+:root[data-theme="dark"] .heatmap-cell[data-level="3"] { background: var(--heat-3); border-color: var(--heat-3); }
+:root[data-theme="dark"] .heatmap-cell[data-level="4"] { background: var(--heat-4); border-color: var(--heat-4); }
+:root[data-theme="dark"] .hl-filler { background: var(--warning-soft); color: var(--warning); border-bottom-color: var(--warning); }
+:root[data-theme="dark"] .hl-repeated { background: var(--error-soft); color: var(--error); border-bottom-color: var(--error); }
+:root[data-theme="dark"] .hl-grammar_hint { background: #261C3D; color: #C4B5FD; border-bottom-color: #A78BFA; }
+:root[data-theme="dark"] .hl-vocabulary { background: var(--success-soft); color: var(--success); border-bottom-color: var(--success); }
+:root[data-theme="dark"] .notice,
+:root[data-theme="dark"] .career-local-note,
+:root[data-theme="dark"] .feedback-info-card,
+:root[data-theme="dark"] .learning-continue-bar,
+:root[data-theme="dark"] .learning-feedback,
+:root[data-theme="dark"] .learning-example {
+  background: var(--primary-soft);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+:root[data-theme="dark"] .progress-insight-note {
+  background: var(--primary-soft);
+  border-left-color: var(--primary);
+  color: var(--text-primary);
+}
+:root[data-theme="dark"] details.learning-unit[open] > summary.learning-unit-summary {
+  background: var(--bg-surface-subtle);
+}
+:root[data-theme="dark"] .dashboard-stat-icon.mint { background: var(--primary-soft); color: var(--primary-text); }
+:root[data-theme="dark"] .dashboard-stat-icon.lavender { background: #261C3D; color: #C4B5FD; }
+:root[data-theme="dark"] .dashboard-stat-icon.amber { background: var(--accent-soft); color: var(--accent-warm); }
+:root[data-theme="dark"] .mock-timer-banner { background: var(--bg-elevated); border: 1px solid var(--border-default); }
+:root[data-theme="dark"] .mock-timer-clock { color: var(--accent-warm); }
+:root[data-theme="dark"] .skip-link { background: var(--primary); color: var(--on-primary); border-color: var(--bg-surface); }
 
 :root[data-text-size="large"] body { font-size: 17px; line-height: 1.65; }
 :root[data-text-size="large"] .section-help,

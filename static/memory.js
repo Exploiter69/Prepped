@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const $ = (selector) => document.querySelector(selector);
-  const state = { items: [], queue: [], editingId: null, revealed: false, audio: null, audioUrl: null };
+  const state = { items: [], queue: [], editingId: null, revealed: false, audio: null, audioUrl: null , calmBatchLimit: null };
 
   async function speakMemoryText(text, triggerButton) {
     const clean = String(text || "").trim();
@@ -286,14 +286,77 @@
 
   function renderQueue() {
     const target = $("#memory-review");
+    const backlogBanner = $("#memory-backlog-banner");
+    const backlogText = $("#memory-backlog-text");
+    const calmBtn = $("#memory-calm-batch-btn");
+    const fullBtn = $("#memory-show-all-due-btn");
+    const capPill = $("#memory-queue-cap-pill");
     target.replaceChildren();
-    if (!state.queue.length) {
-      target.append(node("p", "You're clear for now. Saved active cards will appear here when their review date arrives.", "history-empty"));
+
+    const totalDue = state.queue.length;
+    if (backlogBanner && backlogText) {
+      if (totalDue > 30) {
+        backlogBanner.classList.remove("hidden");
+        if (state.calmBatchLimit) {
+          backlogText.textContent = "Calm batch active: reviewing 15 of " + totalDue + " due cards today so you rebuild momentum without burnout.";
+          calmBtn?.classList.add("hidden");
+          fullBtn?.classList.remove("hidden");
+        } else {
+          backlogText.textContent = "You have " + totalDue + " due cards after a break — review a calm batch of 15 today?";
+          calmBtn?.classList.remove("hidden");
+          fullBtn?.classList.add("hidden");
+        }
+      } else {
+        backlogBanner.classList.add("hidden");
+        state.calmBatchLimit = null;
+      }
+    }
+
+    const effectiveTotal = state.calmBatchLimit ? Math.min(totalDue, state.calmBatchLimit) : totalDue;
+    if (capPill) {
+      if (totalDue > 0) {
+        capPill.textContent = effectiveTotal + " in session" + (state.calmBatchLimit ? " · capped" : "");
+        capPill.classList.remove("hidden");
+      } else {
+        capPill.classList.add("hidden");
+      }
+    }
+
+    if (!totalDue) {
+      const emptyBox = node("div", undefined, "memory-caught-up");
+      if (!state.items.length) {
+        emptyBox.append(
+          node("span", "GETTING STARTED", "chip t"),
+          node("h4", "Save phrases from your real speaking turns"),
+          node("p", "When feedback flags a sharper phrasing or correction in Speak, Learn, or Career, click Save to Memory — or add your first card now.", "section-help")
+        );
+        const addBtn = node("button", "+ Add your first card", "button button-primary");
+        addBtn.type = "button";
+        addBtn.addEventListener("click", () => $("#memory-open-editor")?.click());
+        emptyBox.append(addBtn);
+      } else {
+        emptyBox.append(
+          node("span", "ALL CAUGHT UP", "chip g"),
+          node("h4", "You're clear for today"),
+          node("p", "You're clear for now. Saved active cards will appear here when their review date arrives.", "history-empty")
+        );
+        const speakBtn = node("button", "Practice speaking aloud →", "button button-secondary");
+        speakBtn.type = "button";
+        speakBtn.addEventListener("click", () => $("#practice-toggle")?.click());
+        emptyBox.append(speakBtn);
+      }
+      target.append(emptyBox);
       return;
     }
+
     const item = state.queue[0];
     const card = node("article", undefined, "memory-review-card");
-    card.append(node("span", "CARD 1 OF " + state.queue.length, "meta-label"));
+    const topMeta = node("div", undefined, "memory-card-top");
+    topMeta.append(
+      node("span", "CARD 1 OF " + effectiveTotal, "meta-label"),
+      node("span", item.item_type || "card", "chip t")
+    );
+    card.append(topMeta);
     card.append(node("h3", item.front));
     const listenPrompt = node("button", "▶ Listen to prompt", "button button-quiet memory-audio-btn");
     listenPrompt.type = "button";
@@ -310,7 +373,17 @@
       listenAnswer.type = "button";
       listenAnswer.addEventListener("click", () => speakMemoryText(item.back, listenAnswer));
       card.append(listenAnswer);
-      const prompt = node("p", "How well did you recall it?", "section-help");
+      if (item.source_title || item.source_excerpt) {
+        const srcChip = node("div", undefined, "memory-source-chip");
+        srcChip.append(
+          node("span", "Source: " + (item.source_title || item.source_type || "Local session"), "meta-label")
+        );
+        if (item.source_excerpt) {
+          srcChip.append(node("p", "“" + String(item.source_excerpt).slice(0, 180) + "”", "section-help"));
+        }
+        card.append(srcChip);
+      }
+      const prompt = node("p", "Say the phrasing aloud once, then rate your recall honestly:", "section-help");
       card.append(prompt);
       const fsrsMeta = [];
       if (item.fsrs_stability > 0) fsrsMeta.push("Stability " + Number(item.fsrs_stability).toFixed(1) + "d");
@@ -452,6 +525,25 @@
   document.addEventListener("DOMContentLoaded", () => {
     if ($("#memory-view")) load();
     $("#memory-toggle")?.addEventListener("click", () => load());
+    $("#memory-calm-batch-btn")?.addEventListener("click", () => {
+      state.calmBatchLimit = 15;
+      renderQueue();
+      window.PreppedToast?.("Calm review batch set to 15 cards.");
+    });
+    $("#memory-show-all-due-btn")?.addEventListener("click", () => {
+      state.calmBatchLimit = null;
+      renderQueue();
+    });
+    document.addEventListener("keydown", (event) => {
+      if ($("#memory-view")?.classList.contains("hidden")) return;
+      if (document.querySelector(".modal-backdrop:not(.hidden)")) return;
+      const tag = (document.activeElement?.tagName || "").toUpperCase();
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === "e" && state.queue.length) {
+        event.preventDefault();
+        editItem(state.queue[0]);
+      }
+    });
     $("#memory-save-schedule-btn")?.addEventListener("click", async () => {
       const st = $("#memory-schedule-status");
       try {

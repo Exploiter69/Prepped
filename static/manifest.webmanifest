@@ -1,12 +1,12 @@
 {
-  "name": "Prepped — Local-First Practice",
+  "name": "Prepped \u2014 Local-First Practice",
   "short_name": "Prepped",
   "description": "Private, local-first speaking, English fluency, and placement interview practice.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F6F2EA",
-  "theme_color": "#0E2F2B",
+  "background_color": "#F8F6F2",
+  "theme_color": "#0D6A62",
   "icons": [
     {
       "src": "/static/assets/prepped-icon-192.png",

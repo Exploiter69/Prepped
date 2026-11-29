@@ -156,7 +156,86 @@
     $("#career-answer").value = "";
     $("#career-answer-error").textContent = "";
     $("#career-voice-status").textContent = "Speak or type. Review and edit any transcript before submitting.";
+    renderTurnStepper(total, current, followup);
+    renderStudioScaffolding(state.session.studio_id, state.session.difficulty);
     $("#career-answer").focus();
+  }
+
+  function renderTurnStepper(total, currentPrimary, isFollowup) {
+    const stepper = $("#career-turn-stepper");
+    if (!stepper) return;
+    stepper.replaceChildren();
+    for (let i = 1; i <= total; i += 1) {
+      const done = i < currentPrimary;
+      const active = i === currentPrimary;
+      const pill = make(
+        "span",
+        "Q" + i + (active ? (isFollowup ? " · Follow-up" : " · Primary") : done ? " ✓" : ""),
+        "turn-step-pill" + (active ? " is-active" : done ? " is-done" : "")
+      );
+      if (active) pill.setAttribute("aria-current", "step");
+      stepper.append(pill);
+    }
+  }
+
+  function renderStudioScaffolding(studioId, difficulty) {
+    const cuesEl = $("#career-star-cues");
+    const summaryEl = $("#career-star-summary");
+    const beatsEl = $("#career-star-beats");
+    const pinEl = $("#career-project-pin");
+    const pinNotes = $("#career-pin-notes");
+
+    if (cuesEl && beatsEl) {
+      const mode = String(difficulty || "standard");
+      if (mode === "challenging") {
+        cuesEl.classList.add("hidden");
+      } else {
+        cuesEl.classList.remove("hidden");
+        cuesEl.open = mode === "guided";
+        if (summaryEl) {
+          summaryEl.textContent = mode === "guided"
+            ? "Structure cues (Guided · open by default)"
+            : "Structure cues (Standard · expand if needed)";
+        }
+        beatsEl.replaceChildren();
+        const cueSets = {
+          "hr-behavioural": [
+            ["Situation", "Set the team context and constraint in 1–2 sentences."],
+            ["Task", "State the specific responsibility or conflict you owned."],
+            ["Action", "Use 'I' statements for what you personally decided and executed."],
+            ["Result", "Share a truthful outcome and one lesson you kept."],
+          ],
+          "technical-fundamentals": [
+            ["Concept", "Define the core mechanism in plain language first."],
+            ["Example", "Walk through one concrete operation or trace step by step."],
+            ["Trade-Off", "Contrast memory, latency, or failure-mode downsides."],
+          ],
+          "project-explanation": [
+            ["Problem & User", "Who faced the problem and what changed for them?"],
+            ["Personal Ownership", "Separate what you built from the rest of the team."],
+            ["Decision & Trade-Off", "Name one rejected alternative and the constraint behind it."],
+            ["Verification", "Point to a real test, log, or metric — and one honest limit."],
+          ],
+        };
+        for (const [heading, detail] of cueSets[studioId] || cueSets["project-explanation"]) {
+          const line = make("span");
+          line.append(make("strong", heading + " — "), document.createTextNode(detail));
+          beatsEl.append(line);
+        }
+      }
+    }
+
+    if (pinEl) {
+      const showPin = studioId === "project-explanation";
+      pinEl.classList.toggle("hidden", !showPin);
+      if (showPin && pinNotes && !pinNotes.dataset.bound) {
+        pinNotes.dataset.bound = "1";
+        try { pinNotes.value = localStorage.getItem("prepped:career_project_pin") || ""; } catch {}
+        pinNotes.addEventListener("input", () => {
+          try { localStorage.setItem("prepped:career_project_pin", pinNotes.value); } catch {}
+        });
+      }
+    }
   }
   function toggleSimplerPrompt() {
     if (!state.currentPrompt?.simpler_prompt) return;
@@ -344,6 +423,23 @@
     renderHistory(result.sessions || [], mocksData.mocks || []);
   }
   function renderHistory(sessions, mocks = []) {
+    const resumeBanner = $("#career-resume-banner");
+    const resumeCopy = $("#career-resume-copy");
+    const resumeBtn = $("#career-resume-btn");
+    const unfinished = (sessions || []).find((s) => s.status === "in_progress");
+    if (resumeBanner && resumeCopy && resumeBtn) {
+      if (unfinished) {
+        resumeBanner.classList.remove("hidden");
+        resumeCopy.replaceChildren();
+        resumeCopy.append(
+          make("strong", "Unfinished interview: " + unfinished.studio_title + " "),
+          document.createTextNode("(" + unfinished.answered_primary_count + " of " + unfinished.primary_question_count + " main questions answered · " + unfinished.difficulty + " pace)")
+        );
+        resumeBtn.onclick = () => openSession(unfinished.id);
+      } else {
+        resumeBanner.classList.add("hidden");
+      }
+    }
     const list = $("#career-history-list");
     list.replaceChildren();
     const unified = [
@@ -702,7 +798,7 @@
       if (!tab) return;
       const target = tab.dataset.careerNav || "studios";
       setCareerStage(target);
-      if (target === "history") loadHistory();
+      if (target === "history" || target === "studios") loadHistory();
     });
     $("#career-exit").addEventListener("click", async () => {
       if (state.session?.status === "in_progress" && window.confirm("Leave this interview? Your saved answers remain in history and you can resume later.")) {
@@ -716,8 +812,8 @@
       stopRecording(true);
       stopPrompt(false);
       setCareerStage(targetStage);
-      status("Round saved locally. You can resume it anytime from History.");
-      if (targetStage === "history") await loadHistory();
+      status("Round saved locally. You can resume it anytime from Studios or History.");
+      if (targetStage === "history" || targetStage === "studios") await loadHistory();
     };
     $("#career-active-exit-top")?.addEventListener("click", () => leaveActiveRoundTo("history"));
     $("#career-active-switch-mock")?.addEventListener("click", () => leaveActiveRoundTo("mock"));

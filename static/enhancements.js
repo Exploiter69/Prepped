@@ -30,11 +30,71 @@
     }
     root.dataset.theme = effectiveTheme;
     root.dataset.textSize = prefs.textSize;
+    const themeLabel = $("#theme-quick-label");
+    if (themeLabel) {
+      themeLabel.textContent = prefs.theme === "dark" ? "Dark" : prefs.theme === "system" ? "System" : "Light";
+    }
+    const themeBtn = $("#theme-quick-toggle");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-label", "Theme: " + (prefs.theme === "dark" ? "Obsidian Spruce Dark" : prefs.theme === "system" ? "System" : "Atelier Paper Light") + ". Activate to switch.");
+    }
+    try {
+      const reduced = localStorage.getItem("prepped:reduced_motion") === "true";
+      const highContrast = localStorage.getItem("prepped:high_contrast") === "true";
+      const readingComfort = localStorage.getItem("prepped:reading_comfort") === "true";
+      root.dataset.reducedMotion = reduced ? "true" : "false";
+      root.dataset.highContrast = highContrast ? "true" : "false";
+      root.dataset.readingComfort = readingComfort ? "true" : "false";
+      if ($("#pref-reduced-motion")) $("#pref-reduced-motion").checked = reduced;
+      if ($("#pref-high-contrast")) $("#pref-high-contrast").checked = highContrast;
+      if ($("#pref-reading-comfort")) $("#pref-reading-comfort").checked = readingComfort;
+    } catch {}
     if ($("#pref-tts-speed")) $("#pref-tts-speed").value = String(prefs.ttsSpeed);
     if ($("#pref-tts-speed-label")) $("#pref-tts-speed-label").textContent = Number(prefs.ttsSpeed).toFixed(2).replace(/0$/, "") + "×";
     if ($("#pref-theme")) $("#pref-theme").value = prefs.theme;
     if ($("#pref-text-size")) $("#pref-text-size").value = prefs.textSize;
     if ($("#pref-ephemeral-replay")) $("#pref-ephemeral-replay").checked = prefs.ephemeralAudioReplay;
+  }
+
+  async function cycleThemePreference() {
+    const order = ["light", "dark", "system"];
+    const nextTheme = order[(order.indexOf(prefs.theme) + 1) % order.length];
+    prefs.theme = nextTheme;
+    applyPreferencesToDocument();
+    const label = nextTheme === "dark" ? "Obsidian Spruce (Dark)" : nextTheme === "system" ? "System theme" : "Atelier Paper (Light)";
+    window.PreppedToast?.("Theme: " + label);
+    try {
+      await api("/api/preferences", {
+        method: "PUT",
+        body: JSON.stringify({
+          tts_speed: prefs.ttsSpeed,
+          theme: prefs.theme,
+          text_size: prefs.textSize,
+          ephemeral_audio_replay: prefs.ephemeralAudioReplay,
+        }),
+      });
+    } catch {}
+  }
+
+  $("#theme-quick-toggle")?.addEventListener("click", cycleThemePreference);
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "d") {
+      e.preventDefault();
+      cycleThemePreference();
+    }
+  });
+  for (const [elId, storageKey] of [
+    ["#pref-reduced-motion", "prepped:reduced_motion"],
+    ["#pref-high-contrast", "prepped:high_contrast"],
+    ["#pref-reading-comfort", "prepped:reading_comfort"],
+  ]) {
+    $(elId)?.addEventListener("change", (e) => {
+      try { localStorage.setItem(storageKey, e.target.checked ? "true" : "false"); } catch {}
+      applyPreferencesToDocument();
+      if (storageKey === "prepped:reduced_motion") {
+        window.dispatchEvent(new CustomEvent("prepped:reduced-motion-change", { detail: { reduced: e.target.checked } }));
+      }
+    });
   }
 
   async function loadPreferences() {
@@ -1247,6 +1307,73 @@
     });
   }
 
-  loadPreferences();
+  /* Phase 6: Local Engine Status Card & Sticky Unsaved Changes Bar in Settings */
+  function setSettingsDirty(dirty) {
+    $("#settings-unsaved-bar")?.classList.toggle("hidden", !dirty);
+  }
+
+  async function refreshSettingsVoiceCard() {
+    const grid = $("#settings-voice-engine-list");
+    if (!grid) return;
+    grid.replaceChildren();
+    try {
+      const data = await api("/api/voice/status");
+      const rows = [
+        ["Speech-to-Text (STT)", data?.stt?.engine || "Local Vosk", Boolean(data?.stt?.available), data?.stt?.detail || ""],
+        ["Text-to-Speech (TTS)", data?.tts?.engine || "Local Piper / espeak-ng", Boolean(data?.tts?.available), data?.tts?.detail || ""],
+        ["Audio Storage", "In-memory decode only", true, "Raw microphone audio is discarded immediately after transcription."],
+      ];
+      for (const [title, engine, ok, detail] of rows) {
+        const card = document.createElement("div");
+        card.className = "engine-status-card";
+        const top = document.createElement("div");
+        top.className = "settings-inline-row";
+        const strong = document.createElement("strong");
+        strong.textContent = title;
+        const badge = document.createElement("span");
+        badge.className = ok ? "chip g" : "chip a";
+        badge.textContent = ok ? "Ready" : "Text fallback";
+        top.append(strong, badge);
+        const eng = document.createElement("div");
+        eng.className = "engine-status-name";
+        eng.textContent = String(engine);
+        const det = document.createElement("small");
+        det.className = "section-help";
+        det.textContent = String(detail);
+        card.append(top, eng, det);
+        grid.append(card);
+      }
+    } catch {
+      const p = document.createElement("p");
+      p.className = "section-help";
+      p.textContent = "Could not query /api/voice/status. Text mode remains fully functional offline.";
+      grid.append(p);
+    }
+  }
+
+  for (const id of ["#pref-tts-speed", "#pref-theme", "#pref-text-size", "#pref-ephemeral-replay"]) {
+    $(id)?.addEventListener("change", () => setSettingsDirty(true));
+  }
+  $("#settings-discard-btn")?.addEventListener("click", () => {
+    applyPreferencesToDocument();
+    setSettingsDirty(false);
+    window.PreppedToast?.("Reverted unsaved preference changes.");
+  });
+  $("#settings-sticky-save-btn")?.addEventListener("click", () => {
+    $("#preferences-save-btn")?.click();
+    setSettingsDirty(false);
+  });
+  $("#preferences-save-btn")?.addEventListener("click", () => setSettingsDirty(false));
+  $("#settings-refresh-voice-btn")?.addEventListener("click", refreshSettingsVoiceCard);
+  $("#settings-open-backup-btn")?.addEventListener("click", () => {
+    window.PreppedApp?.showView?.("progress-view");
+    window.PreppedUI?.setProgressTab?.("data");
+  });
+  window.addEventListener("prepped:viewchange", (e) => {
+    if (e.detail?.view === "profile-view") refreshSettingsVoiceCard();
+  });
+  refreshSettingsVoiceCard();
+
+    loadPreferences();
   loadAiConfig();
 })();

@@ -1547,11 +1547,11 @@ def test_practice_textarea_and_record_button_have_light_theme_contrast(
         btnColor: btn.color,
       };
     }""")
-    # Textarea must be warm cream surface (#FFFCF7 = rgb(255, 252, 247)), not legacy dark #121510.
-    assert colors["taBg"] == "rgb(255, 252, 247)", colors
-    assert colors["taColor"] == "rgb(22, 32, 31)", colors
-    # Record button must have pure white label text on deep teal (#0F5C57 = rgb(15, 92, 87)).
-    assert colors["btnBg"] == "rgb(15, 92, 87)", colors
+    # Textarea uses Atelier Paper pure white surface (#FFFFFF) with primary ink (#141C1B = rgb(20, 28, 27)).
+    assert colors["taBg"] == "rgb(255, 255, 255)", colors
+    assert colors["taColor"] == "rgb(20, 28, 27)", colors
+    # Record button uses knockout white text on botanical teal (#0D6A62 = rgb(13, 106, 98), 6.45:1 AA).
+    assert colors["btnBg"] == "rgb(13, 106, 98)", colors
     assert colors["btnColor"] == "rgb(255, 255, 255)", colors
 
 
@@ -1561,7 +1561,7 @@ def test_career_prompt_and_practice_spoken_prompt_have_high_contrast(
     page = browser_page
     page.goto(local_app_url)
 
-    # Verify Career active prompt text is pure white on dark teal card.
+    # Verify Career active prompt uses high-contrast Atelier Paper surface (#FFFFFF) & ink (#141C1B, 17.33:1).
     page.locator("#career-toggle").click()
     page.wait_for_function("() => document.querySelectorAll('.career-studio-card').length === 3")
     page.locator(".career-studio-card button").first.click()
@@ -1572,10 +1572,10 @@ def test_career_prompt_and_practice_spoken_prompt_have_high_contrast(
       const title = getComputedStyle(document.querySelector('#career-prompt-title'));
       return { bg: card.backgroundColor, titleColor: title.color };
     }""")
-    assert career_colors["bg"] == "rgb(23, 62, 57)", career_colors
-    assert career_colors["titleColor"] == "rgb(255, 255, 255)", career_colors
+    assert career_colors["bg"] == "rgb(255, 255, 255)", career_colors
+    assert career_colors["titleColor"] == "rgb(20, 28, 27)", career_colors
 
-    # Verify Practice spoken prompt text and Play button are readable on dark teal card.
+    # Verify Practice spoken prompt text and Play button meet WCAG AA on Atelier Paper surface.
     page.locator("#practice-toggle").click()
     page.locator("#start-button").click()
     page.locator("#practice-view").wait_for(state="visible")
@@ -1584,9 +1584,37 @@ def test_career_prompt_and_practice_spoken_prompt_have_high_contrast(
       const play = getComputedStyle(document.querySelector('#tts-play-button'));
       return { hintColor: hint.color, playBg: play.backgroundColor, playColor: play.color };
     }""")
-    assert practice_colors["hintColor"] == "rgb(220, 238, 233)", practice_colors
-    assert practice_colors["playBg"] == "rgb(255, 255, 255)", practice_colors
-    assert practice_colors["playColor"] == "rgb(14, 47, 43)", practice_colors
+    assert practice_colors["hintColor"] == "rgb(70, 84, 82)", practice_colors
+    assert practice_colors["playBg"] == "rgb(13, 106, 98)", practice_colors
+    assert practice_colors["playColor"] == "rgb(255, 255, 255)", practice_colors
+
+
+def test_phase2_sidebar_collapse_and_command_palette_navigation(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.goto(local_app_url)
+    page.locator("#dashboard-view").wait_for(state="visible")
+
+    # Sidebar collapses cleanly 224px -> 68px and restores.
+    collapse_btn = page.locator("#sidebar-collapse-btn")
+    assert collapse_btn.get_attribute("aria-pressed") == "false"
+    collapse_btn.click()
+    assert page.evaluate("() => document.body.classList.contains('sidebar-collapsed')")
+    assert collapse_btn.get_attribute("aria-pressed") == "true"
+    collapse_btn.click()
+    assert not page.evaluate("() => document.body.classList.contains('sidebar-collapsed')")
+
+    # Command palette opens via trigger, renders grouped items, supports arrow keys + Esc.
+    page.locator("#global-search-trigger").click()
+    page.locator("#search-modal").wait_for(state="visible")
+    page.wait_for_function("() => document.querySelectorAll('.palette-item').length > 0")
+    assert page.locator(".palette-group-header").count() >= 2
+    page.locator("#global-search-input").fill("theme")
+    page.wait_for_function("() => document.querySelectorAll('.palette-item').length >= 1")
+    page.keyboard.press("Escape")
+    assert page.locator("#search-modal").is_hidden()
 
 
 def test_today_start_button_nowrap_and_learn_caps_recommendations(
@@ -1685,3 +1713,117 @@ def test_packs_abcd_preferences_shortcuts_heatmap_and_career_studio_in_browser(
     page.locator("#mock-debrief-panel").wait_for(state="visible")
     assert "does not score ability" in page.locator("#mock-debrief-disclaimer").inner_text()
     assert not runtime_errors, runtime_errors
+
+
+def test_phase3_onboarding_and_today_dashboard_rhythm(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+    page.locator("#dashboard-view").wait_for(state="visible")
+    page.wait_for_function("() => document.querySelectorAll('#dashboard-7day-strip .today-day-pill').length === 7")
+
+    # Optional 5/10/20m duration selector generates a plan and updates active tab.
+    page.locator('#today-duration-bar button[data-quick-plan="5"]').click()
+    page.wait_for_function("() => document.querySelector('#dashboard-load-status').textContent.includes('5-minute')")
+    assert page.locator('#today-duration-bar button[data-quick-plan="5"]').get_attribute("aria-selected") == "true"
+
+    # 4-step non-blocking onboarding opens, advances, and persists optional profile cleanly.
+    page.locator("#onboarding-open-btn").click()
+    page.locator("#onboarding-modal").wait_for(state="visible")
+    assert page.locator("#onboarding-step-count").text_content() == "1/4"
+    page.locator("#onboarding-next").click()
+    assert page.locator("#onboarding-step-count").text_content() == "2/4"
+    page.locator("#onboarding-next").click()
+    assert page.locator("#onboarding-step-count").text_content() == "3/4"
+    page.locator("#onboarding-next").click()
+    assert page.locator("#onboarding-step-count").text_content() == "4/4"
+    page.locator("#onboarding-next").click()
+    page.locator("#onboarding-modal").wait_for(state="hidden")
+
+
+def test_phase4_speaking_studio_canvas_speed_and_evidence_split(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.goto(local_app_url)
+    page.locator("#practice-toggle").click()
+    page.locator("#start-button").click()
+    page.locator("#practice-view").wait_for(state="visible")
+
+    # Canvas waveform and inline TTS speed controls are mounted in Speaking Studio.
+    assert page.locator("#recording-waveform-canvas").is_visible()
+    speed_btn = page.locator('#practice-tts-speed-bar button[data-tts-rate="1.25"]')
+    speed_btn.click()
+    assert speed_btn.get_attribute("aria-pressed") == "true"
+
+    # Complete a typed session and confirm Epistemic Origin badges separate Evidence from Heuristics.
+    for idx in range(5):
+        page.locator("#answer-input").fill(
+            f"For example in turn {idx + 1}, I designed and tested the local SQLite database schema because we needed offline reliability."
+        )
+        page.locator("#submit-button").click()
+        if idx < 4:
+            page.wait_for_function(f"() => document.querySelector('#practice-progress').textContent.includes('{idx + 2}')")
+
+    page.locator("#feedback-view").wait_for(state="visible")
+    badges = page.locator("#feedback-view .epistemic-badge").all_inner_texts()
+    assert any("observed evidence" in b.lower() for b in badges), badges
+    assert any("heuristic suggestions" in b.lower() for b in badges), badges
+    assert page.locator("#rubric-feedback .locate-quote-btn").count() >= 1
+    page.locator("#rubric-feedback .locate-quote-btn").first.click()
+    assert page.locator("#question-feedback .feedback-card.is-quote-linked").count() == 1
+
+
+def test_phase5_learn_skill_filter_career_stepper_and_scaffolding_fade(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.goto(local_app_url)
+
+    # Learn 14-skill dropdown populates from the curriculum.
+    page.locator("#learning-toggle").click()
+    page.wait_for_function("() => document.querySelectorAll('#learning-skill-filter option').length > 1")
+
+    # Career studio Guided mode opens STAR cues automatically & renders turn stepper; Challenging hides cues.
+    page.locator("#career-toggle").click()
+    page.wait_for_function("() => document.querySelectorAll('.career-studio-card').length === 3")
+    page.locator(".career-studio-card button").first.click()
+    page.locator("#career-difficulty").select_option("guided")
+    page.locator("#career-start").click()
+    page.locator("#career-active").wait_for(state="visible")
+    assert page.locator("#career-turn-stepper .turn-step-pill").count() == 4
+    assert page.locator("#career-star-cues").evaluate("(el) => el.open === true && !el.classList.contains('hidden')")
+
+    # Exit to Studios Hub & verify Resume Unfinished Interview banner appears.
+    page.locator("#career-active-switch-studios").click()
+    page.locator("#career-resume-banner").wait_for(state="visible")
+
+
+def test_phase6_settings_engine_status_unsaved_bar_and_reduced_motion(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(local_app_url)
+
+    # Settings two-column anchor rail, live engine status cards, and sticky unsaved-changes bar work.
+    page.locator("#profile-nav-toggle").click()
+    page.locator("#profile-view").wait_for(state="visible")
+    assert page.locator(".settings-anchor-rail .settings-anchor-link").count() == 5
+    page.wait_for_function("() => document.querySelectorAll('#settings-voice-engine-list .engine-status-card').length >= 3")
+
+    page.locator("#pref-text-size").select_option("large")
+    page.locator("#settings-unsaved-bar").wait_for(state="visible")
+    page.locator("#settings-discard-btn").click()
+    assert page.locator("#settings-unsaved-bar").is_hidden()
+    assert page.locator("#pref-text-size").input_value() == "normal"
+
+    # Progress view renders honest provenance caption & remains overflow-free under reduced motion.
+    page.locator("#progress-toggle").click()
+    page.locator("#progress-view").wait_for(state="visible")
+    assert "never assigns a single composite fluency" in page.locator("#progress-view").inner_text()

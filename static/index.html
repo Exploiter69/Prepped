@@ -3,56 +3,68 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#F6F2EA">
+    <meta name="theme-color" content="#F8F6F2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/style.css?v=phase4-complete-1">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p6">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p6">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=phase4-complete-1">
-    <link rel="stylesheet" href="/static/enhancements.css?v=phase4-complete-1">
-    <script src="/static/voice.js?v=phase4-complete-1" defer></script>
-    <script src="/static/app.js?v=phase4-complete-1" defer></script>
-    <script src="/static/learning.js?v=phase4-complete-1" defer></script>
-    <script src="/static/memory.js?v=phase4-complete-1" defer></script>
-    <script src="/static/career.js?v=phase4-complete-1" defer></script>
-    <script src="/static/progress.js?v=phase4-complete-1" defer></script>
-    <script src="/static/history-memory.js?v=phase4-complete-1" defer></script>
-    <script src="/static/intelligence.js?v=phase4-complete-1" defer></script>
-    <script src="/static/dashboard.js?v=phase4-complete-1" defer></script>
-    <script src="/static/ui-shell.js?v=phase4-complete-1" defer></script>
-    <script src="/static/motion.js?v=phase4-complete-1" defer></script>
-    <script src="/static/enhancements.js?v=phase4-complete-1" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p6">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p6">
+    <script src="/static/audio-visualizer.js?v=atelier-p6" defer></script>
+    <script src="/static/voice.js?v=atelier-p6" defer></script>
+    <script src="/static/app.js?v=atelier-p6" defer></script>
+    <script src="/static/learning.js?v=atelier-p6" defer></script>
+    <script src="/static/memory.js?v=atelier-p6" defer></script>
+    <script src="/static/career.js?v=atelier-p6" defer></script>
+    <script src="/static/charts.js?v=atelier-p6" defer></script>
+    <script src="/static/progress.js?v=atelier-p6" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p6" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p6" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p6" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p6" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p6" defer></script>
+    <script src="/static/motion.js?v=atelier-p6" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p6" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header" aria-label="Main navigation">
-      <a class="wordmark" href="/" aria-label="Prepped home">Prepped</a>
-      <p class="sidebar-caption">YOUR PRACTICE SPACE</p>
+      <div class="sidebar-brand-row">
+        <a class="wordmark" href="/" aria-label="Prepped home">Prepped</a>
+      </div>
+      <p class="sidebar-caption">WORKSPACES</p>
       <nav class="header-actions" aria-label="Primary">
-        <button id="home-toggle" class="nav-button is-active" type="button" aria-controls="dashboard-view" aria-current="page"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span>Today</span></button>
-        <button id="practice-toggle" class="nav-button" type="button" aria-controls="home-view"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></span><span>Practice</span></button>
-        <button id="learning-toggle" class="nav-button" type="button" aria-controls="learning-view"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6.5v14"/></svg></span><span>Learn</span></button>
-        <button id="career-toggle" class="nav-button" type="button" aria-controls="career-view"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"/></svg></span><span>Career</span></button>
-        <button id="memory-toggle" class="nav-button" type="button" aria-controls="memory-view"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12v13H4zM8 4h12v13"/></svg></span><span>Memory</span></button>
-        <button id="progress-toggle" class="nav-button" type="button" aria-controls="progress-view"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V4m0 16h18M7 16v-5m5 5V7m5 9v-8"/></svg></span><span>Progress</span></button>
-        <button id="profile-nav-toggle" class="nav-button" type="button" aria-controls="profile-view"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg></span><span>Profile</span></button>
-        <button id="history-toggle" class="nav-button" type="button" aria-controls="history-view"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h13a3 3 0 0 1 3 3V20H7a3 3 0 0 1-3-3z"/><path d="M4 6.5V4h13v2.5M8 10h8m-8 4h6"/></svg></span><span>History</span></button>
+        <button id="home-toggle" class="nav-button is-active" type="button" aria-controls="dashboard-view" aria-current="page" title="Today"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span><span>Today</span></button>
+        <button id="learning-toggle" class="nav-button" type="button" aria-controls="learning-view" title="Learn"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5c2.8-1 5.8-1 8.5 1 2.7-2 5.7-2 8.5-1v13c-2.8-1-5.8-1-8.5 1-2.7-2-5.7-2-8.5-1z"/><path d="M12 6.5v13"/></svg></span><span>Learn</span></button>
+        <button id="practice-toggle" class="nav-button" type="button" aria-controls="home-view" title="Speaking practice"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span>Practice</span></button>
+        <button id="career-toggle" class="nav-button" type="button" aria-controls="career-view" title="Career studios"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V4.5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1V7M3 12h18M10.5 12v2h3v-2"/></svg></span><span>Career</span></button>
+        <button id="memory-toggle" class="nav-button" type="button" aria-controls="memory-view" title="Memory &amp; review"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/></svg></span><span>Memory</span><span id="nav-memory-badge" class="nav-badge hidden" aria-label="Reviews due"></span></button>
+        <span class="nav-divider" role="separator" aria-hidden="true"></span>
+        <button id="progress-toggle" class="nav-button nav-utility" type="button" aria-controls="progress-view" title="Progress &amp; insights"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-4M12.5 16V8M17 16v-6"/></svg></span><span>Progress</span></button>
+        <button id="profile-nav-toggle" class="nav-button nav-utility" type="button" aria-controls="profile-view" title="Profile &amp; settings"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/></svg></span><span>Profile</span></button>
+        <button id="history-toggle" class="nav-button nav-utility" type="button" aria-controls="history-view" title="Session history"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5"/><path d="M4 4.5v4h4M12 8v4.5l3 1.5"/></svg></span><span>History</span></button>
       </nav>
-      <div class="sidebar-footer"><div class="sidebar-footer-title"><span class="sidebar-local-dot" aria-hidden="true"></span><span>Private by design</span></div><p class="sidebar-footer-copy">Your learning data stays on this device.</p></div>
+      <div class="sidebar-footer"><div class="sidebar-footer-top"><div class="sidebar-footer-title"><span id="sidebar-status-dot" class="sidebar-local-dot" aria-hidden="true"></span><span id="sidebar-engine-status">Local Mode · Private</span></div><button id="sidebar-collapse-btn" class="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-pressed="false" title="Toggle sidebar ([ or Ctrl+B)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button></div><p class="sidebar-footer-copy">Stored on this device. Zero cloud lock-in.</p></div>
     </header>
     <div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite">
       <span>You're offline. Local lessons and saved memory still work on this device.</span>
     </div>
     <main id="main-content" class="app-main" tabindex="-1">
       <div class="app-topbar" aria-label="Workspace utilities">
-        <button id="global-search-trigger" class="srch-trigger" type="button" aria-haspopup="dialog" aria-controls="search-modal">
+        <div class="topbar-left">
+          <span id="topbar-breadcrumb" class="topbar-breadcrumb">Today</span>
+          <button id="global-search-trigger" class="srch-trigger" type="button" aria-haspopup="dialog" aria-controls="search-modal">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg>
           <span class="srch-placeholder">Search lessons, studios, memory</span>
           <kbd class="kbd">Ctrl K</kbd>
         </button>
+        </div>
         <div class="app-topbar-actions">
+          <button id="theme-quick-toggle" class="button button-quiet topbar-util-btn theme-toggle-btn" type="button" aria-label="Switch appearance theme" title="Switch theme: Atelier Paper / Obsidian Spruce / System (Ctrl+Shift+D)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span id="theme-quick-label">Light</span></button>
           <button id="sound-toggle-btn" class="button button-quiet topbar-util-btn sound-toggle-btn" type="button" aria-pressed="false" title="Toggle subtle interface sound effects"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6"/></svg><span>Sound off</span></button>
           <button id="onboarding-open-btn" class="button button-quiet topbar-util-btn" type="button" aria-haspopup="dialog" aria-controls="onboarding-modal">Quick setup</button>
           <button id="shortcuts-open-btn" class="button button-quiet topbar-util-btn" type="button" aria-haspopup="dialog" aria-controls="shortcuts-modal">Shortcuts <kbd class="kbd">?</kbd></button>
@@ -62,6 +74,11 @@
 
       <!-- TODAY -->
       <section id="dashboard-view" class="dashboard-view" aria-labelledby="page-title" tabindex="-1">
+        <div id="today-reentry-banner" class="al al-info today-reentry-banner hidden" role="status">
+          <div class="today-reentry-copy"><strong>Welcome back</strong> — resume where you paused at your own pace. No penalties, no lost work.</div>
+          <button id="today-reentry-dismiss" class="button button-quiet" type="button" aria-label="Dismiss welcome back notice">Dismiss</button>
+        </div>
+
         <header class="today-header">
           <div>
             <p id="dashboard-greeting" class="lab">TODAY</p>
@@ -69,28 +86,42 @@
             <p class="today-subtitle" id="dashboard-goal">Build clear English and interview confidence, one short session at a time.</p>
           </div>
           <div class="today-header-actions">
+            <div id="today-duration-bar" class="seg-tabs today-duration-seg" role="tablist" aria-label="Study session budget">
+              <button class="seg-tab today-plan-pick" type="button" role="tab" aria-selected="false" data-quick-plan="5">5 min</button>
+              <button class="seg-tab today-plan-pick is-active" type="button" role="tab" aria-selected="true" data-quick-plan="10">10 min</button>
+              <button class="seg-tab today-plan-pick" type="button" role="tab" aria-selected="false" data-quick-plan="20">20 min</button>
+            </div>
             <button id="dashboard-refresh" class="button button-quiet dashboard-refresh" type="button">Refresh</button>
           </div>
         </header>
 
         <section class="dashboard-hero today-next-up" aria-labelledby="dashboard-hero-title">
           <div class="dashboard-hero-copy">
-            <span class="dashboard-kicker">NEXT UP</span>
+            <span class="dashboard-kicker">NEXT ACTION</span>
             <h2 id="dashboard-hero-title">Pick up where you left off</h2>
             <p id="dashboard-hero-note">Choose a guided lesson or rehearse explaining your project aloud. Voice is optional; text always works.</p>
+            <p id="dashboard-hero-why" class="dashboard-hero-why hidden"></p>
             <div class="dashboard-hero-actions">
               <button id="dashboard-learn-button" class="button button-primary" type="button">Explore learning path <span aria-hidden="true">→</span></button>
               <button id="dashboard-practice-button" class="button button-light" type="button">Practise speaking</button>
+              <button id="dashboard-hero-dismiss" class="button button-quiet hidden" type="button">Not now</button>
             </div>
           </div>
-          <div class="dashboard-mascot-wrap">
-            <svg class="today-hero-rings" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-              <circle cx="100" cy="100" r="76" stroke="#5EE0C0" stroke-width="1.2" stroke-dasharray="4 6"/>
-              <circle cx="100" cy="100" r="94" stroke="#5EE0C0" stroke-width="1" opacity="0.5"/>
-            </svg>
-            <img class="dashboard-mascot" src="/static/assets/prepped-owl-welcome.svg" alt="Prepped owl mascot" width="128" height="128">
+          <div class="dashboard-mascot-wrap" aria-hidden="true">
+            <img class="dashboard-mascot hidden" src="/static/assets/prepped-icon.svg" alt="" width="112" height="112">
           </div>
         </section>
+
+        <div id="dashboard-profile-callout" class="today-profile-callout hidden" role="region" aria-label="Optional profile setup">
+          <div>
+            <strong>Personalize your starting path (optional)</strong>
+            <p class="section-help">Set your learning goal and daily budget in 60 seconds. Stored only on this device—you can skip anytime.</p>
+          </div>
+          <div class="today-callout-actions">
+            <button id="dashboard-quick-setup-btn" class="button button-secondary" type="button">Quick setup</button>
+            <button id="dashboard-profile-callout-dismiss" class="button button-quiet" type="button">Skip for now</button>
+          </div>
+        </div>
 
         <section class="dashboard-stats today-compact-stats" aria-label="Activity summary">
           <article class="dashboard-stat"><span class="dashboard-stat-icon mint" aria-hidden="true">✓</span><div><strong id="dashboard-lessons-completed">—</strong><span>Lessons completed</span></div></article>
@@ -99,29 +130,49 @@
         </section>
 
         <div class="dashboard-columns">
-          <section class="dashboard-card dashboard-path-card" aria-labelledby="dashboard-path-title">
-            <div class="dashboard-card-heading">
-              <div><span class="dashboard-kicker">YOUR PATH</span><h2 id="dashboard-path-title">Recommended lessons</h2></div>
-              <button id="dashboard-path-link" class="text-link" type="button">All lessons <span aria-hidden="true">→</span></button>
-            </div>
-            <p id="dashboard-track-description" class="dashboard-muted">Loading your recommended learning path…</p>
-            <div id="dashboard-path-preview" class="dashboard-path-preview" aria-live="polite"></div>
-            <p id="dashboard-load-status" class="dashboard-load-status" role="status" aria-live="polite">Loading your saved learning activity…</p>
-          </section>
+          <div class="dashboard-main-column">
+            <section id="dashboard-first-time-card" class="dashboard-card today-teaching-empty hidden" aria-labelledby="first-time-title">
+              <span class="dashboard-kicker">START WITH ONE LOW-PRESSURE REP</span>
+              <h2 id="first-time-title">Pick your first 3-minute warm-up</h2>
+              <p class="dashboard-muted">No scores, no account, no judgment. Choose a short diagnostic or speak a 60-second introduction to see evidence-linked feedback.</p>
+              <div class="today-first-time-actions">
+                <button id="today-start-baseline-btn" class="button button-primary" type="button">Start 3-minute baseline check →</button>
+                <button id="today-start-intro-btn" class="button button-secondary" type="button">Try 60-second self-introduction</button>
+              </div>
+            </section>
+
+            <section class="dashboard-card dashboard-path-card" aria-labelledby="dashboard-path-title">
+              <div class="dashboard-card-heading">
+                <div><span class="dashboard-kicker">YOUR PATH</span><h2 id="dashboard-path-title">Recommended lessons</h2></div>
+                <button id="dashboard-path-link" class="text-link" type="button">All lessons <span aria-hidden="true">→</span></button>
+              </div>
+              <p id="dashboard-track-description" class="dashboard-muted">Loading your recommended learning path…</p>
+              <div id="dashboard-path-preview" class="dashboard-path-preview" aria-live="polite"></div>
+              <p id="dashboard-load-status" class="dashboard-load-status" role="status" aria-live="polite">Loading your saved learning activity…</p>
+            </section>
+          </div>
           <aside class="dashboard-side-column">
             <section class="dashboard-card dashboard-plan-card" aria-labelledby="dashboard-plan-title">
               <div class="dashboard-card-heading">
-                <div><span class="dashboard-kicker">TODAY'S CHECKLIST</span><h2 id="dashboard-plan-title">Daily plan</h2></div>
+                <div><span class="dashboard-kicker">TODAY'S FOCUSED QUEUE</span><h2 id="dashboard-plan-title">Daily plan</h2></div>
                 <button id="dashboard-progress-link" class="text-link" type="button">Manage <span aria-hidden="true">→</span></button>
               </div>
-              <div class="today-quick-plan-row" aria-label="Quick daily plan length">
-                <button class="button button-quiet today-plan-pick" type="button" data-quick-plan="5">5 min</button>
-                <button class="button button-quiet today-plan-pick" type="button" data-quick-plan="10">10 min</button>
-                <button class="button button-quiet today-plan-pick" type="button" data-quick-plan="20">20 min</button>
-                <button id="dashboard-hostel-warmup" class="button button-secondary" type="button">2-min hostel warm-up</button>
+              <div class="today-quick-plan-row" aria-label="Quick warm-up">
+                <button id="dashboard-hostel-warmup" class="button button-secondary" type="button">2-min speaking warm-up</button>
               </div>
               <div id="dashboard-plan-preview" class="dashboard-plan-preview"><p class="dashboard-muted">Checking your saved plan…</p></div>
             </section>
+
+            <section id="dashboard-rhythm-card" class="dashboard-card dashboard-rhythm-card" aria-labelledby="dashboard-rhythm-title">
+              <div class="dashboard-card-heading">
+                <div><span class="dashboard-kicker">WEEKLY RHYTHM &amp; GOAL</span><h2 id="dashboard-rhythm-title">Consistency</h2></div>
+                <button id="dashboard-rhythm-link" class="text-link" type="button">Details <span aria-hidden="true">→</span></button>
+              </div>
+              <div id="dashboard-7day-strip" class="today-7day-strip" aria-label="Last seven days of practice activity"></div>
+              <div id="dashboard-active-goal" class="today-goal-box"></div>
+              <div id="dashboard-sparklines" class="today-sparkline-grid"></div>
+            </section>
+
             <section class="dashboard-card dashboard-memory-card" aria-labelledby="dashboard-memory-title">
               <div class="dashboard-card-heading">
                 <div><span class="dashboard-kicker">DUE FOR REVIEW</span><h2 id="dashboard-memory-title">Memory cards</h2></div>
@@ -175,8 +226,17 @@
           </form>
         </section>
 
+        <div class="settings-two-col">
+          <nav class="settings-anchor-rail" aria-label="Settings categories">
+            <a class="settings-anchor-link is-active" href="#profile-panel">Profile &amp; Goals</a>
+            <a class="settings-anchor-link" href="#settings-appearance-card">Appearance &amp; Accessibility</a>
+            <a class="settings-anchor-link" href="#settings-voice-card">Voice &amp; Local Engines</a>
+            <a class="settings-anchor-link" href="#settings-ai-card">Optional Cloud AI</a>
+            <a class="settings-anchor-link" href="#settings-privacy-card">Privacy &amp; Backups</a>
+          </nav>
+          <div class="settings-cards-column">
         <div class="profile-settings-grid">
-          <section class="settings-card" aria-labelledby="preferences-title">
+          <section id="settings-appearance-card" class="settings-card" aria-labelledby="preferences-title">
             <div class="lab">PREFERENCES &amp; ACCESSIBILITY</div>
             <h3 id="preferences-title">Playback, display &amp; privacy</h3>
             <div class="settings-row">
@@ -187,8 +247,8 @@
             <div class="settings-row">
               <label for="pref-theme">Appearance</label>
               <select id="pref-theme">
-                <option value="light">Warm cream (Light)</option>
-                <option value="dark">Deep forest (Dark)</option>
+                <option value="light">Atelier Paper (Light)</option>
+                <option value="dark">Obsidian Spruce (Dark)</option>
                 <option value="system">Match system</option>
               </select>
             </div>
@@ -203,13 +263,25 @@
               <span>Allow temporary in-memory audio replay before submitting</span>
               <input id="pref-ephemeral-replay" type="checkbox" checked>
             </label>
+            <label class="settings-inline-row">
+              <span>Reduce motion (calm opacity transitions, no bounce)</span>
+              <input id="pref-reduced-motion" type="checkbox">
+            </label>
+            <label class="settings-inline-row">
+              <span>High-contrast borders</span>
+              <input id="pref-high-contrast" type="checkbox">
+            </label>
+            <label class="settings-inline-row">
+              <span>Reading comfort (wider line height &amp; spacing)</span>
+              <input id="pref-reading-comfort" type="checkbox">
+            </label>
             <div class="settings-inline-row">
               <span id="preferences-status" class="status" role="status" aria-live="polite">Saved locally</span>
               <button id="preferences-save-btn" class="button button-primary" type="button">Save preferences</button>
             </div>
           </section>
 
-          <section class="settings-card" aria-labelledby="ai-settings-title">
+          <section id="settings-ai-card" class="settings-card" aria-labelledby="ai-settings-title">
             <div class="lab">OPTIONAL CLOUD AI</div>
             <h3 id="ai-settings-title">Provider-neutral AI coaching</h3>
             <p class="section-help">Strictly optional. Prepped works fully offline without any cloud key. Text leaves this device only after you explicitly review and confirm a request. Raw audio is never sent.</p>
@@ -250,6 +322,43 @@
             </div>
           </section>
         </div>
+
+        <section id="settings-voice-card" class="settings-card settings-full-card" aria-labelledby="voice-engines-title">
+          <div class="settings-inline-row">
+            <div>
+              <div class="lab">VOICE &amp; LOCAL ENGINES</div>
+              <h3 id="voice-engines-title">Speech hardware &amp; engine readiness</h3>
+            </div>
+            <button id="settings-refresh-voice-btn" class="button button-quiet" type="button">Refresh status</button>
+          </div>
+          <div id="settings-voice-engine-list" class="engine-status-grid" aria-live="polite">
+            <p class="section-help">Checking local STT, TTS, and decoder availability…</p>
+          </div>
+        </section>
+
+        <section id="settings-privacy-card" class="settings-card settings-full-card" aria-labelledby="settings-privacy-title">
+          <div class="lab">LOCAL SOVEREIGNTY &amp; BACKUPS</div>
+          <h3 id="settings-privacy-title">Private loopback storage</h3>
+          <div class="settings-privacy-badges">
+            <span class="chip g">Loopback 127.0.0.1 only</span>
+            <span class="chip t">Private SQLite (0600/0700)</span>
+            <span class="chip">Raw audio never stored</span>
+          </div>
+          <p class="section-help">Export your full learning record as unencrypted JSON or perform a validated full-replacement restore inside Progress → Backup &amp; Data.</p>
+          <div class="career-project-actions">
+            <button id="settings-open-backup-btn" class="button button-secondary" type="button">Open Backup &amp; Restore →</button>
+          </div>
+        </section>
+
+        <div id="settings-unsaved-bar" class="settings-unsaved-bar hidden" role="status" aria-live="polite">
+          <span>You have unsaved preference changes</span>
+          <div class="career-project-actions">
+            <button id="settings-discard-btn" class="button button-quiet" type="button">Discard</button>
+            <button id="settings-sticky-save-btn" class="button button-primary" type="button">Save changes</button>
+          </div>
+        </div>
+          </div>
+        </div>
       </section>
 
       <!-- LEARN -->
@@ -287,10 +396,16 @@
           </div>
           <div class="learn-toolbar-row">
             <div id="learning-track-tabs" class="seg-tabs" role="tablist" aria-label="Curriculum tracks"></div>
-            <div id="learning-lesson-filters" class="seg-tabs" role="tablist" aria-label="Filter lessons">
+            <div class="learn-filter-controls">
+              <label for="learning-skill-filter" class="sr-only">Filter by skill</label>
+              <select id="learning-skill-filter" class="learning-skill-select" aria-label="Filter lessons by skill">
+                <option value="all">All 14 skills</option>
+              </select>
+              <div id="learning-lesson-filters" class="seg-tabs" role="tablist" aria-label="Filter lessons">
               <button class="seg-tab is-active" type="button" role="tab" aria-selected="true" data-lesson-filter="all">All</button>
               <button class="seg-tab" type="button" role="tab" aria-selected="false" data-lesson-filter="unfinished">Unfinished</button>
               <button class="seg-tab" type="button" role="tab" aria-selected="false" data-lesson-filter="quick">≤ 5 min</button>
+            </div>
             </div>
           </div>
           <div id="learning-track-list" class="learning-track-list"></div>
@@ -373,6 +488,14 @@
           <section class="memory-review-section" aria-labelledby="memory-review-title">
             <div class="learning-section-heading">
               <div><span class="meta-label">FLASHCARD REVIEW</span><h3 id="memory-review-title">Due for review</h3></div>
+              <span id="memory-queue-cap-pill" class="chip hidden"></span>
+            </div>
+            <div id="memory-backlog-banner" class="al al-attention memory-backlog-banner hidden" role="status">
+              <div id="memory-backlog-text"></div>
+              <div class="memory-backlog-actions">
+                <button id="memory-calm-batch-btn" class="button button-secondary" type="button">Review calm batch of 15</button>
+                <button id="memory-show-all-due-btn" class="button button-quiet hidden" type="button">Show full queue</button>
+              </div>
             </div>
             <div id="memory-review"></div>
             <details class="memory-schedule-disclosure">
@@ -449,6 +572,10 @@
         <div class="career-local-note"><span class="career-local-mark" aria-hidden="true">●</span><span>Private local practice</span><span class="career-local-divider" aria-hidden="true">·</span><span>Authored prompts</span><span class="career-local-divider" aria-hidden="true">·</span><span>No interview score</span></div>
 
         <div id="career-catalog-stage" class="career-stage-panel">
+          <div id="career-resume-banner" class="al al-info career-resume-banner hidden" role="region" aria-label="Unfinished interview session">
+            <div id="career-resume-copy"></div>
+            <button id="career-resume-btn" class="button button-primary" type="button">Resume interview →</button>
+          </div>
           <div class="career-catalog-toolbar">
             <div id="career-filter-bar" class="seg-tabs" role="tablist" aria-label="Filter career studios">
               <button class="seg-tab is-active" type="button" role="tab" aria-selected="true" data-career-filter="all">All</button>
@@ -481,11 +608,23 @@
           </div>
           <div class="career-session-top"><div><span id="career-turn-label" class="eyebrow">MAIN QUESTION 1</span><span id="career-progress" class="career-progress-copy"></span></div><span class="career-session-chip">YOUR TURN</span></div>
           <div id="career-progress-track" class="career-progress-track" role="progressbar" aria-label="Main questions completed" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-valuetext="Getting started"><span id="career-progress-fill"></span></div>
+          <div id="career-turn-stepper" class="career-turn-stepper" aria-label="Interview turn progression"></div>
           <div class="career-prompt-card"><span class="meta-label">INTERVIEWER PROMPT</span><h3 id="career-prompt-title" class="career-prompt"></h3>
             <p id="career-followup-context" class="career-followup-context section-help hidden" role="status" aria-live="polite"></p>
             <div class="form-actions career-prompt-help-actions"><button id="career-simpler-prompt" class="button button-quiet hidden" type="button" aria-pressed="false">Show simpler wording</button><button id="career-clarify-prompt" class="button button-quiet hidden" type="button" aria-expanded="false" aria-controls="career-prompt-help">Show prompt hint</button></div>
             <p id="career-prompt-help" class="career-prompt-hint section-help hidden" role="status" aria-live="polite"></p>
           </div>
+          <details id="career-star-cues" class="structure-cue-hud career-star-cues">
+            <summary id="career-star-summary">Structure cues (Guided scaffolding)</summary>
+            <div id="career-star-beats" class="structure-cue-beats"></div>
+          </details>
+          <details id="career-project-pin" class="structure-cue-hud career-project-pin hidden">
+            <summary>Pinned 3-bullet project reminder (stays local in your browser)</summary>
+            <div class="career-pin-body">
+              <label for="career-pin-notes" class="sr-only">Your 3-bullet project architecture or stack reminder</label>
+              <textarea id="career-pin-notes" rows="3" maxlength="600" placeholder="• Stack & architecture…&#10;• What I personally built…&#10;• Key trade-off & test evidence…"></textarea>
+            </div>
+          </details>
           <div class="career-response-card"><div class="career-response-heading"><div><span class="meta-label">YOUR RESPONSE</span><h4>Answer by voice or text</h4><p class="section-help">Speak naturally or type. You can edit any transcript before submitting.</p></div><span class="career-answer-badge">VOICE + TEXT</span></div>
             <div class="voice-actions career-voice-actions"><button id="career-speak" class="button button-secondary" type="button">Play question aloud</button><button id="career-replay" class="button button-quiet" type="button">Replay</button><button id="career-stop-speak" class="button button-quiet" type="button">Stop playback</button><button id="career-record" class="button button-secondary" type="button">Record answer</button><button id="career-stop-record" class="button button-quiet" type="button" disabled>Stop recording</button></div>
             <audio id="career-audio" class="hidden" controls></audio><p id="career-voice-status" class="voice-status" role="status" aria-live="polite">Text answers are always available.</p>
@@ -765,7 +904,7 @@
         <div class="workspace-header-row progress-stage5-intro">
           <div class="progress-stage5-copy">
             <h2 id="progress-title">Your progress</h2>
-            <p class="scenario-description">A plain-language record of what you have practised on this device—not a rating or prediction.</p>
+            <p class="scenario-description">Derived strictly from your completed local activities. Prepped never assigns a single composite fluency or hiring score.</p>
           </div>
           <button id="progress-refresh" class="button button-quiet" type="button">Refresh</button>
         </div>
@@ -935,6 +1074,11 @@
               <button id="tts-play-button" class="button button-secondary" type="button" disabled>▶ Play question</button>
               <button id="tts-stop-button" class="button button-quiet" type="button" disabled>Stop</button>
               <button id="tts-replay-button" class="button button-quiet" type="button" disabled>Replay</button>
+              <div id="practice-tts-speed-bar" class="speed-pill-group" role="group" aria-label="Prompt playback speed">
+                <button class="speed-pill" type="button" data-tts-rate="0.75" aria-pressed="false">0.75×</button>
+                <button class="speed-pill is-active" type="button" data-tts-rate="1.0" aria-pressed="true">1.0×</button>
+                <button class="speed-pill" type="button" data-tts-rate="1.25" aria-pressed="false">1.25×</button>
+              </div>
             </div>
             <span id="tts-status" class="voice-status" role="status" aria-live="polite">Checking local speech…</span>
             <audio id="tts-audio" preload="none" class="hidden"></audio>
@@ -948,13 +1092,28 @@
                 <span id="voice-state-pill" class="voice-state-pill" role="status" aria-live="polite"><span class="voice-state-dot" aria-hidden="true"></span><span>Ready</span></span>
                 <span id="voice-privacy-chip" class="chip t">Checking voice mode…</span>
               </div>
-              <div class="voice-recorder-heading">
-                <div class="voice-recorder-intro"><span class="voice-recorder-icon" aria-hidden="true">◖</span><div><h4>Speak your answer <span class="optional-label">· optional</span></h4><p>Stop when you're done. Edit the draft before saving.</p></div></div>
-                <div class="voice-actions"><button id="record-button" class="button button-primary" type="button" disabled>Start recording</button><button id="stop-recording-button" class="button button-quiet" type="button" disabled>Stop recording</button></div>
+              <div id="groq-pre-permission-card" class="al al-info groq-disclosure-card hidden" role="note">
+                <div><strong>Remote transcription active (Groq Whisper):</strong> When you record, your audio clip is sent to Groq solely for transcription and is never saved to disk by Prepped. You always edit the transcript before submitting.</div>
               </div>
-              <div class="recording-stage"><div id="recording-visualizer" class="recording-visualizer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span id="recording-clock" class="recording-clock">00:00 / 01:00</span></div>
+              <div class="voice-recorder-heading">
+                <div class="voice-recorder-intro"><span class="voice-recorder-icon" aria-hidden="true">◖</span><div><h4>Speak your answer <span class="optional-label">· optional</span></h4><p>Record, pause, or stop anytime. Edit the transcript before saving.</p></div></div>
+                <div class="voice-actions">
+                  <button id="record-button" class="button button-primary" type="button" disabled>Start recording</button>
+                  <button id="pause-recording-button" class="button button-secondary hidden" type="button" disabled>Pause</button>
+                  <button id="stop-recording-button" class="button button-quiet" type="button" disabled>Stop recording</button>
+                  <button id="cancel-transcribe-button" class="button button-quiet hidden" type="button">Cancel</button>
+                </div>
+              </div>
+              <div class="recording-stage">
+                <div class="waveform-canvas-wrap" aria-hidden="true">
+                  <canvas id="recording-waveform-canvas" class="recording-waveform-canvas" width="320" height="44"></canvas>
+                  <div id="recording-visualizer" class="recording-visualizer sr-bars-fallback" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <span id="recording-clock" class="recording-clock">00:00 / 01:00</span>
+              </div>
               <p id="record-status" class="voice-status" role="status" aria-live="polite">Checking microphone and speech provider…</p>
-              <p id="voice-slow-hint" class="voice-slow-hint hidden" role="status" aria-live="polite">Still working. You can wait or type instead.</p>
+              <p id="voice-silence-hint" class="voice-slow-hint hidden" role="status" aria-live="polite">No sound picked up for a few seconds — check your input microphone or type below anytime.</p>
+              <p id="voice-slow-hint" class="voice-slow-hint hidden" role="status" aria-live="polite">Still working. You can wait, cancel, or type instead.</p>
               <p id="voice-error" class="inline-error voice-error" role="alert"></p>
               <p id="voice-fluency-readout" class="voice-fluency-readout hidden" role="status" aria-live="polite"></p>
               <div id="ephemeral-replay-box" class="ephemeral-replay-box hidden" aria-label="Temporary recording replay">
@@ -993,45 +1152,61 @@
 
       <!-- FEEDBACK -->
       <section id="feedback-view" class="practice-review scenario-panel hidden" aria-labelledby="feedback-title" tabindex="-1">
-        <div class="panel-topline"><span class="eyebrow">PRACTICE REVIEW</span><span id="attempt-label" class="status"></span></div>
+        <div class="panel-topline"><span class="eyebrow">EVIDENCE REFLECTION</span><span id="attempt-label" class="status"></span></div>
         <div class="practice-review-heading"><span class="practice-review-mark" aria-hidden="true">✦</span><div><h2 id="feedback-title">Review your attempt</h2><p id="feedback-summary" class="scenario-description"></p></div></div>
+        <div id="feedback-mobile-tabs" class="seg-tabs feedback-mobile-tabs" role="tablist" aria-label="Feedback view sections">
+          <button class="seg-tab is-active" type="button" role="tab" aria-selected="true" data-fb-tab="all">All</button>
+          <button class="seg-tab" type="button" role="tab" aria-selected="false" data-fb-tab="evidence">Observed Evidence</button>
+          <button class="seg-tab" type="button" role="tab" aria-selected="false" data-fb-tab="coaching">Heuristic Coaching</button>
+          <button class="seg-tab" type="button" role="tab" aria-selected="false" data-fb-tab="compare">Compare</button>
+        </div>
         <div class="feedback-layout">
           <div class="feedback-main-col">
             <div id="feedback-limitations" class="notice"></div>
-            <section class="feedback-section-card" aria-labelledby="delivery-summary-title">
+
+            <div class="epistemic-zone-header" data-fb-zone="evidence">
+              <span class="chip t epistemic-badge">Observed Evidence</span>
+              <span class="section-help">Measured delivery facts and exact quotes from your submitted words</span>
+            </div>
+            <section class="feedback-section-card feedback-evidence-zone" data-fb-zone="evidence" aria-labelledby="delivery-summary-title">
               <div class="lab">SPEAKING &amp; TRANSCRIPT ANALYTICS</div>
               <h3 id="delivery-summary-title">Delivery snapshot</h3>
               <div id="feedback-delivery-metrics" class="delivery-metrics-strip"></div>
               <p id="feedback-audio-retention-note" class="section-help">Raw voice recordings are not stored permanently on this device.</p>
             </section>
-            <section class="feedback-section-card">
-              <div class="lab">Question-by-question notes</div>
-              <h3>Your answers and next steps</h3>
+            <section class="feedback-section-card feedback-evidence-zone" data-fb-zone="evidence">
+              <div class="lab">Question-by-question transcripts &amp; evidence</div>
+              <h3>Your answers and highlighted signals</h3>
               <div id="question-feedback" class="feedback-list"></div>
             </section>
-            <section class="feedback-section-card">
+            <section class="feedback-section-card feedback-evidence-zone" data-fb-zone="evidence">
               <div class="lab">Transparent checklist</div>
-              <h3>Signals found in your own words</h3>
-              <p class="section-help">These are simple text signals, not grades. Read the evidence and decide what helps you most.</p>
+              <h3>Rubric criteria grounded in your words</h3>
+              <p class="section-help">Click any criterion with quoted evidence to jump directly to that phrase in your transcript above.</p>
               <div id="rubric-feedback" class="feedback-list"></div>
             </section>
-            <div id="feedback-ai-output" class="ai-response-panel hidden" role="status" aria-live="polite"></div>
-            <section class="feedback-decision-row" aria-label="Local phrasing and vocabulary signals">
-              <div id="feedback-grammar-card" class="dash-card">
-                <span class="chip t">Local phrasing signals</span>
+
+            <div class="epistemic-divider" role="separator" data-fb-zone="coaching">
+              <span class="chip a epistemic-badge">Heuristic Suggestions</span>
+              <span class="section-help">Optional phrasing &amp; structure prompts — not automated scores or accent grades</span>
+            </div>
+            <div id="feedback-ai-output" class="ai-response-panel hidden" data-fb-zone="coaching" role="status" aria-live="polite"></div>
+            <section class="feedback-decision-row feedback-heuristic-zone" data-fb-zone="coaching" aria-label="Local phrasing and vocabulary signals">
+              <div id="feedback-grammar-card" class="dash-card feedback-heuristic-card">
+                <span class="chip a">Local Heuristic</span>
                 <strong>Workplace phrasing &amp; L1-transfer checks</strong>
                 <p id="feedback-grammar-summary" class="section-help">Deterministic checks for tense, articles, prepositions, and workplace phrasing appear here.</p>
                 <div id="feedback-grammar-list" class="feedback-signal-list"></div>
               </div>
-              <div id="feedback-vocab-card" class="dash-card">
-                <span class="chip t">Lexical &amp; structure signals</span>
+              <div id="feedback-vocab-card" class="dash-card feedback-heuristic-card">
+                <span class="chip a">Local Heuristic</span>
                 <strong>Engineering vocabulary, MATTR &amp; STAR beats</strong>
                 <p id="feedback-vocab-summary" class="section-help">Detected engineering terms, signposting markers, and length-independent lexical variety appear here.</p>
                 <div id="feedback-vocab-chips" class="feedback-signal-chips"></div>
                 <div id="feedback-star-beats" class="star-beats-row"></div>
               </div>
             </section>
-            <section id="comparison-section" class="comparison-section hidden" aria-labelledby="comparison-title"><div class="divider"></div><h3 id="comparison-title">Attempt comparison</h3><p id="comparison-note" class="section-help"></p><div id="comparison-content"></div></section>
+            <section id="comparison-section" class="comparison-section hidden" data-fb-zone="compare" aria-labelledby="comparison-title"><div class="divider"></div><h3 id="comparison-title">Side-by-side attempt comparison</h3><p id="comparison-note" class="section-help"></p><div id="comparison-content"></div></section>
           </div>
           <aside class="feedback-side-col" aria-label="Review next steps">
             <div class="feedback-side-card">
@@ -1144,16 +1319,25 @@
       </div>
     </div>
 
-    <div id="search-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
-      <div class="modal-dialog search-dialog">
-        <div class="modal-header">
-          <h3 id="search-modal-title">Search Prepped</h3>
-          <button class="button button-quiet modal-close" type="button" data-close-modal="search-modal" aria-label="Close search">Esc</button>
+    <div id="search-modal" class="modal-backdrop command-palette-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+      <div class="modal-dialog search-dialog command-palette-dialog">
+        <div class="palette-input-row">
+          <h3 id="search-modal-title" class="sr-only">Command palette</h3>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <label class="sr-only" for="global-search-input">Jump to lessons, scenarios, career studios, memory, or actions</label>
+          <input id="global-search-input" type="search" role="combobox" aria-expanded="true" aria-controls="global-search-results" aria-autocomplete="list" placeholder="Jump to a lesson, scenario, studio, memory card, or action…" autocomplete="off">
+          <button class="button button-quiet modal-close palette-esc-btn" type="button" data-close-modal="search-modal" aria-label="Close command palette"><kbd class="kbd">Esc</kbd></button>
         </div>
-        <label class="sr-only" for="global-search-input">Search lessons, career studios, memory, and history</label>
-        <input id="global-search-input" type="search" placeholder="Search lessons, career studios, memory items…" autocomplete="off">
-        <p id="global-search-status" class="section-help" role="status" aria-live="polite">Type to search your local curriculum, studios, and saved memory.</p>
-        <div id="global-search-results" class="search-results-list"></div>
+        <p id="global-search-status" class="palette-status" role="status" aria-live="polite">Type to search your local curriculum, studios, and saved memory.</p>
+        <div id="global-search-results" class="search-results-list palette-results" role="listbox" aria-label="Command palette results"></div>
+        <div class="palette-footer" aria-hidden="true">
+          <span id="palette-footer-context" class="palette-footer-context">Jump anywhere in Prepped</span>
+          <span class="palette-footer-keys">
+            <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> Navigate</span>
+            <span><kbd class="kbd">↵</kbd> Open</span>
+            <span><kbd class="kbd">Esc</kbd> Close</span>
+          </span>
+        </div>
       </div>
     </div>
 
@@ -1161,8 +1345,8 @@
       <div class="modal-dialog onboarding-dialog">
         <div class="onboarding-top">
           <button id="onboarding-back" class="button button-quiet" type="button" aria-label="Previous step">← Back</button>
-          <div class="pb" aria-hidden="true"><i id="onboarding-pb-fill" style="width:17%"></i></div>
-          <span id="onboarding-step-count" class="section-help">1/6</span>
+          <div class="pb" aria-hidden="true"><i id="onboarding-pb-fill" style="width:25%"></i></div>
+          <span id="onboarding-step-count" class="section-help">1/4</span>
           <button class="button button-quiet modal-close" type="button" data-close-modal="onboarding-modal" aria-label="Close setup">Close</button>
         </div>
         <div id="onboarding-resume-banner" class="al al-attention hidden"><div><strong>Welcome back.</strong> You paused at an earlier step. Continue where you left off or start over.</div></div>
@@ -1212,10 +1396,14 @@
           <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
           <tbody>
             <tr><td><kbd class="kbd">Ctrl K</kbd> / <kbd class="kbd">Cmd K</kbd></td><td>Open global search</td></tr>
+            <tr><td><kbd class="kbd">Ctrl Shift D</kbd> / <kbd class="kbd">Cmd Shift D</kbd></td><td>Cycle theme (Atelier Paper · Obsidian Spruce · System)</td></tr>
+            <tr><td><kbd class="kbd">[</kbd> or <kbd class="kbd">Ctrl B</kbd></td><td>Collapse or expand left sidebar rail</td></tr>
             <tr><td><kbd class="kbd">?</kbd></td><td>Show keyboard shortcuts</td></tr>
             <tr><td><kbd class="kbd">g</kbd> then <kbd class="kbd">t</kbd> / <kbd class="kbd">p</kbd> / <kbd class="kbd">l</kbd> / <kbd class="kbd">c</kbd> / <kbd class="kbd">m</kbd> / <kbd class="kbd">r</kbd></td><td>Jump to Today, Practice, Learn, Career, Memory, Progress</td></tr>
             <tr><td><kbd class="kbd">Space</kbd> (in Memory review)</td><td>Reveal flashcard answer</td></tr>
             <tr><td><kbd class="kbd">1</kbd> <kbd class="kbd">2</kbd> <kbd class="kbd">3</kbd> <kbd class="kbd">4</kbd> (in Memory review)</td><td>Rate card: Again, Hard, Good, Easy</td></tr>
+            <tr><td><kbd class="kbd">E</kbd> (in Memory review)</td><td>Edit active flashcard without losing queue position</td></tr>
+            <tr><td><kbd class="kbd">1</kbd>–<kbd class="kbd">4</kbd> / <kbd class="kbd">R</kbd> (in Lesson runner)</td><td>Select choice option / replay listening audio</td></tr>
             <tr><td><kbd class="kbd">Alt</kbd> + <kbd class="kbd">R</kbd> (in Practice)</td><td>Start or stop voice recording</td></tr>
             <tr><td><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">Enter</kbd></td><td>Submit active practice or lesson answer</td></tr>
             <tr><td><kbd class="kbd">Esc</kbd></td><td>Close active dialog</td></tr>

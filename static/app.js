@@ -25,10 +25,29 @@ const navigationViews = {
   "history-toggle": "history-view",
 };
 
+const viewTitles = {
+  "dashboard-view": "Today",
+  "home-view": "Speaking Practice",
+  "practice-view": "Speaking Studio",
+  "feedback-view": "Practice Review",
+  "learning-view": "Learn",
+  "memory-view": "Memory",
+  "career-view": "Career Studios",
+  "progress-view": "Progress",
+  "profile-view": "Profile & Settings",
+  "history-view": "History",
+};
+
 function showView(viewId, { focus = true } = {}) {
   if (!views.includes(viewId)) return;
   if (viewId !== "practice-view") window.PreppedVoice?.stopAll();
-  for (const id of views) $("#" + id).classList.toggle("hidden", id !== viewId);
+  for (const id of views) {
+    const el = $("#" + id);
+    if (!el) continue;
+    const isHidden = id !== viewId;
+    el.classList.toggle("hidden", isHidden);
+    if ("inert" in el) el.inert = isHidden;
+  }
 
   for (const [buttonId, targetView] of Object.entries(navigationViews)) {
     const button = $("#" + buttonId);
@@ -38,13 +57,39 @@ function showView(viewId, { focus = true } = {}) {
     else button.removeAttribute("aria-current");
   }
 
+  const label = viewTitles[viewId] || "Prepped";
+  document.title = label + " · Prepped";
+  const crumb = $("#topbar-breadcrumb");
+  if (crumb) crumb.textContent = label;
+
   window.dispatchEvent(new CustomEvent("prepped:viewchange", { detail: { view: viewId } }));
   window.dispatchEvent(new CustomEvent("prepped:navigation", { detail: { view: viewId } }));
   setStatus("");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.dataset.reducedMotion === "true";
   window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   if (focus) $("#" + viewId).focus({ preventScroll: true });
 }
+
+const hashAliases = {
+  "#today": "home-toggle",
+  "#learn": "learning-toggle",
+  "#speak": "practice-toggle",
+  "#practice": "practice-toggle",
+  "#career": "career-toggle",
+  "#memory": "memory-toggle",
+  "#progress": "progress-toggle",
+  "#profile": "profile-nav-toggle",
+  "#settings": "profile-nav-toggle",
+  "#history": "history-toggle",
+};
+
+function routeFromHash() {
+  const targetBtn = hashAliases[(window.location.hash || "").toLowerCase()];
+  if (targetBtn) document.getElementById(targetBtn)?.click();
+}
+window.addEventListener("hashchange", routeFromHash);
 
 window.addEventListener("prepped:open-practice", () => showView("home-view"));
 window.PreppedApp = { showView, getActiveFeedback: () => activeFeedback, getActiveSession: () => activeSession };
@@ -496,8 +541,8 @@ function renderFeedback(feedback) {
     const d = feedback.delivery_summary || {};
     const cards = [
       [d.total_words ?? feedback.total_words ?? 0, "Total words"],
-      [d.total_duration_seconds != null ? d.total_duration_seconds + "s" : "Typed", "Speaking duration"],
-      [d.average_wpm != null ? d.average_wpm + " WPM" : "—", d.pace_label || "Pace"],
+      [d.total_duration_seconds != null ? d.total_duration_seconds + "s" : "Text-only", d.total_duration_seconds != null ? "Speaking duration" : "Delivery timing captured on spoken turns"],
+      [d.average_wpm != null ? d.average_wpm + " WPM" : "Spoken only", d.pace_label || "Pace"],
       [d.total_fillers ?? 0, "Detected fillers"],
       [d.total_repeated ?? 0, "Repeated words"],
       [d.average_mattr != null ? String(d.average_mattr) : "—", "Lexical variety (MATTR)"],
@@ -609,7 +654,78 @@ function renderFeedback(feedback) {
   const rubricTarget = $("#rubric-feedback");
   rubricTarget.replaceChildren();
   for (const item of feedback.rubric_feedback) {
-    rubricTarget.append(makeFeedbackCard(item.label, item.status, item.message, item.evidence, item.next_action, item.question));
+    const card = makeFeedbackCard(item.label, item.status, item.message, item.evidence, item.next_action, item.question);
+    if (item.evidence) {
+      const locateBtn = document.createElement("button");
+      locateBtn.type = "button";
+      locateBtn.className = "button button-quiet locate-quote-btn";
+      locateBtn.textContent = "Locate quote in transcript ↑";
+      locateBtn.addEventListener("click", () => highlightQuoteInTranscripts(item.evidence));
+      card.append(locateBtn);
+    }
+    rubricTarget.append(card);
+  }
+  syncFeedbackMobileTab("all");
+}
+
+function highlightQuoteInTranscripts(quoteText) {
+  const raw = String(quoteText || "").trim();
+  if (!raw) return;
+  for (const prev of document.querySelectorAll("#question-feedback .is-quote-linked")) {
+    prev.classList.remove("is-quote-linked");
+  }
+  const boxes = Array.from(document.querySelectorAll("#question-feedback .feedback-card"));
+  if (!boxes.length) return;
+
+  // Strip rubric label prefixes like 'Problem: “...' or straight quotes before matching.
+  const quoted = raw.match(/[“"]([^”"]+)[”"]?/);
+  const cleaned = (quoted ? quoted[1] : raw.replace(/^[a-z0-9 _-]+:\s*/i, ""))
+    .replace(/[“”"…]/g, "")
+    .trim()
+    .toLowerCase();
+
+  let match = null;
+  if (cleaned.length >= 6) {
+    const probe = cleaned.slice(0, 36);
+    match = boxes.find((box) => box.textContent.toLowerCase().includes(probe));
+  }
+  if (!match && cleaned) {
+    const words = cleaned.split(/\s+/).filter((w) => w.length >= 4);
+    let bestScore = 0;
+    for (const box of boxes) {
+      const hay = box.textContent.toLowerCase();
+      const score = words.reduce((acc, w) => acc + (hay.includes(w) ? 1 : 0), 0);
+      if (score > bestScore) {
+        bestScore = score;
+        match = box;
+      }
+    }
+  }
+  if (!match) match = boxes[0];
+
+  match.classList.add("is-quote-linked");
+  const reduced =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.dataset.reducedMotion === "true";
+  match.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+  window.PreppedToast?.("Highlighted matching evidence in your answer.");
+}
+
+function syncFeedbackMobileTab(tabKey) {
+  const bar = $("#feedback-mobile-tabs");
+  if (!bar) return;
+  for (const btn of bar.querySelectorAll("[data-fb-tab]")) {
+    const on = btn.dataset.fbTab === tabKey;
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-selected", String(on));
+  }
+  for (const el of document.querySelectorAll("#feedback-view [data-fb-zone]")) {
+    const zone = el.dataset.fbZone;
+    if (tabKey === "all") {
+      el.classList.remove("fb-tab-hidden");
+    } else {
+      el.classList.toggle("fb-tab-hidden", zone !== tabKey);
+    }
   }
 }
 
@@ -944,7 +1060,13 @@ $("#preflight-mic-btn")?.addEventListener("click", async () => {
   }
 });
 
+$("#feedback-mobile-tabs")?.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-fb-tab]");
+  if (btn) syncFeedbackMobileTab(btn.dataset.fbTab);
+});
+
 window.PreppedVoice?.init();
 showView("dashboard-view");
+if (window.location.hash) routeFromHash();
 loadStarterData();
 loadProfile();

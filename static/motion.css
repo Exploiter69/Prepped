@@ -1,28 +1,24 @@
 /* ==========================================================================
-   Prepped Motion System v1 — "Tactile Paper & Calm Breath"
-   Zero-dependency, compositor-first (transform / opacity / stroke-dashoffset),
-   60fps animations, micro-interactions, voice choreography, and living SVG art.
+   Prepped Atelier Motion System — Calibrated Sub-300ms Dual-Register Craft
+   Compositor-first (transform / opacity / stroke-dashoffset), zero owl loops,
+   "Reduce, Not Remove" accessibility under prefers-reduced-motion & toggle.
    ========================================================================== */
 
 :root {
-  /* Motion durations */
-  --dur-instant: 90ms;
-  --dur-fast: 150ms;
-  --dur-base: 220ms;
-  --dur-medium: 320ms;
-  --dur-slow: 480ms;
-  --dur-breath: 2200ms;
+  --dur-instant: 80ms;
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-medium: 220ms;
+  --dur-slow: 280ms;
+  --dur-seal: 360ms;
+  --dur-breath: 1400ms;
 
-  /* Motion physics curves */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-  --ease-spring: linear(
-    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017,
-    1.077 20.9%, 1.102 23.5%, 1.106 26.2%, 1.093 29.4%, 1.036 37.3%,
-    1.007 43.3%, 0.994 49.5%, 0.992 56.5%, 1 75%, 1
-  );
-  --ease-snappy: cubic-bezier(0.34, 1.38, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.1, 1);
+  --ease-spring: var(--ease-out);
 }
 
 /* Overflow containment so spatial slides never trigger horizontal scrollbars */
@@ -301,8 +297,8 @@ details[open] > :not(summary) {
   50% { transform: scaleY(1); }
 }
 @keyframes motion-transcript-wash {
-  0% { background-color: #DCEFEA !important; border-color: #0F766E !important; }
-  100% { background-color: #FFFCF7 !important; border-color: #CFC6B4 !important; }
+  0% { background-color: var(--primary-soft) !important; border-color: var(--primary) !important; }
+  100% { background-color: var(--bg-surface) !important; border-color: var(--border-strong) !important; }
 }
 
 .voice-recorder[data-state="requesting"] .voice-state-dot {
@@ -400,10 +396,10 @@ details[open] > :not(summary) {
   50% { transform: scale(1.06); opacity: 0.72; }
 }
 .dashboard-hero:hover .today-hero-rings circle:nth-child(1) {
-  animation: hero-ring-pulse 2.6s var(--ease-in-out) infinite;
+  animation: none;
 }
 .dashboard-hero:hover .today-hero-rings circle:nth-child(2) {
-  animation: hero-ring-pulse 2.6s var(--ease-in-out) 0.45s infinite;
+  animation: none;
 }
 
 /* Living Inline SVG Owl */
@@ -433,15 +429,15 @@ details[open] > :not(summary) {
 }
 .living-owl .owl-body-group {
   transform-origin: 92px 150px;
-  animation: owl-float 4s var(--ease-in-out) infinite;
+  animation: none;
 }
 .living-owl .owl-shadow {
   transform-origin: 92px 165px;
-  animation: owl-shadow-breath 4s var(--ease-in-out) infinite;
+  animation: none;
 }
 .living-owl .owl-eyes-group {
   transform-origin: 92px 83px;
-  animation: owl-blink 5.4s ease-in-out infinite;
+  animation: none;
 }
 .living-owl .owl-wing-right {
   transform-origin: 128px 72px;
@@ -513,7 +509,7 @@ details[open] > :not(summary) {
 .motion-skeleton {
   border-radius: 10px;
   min-height: 16px;
-  background: linear-gradient(90deg, #EDE6D8 25%, #F6F2EA 50%, #EDE6D8 75%);
+  background: linear-gradient(90deg, var(--bg-surface-subtle) 25%, var(--bg-canvas) 50%, var(--bg-surface-subtle) 75%);
   background-size: 480px 100%;
   animation: motion-shimmer 1.4s ease-in-out infinite;
 }
@@ -542,13 +538,30 @@ details[open] > :not(summary) {
 }
 
 /* --------------------------------------------------------------------------
-   7. Strict Reduced-Motion Override (Accessibility & Playwright Safety)
+   7. "Reduce, Not Remove" Reduced-Motion Governance (OS + In-App Toggle)
+   Strips spatial displacement, scale, shake, and continuous loops while
+   keeping crisp 110ms opacity/color state transitions and determinate bars.
    -------------------------------------------------------------------------- */
+@keyframes motion-fade-only {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .motion-view-enter,
   .motion-slide-forward,
   .motion-slide-back,
   .motion-step-enter,
+  .modal-backdrop:not(.hidden),
+  .modal-backdrop:not(.hidden) .modal-dialog,
+  .modal-backdrop:not(.hidden) .mobile-sheet-panel,
+  .app-toast:not(.hidden),
+  .memory-workspace .memory-review-card.motion-card-enter,
+  .memory-workspace .memory-review-answer,
+  .memory-workspace .memory-ratings .button,
+  details[open] > :not(summary) {
+    animation: motion-fade-only 110ms ease-out both !important;
+  }
   .motion-shake,
   .motion-seal-wrap,
   .motion-seal .seal-ring,
@@ -567,20 +580,37 @@ details[open] > :not(summary) {
   .voice-recorder[data-state="listening"] .voice-state-dot,
   .voice-recorder[data-state="processing"] .voice-state-pill::after,
   .spoken-prompt.is-speaking .spoken-prompt-copy .meta-label::after,
-  .memory-workspace .memory-review-card.motion-card-enter,
-  .memory-workspace .memory-review-answer,
-  .memory-workspace .memory-ratings .button,
-  .modal-backdrop:not(.hidden),
-  .modal-backdrop:not(.hidden) .modal-dialog,
-  .modal-backdrop:not(.hidden) .mobile-sheet-panel,
-  .app-toast:not(.hidden),
   .app-toast:not(.hidden)::after,
-  details[open] > :not(summary),
   #answer-input.motion-transcript-flash {
     animation: none !important;
-    transition: none !important;
+  }
+  .button:active:not(:disabled),
+  .button-primary:hover:not(:disabled),
+  .button-secondary:hover:not(:disabled),
+  .career-studio-card:hover,
+  .learning-card:hover,
+  .nav-button:hover > span:first-child,
+  .nav-button:active {
+    transform: none !important;
   }
   .seg-thumb {
-    transition: none !important;
+    transition: opacity 110ms ease-out !important;
   }
+}
+
+:root[data-reduced-motion="true"] .motion-view-enter,
+:root[data-reduced-motion="true"] .motion-slide-forward,
+:root[data-reduced-motion="true"] .motion-slide-back,
+:root[data-reduced-motion="true"] .motion-step-enter,
+:root[data-reduced-motion="true"] .modal-backdrop:not(.hidden),
+:root[data-reduced-motion="true"] .modal-backdrop:not(.hidden) .modal-dialog,
+:root[data-reduced-motion="true"] .modal-backdrop:not(.hidden) .mobile-sheet-panel,
+:root[data-reduced-motion="true"] .app-toast:not(.hidden) {
+  animation: motion-fade-only 110ms ease-out both !important;
+}
+:root[data-reduced-motion="true"] .motion-shake,
+:root[data-reduced-motion="true"] .motion-skeleton,
+:root[data-reduced-motion="true"] .voice-recorder[data-state="listening"] .voice-state-dot,
+:root[data-reduced-motion="true"] .spoken-prompt.is-speaking .spoken-prompt-copy .meta-label::after {
+  animation: none !important;
 }

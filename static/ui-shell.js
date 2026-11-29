@@ -111,15 +111,112 @@
 
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      openModal("search-modal", $("#global-search-trigger"));
-      loadSearchIndex();
+      if (window.PreppedCommandPalette) window.PreppedCommandPalette.open($("#global-search-trigger"));
+      else { openModal("search-modal", $("#global-search-trigger")); loadSearchIndex(); }
+      return;
+    }
+
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "b") {
+      e.preventDefault();
+      toggleSidebarCollapse();
+      return;
+    }
+
+    const activeTag = (document.activeElement?.tagName || "").toUpperCase();
+    const typing = activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT" || document.activeElement?.isContentEditable;
+    if (!typing && !activeModal && e.key === "[" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      toggleSidebarCollapse();
     }
   });
 
+  /* --- Collapsible 224px <-> 68px Sidebar Rail + Auto-Studio Rail on <=1366px --- */
+  const SIDEBAR_KEY = "prepped:sidebar_collapsed";
+  let userCollapsedSidebar = false;
+  try { userCollapsedSidebar = localStorage.getItem(SIDEBAR_KEY) === "true"; } catch {}
+
+  function applySidebarRailState(activeView = null) {
+    const view = activeView || document.querySelector(".app-main > section:not(.hidden)")?.id || "dashboard-view";
+    const careerActive = view === "career-view" && !$("#career-active")?.classList.contains("hidden");
+    const isStudioCompact = window.innerWidth >= 1081 && window.innerWidth <= 1366 && (view === "practice-view" || careerActive);
+    const collapsed = userCollapsedSidebar || isStudioCompact;
+    document.body.classList.toggle("sidebar-collapsed", collapsed);
+    const btn = $("#sidebar-collapse-btn");
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(userCollapsedSidebar));
+      btn.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+    }
+  }
+
+  function toggleSidebarCollapse() {
+    userCollapsedSidebar = !userCollapsedSidebar;
+    try { localStorage.setItem(SIDEBAR_KEY, userCollapsedSidebar ? "true" : "false"); } catch {}
+    applySidebarRailState();
+  }
+
+  $("#sidebar-collapse-btn")?.addEventListener("click", toggleSidebarCollapse);
+  window.addEventListener("resize", () => applySidebarRailState());
+  window.addEventListener("prepped:viewchange", (e) => applySidebarRailState(e.detail?.view));
+  applySidebarRailState("dashboard-view");
+
+  /* --- Live Sidebar Footer Voice/Offline Status Pill --- */
+  async function syncSidebarEngineStatus() {
+    const label = $("#sidebar-engine-status");
+    const dot = $("#sidebar-status-dot");
+    if (!label) return;
+    if (navigator.onLine === false) {
+      label.textContent = "Offline Ready";
+      if (dot) dot.dataset.mode = "offline";
+      return;
+    }
+    try {
+      const res = await fetch("/api/voice/status");
+      if (!res.ok) return;
+      const data = await res.json();
+      const engine = String(data?.stt?.engine || "").toLowerCase();
+      if (engine.includes("groq")) {
+        label.textContent = "Groq Voice Active";
+        if (dot) dot.dataset.mode = "remote";
+      } else {
+        label.textContent = "Local Mode · Private";
+        if (dot) dot.dataset.mode = "local";
+      }
+    } catch {
+      label.textContent = "Local Mode · Private";
+    }
+  }
+  window.addEventListener("online", syncSidebarEngineStatus);
+  window.addEventListener("offline", syncSidebarEngineStatus);
+  syncSidebarEngineStatus();
+
+  /* --- Calm Neutral Memory Due Badge (capped at 99+) --- */
+  async function syncMemoryNavBadge() {
+    const badge = $("#nav-memory-badge");
+    if (!badge) return;
+    try {
+      const res = await fetch("/api/memory/stats");
+      if (!res.ok) return;
+      const stats = await res.json();
+      const due = Number(stats?.due_count ?? stats?.due ?? 0);
+      if (due > 0) {
+        badge.textContent = due > 99 ? "99+" : String(due);
+        badge.classList.remove("hidden");
+      } else {
+        badge.textContent = "";
+        badge.classList.add("hidden");
+      }
+    } catch {}
+  }
+  window.addEventListener("prepped:memory-changed", syncMemoryNavBadge);
+  window.addEventListener("prepped:viewchange", (e) => {
+    if (e.detail?.view === "dashboard-view" || e.detail?.view === "memory-view") syncMemoryNavBadge();
+  });
+  syncMemoryNavBadge();
+
   /* --- Topbar & Dashboard Quick Links --- */
   $("#global-search-trigger")?.addEventListener("click", (e) => {
-    openModal("search-modal", e.currentTarget);
-    loadSearchIndex();
+    if (window.PreppedCommandPalette) window.PreppedCommandPalette.open(e.currentTarget);
+    else { openModal("search-modal", e.currentTarget); loadSearchIndex(); }
   });
   $("#help-open-btn")?.addEventListener("click", (e) => openModal("help-modal", e.currentTarget));
   $("#onboarding-open-btn")?.addEventListener("click", (e) => openOnboarding(e.currentTarget));
@@ -161,7 +258,7 @@
     btn.addEventListener("click", () => {
       closeModal("mobile-more-sheet");
       openModal(btn.dataset.sheetModal);
-      if (btn.dataset.sheetModal === "search-modal") loadSearchIndex();
+      if (btn.dataset.sheetModal === "search-modal") { if (window.PreppedCommandPalette) window.PreppedCommandPalette.open(); else loadSearchIndex(); }
     });
   }
 
@@ -419,14 +516,17 @@
 
   window.PreppedUI = { setProgressTab, setHistoryTab, openModal, closeModal };
 
-  /* --- 6-Step Guided Onboarding Modal (backed by /api/profile + localStorage resume) --- */
-  const ONBOARD_KEY = "prepped:onboarding_draft_v1";
+  /* --- 4-Step Non-Blocking Guided Onboarding (Screen A · Prepped Atelier) --- */
+  const ONBOARD_KEY = "prepped:onboarding_draft_v2";
   let onboardStep = 1;
+  let onboardVoiceStatus = null;
+  let onboardMicState = "idle"; // idle | checking | ready | denied | unavailable
   let onboardData = {
     goals: ["english_fluency", "placement_interviews"],
     confidence: "developing",
     dailyMinutes: 10,
-    quickAnswer: "",
+    studyYear: "",
+    branch: "",
   };
 
   function saveOnboardDraft() {
@@ -440,7 +540,7 @@
       const raw = localStorage.getItem(ONBOARD_KEY);
       if (!raw) return false;
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.step >= 2 && parsed.step <= 5) {
+      if (parsed && parsed.step >= 2 && parsed.step <= 4) {
         onboardStep = parsed.step;
         onboardData = { ...onboardData, ...(parsed.data || {}) };
         return true;
@@ -449,12 +549,55 @@
     return false;
   }
 
+  async function refreshOnboardVoiceStatus() {
+    try {
+      const res = await fetch("/api/voice/status");
+      if (res.ok) onboardVoiceStatus = await res.json();
+    } catch {
+      onboardVoiceStatus = null;
+    }
+    if (onboardStep === 3) renderOnboardingStep();
+  }
+
   function openOnboarding(trigger) {
     const resumed = loadOnboardDraft();
     if (!resumed) onboardStep = 1;
+    onboardMicState = "idle";
     $("#onboarding-resume-banner")?.classList.toggle("hidden", !resumed);
     renderOnboardingStep();
     openModal("onboarding-modal", trigger);
+    refreshOnboardVoiceStatus();
+  }
+  window.PreppedUI.openOnboarding = openOnboarding;
+
+  async function persistOnboardingProfile() {
+    const primaryGoal = onboardData.goals[0] || "placement_interviews";
+    const areaMap = {
+      english_fluency: "speaking_fluency",
+      placement_interviews: "hr_interviews",
+      professional_communication: "professional_communication",
+      project_communication: "project_explanation",
+      technical_interviews: "technical_interviews",
+    };
+    const improvementAreas = onboardData.goals.map((g) => areaMap[g]).filter(Boolean);
+    const payload = {
+      primary_goal: primaryGoal,
+      confidence_level: onboardData.confidence,
+      improvement_areas: improvementAreas,
+    };
+    if (onboardData.studyYear) payload.study_year = Number(onboardData.studyYear);
+    if ((onboardData.branch || "").trim()) payload.branch = onboardData.branch.trim();
+
+    const res = await fetch("/api/profile", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error("Could not save profile settings.");
+    try {
+      localStorage.removeItem(ONBOARD_KEY);
+      localStorage.setItem("prepped:preferred_minutes", String(onboardData.dailyMinutes || 10));
+    } catch {}
   }
 
   function renderOnboardingStep() {
@@ -467,11 +610,21 @@
     const nextBtn = $("#onboarding-next");
     if (!body) return;
     if (err) err.textContent = "";
-    if (pb) pb.style.width = Math.round((onboardStep / 6) * 100) + "%";
-    if (count) count.textContent = onboardStep + "/6";
+    if (pb) pb.style.width = Math.round((onboardStep / 4) * 100) + "%";
+    if (count) count.textContent = onboardStep + "/4";
     if (backBtn) backBtn.disabled = onboardStep <= 1;
-    if (skipBtn) skipBtn.classList.toggle("hidden", onboardStep === 1 || onboardStep === 6);
-    if (nextBtn) nextBtn.textContent = onboardStep === 1 ? "Get started →" : onboardStep === 6 ? "Save and start learning →" : "Continue →";
+    if (skipBtn) {
+      skipBtn.classList.remove("hidden");
+      skipBtn.textContent = onboardStep === 1 ? "Skip setup for now" : "Skip this step";
+    }
+    if (nextBtn) {
+      nextBtn.textContent =
+        onboardStep === 1
+          ? "Personalize (60s) →"
+          : onboardStep === 4
+          ? "Save & enter Today →"
+          : "Continue →";
+    }
 
     const mk = (tag, cls, text) => {
       const n = document.createElement(tag);
@@ -482,26 +635,36 @@
     body.replaceChildren();
 
     if (onboardStep === 1) {
-      const wrap = mk("div", "onboarding-welcome");
-      const h2 = mk("h2", "", "Speak with confidence, one practice at a time.");
+      const wrap = mk("div", "onboarding-welcome onboarding-atelier-hero");
+      const h2 = mk("h2", "", "Speak clearly. Interview with evidence.");
       h2.id = "onboarding-title";
+      const facts = mk("ul", "onboarding-trust-list");
+      for (const [lead, detail] of [
+        ["Private SQLite storage: ", "Your profile, answers, and memory stay locally on this device."],
+        ["Voice-first, text-equal: ", "Speak aloud or type anytime. Raw audio is never persisted."],
+        ["Honest evidence, no fake scores: ", "Feedback quotes your exact words instead of inventing grades."],
+      ]) {
+        const li = mk("li", "");
+        li.append(mk("strong", "", lead), document.createTextNode(detail));
+        facts.append(li);
+      }
       wrap.append(
-        mk("span", "chip t", "Private · Stored on this device"),
+        mk("span", "chip t", "Local-first · ₹0 mandatory spend"),
         h2,
-        mk("p", "", "English, interviews, and project communication in a calm space where mistakes are welcome."),
-        mk("p", "onboarding-note", "Prepped does not store raw voice recordings.")
+        mk("p", "", "A calm speaking and placement rehearsal studio built for engineering students."),
+        facts
       );
       body.append(wrap);
     } else if (onboardStep === 2) {
       const opts = [
-        ["english_fluency", "English fluency", "Speak more naturally"],
-        ["placement_interviews", "Job interviews", "HR and technical rounds"],
-        ["professional_communication", "Professional communication", "Emails, meetings, workplace"],
-        ["project_communication", "Project explanations", "College and portfolio talks"],
+        ["english_fluency", "English fluency", "Speak naturally without freezing"],
+        ["placement_interviews", "Placement interviews", "HR and behavioural rounds"],
+        ["technical_interviews", "Technical explanations", "DSA, CS fundamentals & trade-offs"],
+        ["project_communication", "Project defense", "Explain your work and ownership"],
       ];
-      const h2 = mk("h2", "", "What do you want to improve?");
+      const h2 = mk("h2", "", "Shape your starting path");
       h2.id = "onboarding-title";
-      const stack = mk("div", "opt-stack");
+      const grid = mk("div", "opt-grid-2");
       for (const [val, title, desc] of opts) {
         const on = onboardData.goals.includes(val);
         const btn = mk("button", "opt" + (on ? " on" : ""));
@@ -519,110 +682,190 @@
           saveOnboardDraft();
           renderOnboardingStep();
         });
-        stack.append(btn);
+        grid.append(btn);
       }
-      body.append(h2, mk("p", "section-help", "Choose all that apply. You can change this later in Profile."), stack);
-    } else if (onboardStep === 3) {
-      const levels = [
-        ["beginner", "Just starting", "Short sentences feel hard"],
-        ["developing", "Comfortable", "I can talk, but pause often"],
-        ["confident", "Confident", "I want polish and precision"],
-      ];
-      const h2 = mk("h2", "", "Where are you starting?");
-      h2.id = "onboarding-title";
-      const stack = mk("div", "opt-stack");
-      for (const [val, title, desc] of levels) {
-        const on = onboardData.confidence === val;
-        const btn = mk("button", "opt" + (on ? " on" : ""));
-        btn.type = "button";
-        btn.dataset.level = val;
-        btn.setAttribute("aria-pressed", String(on));
-        const bx = mk("span", "bx rd" + (on ? " on" : ""));
-        bx.setAttribute("aria-hidden", "true");
-        const copy = mk("span");
-        copy.append(mk("strong", "", title), mk("small", "", desc));
-        btn.append(bx, copy);
-        btn.addEventListener("click", () => {
+
+      const comfortLabel = mk("p", "lab onboarding-sublabel", "SPEAKING COMFORT RIGHT NOW");
+      const comfortRow = mk("div", "time-choice-row");
+      for (const [val, label] of [
+        ["beginner", "Just starting"],
+        ["developing", "Comfortable, pause often"],
+        ["confident", "Polishing delivery"],
+      ]) {
+        const b = mk("button", "button " + (onboardData.confidence === val ? "button-primary" : "button-secondary"), label);
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(onboardData.confidence === val));
+        b.addEventListener("click", () => {
           onboardData.confidence = val;
           saveOnboardDraft();
           renderOnboardingStep();
         });
-        stack.append(btn);
+        comfortRow.append(b);
       }
-      body.append(h2, mk("p", "section-help", "No wrong answer. You can change this any time."), stack);
-    } else if (onboardStep === 4) {
-      const h2 = mk("h2", "", "How much time each day?");
-      h2.id = "onboarding-title";
-      const row = mk("div", "time-choice-row");
+
+      const durLabel = mk("p", "lab onboarding-sublabel", "DAILY STUDY BUDGET");
+      const durRow = mk("div", "time-choice-row");
       for (const m of [5, 10, 20]) {
-        const btn = mk("button", "button " + (onboardData.dailyMinutes === m ? "button-primary" : "button-secondary"), m + " min");
-        btn.type = "button";
-        btn.dataset.mins = String(m);
-        btn.addEventListener("click", () => {
+        const b = mk("button", "button " + (onboardData.dailyMinutes === m ? "button-primary" : "button-secondary"), m + " min / day");
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(onboardData.dailyMinutes === m));
+        b.addEventListener("click", () => {
           onboardData.dailyMinutes = m;
           saveOnboardDraft();
           renderOnboardingStep();
         });
-        row.append(btn);
+        durRow.append(b);
       }
-      body.append(h2, mk("p", "section-help", "Small and steady works best. Used as a personal target only."), row);
-    } else if (onboardStep === 5) {
-      const ans = onboardData.quickAnswer;
-      const h2 = mk("h2", "", "Choose the clearer sentence.");
+
+      const optRow = mk("div", "profile-fields onboarding-optional-fields");
+      const yWrap = mk("div");
+      const yLbl = mk("label", "", "Study year (optional)");
+      yLbl.setAttribute("for", "onboard-year");
+      const ySel = mk("select");
+      ySel.id = "onboard-year";
+      for (const [v, t] of [["", "Leave blank"], ["1", "1st year"], ["2", "2nd year"], ["3", "3rd year"], ["4", "4th year"]]) {
+        const o = mk("option", "", t);
+        o.value = v;
+        if (String(onboardData.studyYear) === v) o.selected = true;
+        ySel.append(o);
+      }
+      ySel.addEventListener("change", (e) => { onboardData.studyYear = e.target.value; saveOnboardDraft(); });
+      yWrap.append(yLbl, ySel);
+
+      const bWrap = mk("div");
+      const bLbl = mk("label", "", "Branch / discipline (optional)");
+      bLbl.setAttribute("for", "onboard-branch");
+      const bIn = mk("input");
+      bIn.id = "onboard-branch";
+      bIn.maxLength = 100;
+      bIn.placeholder = "e.g. CSE, ECE, Mechanical";
+      bIn.value = onboardData.branch || "";
+      bIn.addEventListener("input", (e) => { onboardData.branch = e.target.value; saveOnboardDraft(); });
+      bWrap.append(bLbl, bIn);
+      optRow.append(yWrap, bWrap);
+
+      body.append(h2, mk("p", "section-help", "Optional — change anytime in Profile without losing progress."), grid, comfortLabel, comfortRow, durLabel, durRow, optRow);
+    } else if (onboardStep === 3) {
+      const h2 = mk("h2", "", "Optional voice & speaker check");
       h2.id = "onboarding-title";
-      const stack = mk("div", "opt-stack");
-      for (const [key, sentence] of [
-        ["a", "“I am having 2 years of experience.”"],
-        ["b", "“I have two years of experience.”"],
-      ]) {
-        const on = ans === key;
-        const btn = mk("button", "opt" + (on ? " on" : ""));
-        btn.type = "button";
-        btn.dataset.q = key;
-        const bx = mk("span", "bx rd" + (on ? " on" : ""));
-        const copy = mk("span");
-        copy.append(mk("strong", "", sentence));
-        btn.append(bx, copy);
-        btn.addEventListener("click", () => {
-          onboardData.quickAnswer = key;
-          saveOnboardDraft();
+      const engineName = String(onboardVoiceStatus?.stt?.engine || "local");
+      const isGroq = engineName.toLowerCase().includes("groq");
+      const sttAvailable = Boolean(onboardVoiceStatus?.stt?.available);
+      const ttsAvailable = Boolean(onboardVoiceStatus?.tts?.available);
+
+      const statusBox = mk("div", "onboarding-voice-card");
+      statusBox.append(
+        mk("span", isGroq ? "chip a" : "chip t", isGroq ? "Groq Whisper · Disclosed remote audio" : sttAvailable ? "Offline Voice · Local Vosk" : "Text Mode Ready"),
+        mk("p", "section-help", sttAvailable
+          ? (isGroq
+              ? "When you record, audio is sent to Groq for transcription and never stored by Prepped. You always review and edit the transcript before submitting."
+              : "Transcription runs privately on this device with zero cloud audio upload.")
+          : "Local speech recognition is not installed yet. Every lesson, scenario, and interview studio works 100% by typing.")
+      );
+
+      if (isGroq) {
+        const disc = mk("div", "al al-info");
+        disc.append(mk("div", "", "Pre-permission notice: Granting microphone access sends recorded clips to Groq Whisper solely for transcription. Prepped never persists raw audio."));
+        statusBox.append(disc);
+      }
+
+      const actions = mk("div", "career-project-actions");
+      const micBtn = mk("button", "button button-secondary", onboardMicState === "checking" ? "Checking microphone…" : "Test microphone");
+      micBtn.type = "button";
+      micBtn.disabled = onboardMicState === "checking";
+      micBtn.addEventListener("click", async () => {
+        if (!navigator.mediaDevices?.getUserMedia) {
+          onboardMicState = "unavailable";
           renderOnboardingStep();
-        });
-        stack.append(btn);
+          return;
+        }
+        onboardMicState = "checking";
+        renderOnboardingStep();
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach((t) => t.stop());
+          onboardMicState = "ready";
+        } catch (e) {
+          onboardMicState = e?.name === "NotAllowedError" ? "denied" : "unavailable";
+        }
+        renderOnboardingStep();
+      });
+
+      const spkBtn = mk("button", "button button-quiet", ttsAvailable ? "Play sample prompt" : "Speaker check (TTS optional)");
+      spkBtn.type = "button";
+      spkBtn.disabled = !ttsAvailable;
+      spkBtn.addEventListener("click", async () => {
+        try {
+          const res = await fetch("/api/voice/tts", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: "Welcome to Prepped. Describe one project you built and what you personally owned." }),
+          });
+          if (!res.ok) return;
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const audio = new Audio(url);
+          audio.onended = () => URL.revokeObjectURL(url);
+          audio.play().catch(() => URL.revokeObjectURL(url));
+        } catch {}
+      });
+      actions.append(micBtn, spkBtn);
+      statusBox.append(actions);
+
+      if (onboardMicState === "ready") {
+        statusBox.append(mk("div", "al al-success", "Microphone connected and released cleanly. You're ready for voice or text practice."));
+      } else if (onboardMicState === "denied") {
+        statusBox.append(mk("div", "al al-attention", "Microphone permission was blocked. Text mode is ready—you can unblock the microphone anytime in browser settings."));
+      } else if (onboardMicState === "unavailable") {
+        statusBox.append(mk("div", "al al-info", "No microphone detected right now. Text mode is ready across every lesson and studio."));
       }
-      body.append(mk("span", "chip t", "Quick warm-up"), h2, stack);
-      if (ans === "b" || ans === "a") {
-        const al = mk("div", ans === "b" ? "al al-success" : "al al-attention");
-        const inner = mk("div");
-        inner.append(
-          mk("strong", "", ans === "b" ? "Correct. " : "Try the other phrasing. "),
-          document.createTextNode(
-            ans === "b"
-              ? "Use “have” for experience, not “am having”."
-              : "In standard workplace English, use “I have…” rather than “I am having…” for experience."
-          )
-        );
-        al.append(inner);
-        body.append(al);
-      }
+
+      body.append(h2, mk("p", "section-help", "Check audio now or skip straight ahead—text input is always equal."), statusBox);
     } else {
       const wrap = mk("div", "onboarding-ready");
-      const h2 = mk("h2", "", "Ready to begin");
+      const h2 = mk("h2", "", "Your starter plan is ready");
       h2.id = "onboarding-title";
-      const opt1 = mk("div", "opt");
-      const s1 = mk("span");
-      s1.append(mk("strong", "", "1. Explore your recommended lessons"), mk("small", "", "Short, step-by-step practice in Learn"));
-      opt1.append(s1);
-      const opt2 = mk("div", "opt");
-      const s2 = mk("span");
-      s2.append(mk("strong", "", "2. Try a calm voice or text rehearsal"), mk("small", "", "Project Practice or Career Studios"));
-      opt2.append(s2);
+      const goalNames = {
+        english_fluency: "English fluency",
+        placement_interviews: "Placement interviews",
+        technical_interviews: "Technical explanations",
+        project_communication: "Project defense",
+        professional_communication: "Professional communication",
+      };
+      const primaryTitle = goalNames[onboardData.goals[0]] || "Placement interviews";
+
+      const summary = mk("div", "opt-stack");
+      const card1 = mk("div", "opt");
+      const c1 = mk("span");
+      c1.append(mk("strong", "", "Primary focus: " + primaryTitle), mk("small", "", (onboardData.dailyMinutes || 10) + " min/day budget · Transparent route in Learn & Today"));
+      card1.append(c1);
+
+      const card2 = mk("div", "opt");
+      const c2 = mk("span");
+      c2.append(mk("strong", "", "Optional 3-Minute Baseline Check"), mk("small", "", "Records a private starting snapshot — never assigns a level or score"));
+      card2.append(c2);
+      summary.append(card1, card2);
+
+      const baselineBtn = mk("button", "button button-secondary", "Start 3-minute baseline check →");
+      baselineBtn.type = "button";
+      baselineBtn.addEventListener("click", async () => {
+        try {
+          await persistOnboardingProfile();
+          closeModal("onboarding-modal");
+          showToast("Profile saved. Launching baseline check…");
+          $("#learning-toggle")?.click();
+          window.setTimeout(() => $("#learning-diagnostic-start")?.click(), 220);
+        } catch (error) {
+          if (err) err.textContent = error.message || "Could not save profile.";
+        }
+      });
+
       wrap.append(
-        mk("span", "chip g", "Your path is ready"),
+        mk("span", "chip g", "Ready on this device"),
         h2,
-        mk("p", "section-help", "Your primary focus and confidence level will be saved to your local profile. Progress is never deleted when you change goals."),
-        opt1,
-        opt2
+        mk("p", "section-help", "Choose whether to take a low-stakes baseline snapshot or head straight into Today."),
+        summary,
+        baselineBtn
       );
       body.append(wrap);
     }
@@ -636,10 +879,16 @@
     }
   });
   $("#onboarding-skip")?.addEventListener("click", () => {
-    if (onboardStep < 6) {
+    if (onboardStep === 1) {
+      closeModal("onboarding-modal");
+      return;
+    }
+    if (onboardStep < 4) {
       onboardStep += 1;
       saveOnboardDraft();
       renderOnboardingStep();
+    } else {
+      closeModal("onboarding-modal");
     }
   });
   $("#onboarding-next")?.addEventListener("click", async () => {
@@ -648,35 +897,16 @@
       if (err) err.textContent = "Choose at least one goal to continue, or skip this step.";
       return;
     }
-    if (onboardStep < 6) {
+    if (onboardStep < 4) {
       onboardStep += 1;
       saveOnboardDraft();
       renderOnboardingStep();
       return;
     }
-    // Step 6: persist primary_goal & confidence_level via existing /api/profile contract
     try {
-      const primaryGoal = onboardData.goals[0] || "placement_interviews";
-      const areaMap = {
-        english_fluency: "speaking_fluency",
-        placement_interviews: "hr_interviews",
-        professional_communication: "professional_communication",
-        project_communication: "project_explanation",
-      };
-      const improvementAreas = onboardData.goals.map((g) => areaMap[g]).filter(Boolean);
-      const res = await fetch("/api/profile", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          primary_goal: primaryGoal,
-          confidence_level: onboardData.confidence,
-          improvement_areas: improvementAreas,
-        }),
-      });
-      if (!res.ok) throw new Error("Could not save profile settings.");
-      try { localStorage.removeItem(ONBOARD_KEY); } catch {}
+      await persistOnboardingProfile();
       closeModal("onboarding-modal");
-      showToast("Profile updated on this device.");
+      showToast("Profile saved locally.");
       $("#dashboard-refresh")?.click();
     } catch (error) {
       const err = $("#onboarding-error");

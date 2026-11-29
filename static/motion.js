@@ -7,7 +7,11 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const reduceMotion = () => reducedMotionQuery.matches || document.documentElement.dataset.reducedMotion === "true";
+  reducedMotionQuery.addEventListener?.("change", () => {
+    window.dispatchEvent(new CustomEvent("prepped:reduced-motion-change", { detail: { reduced: reduceMotion() } }));
+  });
 
   /* -----------------------------------------------------------------------
      1. Optional Web Audio Subtle Sound Engine (Default: OFF, persisted)
@@ -156,44 +160,25 @@
 
   function hydrateLivingOwl() {
     const wrap = $(".dashboard-mascot-wrap");
-    const img = wrap?.querySelector("img.dashboard-mascot");
-    if (!wrap || !img || wrap.querySelector(".living-owl")) return;
+    if (!wrap || wrap.querySelector(".atelier-emblem")) return;
+    const img = wrap.querySelector("img.dashboard-mascot");
 
     const svgEl = svgNode(
       "svg",
-      { class: "living-owl", viewBox: "0 0 184 184", role: "img", "aria-label": "Prepped owl mascot" },
+      { class: "atelier-emblem living-owl", viewBox: "0 0 120 120", role: "img", "aria-label": "Prepped Atelier studio emblem" },
       [
-        svgNode("defs", {}, [
-          svgNode("linearGradient", { id: "preppedOwlBody", x1: 0, y1: 0, x2: 1, y2: 1 }, [
-            svgNode("stop", { offset: "0", "stop-color": "#4F9671" }),
-            svgNode("stop", { offset: "1", "stop-color": "#245B45" }),
-          ]),
-        ]),
-        svgNode("ellipse", { class: "owl-shadow", cx: 92, cy: 165, rx: 54, ry: 9, fill: "#0B2522", opacity: ".2" }),
-        svgNode("g", { class: "owl-body-group" }, [
-          svgNode("path", { class: "owl-wing-left", d: "M43 77 Q24 61 33 37 Q55 42 66 58", fill: "#B8E4C9", stroke: "#245B45", "stroke-width": 4, "stroke-linejoin": "round" }),
-          svgNode("path", { class: "owl-wing-right", d: "M118 58 Q132 40 153 37 Q160 61 141 78", fill: "#B8E4C9", stroke: "#245B45", "stroke-width": 4, "stroke-linejoin": "round" }),
-          svgNode("path", { d: "M47 91 Q42 53 69 37 Q91 22 115 37 Q143 53 137 91 L132 137 Q127 160 92 161 Q57 160 52 137z", fill: "url(#preppedOwlBody)", stroke: "#173D32", "stroke-width": 4 }),
-          svgNode("path", { d: "M55 100 Q58 69 91 65 Q124 69 129 100 Q130 139 92 145 Q54 139 55 100", fill: "#F6F2E8" }),
-          svgNode("path", { d: "M74 43 Q90 27 106 43", fill: "none", stroke: "#F5B942", "stroke-width": 8, "stroke-linecap": "round" }),
-          svgNode("g", { class: "owl-eyes-group" }, [
-            svgNode("circle", { cx: 70, cy: 83, r: 19, fill: "#FFFDF6" }),
-            svgNode("circle", { cx: 114, cy: 83, r: 19, fill: "#FFFDF6" }),
-            svgNode("circle", { cx: 70, cy: 83, r: 7, fill: "#173D32" }),
-            svgNode("circle", { cx: 114, cy: 83, r: 7, fill: "#173D32" }),
-            svgNode("circle", { cx: 73, cy: 80, r: 2.2, fill: "#FFFFFF" }),
-            svgNode("circle", { cx: 117, cy: 80, r: 2.2, fill: "#FFFFFF" }),
-            svgNode("path", { d: "M60 76 Q70 64 80 76 M104 76 Q114 64 124 76", fill: "none", stroke: "#173D32", "stroke-width": 4, "stroke-linecap": "round" }),
-          ]),
-          svgNode("path", { d: "M87 96 L97 96 L92 105z", fill: "#D98A5C" }),
-          svgNode("path", { d: "M88 94 Q96 101 104 94", fill: "none", stroke: "#C46F52", "stroke-width": 4, "stroke-linecap": "round" }),
-          svgNode("path", { d: "M60 142 Q47 151 43 164 M124 142 Q137 151 141 164", stroke: "#D6A45E", "stroke-width": 7, "stroke-linecap": "round" }),
-          svgNode("path", { d: "M72 158 Q92 165 112 158", fill: "none", stroke: "#173D32", "stroke-width": 4, "stroke-linecap": "round" }),
-        ]),
+        svgNode("circle", { class: "emblem-ring-outer", cx: 60, cy: 60, r: 52, fill: "none", stroke: "currentColor", "stroke-width": "1.2", "stroke-opacity": "0.28", "stroke-dasharray": "3 5" }),
+        svgNode("circle", { cx: 60, cy: 60, r: 38, fill: "none", stroke: "currentColor", "stroke-width": "1.5", "stroke-opacity": "0.55" }),
+        svgNode("circle", { cx: 60, cy: 60, r: 24, fill: "var(--primary-soft)", stroke: "currentColor", "stroke-width": "1.5" }),
+        svgNode("path", { d: "M48 60v-5M54 60v-10M60 60v-14M66 60v-10M72 60v-5M48 60v5M54 60v10M60 60v14M66 60v10M72 60v5", fill: "none", stroke: "currentColor", "stroke-width": "2.2", "stroke-linecap": "round" }),
       ]
     );
-    img.classList.add("hidden");
-    img.after(svgEl);
+    if (img) {
+      img.classList.add("hidden");
+      img.after(svgEl);
+    } else {
+      wrap.append(svgEl);
+    }
   }
 
   /* -----------------------------------------------------------------------

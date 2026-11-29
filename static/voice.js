@@ -8,8 +8,13 @@
     questionText: "",
     busy: false,
     recording: false,
+    paused: false,
+    pausedAt: 0,
+    pausedTotalMs: 0,
     transcribing: false,
     permissionPending: false,
+    canvasViz: null,
+    limitWarned: false,
     discardRecording: false,
     recorder: null,
     stream: null,
@@ -40,7 +45,12 @@
 
   function cacheUi() {
     ui.record = document.getElementById("record-button");
+    ui.pauseRecord = document.getElementById("pause-recording-button");
     ui.stopRecord = document.getElementById("stop-recording-button");
+    ui.cancelTranscribe = document.getElementById("cancel-transcribe-button");
+    ui.groqDisclosureCard = document.getElementById("groq-pre-permission-card");
+    ui.waveformCanvas = document.getElementById("recording-waveform-canvas");
+    ui.voiceSilenceHint = document.getElementById("voice-silence-hint");
     ui.recordStatus = document.getElementById("record-status");
     ui.voiceError = document.getElementById("voice-error");
     ui.ttsPlay = document.getElementById("tts-play-button");
@@ -62,6 +72,13 @@
     ui.replayBox = document.getElementById("ephemeral-replay-box");
     ui.replayAudio = document.getElementById("ephemeral-replay-audio");
     ui.replayClear = document.getElementById("ephemeral-replay-clear");
+    if (ui.waveformCanvas && window.PreppedAudioVisualizer && !state.canvasViz) {
+      state.canvasViz = window.PreppedAudioVisualizer.create(ui.waveformCanvas, {
+        onSilence: (silent) => {
+          ui.voiceSilenceHint?.classList.toggle("hidden", !silent || !state.recording || state.paused);
+        },
+      });
+    }
   }
 
   function setRecordStatus(message, tone = "") {
@@ -83,17 +100,23 @@
 
   const VOICE_STATE_LABELS = {
     ready: "Ready",
-    requesting: "Needs your OK",
+    requesting: "Waiting for mic permission…",
+    granted: "Microphone ready",
     denied: "Microphone blocked",
-    unavailable: "No microphone found",
-    listening: "Listening",
+    unavailable: "No microphone detected",
+    listening: "Recording",
     paused: "Paused",
+    "limit-reached": "Audio cap reached",
+    uploading: "Uploading audio",
     processing: "Transcribing your answer",
     responding: "Prepped is speaking",
+    failed: "Transcription failed",
+    "ai-unavailable": "Local rubric fallback",
+    "local-fallback": "Local mode",
     interrupted: "Connection lost",
     "cloud-offline": "Cloud voice unavailable",
     edit: "Review your answer",
-    complete: "Session finished",
+    complete: "Transcript ready",
   };
 
   function setVoiceUiState(nextState, labelOverride = "") {
@@ -189,6 +212,8 @@
       ui.visualizer.classList.remove("is-active", "is-fallback");
       for (const bar of ui.visualizer.querySelectorAll("span")) bar.style.height = "7px";
     }
+    state.canvasViz?.stop();
+    ui.voiceSilenceHint?.classList.add("hidden");
   }
 
   function startVisualizer(stream) {
@@ -210,6 +235,7 @@
       source.connect(analyser);
       state.analyser = analyser;
       state.visualizerSource = source;
+      state.canvasViz?.start(analyser);
       const samples = new Uint8Array(analyser.fftSize);
       const smoothed = new Float32Array(bars.length).fill(7);
       state.pauseCount = 0;
@@ -280,8 +306,19 @@
     ui.record.textContent = state.recording ? "Recording…" : "Start recording";
     ui.record.classList.toggle("recording", state.recording);
     ui.visualizer?.classList.toggle("is-active", state.recording);
+    if (ui.pauseRecord) {
+      const canPause = state.recording && typeof state.recorder?.pause === "function";
+      ui.pauseRecord.classList.toggle("hidden", !canPause);
+      ui.pauseRecord.disabled = state.busy || !canPause;
+      ui.pauseRecord.textContent = state.paused ? "Resume" : "Pause";
+    }
     ui.stopRecord.disabled = state.busy || !state.recording;
-    ui.stopRecord.textContent = state.transcribing ? "Transcribing…" : "Stop recording";
+    ui.stopRecord.textContent = state.transcribing ? "Transcribing…" : state.paused ? "Finish & transcribe" : "Stop recording";
+    if (ui.cancelTranscribe) {
+      const canCancel = state.transcribing || state.permissionPending;
+      ui.cancelTranscribe.classList.toggle("hidden", !canCancel);
+      ui.cancelTranscribe.disabled = !canCancel;
+    }
 
     ui.ttsPlay.disabled = state.busy || !ttsReady || recordingOrTranscribing;
     ui.ttsReplay.disabled = state.busy || !ttsReady || recordingOrTranscribing;
@@ -377,8 +414,11 @@
         ui.privacyChip.textContent = "Cloud voice (Groq): audio is sent for transcription";
       } else {
         ui.privacyChip.className = "chip t";
-        ui.privacyChip.textContent = "On-device voice";
+        ui.privacyChip.textContent = "Offline Voice · Local Vosk";
       }
+    }
+    if (ui.groqDisclosureCard) {
+      ui.groqDisclosureCard.classList.toggle("hidden", !remoteStt);
     }
     if (ui.privacySummary) {
       ui.privacySummary.textContent = !state.status
@@ -547,18 +587,75 @@
     }
   }
 
+  function activeRecordingElapsedSeconds() {
+    if (!state.startedAt) return 0;
+    const now = state.paused && state.pausedAt ? state.pausedAt : Date.now();
+    return Math.max(0, (now - state.startedAt - state.pausedTotalMs) / 1000);
+  }
+
   function updateRecordingTimer() {
-    if (!state.recording) return;
+    if (!state.recording || state.paused) return;
     const limit = recordingLimitSeconds();
-    const elapsed = Math.min(Math.floor((Date.now() - state.startedAt) / 1000), limit);
+    const elapsed = Math.min(Math.floor(activeRecordingElapsedSeconds()), limit);
+    const warnAt = Math.floor(limit * 0.85);
+    if (elapsed >= warnAt && !state.limitWarned && elapsed < limit) {
+      state.limitWarned = true;
+      window.PreppedToast?.("Approaching the " + limit + "s audio limit — wrap up your point.");
+    }
     setRecordStatus(
-      `Recording… ${elapsed}s / ${limit}s. Press Stop recording when finished.`,
+      elapsed >= warnAt
+        ? `Approaching ${limit}s limit (${elapsed}s / ${limit}s). Wrap up or press Stop recording.`
+        : `Recording… ${elapsed}s / ${limit}s. Press Stop recording when finished.`,
       "recording"
     );
     if (ui.recordingClock) ui.recordingClock.textContent = formatClock(elapsed) + " / " + formatClock(limit);
     if (elapsed >= limit) {
+      setVoiceUiState("limit-reached");
+      window.PreppedToast?.("Audio cap reached — transcribing your response now.");
       stopRecording(false, `Recording reached the ${limit}-second limit; transcribing now.`);
     }
+  }
+
+  function togglePauseRecording() {
+    if (!state.recording || !state.recorder) return;
+    if (state.paused) {
+      try {
+        if (state.recorder.state === "paused") state.recorder.resume();
+      } catch {}
+      state.pausedTotalMs += Date.now() - state.pausedAt;
+      state.pausedAt = 0;
+      state.paused = false;
+      state.canvasViz?.setPaused(false);
+      setVoiceUiState("listening");
+      setRecordStatus("Recording resumed. Press Stop recording when finished.", "recording");
+    } else {
+      try {
+        if (state.recorder.state === "recording") state.recorder.pause();
+      } catch {}
+      state.pausedAt = Date.now();
+      state.paused = true;
+      state.canvasViz?.setPaused(true);
+      ui.voiceSilenceHint?.classList.add("hidden");
+      setVoiceUiState("paused");
+      setRecordStatus("Recording paused. Click Resume or Finish & transcribe.");
+    }
+    updateControls();
+  }
+
+  function cancelActiveVoiceRequest() {
+    state.generation += 1;
+    if (state.permissionPending) {
+      state.permissionPending = false;
+      setVoiceUiState("ready");
+      setRecordStatus("Microphone request cancelled. Type your answer or try again.");
+    }
+    if (state.transcriptionController) {
+      state.transcriptionController.abort();
+      state.transcriptionController = null;
+    }
+    state.transcribing = false;
+    clearSlowHint();
+    updateControls();
   }
 
   async function startRecording() {
@@ -635,11 +732,19 @@
     });
 
     state.recording = true;
+    state.paused = false;
+    state.pausedAt = 0;
+    state.pausedTotalMs = 0;
+    state.limitWarned = false;
     state.startedAt = Date.now();
+    setVoiceUiState("granted");
     try {
       state.recorder.start();
     } catch (error) {
       state.recording = false;
+    state.paused = false;
+    state.pausedAt = 0;
+    state.pausedTotalMs = 0;
       state.recorder = null;
       state.chunks = [];
       releaseStream();
@@ -662,6 +767,9 @@
     releaseStream();
     const recorder = state.recorder;
     state.recording = false;
+    state.paused = false;
+    state.pausedAt = 0;
+    state.pausedTotalMs = 0;
     if (recorder && recorder.state !== "inactive") {
       try {
         recorder.stop();
@@ -692,7 +800,7 @@
       return;
     }
 
-    const capturedSeconds = state.startedAt ? Math.max(0, (Date.now() - state.startedAt) / 1000) : 0;
+    const capturedSeconds = activeRecordingElapsedSeconds();
     const mimeType = recorder?.mimeType || "audio/webm";
     const blob = new Blob(state.chunks, { type: mimeType });
     state.chunks = [];
@@ -839,7 +947,25 @@
         }
       });
     }
+    ui.pauseRecord?.addEventListener("click", togglePauseRecording);
     ui.stopRecord.addEventListener("click", () => stopRecording(false));
+    ui.cancelTranscribe?.addEventListener("click", cancelActiveVoiceRequest);
+    const speedBar = document.getElementById("practice-tts-speed-bar");
+    if (speedBar) {
+      speedBar.addEventListener("click", (event) => {
+        const pill = event.target.closest("[data-tts-rate]");
+        if (!pill) return;
+        const rate = Number(pill.dataset.ttsRate || 1.0);
+        if (window.PreppedPrefs) window.PreppedPrefs.ttsSpeed = rate;
+        if (ui.audio) ui.audio.playbackRate = rate;
+        for (const btn of speedBar.querySelectorAll("[data-tts-rate]")) {
+          const on = btn === pill;
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-pressed", String(on));
+        }
+        window.PreppedToast?.("Prompt speed: " + rate + "×");
+      });
+    }
     ui.ttsPlay.addEventListener("click", playQuestion);
     ui.ttsStop.addEventListener("click", stopQuestion);
     ui.ttsReplay.addEventListener("click", replayQuestion);

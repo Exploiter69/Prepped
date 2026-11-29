@@ -189,11 +189,15 @@
     const badge = $("#progress-trends-sample");
     const note = $("#progress-trends-note");
     if (!grid) return;
-    grid.replaceChildren();
     const pts = trends?.points || [];
     const n = Number(trends?.sample_count || pts.length || 0);
     if (badge) badge.textContent = n + (n === 1 ? " session" : " sessions");
     if (note && trends?.note) note.textContent = trends.note;
+    if (window.PreppedCharts?.renderDeliveryTrends) {
+      window.PreppedCharts.renderDeliveryTrends(grid, trends);
+      return;
+    }
+    grid.replaceChildren();
     if (!pts.length) return;
 
     const series = [
