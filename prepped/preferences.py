@@ -1,12 +1,12 @@
-"""Local learner preferences: TTS playback speed, theme, text size, and replay rules."""
+"""Local learner preferences: TTS playback speed, theme, text size, replay rules, and Memory target date."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import APIRouter
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from prepped.database import connect_database
 
@@ -20,6 +20,8 @@ CREATE TABLE IF NOT EXISTS learner_preferences (
     theme TEXT NOT NULL DEFAULT 'light' CHECK (theme IN ('light', 'dark', 'system')),
     text_size TEXT NOT NULL DEFAULT 'normal' CHECK (text_size IN ('normal', 'large')),
     ephemeral_audio_replay INTEGER NOT NULL DEFAULT 1 CHECK (ephemeral_audio_replay IN (0, 1)),
+    placement_target_date TEXT,
+    daily_review_cap INTEGER NOT NULL DEFAULT 30 CHECK (daily_review_cap BETWEEN 5 AND 200),
     updated_at TEXT NOT NULL
 );
 """
@@ -29,6 +31,8 @@ DEFAULT_PREFERENCES: dict[str, Any] = {
     "theme": "light",
     "text_size": "normal",
     "ephemeral_audio_replay": True,
+    "placement_target_date": None,
+    "daily_review_cap": 30,
 }
 
 
@@ -39,6 +43,11 @@ def _now() -> str:
 def initialize_preferences_database(db_path: Path) -> None:
     with connect_database(Path(db_path)) as conn:
         conn.executescript(PREFERENCES_TABLE)
+        cols = {row["name"] for row in conn.execute("PRAGMA table_info(learner_preferences)")}
+        if "placement_target_date" not in cols:
+            conn.execute("ALTER TABLE learner_preferences ADD COLUMN placement_target_date TEXT")
+        if "daily_review_cap" not in cols:
+            conn.execute("ALTER TABLE learner_preferences ADD COLUMN daily_review_cap INTEGER NOT NULL DEFAULT 30")
 
 
 class PreferencesUpdate(BaseModel):
@@ -46,6 +55,17 @@ class PreferencesUpdate(BaseModel):
     theme: ThemeChoice = "light"
     text_size: TextSizeChoice = "normal"
     ephemeral_audio_replay: bool = True
+    placement_target_date: str | None = Field(default=None, max_length=20)
+    daily_review_cap: int = Field(default=30, ge=5, le=200)
+
+    @field_validator("placement_target_date")
+    @classmethod
+    def validate_target_date(cls, value: str | None) -> str | None:
+        if value is None or not value.strip():
+            return None
+        cleaned = value.strip()
+        date.fromisoformat(cleaned)
+        return cleaned
 
 
 def load_preferences(db_path: Path) -> dict[str, Any]:
@@ -53,11 +73,14 @@ def load_preferences(db_path: Path) -> dict[str, Any]:
         row = conn.execute("SELECT * FROM learner_preferences WHERE id = 1").fetchone()
     if row is None:
         return {**DEFAULT_PREFERENCES, "updated_at": None}
+    row_keys = row.keys()
     return {
         "tts_speed": round(float(row["tts_speed"]), 2),
         "theme": row["theme"],
         "text_size": row["text_size"],
         "ephemeral_audio_replay": bool(row["ephemeral_audio_replay"]),
+        "placement_target_date": row["placement_target_date"] if "placement_target_date" in row_keys else None,
+        "daily_review_cap": int(row["daily_review_cap"]) if "daily_review_cap" in row_keys and row["daily_review_cap"] is not None else 30,
         "updated_at": row["updated_at"],
     }
 
@@ -77,16 +100,27 @@ def create_preferences_router(db_path: Path) -> APIRouter:
             conn.execute(
                 """
                 INSERT INTO learner_preferences
-                    (id, tts_speed, theme, text_size, ephemeral_audio_replay, updated_at)
-                VALUES (1, ?, ?, ?, ?, ?)
+                    (id, tts_speed, theme, text_size, ephemeral_audio_replay,
+                     placement_target_date, daily_review_cap, updated_at)
+                VALUES (1, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(id) DO UPDATE SET
                     tts_speed = excluded.tts_speed,
                     theme = excluded.theme,
                     text_size = excluded.text_size,
                     ephemeral_audio_replay = excluded.ephemeral_audio_replay,
+                    placement_target_date = excluded.placement_target_date,
+                    daily_review_cap = excluded.daily_review_cap,
                     updated_at = excluded.updated_at
                 """,
-                (speed, payload.theme, payload.text_size, int(payload.ephemeral_audio_replay), now),
+                (
+                    speed,
+                    payload.theme,
+                    payload.text_size,
+                    int(payload.ephemeral_audio_replay),
+                    payload.placement_target_date,
+                    int(payload.daily_review_cap),
+                    now,
+                ),
             )
         return {"preferences": load_preferences(Path(db_path))}
 

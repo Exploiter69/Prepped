@@ -19,7 +19,8 @@ from prepped.voice.errors import (
     InvalidSpeechText,
     VoiceUnavailable,
 )
-from prepped.voice.stt import GroqWhisperSTT, VoskSTT
+from prepped.voice.stt import GroqWhisperSTT, MoonshineSTT, VoskSTT, WhisperCppSTT
+from prepped.voice.vad import analyze_pcm_fluency
 from prepped.voice.tts import EspeakTTS, GroqOrpheusTTS, PiperTTS
 
 
@@ -103,12 +104,14 @@ class VoiceService:
         )
         text = self.stt.transcribe(pcm)
         engine = self.stt.status()
+        fluency = analyze_pcm_fluency(pcm, text) if pcm else None
         return {
             "text": text,
             "engine": engine.engine,
             "model": engine.model,
             "audio_bytes": len(audio_bytes),
             "stored_audio": False,
+            "acoustic_fluency": fluency,
         }
 
     @staticmethod
@@ -192,11 +195,26 @@ def build_voice_service(root: Path = ROOT) -> VoiceService:
         tts: TextToSpeechEngine = remote_tts
     else:
         tts = local_tts
+    preferred_local_stt = os.environ.get("PREPPED_STT_ENGINE", "auto").strip().lower()
+    whisper_model = Path(os.environ.get("PREPPED_WHISPER_MODEL", root / "models" / "ggml-base.en-q4_0.bin"))
+    whisper_stt = WhisperCppSTT(whisper_model)
+    moonshine_stt = MoonshineSTT(os.environ.get("PREPPED_MOONSHINE_MODEL", "moonshine/base"))
+    vosk_stt = VoskSTT(stt_model)
+
+    if preferred_local_stt == "whisper" and whisper_stt.status().available:
+        local_stt: SpeechToTextEngine = whisper_stt
+    elif preferred_local_stt == "moonshine" and moonshine_stt.status().available:
+        local_stt = moonshine_stt
+    elif preferred_local_stt == "auto" and whisper_stt.status().available:
+        local_stt = whisper_stt
+    else:
+        local_stt = vosk_stt
+
     remote_stt = GroqWhisperSTT(groq_api_key)
     if groq_api_key and remote_stt.status().available:
         stt: SpeechToTextEngine = remote_stt
     else:
-        stt = VoskSTT(stt_model)
+        stt = local_stt
     service = VoiceService(stt, tts)
     service.local_tts_fallback = local_tts
     return service

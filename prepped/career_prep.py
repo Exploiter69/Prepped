@@ -13,10 +13,11 @@ from pathlib import Path
 from typing import Any, Literal
 from uuid import uuid4
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
 
 from prepped.database import connect_database
+from prepped.ai_provider import redact_pii
 from prepped.speaking_analytics import analyze_transcript, summarize_session_delivery
 
 CAREER_PREP_TABLES = """
@@ -161,6 +162,221 @@ def build_precision_3x60_rounds(topic_prompt: str | None = None) -> list[dict[st
         },
     ]
 
+GD_TOPICS: tuple[dict[str, Any], ...] = (
+    {
+        "id": "ai-fresher-roles",
+        "title": "AI and Fresher Engineering Roles in India",
+        "peer_turns": [
+            {"speaker": "Peer A (Pro)", "speed": 1.0, "text": "AI coding assistants speed up boilerplate work, so freshers who master debugging, testing, and system thinking will deliver value much earlier."},
+            {"speaker": "Peer B (Caution)", "speed": 0.92, "text": "Entry-level hiring is shifting because routine CRUD tasks are automated; students who rely on copy-pasting without fundamentals risk struggling in technical rounds."},
+        ],
+    },
+    {
+        "id": "mandatory-coding",
+        "title": "Should Coding Be Mandatory Across All Engineering Branches?",
+        "peer_turns": [
+            {"speaker": "Peer A (Pro)", "speed": 1.0, "text": "Automation and data analysis now touch Mechanical, Electrical, and Civil labs too, so basic scripting helps every branch solve real problems faster."},
+            {"speaker": "Peer B (Caution)", "speed": 0.92, "text": "Forcing deep software curricula on core branches can crowd out hardware and domain fundamentals unless coding is taught through branch-relevant projects."},
+        ],
+    },
+    {
+        "id": "semiconductor-ev-push",
+        "title": "India's Semiconductor & EV Push: Opportunities for Engineers",
+        "peer_turns": [
+            {"speaker": "Peer A (Pro)", "speed": 1.0, "text": "Domestic fab and EV investments open high-impact careers in embedded systems, VLSI verification, and power electronics beyond traditional IT services."},
+            {"speaker": "Peer B (Caution)", "speed": 0.92, "text": "Hardware ecosystems take years to mature, so colleges must upgrade lab instrumentation and industry internships to bridge the skill gap."},
+        ],
+    },
+)
+
+GD_VARIED_ENTRY_MARKERS: tuple[str, ...] = (
+    "building on", "to add to", "i agree with", "respectfully", "while i see",
+    "on the other hand", "another angle", "from a practical standpoint",
+    "to summarize", "in summary", "bringing both points together", "to start us off",
+)
+
+
+def build_gd_studio_rounds(topic_id: str | None = None) -> tuple[str, list[dict[str, Any]]]:
+    """Build a 4-turn Campus Placement Group Discussion turn-taking studio."""
+    chosen = next((t for t in GD_TOPICS if t["id"] == topic_id), GD_TOPICS[0])
+    peers = chosen["peer_turns"]
+    topic_title = chosen["title"]
+    rounds = [
+        {
+            "id": "gd_initiate",
+            "topic": f"GD Turn 1 of 4 · Initiate (35s) · {topic_title}",
+            "prompt": f"Topic: '{topic_title}'. Open the Group Discussion in 35 seconds with a balanced framing and one concrete point.",
+            "tip": "Avoid generic 'I think...' openers. Try 'To frame this clearly...' or 'From an Indian campus perspective...'.",
+            "suggested_seconds": 35,
+            "peer_turns": [],
+        },
+        {
+            "id": "gd_build_on",
+            "topic": "GD Turn 2 of 4 · Build On Peer A (40s)",
+            "prompt": "Listen to Peer A's argument above and build on it with one concrete technical or campus example in 40 seconds.",
+            "tip": "Reference the previous speaker directly: 'Building on that point...' or 'To add a concrete example...'.",
+            "suggested_seconds": 40,
+            "peer_turns": [peers[0]],
+        },
+        {
+            "id": "gd_counter",
+            "topic": "GD Turn 3 of 4 · Counter Politely (40s)",
+            "prompt": "Listen to Peer B's concern above. Acknowledge their constraint respectfully, then present a balanced counter-point in 40 seconds.",
+            "tip": "Never interrupt or dismiss. Use 'While I see that constraint, another angle is...' or 'Respectfully, we can balance this by...'.",
+            "suggested_seconds": 40,
+            "peer_turns": [peers[1]],
+        },
+        {
+            "id": "gd_summarize",
+            "topic": "GD Turn 4 of 4 · Balanced Summary (35s)",
+            "prompt": f"Close the GD on '{topic_title}' by synthesizing both viewpoints into one crisp 35-second takeaway.",
+            "tip": "Use 'Bringing both perspectives together...' or 'To summarize our discussion...' without adding a brand-new topic.",
+            "suggested_seconds": 35,
+            "peer_turns": peers,
+        },
+    ]
+    return f"Campus GD Studio · {topic_title}", rounds
+
+
+def build_dsa_think_aloud_rounds() -> list[dict[str, Any]]:
+    """Structured 5-checkpoint DSA Coding Think-Aloud Studio (eliminates silent coding)."""
+    problem = "Given an unsorted array of integers and a target sum K, find two indices whose values sum to K."
+    return [
+        {
+            "id": "dsa_clarify",
+            "topic": "DSA Step 1 of 5 · Clarify Constraints",
+            "prompt": f"Problem: {problem} Speak aloud the clarifying questions you would ask before writing a single line of code.",
+            "tip": "Check array size, negative numbers, duplicates, multiple pairs, and whether indices can repeat.",
+            "suggested_seconds": 45,
+        },
+        {
+            "id": "dsa_brute",
+            "topic": "DSA Step 2 of 5 · Brute-Force Baseline",
+            "prompt": "Narrate the brute-force approach clearly and state its exact time and space complexity.",
+            "tip": "State nested loops -> O(n^2) time, O(1) extra space, and why it bottlenecks at n = 10^5.",
+            "suggested_seconds": 45,
+        },
+        {
+            "id": "dsa_tradeoff",
+            "topic": "DSA Step 3 of 5 · Optimised Complexity Trade-Off",
+            "prompt": "Explain how a hash map optimises the lookup and explicitly state the time-vs-space trade-off.",
+            "tip": "Explain single-pass complement lookup: O(n) average time by trading O(n) extra hash-table memory.",
+            "suggested_seconds": 60,
+        },
+        {
+            "id": "dsa_edge_cases",
+            "topic": "DSA Step 4 of 5 · Edge Cases",
+            "prompt": "List three tricky edge cases for your hash-map solution and explain how your code handles each.",
+            "tip": "Mention same element used twice (target = 2x), duplicate values, negative numbers, or no valid pair.",
+            "suggested_seconds": 45,
+        },
+        {
+            "id": "dsa_dry_run",
+            "topic": "DSA Step 5 of 5 · Spoken Dry Run",
+            "prompt": "Dry-run your solution aloud on nums = [3, 2, 4], target = 6, narrating map state at each index.",
+            "tip": "Keep it crisp: index 0 stores 3->0, index 1 stores 2->1, index 2 checks 6-4=2 -> found index 1, return [1, 2].",
+            "suggested_seconds": 45,
+        },
+    ]
+
+
+def build_system_design_rounds() -> list[dict[str, Any]]:
+    """6-Phase System Design Communication Studio with 10x Traffic / Node-Failure Curveball."""
+    prompt_topic = "Campus Placement Noticeboard & Short-URL Notification Service"
+    return [
+        {
+            "id": "sd_requirements",
+            "topic": "System Design 1/6 · Requirements",
+            "prompt": f"Designing: {prompt_topic}. State 3 functional requirements and 2 non-functional constraints (latency, consistency, availability).",
+            "tip": "Clarify read-heavy vs write-heavy traffic and acceptable staleness before drawing boxes.",
+            "suggested_seconds": 60,
+        },
+        {
+            "id": "sd_estimates",
+            "topic": "System Design 2/6 · Back-of-the-Envelope Estimates",
+            "prompt": "Estimate daily active students, peak QPS during placement drive announcements, and 1-year storage footprint aloud.",
+            "tip": "Show simple arithmetic clearly (e.g., 10k students, 10x burst QPS, bytes per record).",
+            "suggested_seconds": 60,
+        },
+        {
+            "id": "sd_api",
+            "topic": "System Design 3/6 · Core API Contract",
+            "prompt": "Define the two core HTTP endpoints (method, path, payload, status codes, and validation/rate-limit guardrails).",
+            "tip": "Name idempotency keys or pagination cursors to show production thinking.",
+            "suggested_seconds": 60,
+        },
+        {
+            "id": "sd_data_model",
+            "topic": "System Design 4/6 · Data Model & Storage Choice",
+            "prompt": "Choose SQL vs NoSQL for this service, outline key tables/indexes, and defend the trade-off.",
+            "tip": "Contrast ACID integrity and read indexes against write amplification and horizontal sharding.",
+            "suggested_seconds": 60,
+        },
+        {
+            "id": "sd_flow",
+            "topic": "System Design 5/6 · High-Level Request Flow",
+            "prompt": "Trace one read request and one write request end-to-end across client, API gateway, cache, database, and worker queue.",
+            "tip": "Explain cache invalidation clearly instead of just saying 'we add Redis'.",
+            "suggested_seconds": 75,
+        },
+        {
+            "id": "sd_curveball",
+            "topic": "System Design 6/6 · 10x Traffic & Node-Failure Curveball",
+            "prompt": "Curveball: Traffic spikes 10x during a major recruiter announcement and one database replica crashes. What degrades first and how do you recover?",
+            "tip": "Discuss read-through caching, circuit breakers, connection pooling, and graceful degradation.",
+            "suggested_seconds": 75,
+        },
+    ]
+
+
+def build_btech_viva_rounds() -> list[dict[str, Any]]:
+    """Academic B.Tech TDP / Capstone Viva & External Examiner Defense Studio."""
+    return [
+        {
+            "id": "viva_problem",
+            "topic": "Viva Beat 1 of 6 · 30s Problem & User Hook",
+            "prompt": "External examiner: 'In 30 seconds, what real problem does your B.Tech project solve and why do existing tools fall short?'",
+            "tip": "Lead with the specific user pain and one verifiable architectural differentiator.",
+            "suggested_seconds": 30,
+        },
+        {
+            "id": "viva_architecture",
+            "topic": "Viva Beat 2 of 6 · 90s End-to-End Architecture Narration",
+            "prompt": "Walk the viva panel through your system architecture from user input to storage and response in 90 seconds.",
+            "tip": "Explain the 3 layers cleanly (UI, backend logic/validation, persistence) and your privacy/security boundary.",
+            "suggested_seconds": 90,
+        },
+        {
+            "id": "viva_limits",
+            "topic": "Viva Beat 3 of 6 · 30s Testing & Honest Limitations",
+            "prompt": "How did you verify software correctness and usability, and what are two honest limitations of your current build?",
+            "tip": "Cite automated test counts, benchmarks, and real limits without overclaiming.",
+            "suggested_seconds": 45,
+        },
+        {
+            "id": "viva_q_db",
+            "topic": "Examiner Cross-Question 1 · Database Choice",
+            "prompt": "Examiner: 'Why did you choose this database/storage design instead of an alternative like PostgreSQL or MongoDB?'",
+            "tip": "Tie your choice to deployment constraints (local-first, ACID, zero-cost) and state when you would migrate.",
+            "suggested_seconds": 60,
+        },
+        {
+            "id": "viva_q_concurrency",
+            "topic": "Examiner Cross-Question 2 · Concurrency & Bottlenecks",
+            "prompt": "Examiner: 'If 50 students hit your application simultaneously in a college lab, what breaks first and how would you scale it?'",
+            "tip": "Name the exact bottleneck (write locks, CPU/RAM) and concrete mitigation (worker queue, server DB).",
+            "suggested_seconds": 60,
+        },
+        {
+            "id": "viva_q_ownership",
+            "topic": "Examiner Cross-Question 3 · Personal Contribution",
+            "prompt": "Examiner: 'What exact modules did you personally design, code, and debug, and what was your hardest technical fix?'",
+            "tip": "Switch cleanly to 'I' verbs and cite a concrete bug -> root cause -> verification test.",
+            "suggested_seconds": 60,
+        },
+    ]
+
+
 
 MOCK_QUESTION_BANK: dict[str, list[dict[str, Any]]] = {
     "project": [
@@ -206,6 +422,34 @@ MOCK_QUESTION_BANK: dict[str, list[dict[str, Any]]] = {
         {"id": "mock_work_4", "topic": "BLUF briefing", "prompt": "Summarise a recent technical fix in 20 seconds using Bottom Line Up Front.", "tip": "Lead with the outcome first, then one sentence of technical cause."},
         {"id": "mock_work_5", "topic": "Requirements clarification", "prompt": "A mentor asks you to 'make the search page faster' with no details. What clarifying questions do you ask?", "tip": "Narrow down data size, query bottleneck, and perceived latency."},
         {"id": "mock_work_6", "topic": "Receiving critique", "prompt": "A senior engineer points out a race condition in your code during review. How do you respond?", "tip": "Acknowledge the catch objectively and state your fix plus regression test."},
+    ],
+    "backend_systems": [
+        {"id": "mock_be_1", "topic": "REST & Idempotency", "prompt": "Why does idempotency matter for payment or booking endpoints, and how would you implement it?", "tip": "Explain idempotency keys, retries, and atomic database checks."},
+        {"id": "mock_be_2", "topic": "Database Indexing", "prompt": "Walk through how a B-Tree index accelerates a SELECT query and when a composite index fails to trigger.", "tip": "Mention leftmost-prefix rule and write overhead."},
+        {"id": "mock_be_3", "topic": "Concurrency & Locks", "prompt": "Compare optimistic vs pessimistic locking in a ticket-booking service.", "tip": "Tie version columns vs row locks to contention levels."},
+        {"id": "mock_be_4", "topic": "Caching Strategy", "prompt": "Explain cache-aside vs write-through caching and how you avoid serving stale data.", "tip": "Discuss TTLs, explicit invalidation, and cache stampedes."},
+        {"id": "mock_be_5", "topic": "Observability", "prompt": "An API endpoint's p99 latency doubled in production. What signals do you check first?", "tip": "Walk through logs, slow query metrics, thread pools, and downstream timeouts."},
+    ],
+    "frontend_ui": [
+        {"id": "mock_fe_1", "topic": "Browser Rendering", "prompt": "Explain the critical rendering path and why layout thrashing slows down animations.", "tip": "Contrast DOM/CSSOM layout recalculation against compositor-only transform/opacity updates."},
+        {"id": "mock_fe_2", "topic": "Web Security (XSS/CSP)", "prompt": "Why is assigning untrusted user text to innerHTML dangerous, and how do CSP and textContent protect learners?", "tip": "Explain script injection vs safe DOM node creation."},
+        {"id": "mock_fe_3", "topic": "Accessibility", "prompt": "How do you make a modal dialog usable for keyboard-only and screen-reader users?", "tip": "Mention focus trap, Escape handling, aria-modal, and focus restoration."},
+        {"id": "mock_fe_4", "topic": "State & Offline UX", "prompt": "How would you design an offline-capable web app that never loses a user's form draft?", "tip": "Cover Service Worker shell caching, local persistence, and honest offline banners."},
+        {"id": "mock_fe_5", "topic": "Performance Debugging", "prompt": "A page feels sluggish on a budget laptop. How do you profile and slim down bundle or repaint costs?", "tip": "Name concrete checks: DevTools Performance tab, asset size, debouncing, and lazy work."},
+    ],
+    "data_ml": [
+        {"id": "mock_ml_1", "topic": "Data Leakage", "prompt": "What is target or preprocessing leakage in an ML pipeline, and how do you prevent it?", "tip": "Explain fitting scalers/imputers strictly inside cross-validation training folds."},
+        {"id": "mock_ml_2", "topic": "Precision vs Recall", "prompt": "Give a real engineering scenario where recall matters far more than precision, and explain how you tune the threshold.", "tip": "Anchor in fraud/medical/defect detection and PR curves."},
+        {"id": "mock_ml_3", "topic": "Bias-Variance Trade-off", "prompt": "How do you diagnose whether a model is underfitting vs overfitting, and what concrete fix do you try first?", "tip": "Compare training vs validation curves before adding complexity."},
+        {"id": "mock_ml_4", "topic": "Evaluation Honesty", "prompt": "Why can 98% accuracy be completely misleading on an imbalanced dataset?", "tip": "Contrast accuracy against F1, ROC-AUC, PR-AUC, and confusion matrices."},
+        {"id": "mock_ml_5", "topic": "Edge Deployment", "prompt": "What trade-offs do you evaluate when quantizing a model (fp32 to int8/q4) to run on CPU?", "tip": "Balance RAM footprint, latency, and accuracy degradation."},
+    ],
+    "core_engineering": [
+        {"id": "mock_core_1", "topic": "System Trade-Off (Core)", "prompt": "Explain a hardware, circuit, or mechanical lab project where real-world tolerances differed from textbook theory.", "tip": "State nominal calculation -> measured deviation -> calibration or safety margin."},
+        {"id": "mock_core_2", "topic": "Embedded / Control", "prompt": "How does closed-loop feedback control (such as PID) improve stability compared to open-loop control?", "tip": "Explain sensor error measurement, proportional/integral/derivative roles, and overshoot."},
+        {"id": "mock_core_3", "topic": "Failure Analysis", "prompt": "Walk through how you systematically troubleshoot a noisy sensor signal or overheating component in the lab.", "tip": "Separate power, wiring, filtering, and firmware/load causes step by step."},
+        {"id": "mock_core_4", "topic": "Efficiency vs Cost", "prompt": "Describe an engineering design where you had to balance component cost, thermal/power budget, and reliability.", "tip": "Name the concrete constraint and how you verified the chosen part."},
+        {"id": "mock_core_5", "topic": "Cross-Disciplinary Communication", "prompt": "How would you explain a hardware/core-engineering bottleneck clearly to a software teammate?", "tip": "Translate physical specs into timing, interface, or safety boundaries."},
     ],
 }
 
@@ -257,7 +501,102 @@ def build_project_questions(project: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
-def extract_resume_topics_and_questions(raw_text: str) -> dict[str, Any]:
+MAX_PDF_RESUME_BYTES = 2 * 1024 * 1024
+
+
+def extract_text_from_pdf_bytes(pdf_bytes: bytes) -> str:
+    """Extract plain text from a local PDF in memory (zero disk writes, zero external CDN).
+
+    Uses pypdf when installed and falls back to a safe pure-stdlib PDF stream parser
+    supporting uncompressed and FlateDecode text objects.
+    """
+    if not pdf_bytes or not pdf_bytes.lstrip().startswith(b"%PDF-"):
+        raise ValueError("Selected file does not appear to be a valid PDF document.")
+    if len(pdf_bytes) > MAX_PDF_RESUME_BYTES:
+        raise ValueError("PDF file exceeds the 2 MB local resume limit.")
+
+    try:
+        import io
+        from pypdf import PdfReader  # type: ignore
+
+        reader = PdfReader(io.BytesIO(pdf_bytes))
+        pages = [page.extract_text() or "" for page in reader.pages[:10]]
+        text = "\n".join(p.strip() for p in pages if p.strip()).strip()
+        if text:
+            return text[:50_000]
+    except Exception:
+        pass
+
+    import zlib
+
+    def _unescape_pdf_str(raw: bytes) -> str:
+        out = bytearray()
+        idx = 0
+        n = len(raw)
+        while idx < n:
+            b = raw[idx]
+            if b == 92 and idx + 1 < n:  # backslash escape
+                nxt = raw[idx + 1]
+                esc_map = {ord("n"): 10, ord("r"): 13, ord("t"): 9, ord("b"): 8, ord("f"): 12}
+                out.append(esc_map.get(nxt, nxt))
+                idx += 2
+            else:
+                out.append(b)
+                idx += 1
+        return out.decode("latin-1", errors="ignore")
+
+    def _pull_text_ops(stream_bytes: bytes) -> list[str]:
+        parts: list[str] = []
+        for m in re.finditer(rb"\((?:\\.|[^\\()])*\)\s*Tj|\[(.*?)\]\s*TJ", stream_bytes, re.S):
+            if m.group(1) is not None:
+                inner = "".join(
+                    _unescape_pdf_str(sub.group(1))
+                    for sub in re.finditer(rb"\(((?:\\.|[^\\()])*)\)", m.group(1), re.S)
+                )
+                if inner.strip():
+                    parts.append(inner)
+            else:
+                raw_lit = m.group(0)
+                lit_m = re.match(rb"\(((?:\\.|[^\\()])*)\)", raw_lit, re.S)
+                if lit_m:
+                    s = _unescape_pdf_str(lit_m.group(1))
+                    if s.strip():
+                        parts.append(s)
+        return parts
+
+    extracted_chunks: list[str] = []
+    for sm in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", pdf_bytes, re.S):
+        raw_stream = sm.group(1)
+        candidates = [raw_stream]
+        try:
+            candidates.insert(0, zlib.decompress(raw_stream))
+        except zlib.error:
+            pass
+        for cand in candidates:
+            if b"Tj" in cand or b"TJ" in cand:
+                extracted_chunks.extend(_pull_text_ops(cand))
+                break
+
+    if not extracted_chunks:
+        extracted_chunks = _pull_text_ops(pdf_bytes)
+
+    cleaned_lines = [" ".join(chunk.split()) for chunk in extracted_chunks if chunk.strip()]
+    result = "\n".join(cleaned_lines).strip()
+    if len(result) < 10:
+        raise ValueError("Could not extract selectable text from this PDF (it may be a scanned image). Paste your resume text below instead.")
+    return result[:50_000]
+
+
+def _extract_skills(text: str) -> list[str]:
+    lower = (text or "").lower()
+    found: list[str] = []
+    for tech in KNOWN_TECH_TERMS:
+        if re.search(r"(?<![a-z0-9])" + re.escape(tech) + r"(?![a-z0-9])", lower):
+            found.append(tech.upper() if len(tech) <= 3 and tech != "go" else tech.title() if tech.islower() else tech)
+    return found
+
+
+def extract_resume_topics_and_questions(raw_text: str, *, job_description: str = "") -> dict[str, Any]:
     clean = raw_text.strip()
     lines = [line.strip(" -•*\t") for line in clean.splitlines() if line.strip()]
     lower = clean.lower()
@@ -320,8 +659,41 @@ def extract_resume_topics_and_questions(raw_text: str) -> dict[str, Any]:
         "tip": "Show mature engineering judgement rather than perfection.",
     })
 
+    jd_clean = (job_description or "").strip()
+    jd_matched: list[str] = []
+    jd_gaps: list[str] = []
+    if jd_clean:
+        jd_skills = _extract_skills(jd_clean)
+        resume_set = {s.lower() for s in skills_found}
+        jd_matched = [s for s in jd_skills if s.lower() in resume_set]
+        jd_gaps = [s for s in jd_skills if s.lower() not in resume_set]
+        if jd_gaps:
+            gap_str = ", ".join(jd_gaps[:4])
+            questions.insert(
+                0,
+                {
+                    "id": "resume_jd_gap",
+                    "topic": "Resume vs JD gap",
+                    "prompt": f"This target role mentions {gap_str}, which do not appear on your resume yet. Which adjacent concept have you used, and how would you ramp up quickly?",
+                    "tip": "Be honest about what you haven't used in production, bridge from a related fundamental, and name one concrete ramp-up step.",
+                },
+            )
+        if jd_matched:
+            match_str = ", ".join(jd_matched[:4])
+            questions.insert(
+                0,
+                {
+                    "id": "resume_jd_match",
+                    "topic": "JD-aligned proof",
+                    "prompt": f"Both your resume and the target JD highlight {match_str}. Share one concrete engineering decision where you used those skills.",
+                    "tip": "Connect your personal implementation directly to the constraints in the job description.",
+                },
+            )
+
     return {
         "detected_skills": skills_found[:16],
+        "jd_matched_skills": jd_matched[:16],
+        "jd_gap_skills": jd_gaps[:16],
         "extracted_highlights": highlights,
         "metric_claims": metric_lines,
         "questions": questions[:6],
@@ -418,6 +790,28 @@ def _build_mock_debrief(record: dict[str, Any]) -> dict[str, Any]:
                 strengths.append("3×60 Precision Polish: Round 3 finished with zero deterministic phrasing review hints.")
             if r1.get("mattr") is not None and r3.get("mattr") is not None:
                 strengths.append(f"3×60 Lexical variety (MATTR): Round 1 ({r1['mattr']}) -> Round 3 ({r3['mattr']}) across constant 60s passes.")
+    elif question_reviews and question_reviews[0]["question_id"] == "gd_initiate":
+        combined_gd = " ".join(q["answer_text"] for q in question_reviews if q["answer_text"]).lower()
+        used_entries = [m for m in GD_VARIED_ENTRY_MARKERS if m in combined_gd]
+        i_think_count = len(re.findall(r"\bi\s+think\b", combined_gd))
+        if used_entries:
+            strengths.append("Campus GD Studio: used varied turn-entry phrases (" + ", ".join(used_entries[:4]) + ").")
+        else:
+            areas_to_improve.append("Campus GD Studio: try varied entry phrases ('Building on...', 'Respectfully...', 'To summarize...') instead of plain openings.")
+        if i_think_count >= 3:
+            areas_to_improve.append(f"Campus GD Studio: 'I think' appeared {i_think_count} times; vary your entry phrasing across interventions.")
+
+    peer_scores_agg: dict[str, list[int]] = {}
+    for resp in responses:
+        pr = resp.get("peer_rubric")
+        if isinstance(pr, dict):
+            for k, v in pr.items():
+                if isinstance(v, int) and 1 <= v <= 5:
+                    peer_scores_agg.setdefault(k, []).append(v)
+    peer_rubric_summary = {
+        k: round(sum(vals) / len(vals), 2)
+        for k, vals in peer_scores_agg.items()
+    }
 
     return {
         "mock_id": record["id"],
@@ -433,6 +827,7 @@ def _build_mock_debrief(record: dict[str, Any]) -> dict[str, Any]:
         "question_reviews": question_reviews,
         "strengths": strengths,
         "areas_to_improve": areas_to_improve,
+        "peer_rubric_summary": peer_rubric_summary,
         "recommended_followups": followups,
         "disclaimer": "This debrief summarizes your actual answers, timing, and deterministic transcript checks. It does not score ability or predict placement outcomes.",
     }
@@ -462,19 +857,36 @@ class ProjectPayload(BaseModel):
 
 class ResumeParsePayload(BaseModel):
     resume_text: str = Field(min_length=20, max_length=50_000)
+    job_description: str = Field(default="", max_length=20_000)
     title: str = Field(default="Resume Preparation", max_length=140)
     save_as_project: bool = False
 
 
+class PeerRubricPayload(BaseModel):
+    ownership: int = Field(default=3, ge=1, le=5)
+    clarity: int = Field(default=3, ge=1, le=5)
+    tradeoffs: int = Field(default=3, ge=1, le=5)
+    verification: int = Field(default=3, ge=1, le=5)
+    conciseness: int = Field(default=3, ge=1, le=5)
+
+
 class MockStartPayload(BaseModel):
-    mode: Literal["timed_mock", "warmup", "project_studio", "resume_prep", "fluency_432", "precision_3x60"] = "timed_mock"
-    focus: Literal["mixed", "project", "hr", "technical", "workplace"] = "mixed"
+    mode: Literal[
+        "timed_mock", "warmup", "project_studio", "resume_prep",
+        "fluency_432", "precision_3x60",
+        "gd_studio", "dsa_think_aloud", "system_design", "btech_viva",
+    ] = "timed_mock"
+    focus: Literal[
+        "mixed", "project", "hr", "technical", "workplace",
+        "backend_systems", "frontend_ui", "data_ml", "core_engineering",
+    ] = "mixed"
     question_count: int = Field(default=5, ge=2, le=6)
     time_limit_seconds: int | None = Field(default=600, ge=60, le=3600)
     project_id: str | None = Field(default=None, max_length=120)
     custom_questions: list[dict[str, Any]] | None = None
     title: str | None = Field(default=None, max_length=160)
     fluency_prompt: str | None = Field(default=None, max_length=400)
+    gd_topic_id: str | None = Field(default=None, max_length=80)
 
 
 class MockResponsePayload(BaseModel):
@@ -484,6 +896,7 @@ class MockResponsePayload(BaseModel):
     speaking_duration_seconds: float | None = Field(default=None, ge=0, le=3600)
     pause_count: int | None = Field(default=None, ge=0, le=500)
     silence_seconds: float | None = Field(default=None, ge=0, le=3600)
+    peer_rubric: PeerRubricPayload | None = None
 
 
 class MockFinishPayload(BaseModel):
@@ -583,9 +996,30 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
                 raise HTTPException(status_code=404, detail="Saved project not found.")
         return None
 
+    @router.post("/resume/extract-pdf")
+    async def extract_resume_pdf(request: Request) -> dict[str, Any]:
+        body = bytearray()
+        async for chunk in request.stream():
+            if len(body) + len(chunk) > MAX_PDF_RESUME_BYTES:
+                raise HTTPException(status_code=413, detail="PDF resume exceeds the 2 MB local limit.")
+            body.extend(chunk)
+        try:
+            text = extract_text_from_pdf_bytes(bytes(body))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {
+            "text": text,
+            "character_count": len(text),
+            "stored_file": False,
+            "note": "Extracted locally in memory. Raw PDF bytes are never written to disk.",
+        }
+
     @router.post("/resume/parse")
     def parse_resume(payload: ResumeParsePayload) -> dict[str, Any]:
-        extracted = extract_resume_topics_and_questions(payload.resume_text)
+        extracted = extract_resume_topics_and_questions(
+            payload.resume_text,
+            job_description=payload.job_description,
+        )
         saved_project = None
         if payload.save_as_project:
             pid = str(uuid4())
@@ -624,7 +1058,11 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
         title = (payload.title or "").strip()
         time_limit = payload.time_limit_seconds
 
-        persisted_mode = "warmup" if payload.mode in {"fluency_432", "precision_3x60"} else payload.mode
+        persisted_mode = (
+            "warmup" if payload.mode in {"fluency_432", "precision_3x60"}
+            else "timed_mock" if payload.mode in {"gd_studio", "dsa_think_aloud", "system_design", "btech_viva"}
+            else payload.mode
+        )
         if payload.mode == "fluency_432":
             questions = build_fluency_432_rounds(payload.fluency_prompt)
             title = title or "4/3/2 Oral Fluency Drill (90s -> 60s -> 45s)"
@@ -633,6 +1071,22 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
             questions = build_precision_3x60_rounds(payload.fluency_prompt)
             title = title or "3×60 Precision Polish Drill (60s -> 60s -> 60s)"
             time_limit = payload.time_limit_seconds or 240
+        elif payload.mode == "gd_studio":
+            gd_title, questions = build_gd_studio_rounds(payload.gd_topic_id)
+            title = title or gd_title
+            time_limit = payload.time_limit_seconds or 300
+        elif payload.mode == "dsa_think_aloud":
+            questions = build_dsa_think_aloud_rounds()
+            title = title or "DSA Coding Think-Aloud Studio (5 Checkpoints)"
+            time_limit = payload.time_limit_seconds or 480
+        elif payload.mode == "system_design":
+            questions = build_system_design_rounds()
+            title = title or "System Design Curveball Studio (6 Phases)"
+            time_limit = payload.time_limit_seconds or 600
+        elif payload.mode == "btech_viva":
+            questions = build_btech_viva_rounds()
+            title = title or "B.Tech TDP Viva & External Examiner Defense"
+            time_limit = payload.time_limit_seconds or 480
         elif payload.mode == "warmup":
             questions = list(WARMUP_QUESTIONS)
             title = title or "5-Minute Interview Warm-up"
@@ -669,7 +1123,17 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
             else:
                 pool = MOCK_QUESTION_BANK.get(payload.focus, MOCK_QUESTION_BANK["project"])
             questions = pool[: payload.question_count]
-            focus_labels = {"mixed": "Mixed Placement", "project": "Project Deep Dive", "hr": "HR & Behavioural", "technical": "Technical Fundamentals", "workplace": "Workplace Engineering"}
+            focus_labels = {
+                "mixed": "Mixed Placement",
+                "project": "Project Deep Dive",
+                "hr": "HR & Behavioural",
+                "technical": "Technical Fundamentals",
+                "workplace": "Workplace Engineering",
+                "backend_systems": "Backend & Systems Pack",
+                "frontend_ui": "Frontend & UI Pack",
+                "data_ml": "Data & ML Pack",
+                "core_engineering": "Core Engineering (ECE/EEE/Mech)",
+            }
             title = title or f"Timed Mock · {focus_labels[payload.focus]}"
 
         if not questions:
@@ -708,6 +1172,7 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
                 "speaking_duration_seconds": payload.speaking_duration_seconds,
                 "pause_count": payload.pause_count,
                 "silence_seconds": payload.silence_seconds,
+                "peer_rubric": payload.peer_rubric.model_dump() if payload.peer_rubric else None,
                 "submitted_at": _now(),
             })
             elapsed = max(int(row["elapsed_seconds"]), int(payload.elapsed_seconds))
@@ -745,6 +1210,57 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
         if row is None:
             raise HTTPException(status_code=404, detail="Mock interview session not found.")
         return {"debrief": _build_mock_debrief(dict(row))}
+
+    @router.get("/mocks/{mock_id}/mentor-packet")
+    def get_anonymized_mentor_packet(mock_id: str) -> dict[str, Any]:
+        """Generate a PII-stripped Markdown review packet for college T&P mentors."""
+        with connect_database(Path(db_path)) as conn:
+            row = conn.execute("SELECT * FROM mock_interviews WHERE id = ?", (mock_id,)).fetchone()
+            profile = conn.execute("SELECT display_name FROM learner_profile WHERE id = 1").fetchone()
+        if row is None:
+            raise HTTPException(status_code=404, detail="Mock interview session not found.")
+        learner_name = str(profile["display_name"]) if (profile and profile["display_name"]) else None
+        debrief = _build_mock_debrief(dict(row))
+
+        def _scrub(text: str) -> str:
+            return redact_pii(text, learner_name=learner_name)["redacted_text"]
+
+        clean_title = _scrub(debrief["title"])
+        d = debrief["delivery_summary"]
+        lines = [
+            f"# Anonymized Mentor Review Packet — {clean_title}",
+            "",
+            "- **Privacy**: Generated locally on-device. Learner name, email, phone, URLs, and roll/ERP numbers were automatically redacted.",
+            f"- **Completed responses**: {debrief['responses_completed']} / {debrief['total_questions']}",
+            f"- **Delivery snapshot**: {d['total_words']} words · {d['average_wpm'] if d['average_wpm'] is not None else 'Typed'} WPM · {d['total_fillers']} filler(s) · MATTR {d.get('average_mattr') if d.get('average_mattr') is not None else 'n/a'}",
+            "",
+            "## Observed Strengths",
+        ]
+        for s in debrief["strengths"]:
+            lines.append(f"- {_scrub(s)}")
+        lines.append("")
+        lines.append("## Areas to Improve")
+        for a in debrief["areas_to_improve"] or ["None flagged."]:
+            lines.append(f"- {_scrub(a)}")
+        if debrief.get("peer_rubric_summary"):
+            lines.append("")
+            lines.append("## Two-Student Peer Rubric Averages (1–5)")
+            for k, v in debrief["peer_rubric_summary"].items():
+                lines.append(f"- **{k.title()}**: {v} / 5")
+        lines.append("")
+        lines.append("## Anonymized Transcript Excerpts")
+        for idx, q in enumerate(debrief["question_reviews"], start=1):
+            lines.append(f"### {idx}. {_scrub(q['topic'])} — {_scrub(q['prompt'])}")
+            lines.append(_scrub(q["answer_text"]) if q["answer_text"] else "_No response submitted._")
+            lines.append("")
+
+        markdown = "\n".join(lines).strip() + "\n"
+        return {
+            "mock_id": mock_id,
+            "anonymized": True,
+            "filename": f"prepped-mentor-packet-{mock_id[:8]}.md",
+            "markdown": markdown,
+        }
 
     @router.delete("/mocks/{mock_id}", status_code=204)
     def delete_mock(mock_id: str) -> None:

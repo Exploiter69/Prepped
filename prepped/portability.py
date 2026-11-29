@@ -22,7 +22,8 @@ from prepped.ai_provider import initialize_ai_database
 
 BACKUP_FORMAT = "prepped-local-backup"
 BACKUP_FORMAT_VERSION = 1
-DATABASE_SCHEMA_VERSION = 5
+DATABASE_SCHEMA_VERSION = 6
+V5_SCHEMA_VERSION = 5
 V4_SCHEMA_VERSION = 4
 LEGACY_SCHEMA_VERSION = 3
 MAX_BACKUP_BYTES = 25 * 1024 * 1024
@@ -146,12 +147,12 @@ def create_portability_router(db_path: Path) -> APIRouter:
         backup_schema = payload.get("database_schema_version")
         if (type(payload.get("format_version")) is not int or type(backup_schema) is not int
                 or payload.get("format_version") != BACKUP_FORMAT_VERSION
-                or backup_schema not in {LEGACY_SCHEMA_VERSION, V4_SCHEMA_VERSION, DATABASE_SCHEMA_VERSION}):
+                or backup_schema not in {LEGACY_SCHEMA_VERSION, V4_SCHEMA_VERSION, V5_SCHEMA_VERSION, DATABASE_SCHEMA_VERSION}):
             raise HTTPException(status_code=409, detail="This backup format or database version is not supported by this Prepped build.")
         if payload.get("confirm_replace") is not True:
             raise HTTPException(status_code=400, detail="Explicit confirmation is required because restore replaces all current local learning data.")
         tables = payload.get("tables")
-        if backup_schema == DATABASE_SCHEMA_VERSION:
+        if backup_schema in {V5_SCHEMA_VERSION, DATABASE_SCHEMA_VERSION}:
             expected_tables = set(TABLES)
         elif backup_schema == V4_SCHEMA_VERSION:
             expected_tables = set(TABLES) - V5_EXTRA_TABLES
@@ -178,6 +179,31 @@ def create_portability_router(db_path: Path) -> APIRouter:
                 else:
                     upgraded_answers.append(ans)
             tables["answers"] = upgraded_answers
+        if backup_schema in {LEGACY_SCHEMA_VERSION, V4_SCHEMA_VERSION, V5_SCHEMA_VERSION}:
+            upgraded_memory = []
+            for card in tables.get("learning_memory", []):
+                if isinstance(card, dict):
+                    upgraded_memory.append({
+                        "fsrs_stability": 0.0,
+                        "fsrs_difficulty": 5.0,
+                        "fsrs_state": "new",
+                        "fsrs_desired_retention": 0.9,
+                        **card,
+                    })
+                else:
+                    upgraded_memory.append(card)
+            tables["learning_memory"] = upgraded_memory
+            upgraded_prefs = []
+            for pref in tables.get("learner_preferences", []):
+                if isinstance(pref, dict):
+                    upgraded_prefs.append({
+                        "placement_target_date": None,
+                        "daily_review_cap": 30,
+                        **pref,
+                    })
+                else:
+                    upgraded_prefs.append(pref)
+            tables["learner_preferences"] = upgraded_prefs
         total_rows = 0
         for table in TABLES:
             if not isinstance(tables[table], list):
@@ -199,7 +225,7 @@ def create_portability_router(db_path: Path) -> APIRouter:
                 initialize_career_prep_database(staged_path)
                 initialize_ai_database(staged_path)
                 with connect_database(staged_path) as ver_conn:
-                    ver_conn.execute("PRAGMA user_version = 5")
+                    ver_conn.execute("PRAGMA user_version = 6")
                 with connect_database(staged_path) as staged:
                     column_map = {table: _columns(staged, table) for table in TABLES}
                     for table in TABLES:

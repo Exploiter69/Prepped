@@ -320,6 +320,8 @@
     if (!state.status) return;
     if (!state.questionText) {
       setTtsStatus("");
+    const fluencyEl = document.querySelector("#voice-fluency-readout");
+    if (fluencyEl) { fluencyEl.textContent = ""; fluencyEl.classList.add("hidden"); }
     } else if (state.status.tts?.available) {
       setTtsStatus("Press Play question aloud to hear this prompt.");
     } else {
@@ -734,6 +736,19 @@
       if (!text) {
         setRecordStatus("No speech was recognised. Try again or type your answer.", "error");
         return;
+      }
+      const af = payload.acoustic_fluency;
+      if (af && typeof af === "object") {
+        if (typeof af.pause_count === "number") state.lastPauseCount = af.pause_count;
+        if (typeof af.silence_seconds === "number") state.lastSilenceSeconds = af.silence_seconds;
+        if (typeof af.total_duration_seconds === "number" && af.total_duration_seconds >= 1) {
+          state.lastDurationSeconds = af.total_duration_seconds;
+        }
+        const fluencyEl = document.querySelector("#voice-fluency-readout");
+        if (fluencyEl && af.note) {
+          fluencyEl.textContent = af.note;
+          fluencyEl.classList.remove("hidden");
+        }
       }
       insertTranscript(text);
     } catch (error) {

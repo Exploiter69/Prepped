@@ -574,22 +574,38 @@
     const file = e.target.files?.[0];
     const status = $("#resume-status");
     if (!file) return;
-    if (!/\.(txt|md)$/i.test(file.name)) {
-      if (status) { status.textContent = "Only plain text (.txt) and Markdown (.md) files are supported. You can paste text from a PDF below."; status.classList.add("error"); }
+    const isPdf = /\.pdf$/i.test(file.name) || file.type === "application/pdf";
+    const isText = /\.(txt|md)$/i.test(file.name);
+    if (!isPdf && !isText) {
+      if (status) { status.textContent = "Supported formats: .pdf (≤ 2 MB), .txt, or .md."; status.classList.add("error"); }
       e.target.value = "";
       return;
     }
-    if (file.size > 100 * 1024) {
-      if (status) { status.textContent = "File exceeds the 100 KB limit. Paste the relevant project bullets directly."; status.classList.add("error"); }
+    const maxBytes = isPdf ? 2 * 1024 * 1024 : 100 * 1024;
+    if (file.size > maxBytes) {
+      if (status) { status.textContent = isPdf ? "PDF exceeds the 2 MB local limit." : "Text file exceeds the 100 KB limit."; status.classList.add("error"); }
       e.target.value = "";
       return;
     }
     try {
-      const text = await file.text();
-      $("#resume-text-input").value = text.slice(0, 50000);
-      if (status) { status.textContent = "Loaded " + file.name + " locally. Click Extract topics & questions."; status.classList.remove("error"); }
-    } catch {
-      if (status) { status.textContent = "Could not read the selected file."; status.classList.add("error"); }
+      if (isPdf) {
+        if (status) { status.textContent = "Extracting PDF text locally in memory…"; status.classList.remove("error"); }
+        const resp = await fetch("/api/career/resume/extract-pdf", {
+          method: "POST",
+          headers: { "Content-Type": "application/pdf" },
+          body: file,
+        });
+        const body = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(body.detail || "Could not extract text from PDF.");
+        $("#resume-text-input").value = String(body.text || "").slice(0, 50000);
+        if (status) { status.textContent = "Extracted text from " + file.name + " in memory (file not saved). Click Extract topics & questions."; status.classList.remove("error"); }
+      } else {
+        const text = await file.text();
+        $("#resume-text-input").value = text.slice(0, 50000);
+        if (status) { status.textContent = "Loaded " + file.name + " locally. Click Extract topics & questions."; status.classList.remove("error"); }
+      }
+    } catch (err) {
+      if (status) { status.textContent = err.message || "Could not read the selected file."; status.classList.add("error"); }
     }
   });
 
@@ -601,6 +617,7 @@
         method: "POST",
         body: JSON.stringify({
           resume_text: $("#resume-text-input").value,
+          job_description: ($("#resume-jd-input")?.value || "").trim(),
           save_as_project: Boolean($("#resume-save-project")?.checked),
         }),
       });
@@ -613,6 +630,29 @@
           sp.className = "chip t";
           sp.textContent = skill;
           chips.append(sp);
+        }
+      }
+      const gapBox = $("#resume-jd-gap-box");
+      if (gapBox) {
+        gapBox.replaceChildren();
+        const matched = res.jd_matched_skills || [];
+        const gaps = res.jd_gap_skills || [];
+        if (matched.length || gaps.length) {
+          gapBox.classList.remove("hidden");
+          if (matched.length) {
+            const mP = document.createElement("p");
+            mP.className = "section-help";
+            mP.textContent = "Matched with JD: " + matched.join(", ");
+            gapBox.append(mP);
+          }
+          if (gaps.length) {
+            const gP = document.createElement("p");
+            gP.className = "section-help";
+            gP.textContent = "JD skills to bridge honestly: " + gaps.join(", ");
+            gapBox.append(gP);
+          }
+        } else {
+          gapBox.classList.add("hidden");
         }
       }
       const qList = $("#resume-questions-list");
@@ -743,6 +783,48 @@
     $("#mock-question-topic").textContent = (q.topic || "PROMPT").toUpperCase();
     $("#mock-question-prompt").textContent = q.prompt;
     $("#mock-question-tip").textContent = q.tip || "";
+    const peerBox = $("#mock-peer-turns");
+    if (peerBox) {
+      peerBox.replaceChildren();
+      const peers = Array.isArray(q.peer_turns) ? q.peer_turns : [];
+      if (peers.length) {
+        peerBox.classList.remove("hidden");
+        const heading = document.createElement("strong");
+        heading.textContent = "Simulated GD peer arguments";
+        peerBox.append(heading);
+        for (const turn of peers) {
+          const item = document.createElement("div");
+          item.className = "gd-peer-turn-item";
+          const spk = document.createElement("span");
+          spk.className = "chip";
+          spk.textContent = turn.speaker || "Peer";
+          const txt = document.createElement("p");
+          txt.textContent = turn.text || "";
+          const playPeer = document.createElement("button");
+          playPeer.type = "button";
+          playPeer.className = "button button-quiet inline-save-btn";
+          playPeer.textContent = "▶ Play peer voice";
+          playPeer.addEventListener("click", async () => {
+            try {
+              const spd = Number(turn.speed || prefs.ttsSpeed || 1.0);
+              const r = await fetch("/api/voice/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: turn.text, speed: Math.max(0.7, Math.min(1.5, spd)) }) });
+              if (!r.ok) throw new Error("Local TTS unavailable.");
+              const blob = await r.blob();
+              const url = URL.createObjectURL(blob);
+              const audio = new Audio(url);
+              audio.onended = () => URL.revokeObjectURL(url);
+              await audio.play();
+            } catch {
+              window.PreppedToast?.("Read peer argument on screen (local TTS unavailable).");
+            }
+          });
+          item.append(spk, txt, playPeer);
+          peerBox.append(item);
+        }
+      } else {
+        peerBox.classList.add("hidden");
+      }
+    }
     $("#mock-answer-input").value = "";
     $("#mock-error").textContent = "";
     $("#mock-submit-answer-btn").textContent = qNum >= activeMock.question_count ? "Finish & view debrief →" : "Next question →";
@@ -783,6 +865,12 @@
       [d.total_words ?? 0, "Total words"],
       [d.average_wpm != null ? d.average_wpm + " WPM" : "Typed", d.pace_label || "Pace"],
       [d.total_fillers ?? 0, "Detected fillers"],
+      ...(debrief.peer_rubric_summary && Object.keys(debrief.peer_rubric_summary).length
+        ? [[
+            (Object.values(debrief.peer_rubric_summary).reduce((a, b) => a + b, 0) / Object.values(debrief.peer_rubric_summary).length).toFixed(1) + " / 5",
+            "Peer rubric avg",
+          ]]
+        : []),
     ]) {
       const card = document.createElement("div");
       card.className = "delivery-metric-card";
@@ -842,6 +930,10 @@
   $("#warmup-start-btn")?.addEventListener("click", () => startMockSession({ mode: "warmup", time_limit_seconds: 300 }));
   $("#fluency-432-start-btn")?.addEventListener("click", () => startMockSession({ mode: "fluency_432", time_limit_seconds: 240 }));
   $("#precision-3x60-start-btn")?.addEventListener("click", () => startMockSession({ mode: "precision_3x60", time_limit_seconds: 240 }));
+  $("#gd-studio-start-btn")?.addEventListener("click", () => startMockSession({ mode: "gd_studio", time_limit_seconds: 300 }));
+  $("#dsa-think-aloud-btn")?.addEventListener("click", () => startMockSession({ mode: "dsa_think_aloud", time_limit_seconds: 480 }));
+  $("#system-design-btn")?.addEventListener("click", () => startMockSession({ mode: "system_design", time_limit_seconds: 600 }));
+  $("#btech-viva-btn")?.addEventListener("click", () => startMockSession({ mode: "btech_viva", time_limit_seconds: 480 }));
   $("#mock-active-exit-top")?.addEventListener("click", () => {
     stopMockTimer();
     stopMockRecording(true);
@@ -879,6 +971,15 @@
           answer_text: $("#mock-answer-input").value,
           elapsed_seconds: elapsed,
           speaking_duration_seconds: mockLastSpeakingSec,
+          peer_rubric: $("#peer-rubric-enabled")?.checked
+            ? {
+                ownership: Number($("#peer-score-ownership")?.value || 3),
+                clarity: Number($("#peer-score-clarity")?.value || 3),
+                tradeoffs: Number($("#peer-score-tradeoffs")?.value || 3),
+                verification: Number($("#peer-score-verification")?.value || 3),
+                conciseness: Number($("#peer-score-conciseness")?.value || 3),
+              }
+            : null,
         }),
       });
       activeMock = res.mock;
@@ -907,6 +1008,24 @@
 
   $("#mock-debrief-back-btn")?.addEventListener("click", () => { showMockPanel("setup"); loadMockHistory(); });
   $("#mock-debrief-print-btn")?.addEventListener("click", () => window.print());
+  $("#mock-debrief-mentor-btn")?.addEventListener("click", async () => {
+    if (!lastDebrief?.mock_id) return;
+    try {
+      const packet = await api("/api/career/mocks/" + encodeURIComponent(lastDebrief.mock_id) + "/mentor-packet");
+      const blob = new Blob([packet.markdown || ""], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = packet.filename || "prepped-mentor-packet.md";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+      window.PreppedToast?.("Downloaded PII-scrubbed Mentor Review Packet (.md).");
+    } catch (err) {
+      window.PreppedToast?.(err.message || "Could not export mentor packet.");
+    }
+  });
   $("#mock-debrief-ai-btn")?.addEventListener("click", () => {
     if (!lastDebrief) return;
     const text = (lastDebrief.question_reviews || []).filter((q) => q.answer_text).map((q) => `Q: ${q.prompt}\nA: ${q.answer_text}`).join("\n\n");

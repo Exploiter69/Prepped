@@ -78,13 +78,15 @@ def test_memory_review_scheduler_ratings_are_transparent_and_persist(tmp_path: P
         item = create_card(client).json()["item"]
         first = client.post(f"/api/memory/items/{item['id']}/review", json={"rating": "good"})
         assert first.status_code == 200
-        assert first.json()["item"]["interval_days"] == 1
+        first_interval = first.json()["item"]["interval_days"]
+        assert first_interval >= 1
+        assert first.json()["item"]["fsrs_stability"] > 0
         assert first.json()["review"]["rating"] == "good"
         assert client.get("/api/memory/review/queue").json()["count"] == 0
 
         second = client.post(f"/api/memory/items/{item['id']}/review", json={"rating": "easy"})
         assert second.status_code == 200
-        assert second.json()["item"]["interval_days"] == 3
+        assert second.json()["item"]["interval_days"] > first_interval
         assert second.json()["item"]["repetitions"] == 2
 
         third = client.post(f"/api/memory/items/{item['id']}/review", json={"rating": "again"})

@@ -11,7 +11,7 @@ from typing import Any
 from urllib.parse import urlsplit
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -30,7 +30,7 @@ from prepped.preferences import create_preferences_router, initialize_preference
 from prepped.career_prep import create_career_prep_router, initialize_career_prep_database
 from prepped.ai_provider import create_ai_router, initialize_ai_database
 from prepped.speaking_analytics import compare_attempts
-from prepped.scenarios import DEFAULT_SCENARIO_PATH, ScenarioValidationError, load_scenario
+from prepped.scenarios import DEFAULT_SCENARIO_PATH, ScenarioValidationError, list_scenarios, load_scenario, load_scenario_by_id
 from prepped.security import RequestSizeLimitMiddleware
 from prepped.voice import VoiceService, build_voice_service
 from prepped.voice.routes import create_voice_router
@@ -44,6 +44,10 @@ SCENARIO_ID = "project-explanation"
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+class SessionStartRequest(BaseModel):
+    scenario_id: str | None = Field(default=None, max_length=120)
 
 
 class AnswerSubmission(BaseModel):
@@ -120,7 +124,7 @@ def create_app(
         initialize_career_prep_database(Path(db_path))
         initialize_ai_database(Path(db_path))
         with connect_database(Path(db_path)) as ver_conn:
-            ver_conn.execute("PRAGMA user_version = 5")
+            ver_conn.execute("PRAGMA user_version = 6")
         validate_content_bundle(Path(curriculum_path))
         yield
 
@@ -262,6 +266,25 @@ def create_app(
             raise HTTPException(status_code=503, detail="Local data or curriculum is not ready. Check the local application files.") from exc
         return {"status": "ready", "application": "Prepped", "database": "ok", "curriculum": "ok"}
 
+    @application.get("/api/scenarios")
+    def all_scenarios() -> dict[str, Any]:
+        items = list_scenarios(default_path=Path(scenario_path))
+        return {
+            "scenarios": [
+                {
+                    "id": item["id"],
+                    "version": item["version"],
+                    "title": item["title"],
+                    "description": item["description"],
+                    "role": item["role"],
+                    "estimated_minutes": item.get("estimated_minutes", 6),
+                    "question_count": len(item.get("questions", [])),
+                }
+                for item in items
+            ],
+            "count": len(items),
+        }
+
     @application.get("/api/scenarios/project-explanation")
     def project_explanation_scenario() -> dict[str, Any]:
         try:
@@ -269,12 +292,24 @@ def create_app(
         except ScenarioValidationError as exc:
             raise HTTPException(status_code=500, detail=f"Scenario configuration error: {exc}") from exc
 
-    @application.post("/api/sessions", status_code=201)
-    def start_session() -> dict[str, Any]:
+    @application.get("/api/scenarios/{scenario_id}")
+    def get_scenario_by_id(scenario_id: str) -> dict[str, Any]:
         try:
-            scenario = load_scenario(Path(scenario_path))
+            return load_scenario_by_id(scenario_id, default_path=Path(scenario_path))
         except ScenarioValidationError as exc:
-            raise HTTPException(status_code=500, detail=f"Scenario configuration error: {exc}") from exc
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @application.post("/api/sessions", status_code=201)
+    def start_session(payload: SessionStartRequest | None = Body(default=None)) -> dict[str, Any]:
+        requested_id = payload.scenario_id if payload else None
+        try:
+            if requested_id:
+                scenario = load_scenario_by_id(requested_id, default_path=Path(scenario_path))
+            else:
+                scenario = load_scenario(Path(scenario_path))
+        except ScenarioValidationError as exc:
+            status_code = 404 if requested_id else 500
+            raise HTTPException(status_code=status_code, detail=f"Scenario configuration error: {exc}") from exc
 
         session_id = str(uuid4())
         created_at = _now()

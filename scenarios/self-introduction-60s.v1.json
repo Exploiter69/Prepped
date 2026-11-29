@@ -1,0 +1,49 @@
+{
+  "id": "self-introduction-60s",
+  "version": "1.0.0",
+  "title": "60-Second Self-Introduction",
+  "description": "Deliver a crisp Present -> Past Proof -> Future Role introduction without filler words or 'Myself...' openings.",
+  "role": "Campus Placement Panel",
+  "estimated_minutes": 5,
+  "questions": [
+    {
+      "id": "intro_present",
+      "prompt": "Introduce yourself in 45–60 seconds: what you study, what you enjoy building, and one concrete project."
+    },
+    {
+      "id": "intro_strength",
+      "prompt": "Which engineering skill or subject are you strongest in right now, and what proof backs that up?"
+    },
+    {
+      "id": "intro_why_role",
+      "prompt": "What kind of engineering role or team are you aiming for next, and why does it fit your preparation?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a listener understand the project's purpose?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are the problem, approach, contribution, and result explained in a logical order?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete details rather than unsupported claims?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the answer relevant without unnecessary repetition or missing key context?"
+    }
+  ]
+}

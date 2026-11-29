@@ -1,6 +1,8 @@
 const $ = (selector) => document.querySelector(selector);
 const views = ["dashboard-view", "home-view", "practice-view", "feedback-view", "history-view", "learning-view", "memory-view", "career-view", "progress-view", "profile-view"];
 let scenario = null;
+let availableScenarios = [];
+let selectedScenarioId = "project-explanation";
 let activeSession = null;
 let activeFeedback = null;
 let busy = false;
@@ -70,23 +72,67 @@ function buttonBusy(value) {
   window.PreppedVoice?.setBusy(value);
 }
 
+function renderScenarioDetails(loaded) {
+  scenario = loaded;
+  selectedScenarioId = loaded.id;
+  $("#scenario-title").textContent = loaded.title;
+  $("#scenario-description").textContent = loaded.description;
+  $("#scenario-role").textContent = loaded.role;
+  $("#scenario-length").textContent = Number.isFinite(loaded.estimated_minutes) ? "About " + loaded.estimated_minutes + " minutes" : "Not specified";
+  $("#scenario-version").textContent = loaded.version;
+  const list = $("#question-list");
+  list.replaceChildren();
+  for (const question of loaded.questions) {
+    const item = document.createElement("li");
+    item.textContent = question.prompt;
+    list.append(item);
+  }
+  const picker = $("#scenario-picker-bar");
+  if (picker) {
+    for (const btn of picker.querySelectorAll("button[data-scenario-id]")) {
+      const active = btn.dataset.scenarioId === selectedScenarioId;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    }
+  }
+}
+
+function renderScenarioPicker(list) {
+  const picker = $("#scenario-picker-bar");
+  if (!picker) return;
+  picker.replaceChildren();
+  for (const item of list || []) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "tab";
+    btn.className = "scenario-chip" + (item.id === selectedScenarioId ? " is-active" : "");
+    btn.dataset.scenarioId = item.id;
+    btn.setAttribute("aria-selected", String(item.id === selectedScenarioId));
+    btn.textContent = item.title;
+    btn.addEventListener("click", async () => {
+      try {
+        const full = await api("/api/scenarios/" + encodeURIComponent(item.id));
+        renderScenarioDetails(full);
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    });
+    picker.append(btn);
+  }
+}
+
 async function loadStarterData() {
   try {
-    const results = await Promise.all([api("/api/health"), api("/api/scenarios/project-explanation")]);
+    const results = await Promise.all([
+      api("/api/health"),
+      api("/api/scenarios/project-explanation"),
+      api("/api/scenarios").catch(() => ({ scenarios: [] })),
+    ]);
     const health = results[0];
-    scenario = results[1];
+    availableScenarios = results[2]?.scenarios || [];
     $("#system-status").textContent = health.status === "ok" ? "Local app ready" : "App status unknown";
-    $("#scenario-description").textContent = scenario.description;
-    $("#scenario-role").textContent = scenario.role;
-    $("#scenario-length").textContent = Number.isFinite(scenario.estimated_minutes) ? "About " + scenario.estimated_minutes + " minutes" : "Not specified";
-    $("#scenario-version").textContent = scenario.version;
-    const list = $("#question-list");
-    list.replaceChildren();
-    for (const question of scenario.questions) {
-      const item = document.createElement("li");
-      item.textContent = question.prompt;
-      list.append(item);
-    }
+    renderScenarioPicker(availableScenarios);
+    renderScenarioDetails(results[1]);
     $("#start-button").disabled = false;
     setStatus("Ready. Start when you are comfortable.");
   } catch (error) {
@@ -230,7 +276,10 @@ async function startPractice() {
   if (busy) return;
   buttonBusy(true);
   try {
-    const session = await api("/api/sessions", { method: "POST" });
+    const session = await api("/api/sessions", {
+      method: "POST",
+      body: JSON.stringify({ scenario_id: selectedScenarioId || "project-explanation" }),
+    });
     renderQuestion(session);
     showView("practice-view");
     $("#answer-input").focus();
@@ -818,6 +867,65 @@ $("#answer-input").addEventListener("input", () => {
   $("#response-draft-state").textContent = $("#answer-input").value.trim()
     ? "Draft in progress · not saved"
     : "Nothing saved for this question yet.";
+});
+
+$("#preflight-mic-btn")?.addEventListener("click", async () => {
+  const btn = $("#preflight-mic-btn");
+  const statusEl = $("#preflight-mic-status");
+  const fill = $("#preflight-vu-fill");
+  if (!navigator.mediaDevices?.getUserMedia) {
+    if (statusEl) statusEl.textContent = "Browser microphone access is unavailable. Text input works normally.";
+    return;
+  }
+  btn.disabled = true;
+  if (statusEl) statusEl.textContent = "Listening for 5 seconds… speak a test sentence.";
+  let stream = null;
+  let audioCtx = null;
+  let rafId = 0;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioCtx();
+    const src = audioCtx.createMediaStreamSource(stream);
+    const analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    src.connect(analyser);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    let peak = 0;
+    const stopAt = Date.now() + 5000;
+    const tick = () => {
+      analyser.getByteTimeDomainData(data);
+      let sum = 0;
+      for (let i = 0; i < data.length; i += 1) {
+        const v = (data[i] - 128) / 128;
+        sum += v * v;
+      }
+      const rms = Math.sqrt(sum / data.length);
+      if (rms > peak) peak = rms;
+      if (fill) fill.style.width = Math.min(100, Math.round(rms * 380)) + "%";
+      if (Date.now() < stopAt) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        stream.getTracks().forEach((t) => t.stop());
+        audioCtx.close().catch(() => undefined);
+        if (fill) fill.style.width = "0%";
+        btn.disabled = false;
+        if (statusEl) {
+          statusEl.textContent = peak >= 0.025
+            ? "Microphone signal confirmed. You are ready to record."
+            : "Very low microphone signal detected. Move closer to your mic or use Type instead.";
+        }
+      }
+    };
+    tick();
+  } catch {
+    if (rafId) window.cancelAnimationFrame(rafId);
+    stream?.getTracks().forEach((t) => t.stop());
+    audioCtx?.close().catch(() => undefined);
+    if (fill) fill.style.width = "0%";
+    btn.disabled = false;
+    if (statusEl) statusEl.textContent = "Microphone permission was denied. Text input always works.";
+  }
 });
 
 window.PreppedVoice?.init();

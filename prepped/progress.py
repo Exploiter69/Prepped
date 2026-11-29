@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from prepped.database import connect_database
 from prepped.learning import build_recommendations, load_curriculum
+from prepped.speaking_analytics import analyze_transcript
 
 GoalType = Literal["lessons_completed", "practice_sessions", "interviews_completed", "memory_reviews"]
 RecommendationKind = Literal["resume_lesson", "resume_practice", "resume_interview", "review_memory", "lesson", "goal", "choose_goal", "career_practice", "project_practice"]
@@ -203,18 +204,83 @@ def _overview(db_path: Path, curriculum_path: Path) -> dict[str, Any]:
                 if skill_id in skill_evidence:
                     skill_evidence[skill_id].add(event["lesson_id"])
         lessons = {lesson["id"]: lesson for lesson in curriculum["lessons"]}
+        memory_rows = conn.execute(
+            "SELECT source_id, fsrs_stability, repetitions FROM learning_memory WHERE status='active' AND dismissed_at IS NULL"
+        ).fetchall()
+        mem_by_lesson: dict[str, list[dict[str, Any]]] = {}
+        for mr in memory_rows:
+            sid = mr["source_id"]
+            if sid:
+                mem_by_lesson.setdefault(sid, []).append(dict(mr))
+
         skills = []
         for skill in curriculum["skills"]:
             linked = [lesson for lesson in curriculum["lessons"]
                       if lesson.get("kind") != "diagnostic" and skill["id"] in lesson["skill_ids"]]
+            linked_ids = {lesson["id"] for lesson in linked}
             done = sorted(skill_evidence[skill["id"]])
+            started_n = len({row["lesson_id"] for row in lesson_rows if row["lesson_id"] in linked_ids})
+            pct = round(100 * len(done) / len(linked)) if linked else 0
+            linked_cards = [c for lid in linked_ids for c in mem_by_lesson.get(lid, [])]
+            stable_cards = sum(1 for c in linked_cards if float(c.get("fsrs_stability") or 0.0) >= 3.0 or int(c.get("repetitions") or 0) >= 2)
+
+            # Transparent 4-Band Open Learner Model (Bull & Kay): grounded strictly in recorded evidence
+            if len(done) == 0 and started_n == 0 and not linked_cards:
+                band, band_label = "not_yet_evidenced", "Not yet evidenced"
+            elif len(done) == 0 or pct < 40:
+                band, band_label = "emerging", "Emerging"
+            elif pct < 80 or (len(done) >= 1 and stable_cards == 0 and pct < 100):
+                band, band_label = "developing", "Developing"
+            else:
+                band, band_label = "consistent", "Consistent"
+
             skills.append({
                 "skill_id": skill["id"], "title": skill["title"], "category": skill.get("category", "general"),
                 "description": skill["description"], "completed_lessons": len(done),
-                "available_lessons": len(linked), "started_lessons": len({row["lesson_id"] for row in lesson_rows if row["lesson_id"] in {lesson["id"] for lesson in linked}}),
-                "completion_percent": round(100 * len(done) / len(linked)) if linked else 0,
+                "available_lessons": len(linked), "started_lessons": started_n,
+                "completion_percent": pct,
+                "evidence_band": band,
+                "band_label": band_label,
+                "memory_cards_linked": len(linked_cards),
+                "stable_memory_cards": stable_cards,
                 "evidence": [{"lesson_id": lesson_id, "title": lessons.get(lesson_id, {}).get("title", lesson_id)} for lesson_id in done],
-                "note": "Completed lesson links only; this is activity evidence, not a proficiency rating."
+                "note": "Open Learner Model band built strictly from completed lessons and FSRS memory reviews; not a proficiency test or CEFR grade."
+            })
+
+        # Delivery Trend Sparklines across the last 10 completed practice sessions
+        trend_points: list[dict[str, Any]] = []
+        completed_practice = [row for row in practice if row["status"] == "completed"][:10]
+        for sess in reversed(completed_practice):
+            ans_rows = conn.execute(
+                "SELECT answer_text, speaking_duration_seconds, pause_count, silence_seconds FROM answers WHERE session_id = ? ORDER BY position",
+                (sess["id"],),
+            ).fetchall()
+            if not ans_rows:
+                continue
+            combined_text = " ".join((r["answer_text"] or "").strip() for r in ans_rows if (r["answer_text"] or "").strip())
+            if not combined_text:
+                continue
+            durs = [float(r["speaking_duration_seconds"]) for r in ans_rows if r["speaking_duration_seconds"] is not None]
+            pauses_list = [int(r["pause_count"]) for r in ans_rows if r["pause_count"] is not None]
+            sil_list = [float(r["silence_seconds"]) for r in ans_rows if r["silence_seconds"] is not None]
+            total_dur = round(sum(durs), 1) if durs else None
+            total_pauses = sum(pauses_list) if pauses_list else None
+            total_sil = round(sum(sil_list), 1) if sil_list else None
+            analytics = analyze_transcript(
+                combined_text,
+                duration_seconds=total_dur,
+                pause_count=total_pauses,
+                silence_seconds=total_sil,
+            )
+            pauses_per_min = round((total_pauses / total_dur) * 60.0, 1) if (total_pauses is not None and total_dur and total_dur >= 2.0) else None
+            trend_points.append({
+                "session_id": sess["id"],
+                "date": (sess["completed_at"] or sess["created_at"] or "")[:10],
+                "words": analytics["word_count"],
+                "wpm": analytics["wpm"],
+                "fillers": analytics["filler_total"],
+                "mattr": analytics["mattr"],
+                "pauses_per_minute": pauses_per_min,
             })
         lesson_count = len(completed_ids)
         practice_completed = sum(row["status"] == "completed" for row in practice)
@@ -316,6 +382,11 @@ def _overview(db_path: Path, curriculum_path: Path) -> dict[str, Any]:
             "skills": skills,
             "weekly_activity": [{"date": day, "count": count} for day, count in weekly.items()],
             "activity_heatmap": activity_heatmap,
+            "delivery_trends": {
+                "sample_count": len(trend_points),
+                "points": trend_points,
+                "note": f"Observed across your last {len(trend_points)} completed practice session(s); not an automated fluency score.",
+            },
             "goals": active_goals,
             "recent_activity": activity,
             "recommendations": recommendations,

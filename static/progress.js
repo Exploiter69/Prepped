@@ -60,7 +60,8 @@
     for (const skill of skills) {
       const card = node("article", "progress-skill");
       const title = node("h4", "", skill.title);
-      const stateLabel = node("span", "progress-skill-state", skill.completed_lessons > 0 ? "Lesson evidence recorded" : "Evidence not yet recorded");
+      const bandLabel = skill.band_label || (skill.completed_lessons > 0 ? "Lesson evidence recorded" : "Evidence not yet recorded");
+      const stateLabel = node("span", "progress-skill-state olm-band-" + (skill.evidence_band || "not_yet_evidenced"), bandLabel);
       const description = node("p", "", skill.description);
       const count = node("p", "", skill.completed_lessons + " of " + skill.available_lessons + " linked lessons completed");
       const track = node("div", "progress-track-small");
@@ -133,13 +134,73 @@
         const summary = day.date + ": " + (parts.length ? parts.join(" · ") : "No saved activity");
         cell.title = summary;
         cell.setAttribute("aria-label", summary);
-        cell.addEventListener("click", () => { if (readout) readout.textContent = summary; });
+        cell.addEventListener("click", () => {
+          if (readout) readout.textContent = summary;
+          if (day.count > 0 && window.PreppedFilterHistoryDate) {
+            window.PreppedFilterHistoryDate(day.date);
+          }
+        });
         cell.addEventListener("focus", () => { if (readout) readout.textContent = summary; });
         col.append(cell);
       }
       grid.append(col);
     }
   }
+
+  function buildSparklineSvg(values, color) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 120 34");
+    svg.setAttribute("class", "trend-sparkline");
+    svg.setAttribute("aria-hidden", "true");
+    const valid = values.filter((v) => typeof v === "number" && Number.isFinite(v));
+    if (!valid.length) return svg;
+    const min = Math.min(...valid);
+    const max = Math.max(...valid);
+    const span = max - min || 1;
+    const pts = valid.map((val, idx) => {
+      const x = valid.length === 1 ? 60 : Math.round((idx / (valid.length - 1)) * 112 + 4);
+      const y = Math.round(30 - ((val - min) / span) * 24);
+      return `${x},${y}`;
+    });
+    const poly = document.createElementNS(ns, "polyline");
+    poly.setAttribute("fill", "none");
+    poly.setAttribute("stroke", color);
+    poly.setAttribute("stroke-width", "2.2");
+    poly.setAttribute("stroke-linecap", "round");
+    poly.setAttribute("stroke-linejoin", "round");
+    poly.setAttribute("points", pts.join(" "));
+    svg.append(poly);
+    return svg;
+  }
+
+  function renderDeliveryTrends(trends) {
+    const grid = $("#progress-trends-grid");
+    const badge = $("#progress-trends-sample");
+    const note = $("#progress-trends-note");
+    if (!grid) return;
+    grid.replaceChildren();
+    const pts = trends?.points || [];
+    const n = Number(trends?.sample_count || pts.length || 0);
+    if (badge) badge.textContent = n + (n === 1 ? " session" : " sessions");
+    if (note && trends?.note) note.textContent = trends.note;
+    if (!pts.length) return;
+
+    const series = [
+      { label: "Speaking pace (WPM)", vals: pts.map((p) => p.wpm), unit: " WPM", color: "#0F766E" },
+      { label: "Detected fillers", vals: pts.map((p) => p.fillers), unit: "", color: "#B26A00" },
+      { label: "Lexical variety (MATTR)", vals: pts.map((p) => p.mattr), unit: "", color: "#2E7D45" },
+      { label: "Pauses / min", vals: pts.map((p) => p.pauses_per_minute), unit: "/m", color: "#7C4DCC" },
+    ];
+    for (const s of series) {
+      const nums = s.vals.filter((v) => typeof v === "number" && Number.isFinite(v));
+      const card = node("div", "trend-card");
+      const latest = nums.length ? nums[nums.length - 1] + s.unit : "—";
+      card.append(node("span", "section-help", s.label), node("strong", "", latest), buildSparklineSvg(nums, s.color));
+      grid.append(card);
+    }
+  }
+
 
   function renderGoals(goals, archived = []) {
     const target = $("#progress-goals");
@@ -339,6 +400,7 @@
       renderSkills(overview.skills);
       renderWeek(overview.weekly_activity);
       renderHeatmap(overview.activity_heatmap || []);
+      renderDeliveryTrends(overview.delivery_trends);
       renderGoals(goals.goals.filter(goal => goal.status === "active"),
         goals.goals.filter(goal => goal.status === "archived"));
       renderActivity(overview.recent_activity);

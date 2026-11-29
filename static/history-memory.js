@@ -24,7 +24,8 @@
     list.replaceChildren();
     const query=$("#history-search").value.trim().toLocaleLowerCase();
     const filter=$("#history-filter").value;
-    const filtered=entries.filter(item=>(filter==="all"||item.type===filter)&&(!query||String(item.title+" "+(labels[item.type]||item.type)).toLocaleLowerCase().includes(query)));
+    const dateVal=($("#history-date-filter")?.value||"").trim();
+    const filtered=entries.filter(item=>(filter==="all"||item.type===filter)&&(!dateVal||String(item.occurred_at||"").slice(0,10)===dateVal)&&(!query||String(item.title+" "+(labels[item.type]||item.type)).toLocaleLowerCase().includes(query)));
     note.classList.remove("error");
     note.textContent=filtered.length+" of "+entries.length+" saved activities · records of practice, not a score.";
     if(!filtered.length){list.append(el("p","history-empty",entries.length?"No activity matches this search and filter.":"Your completed lessons, practice, interviews, and memory reviews will appear here as you use Prepped."));return;}
@@ -69,5 +70,7 @@
     $("#history-timeline-refresh")?.addEventListener("click",loadTimeline);
     $("#history-search")?.addEventListener("input",render);
     $("#history-filter")?.addEventListener("change",render);
+    $("#history-date-filter")?.addEventListener("change",render);
+    window.PreppedFilterHistoryDate=(isoDate)=>{if($("#history-date-filter"))$("#history-date-filter").value=isoDate||"";$("#history-toggle")?.click();window.PreppedUI?.setHistoryTab?.("timeline");if(!loaded)loadTimeline();else render();};
   });
 })();

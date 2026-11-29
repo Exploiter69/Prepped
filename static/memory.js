@@ -74,17 +74,24 @@
 
   async function load() {
     try {
-      const [items, queue, stats] = await Promise.all([
+      const [items, queue, stats, decksRes, prefsRes] = await Promise.all([
         request("/api/memory/items?status=all"),
         request("/api/memory/review/queue"),
         request("/api/memory/stats"),
+        request("/api/memory/starter-decks").catch(() => ({ decks: [] })),
+        request("/api/preferences").catch(() => ({ preferences: {} })),
       ]);
       state.items = items.items;
       state.queue = queue.items;
+      state.starterDecks = decksRes.decks || [];
+      const p = prefsRes.preferences || {};
+      if ($("#memory-target-date")) $("#memory-target-date").value = p.placement_target_date || "";
+      if ($("#memory-daily-cap")) $("#memory-daily-cap").value = String(p.daily_review_cap || 30);
       renderStats(stats);
+      renderStarterDecks();
       renderItems();
       renderQueue();
-      setStatus("Stored locally");
+      setStatus("FSRS-6 · Stored locally");
     } catch (error) {
       setStatus(error.message, true);
     }
@@ -99,6 +106,33 @@
 
   function closeMemoryEditorModal() {
     $("#memory-editor-modal")?.classList.add("hidden");
+  }
+
+  function renderStarterDecks() {
+    const target = $("#memory-starter-decks");
+    if (!target) return;
+    target.replaceChildren();
+    for (const deck of state.starterDecks || []) {
+      const row = node("div", undefined, "starter-deck-item");
+      const copy = node("div");
+      copy.append(node("strong", deck.title), node("small", deck.card_count + " cards · " + deck.description, "section-help"));
+      const btn = node("button", "Install", "button button-quiet");
+      btn.type = "button";
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        try {
+          const res = await request("/api/memory/starter-decks/" + encodeURIComponent(deck.id) + "/install", { method: "POST" });
+          window.PreppedToast?.(res.added ? `Added ${res.added} cards from ${deck.title}.` : `${deck.title} is already in your deck.`);
+          await load();
+        } catch (err) {
+          setStatus(err.message, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+      row.append(copy, btn);
+      target.append(row);
+    }
   }
 
   function renderStats(stats) {
@@ -273,9 +307,56 @@
       card.append(listenAnswer);
       const prompt = node("p", "How well did you recall it?", "section-help");
       card.append(prompt);
+      const fsrsMeta = [];
+      if (item.fsrs_stability > 0) fsrsMeta.push("Stability " + Number(item.fsrs_stability).toFixed(1) + "d");
+      if (item.retrievability != null) fsrsMeta.push("Recall " + Math.round(item.retrievability * 100) + "%");
+      if (fsrsMeta.length) card.append(node("p", "FSRS-6 · " + fsrsMeta.join(" · "), "section-help"));
+
+      const spokenWrap = node("div", undefined, "memory-spoken-recall");
+      const spokenBtn = node("button", "Check aloud (mic)", "button button-quiet memory-audio-btn");
+      spokenBtn.type = "button";
+      const spokenOut = node("p", "", "section-help");
+      spokenBtn.addEventListener("click", async () => {
+        if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+          spokenOut.textContent = "Microphone check unavailable in this browser.";
+          return;
+        }
+        spokenBtn.disabled = true;
+        spokenOut.textContent = "Listening for 4 seconds… speak the phrase aloud.";
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const rec = new MediaRecorder(stream);
+          const chunks = [];
+          rec.ondataavailable = (ev) => { if (ev.data?.size) chunks.push(ev.data); };
+          rec.onstop = async () => {
+            stream.getTracks().forEach((t) => t.stop());
+            const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+            try {
+              const resp = await fetch("/api/voice/transcribe", { method: "POST", headers: { "Content-Type": blob.type || "application/octet-stream" }, body: blob });
+              const data = await resp.json().catch(() => ({}));
+              spokenOut.textContent = resp.ok && data.text ? "Heard: “" + data.text + "”" : (data.detail || "No speech detected.");
+            } catch {
+              spokenOut.textContent = "Local STT unavailable right now.";
+            } finally {
+              spokenBtn.disabled = false;
+            }
+          };
+          rec.start();
+          window.setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, 4000);
+        } catch {
+          spokenOut.textContent = "Microphone permission denied.";
+          spokenBtn.disabled = false;
+        }
+      });
+      spokenWrap.append(spokenBtn, spokenOut);
+      card.append(spokenWrap);
+
+      const previews = item.interval_previews || {};
       const ratings = node("div", undefined, "memory-ratings");
       [["again", "Again"], ["hard", "Hard"], ["good", "Good"], ["easy", "Easy"]].forEach(([rating, label]) => {
-        const button = node("button", label, "button button-secondary");
+        const days = previews[rating];
+        const btnLabel = days != null ? `${label} (${days}d)` : label;
+        const button = node("button", btnLabel, "button button-secondary");
         button.type = "button";
         button.addEventListener("click", () => submitReview(item, rating));
         ratings.append(button);
@@ -366,5 +447,26 @@
   document.addEventListener("DOMContentLoaded", () => {
     if ($("#memory-view")) load();
     $("#memory-toggle")?.addEventListener("click", () => load());
+    $("#memory-save-schedule-btn")?.addEventListener("click", async () => {
+      const st = $("#memory-schedule-status");
+      try {
+        const cur = (await request("/api/preferences")).preferences || {};
+        await request("/api/preferences", {
+          method: "PUT",
+          body: JSON.stringify({
+            tts_speed: cur.tts_speed || 1.0,
+            theme: cur.theme || "light",
+            text_size: cur.text_size || "normal",
+            ephemeral_audio_replay: cur.ephemeral_audio_replay !== false,
+            placement_target_date: ($("#memory-target-date")?.value || "").trim() || null,
+            daily_review_cap: Number($("#memory-daily-cap")?.value || 30),
+          }),
+        });
+        if (st) st.textContent = "FSRS-6 schedule cap saved locally.";
+        await load();
+      } catch (err) {
+        if (st) st.textContent = err.message;
+      }
+    });
   });
 })();

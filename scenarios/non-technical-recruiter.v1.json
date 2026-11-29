@@ -1,0 +1,49 @@
+{
+  "id": "non-technical-recruiter",
+  "version": "1.0.0",
+  "title": "Non-Technical Recruiter Explanation",
+  "description": "Translate your technical project into plain, jargon-free user value for HR screens and product managers.",
+  "role": "University Recruiter (Non-Technical)",
+  "estimated_minutes": 6,
+  "questions": [
+    {
+      "id": "recruiter_elevator",
+      "prompt": "Explain what your main project does in 30 seconds to someone who does not write code."
+    },
+    {
+      "id": "recruiter_user_pain",
+      "prompt": "Who actually struggled before your tool existed, and what everyday headache does it remove?"
+    },
+    {
+      "id": "recruiter_teamwork",
+      "prompt": "How did you divide responsibilities with teammates or handle feedback from users?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a listener understand the project's purpose?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are the problem, approach, contribution, and result explained in a logical order?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete details rather than unsupported claims?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the answer relevant without unnecessary repetition or missing key context?"
+    }
+  ]
+}

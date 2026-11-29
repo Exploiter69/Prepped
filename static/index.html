@@ -6,24 +6,24 @@
     <meta name="theme-color" content="#F6F2EA">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/style.css?v=phase1-maturity-1">
+    <link rel="stylesheet" href="/static/style.css?v=phase3-v3-1">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=phase1-maturity-1">
-    <link rel="stylesheet" href="/static/enhancements.css?v=phase1-maturity-1">
-    <script src="/static/voice.js?v=phase1-maturity-1" defer></script>
-    <script src="/static/app.js?v=phase1-maturity-1" defer></script>
-    <script src="/static/learning.js?v=phase1-maturity-1" defer></script>
-    <script src="/static/memory.js?v=phase1-maturity-1" defer></script>
-    <script src="/static/career.js?v=phase1-maturity-1" defer></script>
-    <script src="/static/progress.js?v=phase1-maturity-1" defer></script>
-    <script src="/static/history-memory.js?v=phase1-maturity-1" defer></script>
-    <script src="/static/intelligence.js?v=phase1-maturity-1" defer></script>
-    <script src="/static/dashboard.js?v=phase1-maturity-1" defer></script>
-    <script src="/static/ui-shell.js?v=phase1-maturity-1" defer></script>
-    <script src="/static/motion.js?v=phase1-maturity-1" defer></script>
-    <script src="/static/enhancements.js?v=phase1-maturity-1" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=phase3-v3-1">
+    <link rel="stylesheet" href="/static/enhancements.css?v=phase3-v3-1">
+    <script src="/static/voice.js?v=phase3-v3-1" defer></script>
+    <script src="/static/app.js?v=phase3-v3-1" defer></script>
+    <script src="/static/learning.js?v=phase3-v3-1" defer></script>
+    <script src="/static/memory.js?v=phase3-v3-1" defer></script>
+    <script src="/static/career.js?v=phase3-v3-1" defer></script>
+    <script src="/static/progress.js?v=phase3-v3-1" defer></script>
+    <script src="/static/history-memory.js?v=phase3-v3-1" defer></script>
+    <script src="/static/intelligence.js?v=phase3-v3-1" defer></script>
+    <script src="/static/dashboard.js?v=phase3-v3-1" defer></script>
+    <script src="/static/ui-shell.js?v=phase3-v3-1" defer></script>
+    <script src="/static/motion.js?v=phase3-v3-1" defer></script>
+    <script src="/static/enhancements.js?v=phase3-v3-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -113,6 +113,12 @@
               <div class="dashboard-card-heading">
                 <div><span class="dashboard-kicker">TODAY'S CHECKLIST</span><h2 id="dashboard-plan-title">Daily plan</h2></div>
                 <button id="dashboard-progress-link" class="text-link" type="button">Manage <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="today-quick-plan-row" aria-label="Quick daily plan length">
+                <button class="button button-quiet today-plan-pick" type="button" data-quick-plan="5">5 min</button>
+                <button class="button button-quiet today-plan-pick" type="button" data-quick-plan="10">10 min</button>
+                <button class="button button-quiet today-plan-pick" type="button" data-quick-plan="20">20 min</button>
+                <button id="dashboard-hostel-warmup" class="button button-secondary" type="button">2-min hostel warm-up</button>
               </div>
               <div id="dashboard-plan-preview" class="dashboard-plan-preview"><p class="dashboard-muted">Checking your saved plan…</p></div>
             </section>
@@ -279,7 +285,14 @@
           <div class="learning-section-heading">
             <div><span class="meta-label">TRACKS &amp; UNITS</span><h3 id="learning-all-title">Explore curriculum</h3></div>
           </div>
-          <div id="learning-track-tabs" class="seg-tabs" role="tablist" aria-label="Curriculum tracks"></div>
+          <div class="learn-toolbar-row">
+            <div id="learning-track-tabs" class="seg-tabs" role="tablist" aria-label="Curriculum tracks"></div>
+            <div id="learning-lesson-filters" class="seg-tabs" role="tablist" aria-label="Filter lessons">
+              <button class="seg-tab is-active" type="button" role="tab" aria-selected="true" data-lesson-filter="all">All</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-lesson-filter="unfinished">Unfinished</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-lesson-filter="quick">≤ 5 min</button>
+            </div>
+          </div>
           <div id="learning-track-list" class="learning-track-list"></div>
         </section>
 
@@ -326,6 +339,10 @@
           <h3 id="learning-runner-title"></h3>
           <p id="learning-runner-intro" class="scenario-description"></p>
           <div id="learning-method-box" class="lesson-method-box hidden" role="note"></div>
+          <div id="learning-hindi-wrap" class="learning-hindi-wrap hidden">
+            <button id="learning-hindi-toggle" class="button button-quiet" type="button" aria-expanded="false">Show Hindi concept hint (हिंदी सहायता)</button>
+            <p id="learning-hindi-hint" class="learning-hindi-hint hidden" lang="hi"></p>
+          </div>
           <div class="learning-outcomes-panel"><strong>In this lesson</strong><ul id="learning-outcomes" aria-label="Lesson learning outcomes"></ul></div>
           <div id="learning-example" class="learning-example"></div>
           <div id="learning-exercise" class="learning-exercise"></div>
@@ -359,14 +376,24 @@
             </div>
             <div id="memory-review"></div>
             <details class="memory-schedule-disclosure">
-              <summary>How review timing works</summary>
-              <p class="section-help">New cards are due immediately. Marking Again brings a card back in 1 day; Hard adjusts gently; Good spaces reviews to 1 day, then 3 days, then doubles; Easy starts at 3 days and grows faster. All schedules stay on this device.</p>
+              <summary>How FSRS-6 review timing works</summary>
+              <p class="section-help">Prepped schedules cards locally with FSRS-6 (power-law forgetting curve, 90% target retention) using zero cloud calls. Difficulty mean-reverts after lapses instead of resetting mature phrases to day one, and setting an optional Placement / Viva target date caps long intervals so key phrases get a final check before your interview.</p>
             </details>
           </section>
           <aside class="memory-side-note">
             <div class="feedback-side-card feedback-info-card">
-              <div class="lab">You own this</div>
-              <p>Saved items stay in your local database. Edit, pause, export, or delete any card at any time.</p>
+              <div class="lab">Placement / Viva target cap</div>
+              <label for="memory-target-date">Interview or viva date (optional)</label>
+              <input id="memory-target-date" type="date">
+              <label for="memory-daily-cap">Daily review cap</label>
+              <input id="memory-daily-cap" type="number" min="5" max="200" value="30">
+              <button id="memory-save-schedule-btn" class="button button-secondary" type="button">Save FSRS cap</button>
+              <p id="memory-schedule-status" class="section-help" role="status" aria-live="polite">Caps long intervals as your target date approaches.</p>
+            </div>
+            <div class="feedback-side-card feedback-info-card">
+              <div class="lab">Starter decks (1-click install)</div>
+              <p class="section-help">Seed curated placement phrases locally so you can start reviewing immediately.</p>
+              <div id="memory-starter-decks" class="starter-deck-list"></div>
             </div>
           </aside>
         </div>
@@ -504,11 +531,13 @@
             <form id="resume-prep-form" class="career-form-card">
               <div class="lab">LOCAL RESUME EXTRACTOR</div>
               <h3 id="career-resume-title">Practise from your resume</h3>
-              <p class="section-help">Paste project bullets or upload a plain text/Markdown resume (`.txt` / `.md`, max 100 KB). Prepped extracts skills and generates tailored questions locally without requiring cloud AI.</p>
-              <label for="resume-file-input">Upload plain text / Markdown file (optional)</label>
-              <input id="resume-file-input" type="file" accept=".txt,.md,text/plain,text/markdown">
+              <p class="section-help">Upload a local PDF (≤ 2 MB, parsed in memory with zero disk storage) or plain text/Markdown resume (`.pdf`, `.txt`, `.md`). Optionally paste a target Job Description to generate Resume-vs-JD gap questions offline.</p>
+              <label for="resume-file-input">Upload PDF, plain text, or Markdown resume (optional)</label>
+              <input id="resume-file-input" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown">
               <label for="resume-text-input">Resume or project bullets</label>
-              <textarea id="resume-text-input" rows="8" maxlength="50000" required placeholder="Paste your project bullets, internship experience, and technical skills here…"></textarea>
+              <textarea id="resume-text-input" rows="7" maxlength="50000" required placeholder="Paste your project bullets, internship experience, and technical skills here…"></textarea>
+              <label for="resume-jd-input">Target Job Description (optional · for Resume-vs-JD gap questions)</label>
+              <textarea id="resume-jd-input" rows="3" maxlength="20000" placeholder="Paste role requirements or tech stack from a campus placement JD…"></textarea>
               <label class="settings-inline-row">
                 <span>Save extracted topics as a local project studio</span>
                 <input id="resume-save-project" type="checkbox">
@@ -522,6 +551,7 @@
               <div class="lab">EXTRACTED TOPICS &amp; QUESTIONS</div>
               <h3>Tailored practice prompts</h3>
               <div id="resume-skills-chips" class="memory-compact-stats"></div>
+              <div id="resume-jd-gap-box" class="resume-jd-gap-box hidden"></div>
               <div id="resume-questions-list" class="progress-list"><p class="section-help">Paste your resume details on the left to generate questions locally.</p></div>
               <div class="career-project-actions">
                 <button id="resume-start-mock-btn" class="button button-primary hidden" type="button">Practise these questions →</button>
@@ -545,6 +575,10 @@
                   <option value="hr">HR &amp; behavioural</option>
                   <option value="technical">Technical fundamentals</option>
                   <option value="workplace">Workplace engineering (standups &amp; reviews)</option>
+                  <option value="backend_systems">Backend &amp; Systems Engineering</option>
+                  <option value="frontend_ui">Frontend &amp; Web UI Engineering</option>
+                  <option value="data_ml">Data Science &amp; ML Engineering</option>
+                  <option value="core_engineering">Core Engineering (ECE / EEE / Mechanical)</option>
                 </select>
               </div>
               <div>
@@ -562,6 +596,10 @@
               <button id="warmup-start-btn" class="button button-secondary" type="button">Start 5-minute warm-up</button>
               <button id="fluency-432-start-btn" class="button button-secondary" type="button">4/3/2 Fluency drill (90s → 60s → 45s)</button>
               <button id="precision-3x60-start-btn" class="button button-secondary" type="button">3×60 Precision polish (60s → 60s → 60s)</button>
+              <button id="gd-studio-start-btn" class="button button-secondary" type="button">Campus GD turn-taking studio</button>
+              <button id="dsa-think-aloud-btn" class="button button-secondary" type="button">DSA coding think-aloud</button>
+              <button id="system-design-btn" class="button button-secondary" type="button">System design curveball (6 phases)</button>
+              <button id="btech-viva-btn" class="button button-secondary" type="button">B.Tech viva defense studio</button>
             </div>
             <div class="divider"></div>
             <h4>Recent mock interviews &amp; warm-ups</h4>
@@ -581,6 +619,7 @@
               <span id="mock-question-topic" class="meta-label">TOPIC</span>
               <h3 id="mock-question-prompt" class="career-prompt"></h3>
               <p id="mock-question-tip" class="section-help"></p>
+              <div id="mock-peer-turns" class="gd-peer-turns hidden" aria-label="Simulated peer arguments"></div>
             </div>
             <div class="voice-actions">
               <button id="mock-tts-btn" class="button button-secondary" type="button">Play question aloud</button>
@@ -590,6 +629,20 @@
             </div>
             <label for="mock-answer-input">Your response</label>
             <textarea id="mock-answer-input" rows="6" maxlength="6000" placeholder="Speak or type your response here…"></textarea>
+            <details id="mock-peer-rubric-panel" class="peer-rubric-box">
+              <summary>Two-Student Peer Mode ("Hostel Pramp") — optional partner rubric</summary>
+              <label class="settings-inline-row" style="margin:8px 0">
+                <span>Include partner rubric ratings with this turn</span>
+                <input id="peer-rubric-enabled" type="checkbox">
+              </label>
+              <div class="peer-rubric-grid">
+                <label>Ownership (1–5)<input id="peer-score-ownership" type="number" min="1" max="5" value="3"></label>
+                <label>Clarity (1–5)<input id="peer-score-clarity" type="number" min="1" max="5" value="3"></label>
+                <label>Trade-Offs (1–5)<input id="peer-score-tradeoffs" type="number" min="1" max="5" value="3"></label>
+                <label>Verification (1–5)<input id="peer-score-verification" type="number" min="1" max="5" value="3"></label>
+                <label>Conciseness (1–5)<input id="peer-score-conciseness" type="number" min="1" max="5" value="3"></label>
+              </div>
+            </details>
             <p id="mock-error" class="inline-error" role="alert"></p>
             <div class="form-actions">
               <button id="mock-finish-early-btn" class="button button-quiet" type="button">Finish &amp; view debrief</button>
@@ -603,6 +656,7 @@
               <div class="career-project-actions">
                 <button id="mock-debrief-ai-btn" class="button button-secondary" type="button">Optional Cloud AI review…</button>
                 <button id="mock-debrief-print-btn" class="button button-secondary" type="button">Print debrief</button>
+                <button id="mock-debrief-mentor-btn" class="button button-secondary" type="button">Mentor packet (.md)</button>
                 <button id="mock-debrief-back-btn" class="button button-primary" type="button">New round</button>
               </div>
             </div>
@@ -656,7 +710,15 @@
                 <div class="heatmap-legend" aria-hidden="true"><span>Less</span><i style="background:var(--surface-2)"></i><i style="background:#CBE8E0"></i><i style="background:#65BFB0"></i><i style="background:#0F766E"></i><i style="background:#0E2F2B"></i><span>More</span></div>
               </div>
               <div id="progress-heatmap" class="heatmap-grid" role="group" aria-label="Twelve week saved activity calendar"></div>
-              <p id="progress-heatmap-readout" class="heatmap-readout" role="status" aria-live="polite">Select any day to inspect saved practice activity.</p>
+              <p id="progress-heatmap-readout" class="heatmap-readout" role="status" aria-live="polite">Select any day to inspect saved practice activity or filter History.</p>
+            </div>
+            <div class="trends-wrap" aria-labelledby="trends-title">
+              <div class="heatmap-header">
+                <strong id="trends-title">Delivery trends (last 10 practice sessions)</strong>
+                <span id="progress-trends-sample" class="chip">0 sessions</span>
+              </div>
+              <div id="progress-trends-grid" class="trends-grid"></div>
+              <p id="progress-trends-note" class="section-help">Complete practice sessions to plot WPM, fillers, MATTR lexical variety, and pauses/min locally.</p>
             </div>
           </section>
           <section class="progress-section" aria-labelledby="progress-recommendations-title">
@@ -758,12 +820,20 @@
       <!-- PRACTICE INTRO -->
       <section id="home-view" class="scenario-panel" aria-labelledby="scenario-title" tabindex="-1">
         <div class="panel-topline"><span class="eyebrow">SPEAKING PRACTICE</span><span class="status" id="system-status">Loading scenario…</span></div>
+        <div id="scenario-picker-bar" class="scenario-picker-bar" role="tablist" aria-label="Choose speaking practice scenario"></div>
         <h2 id="scenario-title">Explain your project to a placement interviewer</h2>
         <p id="scenario-description" class="scenario-description">Loading the scenario details…</p>
         <div class="scenario-meta"><div><span class="meta-label">ROLE</span><span id="scenario-role">—</span></div><div><span class="meta-label">LENGTH</span><span id="scenario-length">—</span></div><div><span class="meta-label">VERSION</span><span id="scenario-version">—</span></div></div>
         <div class="divider"></div><h3>Prompts in this session</h3>
         <ol id="question-list" class="question-list"><li>Loading prompts…</li></ol>
         <div class="notice"><strong>How feedback works.</strong><span>Feedback checks your submitted words against a transparent checklist. Speech transcription is an editable draft. This is practice, not a placement score.</span></div>
+        <div class="preflight-mic-box" aria-label="Pre-flight microphone and speaker check">
+          <div class="preflight-mic-row">
+            <button id="preflight-mic-btn" class="button button-secondary" type="button">5s Mic &amp; Speaker check</button>
+            <div class="preflight-vu-track" aria-hidden="true"><span id="preflight-vu-fill"></span></div>
+            <span id="preflight-mic-status" class="section-help" role="status" aria-live="polite">Optional audio check before you begin.</span>
+          </div>
+        </div>
         <div class="primary-action"><button id="start-button" class="button button-primary" type="button" disabled>Start practice <span aria-hidden="true">→</span></button><span class="action-note">Your answers stay on this device.</span></div>
       </section>
 
@@ -806,6 +876,7 @@
               <p id="record-status" class="voice-status" role="status" aria-live="polite">Checking microphone and speech provider…</p>
               <p id="voice-slow-hint" class="voice-slow-hint hidden" role="status" aria-live="polite">Still working. You can wait or type instead.</p>
               <p id="voice-error" class="inline-error voice-error" role="alert"></p>
+              <p id="voice-fluency-readout" class="voice-fluency-readout hidden" role="status" aria-live="polite"></p>
               <div id="ephemeral-replay-box" class="ephemeral-replay-box hidden" aria-label="Temporary recording replay">
                 <div class="ephemeral-replay-top">
                   <strong>Replay your recording (temporary · not saved to disk)</strong>
@@ -821,6 +892,15 @@
             </section>
 
             <div class="practice-text-column">
+              <details class="structure-cue-hud">
+                <summary>Structure Cue HUD (Problem · Role · Trade-Off · Verification)</summary>
+                <div class="structure-cue-beats">
+                  <span><strong>1. Problem</strong> — Who faced the constraint?</span>
+                  <span><strong>2. Personal Role</strong> — What did <em>I</em> build/own?</span>
+                  <span><strong>3. Trade-Off</strong> — What alternative was rejected and why?</span>
+                  <span><strong>4. Verification</strong> — How was the outcome tested?</span>
+                </div>
+              </details>
               <div class="practice-transcript-heading"><label for="answer-input">Your answer</label><span id="response-draft-state" class="response-draft-state">Nothing saved for this question yet.</span></div>
               <textarea id="answer-input" name="answer" rows="7" maxlength="6000" placeholder="Speak to transcribe here, or type directly. Add specific details from your own work." aria-describedby="answer-help answer-count response-draft-state"></textarea>
               <div class="input-meta"><span id="answer-help">Up to 6,000 characters. Review and edit before saving.</span><span id="answer-count">0 / 6000</span></div>
@@ -914,6 +994,7 @@
           <div class="history-timeline-controls">
             <div class="history-control-field"><label for="history-search">Search history</label><input id="history-search" type="search" placeholder="Search lessons, practice, or reviews" autocomplete="off"></div>
             <div class="history-control-field"><label for="history-filter">Type</label><select id="history-filter"><option value="all">Everything</option><option value="lesson">Lessons</option><option value="practice">Project practice</option><option value="interview">Career studios</option><option value="review">Memory reviews</option></select></div>
+            <div class="history-control-field"><label for="history-date-filter">Date</label><input id="history-date-filter" type="date"></div>
           </div>
           <div id="history-timeline-list" class="history-timeline-list"></div>
         </section>

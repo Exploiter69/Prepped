@@ -196,7 +196,14 @@
 
       validUnitIds.forEach((unitId, unitIndex) => {
         const unit = units.get(unitId);
-        const lessons = track.lessons.filter((lesson) => lesson.unit_id === unitId);
+        const activeFilter = state.lessonFilter || "all";
+        const allUnitLessons = track.lessons.filter((lesson) => lesson.unit_id === unitId);
+        const lessons = allUnitLessons.filter((lesson) => {
+          if (activeFilter === "unfinished") return !completed.has(lesson.id);
+          if (activeFilter === "quick") return (lesson.estimated_minutes || 8) <= 5;
+          return true;
+        });
+        if (!lessons.length) return;
         const unitDone = lessons.filter((l) => completed.has(l.id)).length;
         const unitComplete = lessons.length > 0 && unitDone === lessons.length;
         const unitPercent = lessons.length ? Math.round((unitDone / lessons.length) * 100) : 0;
@@ -215,7 +222,11 @@
         stepCircle.textContent = unitComplete ? "✓" : String(unitIndex + 1);
         const unitHeading = document.createElement("h5");
         unitHeading.textContent = unit.title;
-        leftGroup.append(stepCircle, unitHeading);
+        const stageMap = { foundation: "Stage 1 · Foundation", developing: "Stage 2 · Developing", interview_ready: "Stage 3 · Placement-Ready" };
+        const stageChip = document.createElement("span");
+        stageChip.className = "chip unit-stage-chip";
+        stageChip.textContent = stageMap[unit.level_id] || levels.get(unit.level_id)?.title || "Stage";
+        leftGroup.append(stepCircle, unitHeading, stageChip);
 
         const rightGroup = document.createElement("div");
         rightGroup.className = "unit-summary-right";
@@ -456,8 +467,8 @@
       context.textContent = exercise.context;
       $("#learning-exercise").append(context);
     }
-    if (["listening", "pronunciation"].includes(exercise.type)) {
-      const pronunciation = exercise.type === "pronunciation";
+    if (["listening", "pronunciation", "shadowing"].includes(exercise.type)) {
+      const pronunciation = exercise.type === "pronunciation" || exercise.type === "shadowing";
       const controls = document.createElement("div");
       controls.className = "learning-listening-controls";
       const play = document.createElement("button");
@@ -536,6 +547,25 @@
         label.append(select);
         group.append(label);
       }
+      $("#learning-exercise").append(group);
+    } else if (exercise.type === "cloze_completion") {
+      const group = document.createElement("div");
+      group.className = "learning-cloze-box";
+      const parts = String(exercise.template || "").split("___");
+      const p = document.createElement("p");
+      p.className = "learning-cloze-line";
+      parts.forEach((chunk, idx) => {
+        p.append(document.createTextNode(chunk));
+        if (idx < parts.length - 1) {
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.className = "learning-cloze-input";
+          inp.placeholder = "Blank " + (idx + 1);
+          inp.setAttribute("aria-label", "Blank " + (idx + 1));
+          p.append(inp);
+        }
+      });
+      group.append(p);
       $("#learning-exercise").append(group);
     } else {
       const label = document.createElement("label");
@@ -675,6 +705,33 @@
         methodBox.classList.remove("hidden");
       } else {
         methodBox.classList.add("hidden");
+      }
+    }
+    const hindiWrap = $("#learning-hindi-wrap");
+    const hindiBtn = $("#learning-hindi-toggle");
+    const hindiText = $("#learning-hindi-hint");
+    if (hindiWrap && hindiBtn && hindiText) {
+      const isFoundation = attempt.lesson.level_id === "foundation";
+      if (isFoundation) {
+        const lid = String(attempt.lesson.id || "");
+        const titleLower = String(attempt.lesson.title || "").toLowerCase();
+        let hiHint = "अंग्रेज़ी में स्पष्ट बोलने के लिए पहले मुख्य बात (Subject + Verb + Object) छोटे वाक्य में कहें, फिर कारण या उदाहरण जोड़ें।";
+        if (lid.includes("grammar") || titleLower.includes("tense") || titleLower.includes("verb")) {
+          hiHint = "हिंदी में हम अक्सर 'मेरे पास है' के लिए 'I am having' बोल देते हैं, लेकिन मानक अंग्रेज़ी में अनुभव या कौशल के लिए 'I have...' और 'did/didn\'t' के बाद हमेशा क्रिया का पहला रूप (base verb) प्रयोग होता है।";
+        } else if (lid.includes("intro") || titleLower.includes("introduce")) {
+          hiHint = "औपचारिक इंटरव्यू में 'Myself [Name]' के बजाय सीधे 'I am [Name]' या 'My name is [Name]' से शुरुआत करें और एक ठोस प्रोजेक्ट उदाहरण जोड़ें।";
+        } else if (lid.includes("pronunciation") || lid.includes("fluency") || titleLower.includes("pause")) {
+          hiHint = "तेज़ बोलने से ज़्यादा ज़रूरी स्पष्ट उच्चारण और वाक्यांशों के बीच आधा सेकंड का शांत विराम (pause) है। 'um/basically' की जगह छोटा विराम लें।";
+        } else if (lid.includes("article") || lid.includes("sentence")) {
+          hiHint = "हिंदी में 'a/an/the' अलग से नहीं होते, इसलिए अंग्रेज़ी में किसी एकल पद या भूमिका से पहले 'a/an' लगाना याद रखें (जैसे: 'I am a B.Tech student')।";
+        }
+        hindiText.textContent = hiHint;
+        hindiText.classList.add("hidden");
+        hindiBtn.setAttribute("aria-expanded", "false");
+        hindiBtn.textContent = "Show Hindi concept hint (हिंदी सहायता)";
+        hindiWrap.classList.remove("hidden");
+      } else {
+        hindiWrap.classList.add("hidden");
       }
     }
     const stepProgress = $("#learning-step-progress");
@@ -930,10 +987,16 @@
         $("#learning-exercise-error").textContent = "Choose every item once, without duplicates.";
         return;
       }
+    } else if (exercise.type === "cloze_completion") {
+      answer = Array.from(document.querySelectorAll(".learning-cloze-input")).map((inp) => inp.value.trim());
+      if (answer.some((v) => !v)) {
+        $("#learning-exercise-error").textContent = "Fill in every blank before continuing.";
+        return;
+      }
     } else {
       answer = $("#learning-reflection")?.value || "";
     }
-    if ((!answer || (typeof answer === "string" && !answer.trim())) && exercise.type !== "pronunciation") {
+    if ((!answer || (typeof answer === "string" && !answer.trim())) && !["pronunciation", "shadowing"].includes(exercise.type)) {
       $("#learning-exercise-error").textContent = "Add your answer before continuing.";
       return;
     }
@@ -970,8 +1033,27 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     $("#learning-toggle")?.addEventListener("click", showLearning);
+    $("#learning-lesson-filters")?.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-lesson-filter]");
+      if (!btn) return;
+      state.lessonFilter = btn.dataset.lessonFilter || "all";
+      for (const tab of document.querySelectorAll("#learning-lesson-filters [data-lesson-filter]")) {
+        const on = tab.dataset.lessonFilter === state.lessonFilter;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", String(on));
+      }
+      if (state.catalog && state.progress) renderTracks(state.catalog.tracks, state.progress);
+    });
     $("#learning-home")?.addEventListener("click", showHome);
     $("#learning-exit")?.addEventListener("click", exitLesson);
+    $("#learning-hindi-toggle")?.addEventListener("click", () => {
+      const hint = $("#learning-hindi-hint");
+      const btn = $("#learning-hindi-toggle");
+      if (!hint || !btn) return;
+      const open = hint.classList.toggle("hidden") === false;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Hide Hindi concept hint (हिंदी सहायता)" : "Show Hindi concept hint (हिंदी सहायता)";
+    });
     $("#learning-submit")?.addEventListener("click", submitCurrent);
     window.addEventListener("beforeunload", () => {
       stopLearningRecording(true);

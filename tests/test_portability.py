@@ -86,7 +86,7 @@ def test_export_and_restore_round_trip_all_local_user_tables(tmp_path: Path) -> 
         assert status["counts"]["recommendation_dismissals"] == 1
         assert status["counts"]["adaptive_plans"] == 1
         assert status["counts"]["adaptive_plan_items"] >= 1
-        assert status["database_schema_version"] == 5
+        assert status["database_schema_version"] == 6
     finally:
         source.__exit__(None, None, None)
         target.__exit__(None, None, None)
@@ -104,7 +104,7 @@ def test_version_three_backup_restores_with_empty_adaptive_plan_tables(tmp_path:
         assert restored.status_code == 200, restored.text
         assert client.get("/api/profile").json()["profile"]["display_name"] == "Legacy learner"
         status = client.get("/api/data/status").json()
-        assert status["database_schema_version"] == 5
+        assert status["database_schema_version"] == 6
         assert status["counts"]["adaptive_plans"] == 0
         assert status["counts"]["adaptive_plan_items"] == 0
     finally:

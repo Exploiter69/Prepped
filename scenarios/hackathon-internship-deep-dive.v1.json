@@ -1,0 +1,53 @@
+{
+  "id": "hackathon-internship-deep-dive",
+  "version": "1.0.0",
+  "title": "Hackathon & Internship Deep-Dive",
+  "description": "Defend fast scoping decisions, personal ownership under tight deadlines, and honest limitations.",
+  "role": "Technical Hiring Manager",
+  "estimated_minutes": 8,
+  "questions": [
+    {
+      "id": "hack_scope",
+      "prompt": "Walk through a hackathon or internship deliverable: what was the deadline and how did you scope an MVP?"
+    },
+    {
+      "id": "hack_owned",
+      "prompt": "Which exact component or workflow did you personally own end to end?"
+    },
+    {
+      "id": "hack_cut",
+      "prompt": "What feature or optimisation did you intentionally cut or defer under time pressure, and why?"
+    },
+    {
+      "id": "hack_next",
+      "prompt": "If that prototype were deployed to 500 real students tomorrow, what would break first and how would you harden it?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a listener understand the project's purpose?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are the problem, approach, contribution, and result explained in a logical order?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete details rather than unsupported claims?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the answer relevant without unnecessary repetition or missing key context?"
+    }
+  ]
+}

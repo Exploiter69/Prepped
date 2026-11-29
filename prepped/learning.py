@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field, field_validator
 from prepped.database import connect_database
 
 DEFAULT_CURRICULUM_PATH = Path(__file__).resolve().parent.parent / "curriculum" / "curriculum.v1.json"
-EXERCISE_TYPES = {"choice", "ordering", "reflection", "short_response", "vocabulary", "listening", "pronunciation"}
+EXERCISE_TYPES = {"choice", "ordering", "reflection", "short_response", "vocabulary", "listening", "pronunciation", "cloze_completion", "shadowing"}
 
 
 class CurriculumValidationError(ValueError):
@@ -159,9 +159,21 @@ def load_curriculum(path: Path = DEFAULT_CURRICULUM_PATH) -> dict[str, Any]:
                     raise CurriculumValidationError(f"Vocabulary exercise {eid} needs a context.")
                 if kind == "listening" and (not exercise.get("audio_text") or not exercise.get("transcript")):
                     raise CurriculumValidationError(f"Listening exercise {eid} needs playable audio and a text alternative.")
-            elif kind == "pronunciation":
+            elif kind in {"pronunciation", "shadowing"}:
                 if not exercise.get("audio_text") or not exercise.get("transcript") or not exercise.get("guidance"):
-                    raise CurriculumValidationError(f"Pronunciation exercise {eid} needs playable audio, a text alternative, and self-review guidance.")
+                    raise CurriculumValidationError(f"{kind.title()} exercise {eid} needs playable audio, a text alternative, and self-review guidance.")
+            elif kind == "cloze_completion":
+                blanks = exercise.get("answer")
+                if (
+                    not isinstance(exercise.get("template"), str)
+                    or "___" not in exercise["template"]
+                    or not isinstance(blanks, list)
+                    or not blanks
+                    or any(not isinstance(b, str) or not b.strip() for b in blanks)
+                    or not isinstance(exercise.get("explanation"), str)
+                    or not exercise["explanation"].strip()
+                ):
+                    raise CurriculumValidationError(f"Cloze completion exercise {eid} needs a template with '___', non-empty answer list, and explanation.")
             elif kind == "ordering":
                 ids, answer = [token.get("id") for token in exercise.get("tokens", [])], exercise.get("answer")
                 if (len(ids) < 2 or len(ids) != len(set(ids)) or not isinstance(answer, list)
@@ -217,7 +229,7 @@ def load_curriculum(path: Path = DEFAULT_CURRICULUM_PATH) -> dict[str, Any]:
             raise CurriculumValidationError(f"Track {track['id']} has an invalid level or no units.")
         if len(track["unit_ids"]) != len(set(track["unit_ids"])) or any(
             unit_id not in units or track["id"] not in units[unit_id]["track_ids"]
-            or units[unit_id]["level_id"] != track["level_id"]
+            or units[unit_id]["level_id"] not in levels
             for unit_id in track["unit_ids"]
         ):
             raise CurriculumValidationError(f"Track {track['id']} has an invalid unit reference.")
@@ -327,16 +339,29 @@ def _feedback(exercise: dict[str, Any], answer: str | list[str], example_to_comp
                        "your_order": [labels[item] for item in selected if item in labels],
                        "suggested_order": [labels[item] for item in exercise["answer"]],
                        "explanation": exercise["explanation"]})
+    elif exercise["type"] == "cloze_completion":
+        submitted_blanks = answer if isinstance(answer, list) else [part.strip() for part in str(answer).split("|")]
+        expected_blanks = [str(item).strip() for item in exercise["answer"]]
+        matches = (
+            len(submitted_blanks) == len(expected_blanks)
+            and all(s.strip().casefold() == e.casefold() for s, e in zip(submitted_blanks, expected_blanks))
+        )
+        result.update({
+            "status": "correct" if matches else "review",
+            "submitted_blanks": [s.strip() for s in submitted_blanks],
+            "expected_blanks": expected_blanks,
+            "explanation": exercise["explanation"],
+        })
     else:
         text = answer if isinstance(answer, str) else ""
-        if exercise["type"] == "pronunciation" and not text:
+        if exercise["type"] in {"pronunciation", "shadowing"} and not text:
             text = "Practice completed privately; no transcript or note was saved."
         result.update({"status": "saved_for_self_review", "original_response": text,
                        "guidance": exercise["guidance"],
                        "example_to_compare": example_to_compare,
                        "example_note": "An illustrative example only; it is not an automated correction or grade.",
                        "note": "This open response is saved as your work. Prepped does not automatically grade it."})
-        if exercise["type"] == "pronunciation":
+        if exercise["type"] in {"pronunciation", "shadowing"}:
             result["measurement_note"] = (
                 "Listen-and-repeat practice only. Prepped does not measure pronunciation, accent, "
                 "phoneme accuracy, or speaking fluency."
@@ -445,7 +470,7 @@ def create_learning_router(db_path: Path, curriculum_path: Path = DEFAULT_CURRIC
             exercise = lesson["exercises"][index]
             if payload.exercise_id != exercise["id"]:
                 raise HTTPException(status_code=409, detail="Complete the current exercise before moving on.")
-            if isinstance(payload.answer, str) and not payload.answer and exercise["type"] != "pronunciation":
+            if isinstance(payload.answer, str) and not payload.answer and exercise["type"] not in {"pronunciation", "shadowing"}:
                 raise HTTPException(status_code=422, detail="Enter a response before continuing.")
             if exercise["type"] in {"choice", "vocabulary", "listening"}:
                 valid = {item["id"] for item in exercise["options"]}
@@ -455,6 +480,13 @@ def create_learning_router(db_path: Path, curriculum_path: Path = DEFAULT_CURRIC
                 valid = {item["id"] for item in exercise["tokens"]}
                 if not isinstance(payload.answer, list) or len(payload.answer) != len(valid) or set(payload.answer) != valid:
                     raise HTTPException(status_code=422, detail="Arrange every item exactly once.")
+            elif exercise["type"] == "cloze_completion":
+                expected_n = len(exercise.get("answer", []))
+                if isinstance(payload.answer, list):
+                    if len(payload.answer) != expected_n or any(not str(x).strip() for x in payload.answer):
+                        raise HTTPException(status_code=422, detail="Fill in every blank before submitting.")
+                elif not isinstance(payload.answer, str) or not payload.answer.strip():
+                    raise HTTPException(status_code=422, detail="Fill in every blank before submitting.")
             elif not isinstance(payload.answer, str):
                 raise HTTPException(status_code=422, detail="Enter a written response for this reflection.")
             responses = [*attempt["responses"], {"exercise_id": exercise["id"], "answer": payload.answer}]

@@ -271,3 +271,77 @@
 }
 .ai-rewrite-item p { margin: 4px 0; font-weight: 600; }
 .ai-plain-text { white-space: pre-wrap; margin: 8px 0; }
+
+
+/* Phase 2 v2 UI Styles */
+.today-quick-plan-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.today-plan-pick { min-height: 32px !important; padding: 4px 10px; font-size: 13px; }
+.learn-toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.unit-stage-chip { margin-left: 8px; font-size: 11.5px; }
+
+.scenario-picker-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.scenario-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+.scenario-chip.is-active {
+  background: var(--teal-900);
+  color: #FFFFFF;
+  border-color: var(--teal-900);
+}
+
+.preflight-mic-box { margin: 12px 0; padding: 10px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.preflight-mic-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.preflight-vu-track { flex: 1; min-width: 110px; max-width: 220px; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+#preflight-vu-fill { display: block; width: 0%; height: 100%; background: var(--teal-700); transition: width 70ms linear; }
+.voice-fluency-readout { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--teal-soft); color: var(--teal-ink); font-size: 13px; }
+
+.structure-cue-hud { margin-bottom: 10px; padding: 8px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; }
+.structure-cue-hud summary { cursor: pointer; font-weight: 600; color: var(--teal-ink); }
+.structure-cue-beats { display: grid; gap: 4px; margin-top: 8px; color: var(--ink-2); }
+
+.starter-deck-list { display: grid; gap: 8px; margin-top: 8px; }
+.starter-deck-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.starter-deck-item strong { display: block; font-size: 13px; }
+.memory-spoken-recall { margin: 10px 0; display: flex; flex-direction: column; gap: 4px; }
+
+.resume-jd-gap-box { margin: 8px 0; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.learning-cloze-line { font-size: 16px; line-height: 2; }
+.learning-cloze-input { width: 130px; display: inline-block; margin: 0 4px; padding: 4px 8px; }
+
+.trends-wrap { margin-top: 16px; padding: 16px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
+.trends-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 10px 0; }
+.trend-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.trend-card strong { font-size: 1.1rem; color: var(--ink); }
+.trend-sparkline { width: 100%; height: 34px; }
+.olm-band-consistent { background: var(--success-bg, #E4F4E9); color: var(--success-ink, #17502A); }
+.olm-band-developing { background: var(--teal-soft); color: var(--teal-ink); }
+.olm-band-emerging { background: var(--attention-bg, #FDF3D7); color: var(--attention-ink, #6C4A00); }
+
+
+/* Phase 3 Indian Placement Studios & Bilingual Scaffolding Styles */
+.gd-peer-turns { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); display: grid; gap: 8px; }
+.gd-peer-turn-item { padding: 8px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.gd-peer-turn-item p { margin: 6px 0 4px; font-size: 14px; }
+
+.peer-rubric-box { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 13.5px; }
+.peer-rubric-box summary { cursor: pointer; font-weight: 600; color: var(--teal-ink); }
+.peer-rubric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 8px; }
+.peer-rubric-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
+
+.learning-hindi-wrap { margin: 8px 0 12px; }
+.learning-hindi-hint {
+  margin: 6px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--attention-bg, #FDF3D7);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: 14.5px;
+  line-height: 1.65;
+}

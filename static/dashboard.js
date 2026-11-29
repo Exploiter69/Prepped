@@ -17,9 +17,24 @@ function renderPath(catalog,progress){
 }
 function renderPlan(result){
  const target=$("#dashboard-plan-preview");target.replaceChildren();const items=result.plan?.items||[];
- if(!items.length){target.append(node("p","dashboard-muted","No plan yet for today. Build a 10–30 minute checklist in one click."));const cta=node("button","button button-secondary dashboard-empty-plan-btn","Build today’s plan →");cta.type="button";cta.addEventListener("click",()=>{window.PreppedApp?.showView("progress-view");window.PreppedUI?.setProgressTab?.("plan");});target.append(cta);return;}
+ if(!items.length){target.append(node("p","dashboard-muted","No plan yet for today. Pick 5, 10, or 20 min above to generate today’s checklist in one click."));return;}
+ const allDone=items.every(item=>item.status==="completed");
+ if(allDone){target.append(node("p","dashboard-complete-note","Today’s plan is complete. Take a break or pick an optional drill.")); }
  items.slice(0,4).forEach((item,index)=>{const row=node("div","dashboard-plan-item"),copy=node("div");row.append(node("span","",item.status==="completed"?"✓":String(index+1)));copy.append(node("strong","",item.title),node("small","",(item.estimated_minutes||0)+" min · "+String(item.status||"planned").replaceAll("_"," ")));row.append(copy);target.append(row);});
  if(items.length>4)target.append(node("p","dashboard-muted",(items.length-4)+" more activities in your plan."));
+}
+async function generateQuickPlan(minutes){
+ const target=$("#dashboard-plan-preview");
+ if(target)target.replaceChildren(node("p","dashboard-muted","Building a "+minutes+"-minute plan…"));
+ try{
+  const res=await fetch("/api/intelligence/plan/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan_date:localDate(),available_minutes:Number(minutes)})});
+  const body=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(body.detail||"Could not generate plan.");
+  renderPlan(body);
+  window.PreppedToast?.("Generated today’s "+minutes+"-minute plan locally.");
+ }catch(error){
+  if(target)target.replaceChildren(node("p","dashboard-muted",error.message));
+ }
 }
 function renderStats(progress,overview){$("#dashboard-lessons-completed").textContent=String(progress.lessons_completed??0);$("#dashboard-skills-active").textContent=String(overview.summary?.skills_with_activity??0);$("#dashboard-reviews-due").textContent=String(overview.summary?.due_memory_items??0);}
 async function loadDashboard(){
@@ -33,7 +48,14 @@ async function loadDashboard(){
   if(catalogResult.status==="fulfilled"&&progressResult.status==="fulfilled")renderPath(catalogResult.value,progressResult.value);else $("#dashboard-track-description").textContent="Your learning path could not be loaded. You can still open Learn from the navigation.";
   if(progressResult.status==="fulfilled"&&overviewResult.status==="fulfilled")renderStats(progressResult.value,overviewResult.value);
   if(planResult.status==="fulfilled")renderPlan(planResult.value);else $("#dashboard-plan-preview").replaceChildren(node("p","dashboard-muted","Your saved plan could not be loaded right now."));
-  const memTarget=$("#dashboard-memory-preview");if(memTarget){memTarget.replaceChildren();const q=memoryQueueResult.status==="fulfilled"?(memoryQueueResult.value.items||[]):[];if(!q.length){memTarget.append(node("p","dashboard-muted","No cards due right now. Save useful phrases from lessons or feedback."));}else{q.slice(0,2).forEach(item=>{const row=node("div","dashboard-memory-item");row.append(node("span","chip t",item.item_type||"card"),node("strong","",item.front));memTarget.append(row);});if(q.length>2)memTarget.append(node("p","dashboard-muted",(q.length-2)+" more due in Memory."));}}
+  const memTarget=$("#dashboard-memory-preview");if(memTarget){memTarget.replaceChildren();const qPayload=memoryQueueResult.status==="fulfilled"?memoryQueueResult.value:{};const q=qPayload.items||[];const estMin=qPayload.estimated_minutes||0;if(!q.length){memTarget.append(node("p","dashboard-muted","No cards due right now. Open Memory to install a 1-click Starter Deck."));}else{if(estMin)memTarget.append(node("p","dashboard-muted",q.length+" FSRS-6 card(s) due · ~"+estMin+" min"));q.slice(0,2).forEach(item=>{const row=node("div","dashboard-memory-item");row.append(node("span","chip t",item.item_type||"card"),node("strong","",item.front));memTarget.append(row);});if(q.length>2)memTarget.append(node("p","dashboard-muted",(q.length-2)+" more due in Memory."));}}
+  const heroTitle=$("#dashboard-hero-title");
+  if(heroTitle&&progressResult.status==="fulfilled"){
+   const doneLessons=Number(progressResult.value.lessons_completed||0);
+   const planItems=planResult.status==="fulfilled"?(planResult.value.plan?.items||[]):[];
+   const planDone=planItems.length>0&&planItems.every(i=>i.status==="completed");
+   heroTitle.textContent=planDone?"Today’s checklist is complete":doneLessons===0?"Start your first 5-minute practice":"Pick up where you left off";
+  }
  }catch(error){$("#dashboard-track-description").textContent=error.message;}finally{loading=false;}
 }
 function openView(view){window.PreppedApp?.showView(view);}
@@ -45,6 +67,8 @@ $("#dashboard-path-link")?.addEventListener("click",()=>$("#learning-toggle")?.c
 $("#dashboard-practice-button")?.addEventListener("click",()=>openView("home-view"));
 $("#dashboard-progress-link")?.addEventListener("click",()=>{window.PreppedApp?.showView("progress-view");window.PreppedUI?.setProgressTab?.("plan");});
 $("#dashboard-memory-link")?.addEventListener("click",()=>$("#memory-toggle")?.click());
+for(const btn of document.querySelectorAll(".today-plan-pick")){btn.addEventListener("click",()=>generateQuickPlan(Number(btn.dataset.quickPlan||10)));}
+$("#dashboard-hostel-warmup")?.addEventListener("click",()=>{const due=Number($("#dashboard-reviews-due")?.textContent||0);if(due>0){$("#memory-toggle")?.click();window.PreppedToast?.("2-Min Hostel Warm-Up: flip 2 Memory cards, then try a quick speaking rep.");}else{$("#dashboard-warmup-button")?.click();}});
 function updateNavigation(view){
  const active=view==="dashboard-view"?"home-toggle":view==="learning-view"?"learning-toggle":view==="memory-view"?"memory-toggle":view==="career-view"?"career-toggle":view==="progress-view"?"progress-toggle":view==="profile-view"?"profile-nav-toggle":view==="history-view"?"history-toggle":["home-view","practice-view","feedback-view"].includes(view)?"practice-toggle":null;
  for(const id of ["home-toggle","learning-toggle","practice-toggle","career-toggle","memory-toggle","progress-toggle","profile-nav-toggle","history-toggle"]){const button=$("#"+id);if(!button)continue;button.classList.toggle("is-active",id===active);if(id===active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");}
