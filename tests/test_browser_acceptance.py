@@ -1907,3 +1907,36 @@ def test_phase8a_today_bento_stepper_heatmap_and_dark_surfaces(
     page.wait_for_function("() => document.documentElement.getAttribute('data-theme') === 'dark'")
     dims = page.evaluate("() => ({ w: window.innerWidth, sw: document.documentElement.scrollWidth })")
     assert dims["sw"] <= dims["w"], dims
+
+
+def test_phase8b_learn_bento_preview_and_speak_68_32_studio(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Learn 62/38 Bento: vertical numbered spine + live right-hand Exercise Preview card.
+    page.locator("#learning-toggle").click()
+    page.wait_for_function("() => document.querySelector('#learning-status').textContent.includes('skills')")
+    page.locator("#learn-preview-pane").wait_for(state="visible")
+    assert not page.locator("#learn-preview-start-btn").is_disabled()
+    first_badge = page.locator(".learning-track:not(.hidden) .unit-step-badge").first.inner_text().strip()
+    assert first_badge in {"01", "✓"}, first_badge
+
+    speed_pill = page.locator('#learn-preview-speed-bar button[data-learn-speed="1.25"]')
+    speed_pill.click()
+    assert speed_pill.get_attribute("aria-pressed") == "true"
+
+    # 2. Speak 68/32 Studio: Primary Stage left + Support Rail right, crisp waveform canvas & zero overflow.
+    page.locator("#practice-toggle").click()
+    page.locator("#start-button").click()
+    page.locator("#practice-view").wait_for(state="visible")
+    assert page.locator("#recording-waveform-canvas").is_visible()
+    layout = page.evaluate("""() => {
+      const stage = document.querySelector('.speak-primary-stage').getBoundingClientRect();
+      const rail = document.querySelector('.speak-support-rail').getBoundingClientRect();
+      return { stageRight: stage.right, railLeft: rail.left, w: window.innerWidth, sw: document.documentElement.scrollWidth };
+    }""")
+    assert layout["railLeft"] >= layout["stageRight"] - 2, layout
+    assert layout["sw"] <= layout["w"], layout

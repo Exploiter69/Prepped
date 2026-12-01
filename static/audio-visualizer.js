@@ -55,18 +55,36 @@
       return { w, h };
     }
 
+    function fillRoundedBar(x, y, width, height) {
+      const r = Math.min(width / 2, height / 2, 3);
+      if (typeof ctx.roundRect === "function") {
+        ctx.beginPath();
+        ctx.roundRect(x, y, width, height, r);
+        ctx.fill();
+      } else {
+        ctx.fillRect(x, y, width, height);
+      }
+    }
+
     function drawIdle() {
       const { w, h } = syncSize();
-      const { track } = getColors();
+      const { primary, track } = getColors();
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = track;
-      const gap = 3;
-      const barW = Math.max(2, (w - gap * (BAR_COUNT - 1)) / BAR_COUNT);
+      const gap = 4;
+      const barW = Math.max(2.5, (w - gap * (BAR_COUNT - 1)) / BAR_COUNT);
       const midY = h / 2;
+      const maxIdleH = Math.max(14, h * 0.56);
       for (let i = 0; i < BAR_COUNT; i += 1) {
+        const norm = i / (BAR_COUNT - 1);
+        const envelope = Math.sin(norm * Math.PI);
+        const ripple = 0.45 + 0.55 * Math.abs(Math.sin(i * 0.72 + 0.4));
+        const barH = Math.max(5, Math.round(envelope * ripple * maxIdleH));
         const x = i * (barW + gap);
-        ctx.fillRect(x, midY - 2, barW, 4);
+        ctx.globalAlpha = 0.28 + envelope * 0.24;
+        ctx.fillStyle = envelope > 0.22 ? primary : track;
+        fillRoundedBar(x, midY - barH / 2, barW, barH);
       }
+      ctx.globalAlpha = 1;
     }
 
     function drawReducedMeter(level) {
@@ -89,17 +107,17 @@
       const { w, h } = syncSize();
       const { primary, track, warn } = getColors();
       ctx.clearRect(0, 0, w, h);
-      const gap = 3;
-      const barW = Math.max(2, (w - gap * (BAR_COUNT - 1)) / BAR_COUNT);
+      const gap = 4;
+      const barW = Math.max(2.5, (w - gap * (BAR_COUNT - 1)) / BAR_COUNT);
       const midY = h / 2;
       const maxH = h - 8;
       for (let i = 0; i < BAR_COUNT; i += 1) {
         const v = smoothed[i];
-        const barH = Math.max(4, Math.round(v * maxH));
+        const barH = Math.max(5, Math.round(v * maxH));
         const x = i * (barW + gap);
-        ctx.globalAlpha = v > 0.08 ? 0.92 : 0.45;
+        ctx.globalAlpha = v > 0.08 ? 0.96 : 0.42;
         ctx.fillStyle = v > 0.08 ? (paused ? warn : primary) : track;
-        ctx.fillRect(x, midY - barH / 2, barW, barH);
+        fillRoundedBar(x, midY - barH / 2, barW, barH);
       }
       ctx.globalAlpha = 1;
     }
@@ -197,6 +215,10 @@
       else drawWaveformBars();
     };
     window.addEventListener("prepped:reduced-motion-change", onMotionChange);
+    const themeObserver = new MutationObserver(() => {
+      if (!running) drawIdle();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     drawIdle();
     return { start, setPaused, stop };

@@ -7,28 +7,28 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p8a">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p8a">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p8b">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p8b">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p8a">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p8a">
-    <script src="/static/audio-visualizer.js?v=atelier-p8a" defer></script>
-    <script src="/static/voice.js?v=atelier-p8a" defer></script>
-    <script src="/static/app.js?v=atelier-p8a" defer></script>
-    <script src="/static/learning.js?v=atelier-p8a" defer></script>
-    <script src="/static/memory.js?v=atelier-p8a" defer></script>
-    <script src="/static/career.js?v=atelier-p8a" defer></script>
-    <script src="/static/charts.js?v=atelier-p8a" defer></script>
-    <script src="/static/progress.js?v=atelier-p8a" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p8a" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p8a" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p8a" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p8a" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p8a" defer></script>
-    <script src="/static/motion.js?v=atelier-p8a" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p8a" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p8b">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p8b">
+    <script src="/static/audio-visualizer.js?v=atelier-p8b" defer></script>
+    <script src="/static/voice.js?v=atelier-p8b" defer></script>
+    <script src="/static/app.js?v=atelier-p8b" defer></script>
+    <script src="/static/learning.js?v=atelier-p8b" defer></script>
+    <script src="/static/memory.js?v=atelier-p8b" defer></script>
+    <script src="/static/career.js?v=atelier-p8b" defer></script>
+    <script src="/static/charts.js?v=atelier-p8b" defer></script>
+    <script src="/static/progress.js?v=atelier-p8b" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p8b" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p8b" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p8b" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p8b" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p8b" defer></script>
+    <script src="/static/motion.js?v=atelier-p8b" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p8b" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -455,7 +455,27 @@
             </div>
             </div>
           </div>
-          <div id="learning-track-list" class="learning-track-list"></div>
+          <div class="learn-bento-grid">
+            <div class="learn-bento-main">
+              <div id="learning-track-list" class="learning-track-list"></div>
+            </div>
+            <aside id="learn-preview-pane" class="learn-bento-preview" aria-labelledby="learn-preview-title">
+              <div class="learn-preview-header">
+                <span class="meta-label">ACTIVE EXERCISE PREVIEW</span>
+                <h4 id="learn-preview-title">Select a lesson to preview</h4>
+                <p id="learn-preview-meta" class="section-help">Choose any lesson from the pathway to inspect its exercises and launch right in.</p>
+              </div>
+              <div id="learn-preview-speed-bar" class="speed-pill-group learn-preview-speeds" role="group" aria-label="Preferred lesson audio speed">
+                <button class="speed-pill" type="button" data-learn-speed="0.75" aria-pressed="false">0.75×</button>
+                <button class="speed-pill is-active" type="button" data-learn-speed="1.0" aria-pressed="true">1.0×</button>
+                <button class="speed-pill" type="button" data-learn-speed="1.25" aria-pressed="false">1.25×</button>
+              </div>
+              <div id="learn-preview-body" class="learn-preview-body"></div>
+              <div class="learn-preview-footer">
+                <button id="learn-preview-start-btn" class="button button-primary learn-preview-cta" type="button" disabled>Continue Lesson <span aria-hidden="true">→</span></button>
+              </div>
+            </aside>
+          </div>
         </section>
 
         <section class="learning-diagnostic" aria-labelledby="learning-diagnostic-title">
@@ -1133,17 +1153,25 @@
         <h2 id="scenario-title">Explain your project to a placement interviewer</h2>
         <p id="scenario-description" class="scenario-description">Loading the scenario details…</p>
         <div class="scenario-meta"><div><span class="meta-label">ROLE</span><span id="scenario-role">—</span></div><div><span class="meta-label">LENGTH</span><span id="scenario-length">—</span></div><div><span class="meta-label">VERSION</span><span id="scenario-version">—</span></div></div>
-        <div class="divider"></div><h3>Prompts in this session</h3>
-        <ol id="question-list" class="question-list"><li>Loading prompts…</li></ol>
-        <div class="notice"><strong>How feedback works.</strong><span>Feedback checks your submitted words against a transparent checklist. Speech transcription is an editable draft. This is practice, not a placement score.</span></div>
-        <div class="preflight-mic-box" aria-label="Pre-flight microphone and speaker check">
-          <div class="preflight-mic-row">
-            <button id="preflight-mic-btn" class="button button-secondary" type="button">5s Mic &amp; Speaker check</button>
-            <div class="preflight-vu-track" aria-hidden="true"><span id="preflight-vu-fill"></span></div>
-            <span id="preflight-mic-status" class="section-help" role="status" aria-live="polite">Optional audio check before you begin.</span>
+        <div class="speak-intro-bento">
+          <div class="speak-intro-brief">
+            <span class="meta-label">SCENARIO BRIEF</span>
+            <h3>Prompts in this session</h3>
+            <ol id="question-list" class="question-list"><li>Loading prompts…</li></ol>
+            <div class="notice"><strong>How feedback works.</strong><span>Feedback checks your submitted words against a transparent checklist. Speech transcription is an editable draft. This is practice, not a placement score.</span></div>
           </div>
+          <aside class="speak-intro-launch">
+            <span class="meta-label">AUDIO CHECK &amp; MIC SETUP</span>
+            <div class="preflight-mic-box" aria-label="Pre-flight microphone and speaker check">
+              <div class="preflight-mic-row">
+                <button id="preflight-mic-btn" class="button button-secondary" type="button">5s Mic &amp; Speaker check</button>
+                <div class="preflight-vu-track" aria-hidden="true"><span id="preflight-vu-fill"></span></div>
+                <span id="preflight-mic-status" class="section-help" role="status" aria-live="polite">Optional audio check before you begin.</span>
+              </div>
+            </div>
+            <div class="primary-action"><button id="start-button" class="button button-primary" type="button" disabled>Start practice <span aria-hidden="true">→</span></button><span class="action-note">Your answers stay on this device.</span></div>
+          </aside>
         </div>
-        <div class="primary-action"><button id="start-button" class="button button-primary" type="button" disabled>Start practice <span aria-hidden="true">→</span></button><span class="action-note">Your answers stay on this device.</span></div>
       </section>
 
       <!-- ACTIVE PRACTICE ROOM (SIDE-BY-SIDE COMPOSER ON DESKTOP) -->
@@ -1154,95 +1182,104 @@
         </div>
         <div id="practice-progress-track" class="practice-progress-track" role="progressbar" aria-label="Practice questions completed" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="0 of 5 questions completed"><div id="progress-bar" class="progress-bar"></div></div>
 
-        <div class="practice-question-card">
-          <div class="practice-question-kicker"><span>PROMPT</span><span id="practice-question-index">01 / 05</span></div>
-          <h2 id="practice-title">Question</h2>
-          <p id="question-prompt" class="question-prompt"></p>
-          <div class="spoken-prompt" aria-label="Spoken question controls">
-            <div class="spoken-prompt-copy"><span class="meta-label">LISTEN</span><span class="spoken-prompt-hint">Hear this prompt aloud</span></div>
-            <div class="voice-actions">
-              <button id="tts-play-button" class="button button-secondary" type="button" disabled>▶ Play question</button>
-              <button id="tts-stop-button" class="button button-quiet" type="button" disabled>Stop</button>
-              <button id="tts-replay-button" class="button button-quiet" type="button" disabled>Replay</button>
-              <div id="practice-tts-speed-bar" class="speed-pill-group" role="group" aria-label="Prompt playback speed">
-                <button class="speed-pill" type="button" data-tts-rate="0.75" aria-pressed="false">0.75×</button>
-                <button class="speed-pill is-active" type="button" data-tts-rate="1.0" aria-pressed="true">1.0×</button>
-                <button class="speed-pill" type="button" data-tts-rate="1.25" aria-pressed="false">1.25×</button>
-              </div>
-            </div>
-            <span id="tts-status" class="voice-status" role="status" aria-live="polite">Checking local speech…</span>
-            <audio id="tts-audio" preload="none" class="hidden"></audio>
-          </div>
-        </div>
-
-        <form id="answer-form" class="practice-answer-form">
-          <div class="practice-composer-grid">
-            <section id="voice-recorder-panel" class="voice-recorder" data-state="ready" aria-label="Optional voice response">
-              <div class="voice-state-header">
-                <span id="voice-state-pill" class="voice-state-pill" role="status" aria-live="polite"><span class="voice-state-dot" aria-hidden="true"></span><span>Ready</span></span>
-                <span id="voice-privacy-chip" class="chip t">Checking voice mode…</span>
-              </div>
-              <div id="groq-pre-permission-card" class="al al-info groq-disclosure-card hidden" role="note">
-                <div><strong>Remote transcription active (Groq Whisper):</strong> When you record, your audio clip is sent to Groq solely for transcription and is never saved to disk by Prepped. You always edit the transcript before submitting.</div>
-              </div>
-              <div class="voice-recorder-heading">
-                <div class="voice-recorder-intro"><span class="voice-recorder-icon" aria-hidden="true">◖</span><div><h4>Speak your answer <span class="optional-label">· optional</span></h4><p>Record, pause, or stop anytime. Edit the transcript before saving.</p></div></div>
+        <div class="speak-studio-layout">
+          <div class="speak-primary-stage">
+            <div class="practice-question-card">
+              <div class="practice-question-kicker"><span>PROMPT</span><span id="practice-question-index">01 / 05</span></div>
+              <h2 id="practice-title">Question</h2>
+              <p id="question-prompt" class="question-prompt"></p>
+              <div class="spoken-prompt" aria-label="Spoken question controls">
+                <div class="spoken-prompt-copy"><span class="meta-label">LISTEN</span><span class="spoken-prompt-hint">Hear this prompt aloud</span></div>
                 <div class="voice-actions">
-                  <button id="record-button" class="button button-primary" type="button" disabled>Start recording</button>
-                  <button id="pause-recording-button" class="button button-secondary hidden" type="button" disabled>Pause</button>
-                  <button id="stop-recording-button" class="button button-quiet" type="button" disabled>Stop recording</button>
-                  <button id="rerecord-button" class="button button-quiet hidden" type="button">Re-record</button>
-                  <button id="cancel-transcribe-button" class="button button-quiet hidden" type="button">Cancel</button>
+                  <button id="tts-play-button" class="button button-secondary" type="button" disabled>▶ Play question</button>
+                  <button id="tts-stop-button" class="button button-quiet" type="button" disabled>Stop</button>
+                  <button id="tts-replay-button" class="button button-quiet" type="button" disabled>Replay</button>
+                  <div id="practice-tts-speed-bar" class="speed-pill-group" role="group" aria-label="Prompt playback speed">
+                    <button class="speed-pill" type="button" data-tts-rate="0.75" aria-pressed="false">0.75×</button>
+                    <button class="speed-pill is-active" type="button" data-tts-rate="1.0" aria-pressed="true">1.0×</button>
+                    <button class="speed-pill" type="button" data-tts-rate="1.25" aria-pressed="false">1.25×</button>
+                  </div>
                 </div>
+                <span id="tts-status" class="voice-status" role="status" aria-live="polite">Checking local speech…</span>
+                <audio id="tts-audio" preload="none" class="hidden"></audio>
               </div>
-              <div class="recording-stage">
-                <div class="waveform-canvas-wrap" aria-hidden="true">
-                  <canvas id="recording-waveform-canvas" class="recording-waveform-canvas" width="320" height="44"></canvas>
-                  <div id="recording-visualizer" class="recording-visualizer sr-bars-fallback" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                </div>
-                <span id="recording-clock" class="recording-clock">00:00 / 01:00</span>
-              </div>
-              <p id="record-status" class="voice-status" role="status" aria-live="polite">Checking microphone and speech provider…</p>
-              <p id="voice-silence-hint" class="voice-slow-hint hidden" role="status" aria-live="polite">No sound picked up for a few seconds — check your input microphone or type below anytime.</p>
-              <p id="voice-slow-hint" class="voice-slow-hint hidden" role="status" aria-live="polite">Still working. You can wait, cancel, or type instead.</p>
-              <p id="voice-error" class="inline-error voice-error" role="alert"></p>
-              <p id="voice-fluency-readout" class="voice-fluency-readout hidden" role="status" aria-live="polite"></p>
-              <div id="ephemeral-replay-box" class="ephemeral-replay-box hidden" aria-label="Temporary recording replay">
-                <div class="ephemeral-replay-top">
-                  <strong>Replay your recording (temporary · not saved to disk)</strong>
-                  <button id="ephemeral-replay-clear" class="button button-quiet" type="button">Discard audio</button>
-                </div>
-                <audio id="ephemeral-replay-audio" controls preload="metadata"></audio>
-              </div>
-              <div class="voice-fallback-row">
-                <button id="voice-type-instead" class="button button-quiet" type="button">Type instead</button>
-                <span class="voice-storage-note">Raw audio is never stored.</span>
-              </div>
-              <details id="practice-privacy" class="practice-privacy"><summary>How your voice and answers are handled</summary><p class="privacy-note" id="privacy-note">Checking speech and data handling…</p></details>
-            </section>
-
-            <div class="practice-text-column">
-              <details class="structure-cue-hud">
-                <summary>Structure Cue HUD (Problem · Role · Trade-Off · Verification)</summary>
-                <div class="structure-cue-beats">
-                  <span><strong>1. Problem</strong> — Who faced the constraint?</span>
-                  <span><strong>2. Personal Role</strong> — What did <em>I</em> build/own?</span>
-                  <span><strong>3. Trade-Off</strong> — What alternative was rejected and why?</span>
-                  <span><strong>4. Verification</strong> — How was the outcome tested?</span>
-                </div>
-              </details>
-              <details id="practice-previous-turns" class="structure-cue-hud hidden">
-                <summary id="practice-previous-turns-summary">Previous turns in this session (0)</summary>
-                <div id="practice-previous-turns-list" class="previous-turns-list"></div>
-              </details>
-              <div class="practice-transcript-heading"><label for="answer-input">Your answer</label><span id="response-draft-state" class="response-draft-state">Nothing saved for this question yet.</span></div>
-              <textarea id="answer-input" name="answer" rows="7" maxlength="6000" placeholder="Speak to transcribe here, or type directly. Add specific details from your own work." aria-describedby="answer-help answer-count response-draft-state"></textarea>
-              <div class="input-meta"><span id="answer-help">Up to 6,000 characters. Review and edit before saving.</span><span id="answer-count">0 / 6000</span></div>
-              <p id="answer-error" class="inline-error" role="alert"></p>
-              <div class="practice-submit-row"><button id="cancel-button" class="button button-quiet" type="button">End session</button><div class="action-group"><button id="skip-button" class="button button-secondary" type="button">Skip</button><button id="submit-button" class="button button-primary" type="submit">Save answer <span aria-hidden="true">→</span></button></div></div>
             </div>
+
+            <form id="answer-form" class="practice-answer-form">
+              <div class="practice-composer-grid speak-stage-stack">
+                <section id="voice-recorder-panel" class="voice-recorder" data-state="ready" aria-label="Optional voice response">
+                  <div class="voice-state-header">
+                    <span id="voice-state-pill" class="voice-state-pill" role="status" aria-live="polite"><span class="voice-state-dot" aria-hidden="true"></span><span>Ready</span></span>
+                    <span id="voice-privacy-chip" class="chip t">Checking voice mode…</span>
+                  </div>
+                  <div id="groq-pre-permission-card" class="al al-info groq-disclosure-card hidden" role="note">
+                    <div><strong>Remote transcription active (Groq Whisper):</strong> When you record, your audio clip is sent to Groq solely for transcription and is never saved to disk by Prepped. You always edit the transcript before submitting.</div>
+                  </div>
+                  <div class="recording-stage speak-acoustic-well">
+                    <div class="waveform-canvas-wrap" aria-hidden="true">
+                      <canvas id="recording-waveform-canvas" class="recording-waveform-canvas" width="480" height="56"></canvas>
+                      <div id="recording-visualizer" class="recording-visualizer sr-bars-fallback" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    </div>
+                  </div>
+                  <div class="voice-recorder-heading speak-transport-row">
+                    <div class="voice-recorder-intro">
+                      <span id="recording-clock" class="recording-clock">00:00 / 01:00</span>
+                      <div class="speak-transport-copy"><h4>Acoustic Stage <span class="optional-label">· voice optional</span></h4><p>Space / R toggles recording outside the draft box.</p></div>
+                    </div>
+                    <div class="voice-actions">
+                      <button id="record-button" class="button button-primary" type="button" disabled>Start recording</button>
+                      <button id="pause-recording-button" class="button button-secondary hidden" type="button" disabled>Pause</button>
+                      <button id="stop-recording-button" class="button button-quiet" type="button" disabled>Stop recording</button>
+                      <button id="rerecord-button" class="button button-quiet hidden" type="button">Re-record</button>
+                      <button id="cancel-transcribe-button" class="button button-quiet hidden" type="button">Cancel</button>
+                    </div>
+                  </div>
+                  <p id="record-status" class="voice-status" role="status" aria-live="polite">Checking microphone and speech provider…</p>
+                  <p id="voice-silence-hint" class="voice-slow-hint hidden" role="status" aria-live="polite">No sound picked up for a few seconds — check your input microphone or type below anytime.</p>
+                  <p id="voice-slow-hint" class="voice-slow-hint hidden" role="status" aria-live="polite">Still working. You can wait, cancel, or type instead.</p>
+                  <p id="voice-error" class="inline-error voice-error" role="alert"></p>
+                  <p id="voice-fluency-readout" class="voice-fluency-readout hidden" role="status" aria-live="polite"></p>
+                  <div id="ephemeral-replay-box" class="ephemeral-replay-box hidden" aria-label="Temporary recording replay">
+                    <div class="ephemeral-replay-top">
+                      <strong>Replay your recording (temporary · not saved to disk)</strong>
+                      <button id="ephemeral-replay-clear" class="button button-quiet" type="button">Discard audio</button>
+                    </div>
+                    <audio id="ephemeral-replay-audio" controls preload="metadata"></audio>
+                  </div>
+                  <div class="voice-fallback-row">
+                    <button id="voice-type-instead" class="button button-quiet" type="button">Type instead</button>
+                    <span class="voice-storage-note">Processed in memory · Raw audio is never stored.</span>
+                  </div>
+                  <details id="practice-privacy" class="practice-privacy"><summary>How your voice and answers are handled</summary><p class="privacy-note" id="privacy-note">Checking speech and data handling…</p></details>
+                </section>
+
+                <div class="practice-text-column speak-draft-card">
+                  <div class="practice-transcript-heading"><label for="answer-input">Transcript Draft</label><span id="response-draft-state" class="response-draft-state">Nothing saved for this question yet.</span></div>
+                  <textarea id="answer-input" name="answer" rows="5" maxlength="6000" placeholder="Speak to transcribe here, or type directly. Add specific details from your own work." aria-describedby="answer-help answer-count response-draft-state"></textarea>
+                  <div class="input-meta"><span id="answer-help">Up to 6,000 characters. Review and edit before saving.</span><span id="answer-count">0 / 6000</span></div>
+                  <p id="answer-error" class="inline-error" role="alert"></p>
+                  <div class="practice-submit-row"><button id="cancel-button" class="button button-quiet" type="button">End session</button><div class="action-group"><button id="skip-button" class="button button-secondary" type="button">Skip</button><button id="submit-button" class="button button-primary" type="submit">Save answer <span aria-hidden="true">→</span></button></div></div>
+                </div>
+              </div>
+            </form>
           </div>
-        </form>
+
+          <aside class="speak-support-rail" aria-label="Speaking cues and previous turns">
+            <details class="structure-cue-hud speak-rail-card" open>
+              <summary>Structure Cues</summary>
+              <div class="structure-cue-beats">
+                <div class="cue-beat-row"><span class="cue-check" aria-hidden="true">✓</span><div><strong>Problem</strong><small>Who faced the constraint?</small></div></div>
+                <div class="cue-beat-row"><span class="cue-check" aria-hidden="true">✓</span><div><strong>Ownership</strong><small>What did <em>I</em> build or decide?</small></div></div>
+                <div class="cue-beat-row"><span class="cue-check" aria-hidden="true">✓</span><div><strong>Trade-Off</strong><small>What alternative was rejected and why?</small></div></div>
+                <div class="cue-beat-row"><span class="cue-check" aria-hidden="true">✓</span><div><strong>Verification</strong><small>How was the outcome tested?</small></div></div>
+              </div>
+            </details>
+            <details id="practice-previous-turns" class="structure-cue-hud speak-rail-card hidden">
+              <summary id="practice-previous-turns-summary">Previous turns in this session (0)</summary>
+              <div id="practice-previous-turns-list" class="previous-turns-list"></div>
+            </details>
+          </aside>
+        </div>
       </section>
 
       <!-- FEEDBACK -->

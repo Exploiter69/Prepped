@@ -1,7 +1,7 @@
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const state = { catalog: null, progress: null, diagnostic: null, attempt: null, busy: false, voiceStatus: null,
-    recorder: null, stream: null, chunks: [], recordTimer: null, discardRecording: false, transcribing: false, listeningAudio: null, audioUrl: null, recordingRequestId: 0, recordingPending: false, transcriptionController: null, selectedTrackId: null, showAllResume: false, showAllRecommended: false };
+    recorder: null, stream: null, chunks: [], recordTimer: null, discardRecording: false, transcribing: false, listeningAudio: null, audioUrl: null, recordingRequestId: 0, recordingPending: false, transcriptionController: null, selectedTrackId: null, previewLessonId: null, showAllResume: false, showAllRecommended: false };
   const viewIds = ["home-view", "practice-view", "feedback-view", "history-view", "learning-view", "memory-view", "career-view", "progress-view", "profile-view"];
 
   async function request(url, options = {}) {
@@ -221,7 +221,7 @@
         const stepCircle = document.createElement("span");
         stepCircle.className = "unit-step-badge" + (unitComplete ? " is-complete" : unitDone > 0 ? " is-active" : "");
         stepCircle.setAttribute("aria-hidden", "true");
-        stepCircle.textContent = unitComplete ? "✓" : String(unitIndex + 1);
+        stepCircle.textContent = unitComplete ? "✓" : String(unitIndex + 1).padStart(2, "0");
         const unitHeading = document.createElement("h5");
         unitHeading.textContent = unit.title;
         const stageMap = { foundation: "Stage 1 · Foundation", developing: "Stage 2 · Developing", interview_ready: "Stage 3 · Placement-Ready" };
@@ -276,8 +276,29 @@
           prerequisite.textContent = missing.length
             ? "Suggested first: " + missing.map((id) => titles[id] || id.replaceAll("-", " ")).join(", ") + ". This lesson is still open."
             : (completed.has(lesson.id) ? "You can repeat this lesson at any time." : "Ready to start.");
-          card.append(meta, title, summary, prerequisite,
-            makeButton(completed.has(lesson.id) ? "Practise again" : "Open lesson", lesson.id, "button button-secondary"));
+          const cardActions = document.createElement("div");
+          cardActions.className = "learning-card-actions";
+          const openBtn = makeButton(
+            completed.has(lesson.id) ? "Practise again" : "Open lesson",
+            lesson.id,
+            completed.has(lesson.id) ? "button button-secondary" : "button button-primary"
+          );
+          const previewBtn = document.createElement("button");
+          previewBtn.type = "button";
+          previewBtn.className = "button button-quiet learn-preview-trigger";
+          previewBtn.textContent = "Preview";
+          previewBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            state.previewLessonId = lesson.id;
+            renderLessonPreview(lesson, completed);
+            for (const c of container.querySelectorAll(".learning-card.is-previewed")) {
+              c.classList.remove("is-previewed");
+            }
+            card.classList.add("is-previewed");
+          });
+          cardActions.append(openBtn, previewBtn);
+          if (state.previewLessonId === lesson.id) card.classList.add("is-previewed");
+          card.append(meta, title, summary, prerequisite, cardActions);
           cards.append(card);
         }
         unitBody.append(unitDescription, outcomes, cards);
@@ -287,6 +308,82 @@
       section.append(heading, level, description, trackProgress, list);
       container.append(section);
     }
+
+    const activeTrack = tracks.find((t) => t.id === state.selectedTrackId) || tracks[0];
+    if (activeTrack && activeTrack.lessons.length) {
+      const chosen =
+        activeTrack.lessons.find((l) => l.id === state.previewLessonId) ||
+        activeTrack.lessons.find((l) => !completed.has(l.id)) ||
+        activeTrack.lessons[0];
+      state.previewLessonId = chosen.id;
+      renderLessonPreview(chosen, completed);
+    }
+  }
+
+  function renderLessonPreview(lesson, completed) {
+    const titleEl = $("#learn-preview-title");
+    const metaEl = $("#learn-preview-meta");
+    const bodyEl = $("#learn-preview-body");
+    const startBtn = $("#learn-preview-start-btn");
+    if (!titleEl || !metaEl || !bodyEl || !startBtn || !lesson) return;
+
+    const isDone = completed.has(lesson.id);
+    titleEl.textContent = lesson.title;
+    metaEl.textContent =
+      (lesson.estimated_minutes || 6) + " min · " +
+      (lesson.exercise_count || (lesson.exercises || []).length) + " exercises · " +
+      (isDone ? "Completed" : "Ready to practise");
+
+    bodyEl.replaceChildren();
+    const firstEx = Array.isArray(lesson.exercises) && lesson.exercises.length ? lesson.exercises[0] : null;
+    if (firstEx && firstEx.prompt) {
+      const promptP = document.createElement("p");
+      promptP.className = "learn-preview-prompt";
+      promptP.textContent = firstEx.prompt;
+      bodyEl.append(promptP);
+    } else if (lesson.summary) {
+      const sumP = document.createElement("p");
+      sumP.className = "learn-preview-prompt";
+      sumP.textContent = lesson.summary;
+      bodyEl.append(sumP);
+    }
+
+    const opts = Array.isArray(firstEx?.options) ? firstEx.options : [];
+    if (opts.length) {
+      const list = document.createElement("div");
+      list.className = "learn-preview-choices";
+      opts.slice(0, 4).forEach((opt, idx) => {
+        const row = document.createElement("div");
+        row.className = "learn-preview-choice-pill";
+        const keycap = document.createElement("span");
+        keycap.className = "learn-preview-keycap";
+        keycap.textContent = String(idx + 1);
+        const text = document.createElement("span");
+        text.textContent = typeof opt === "string" ? opt : (opt.label || opt.text || "");
+        row.append(keycap, text);
+        list.append(row);
+      });
+      bodyEl.append(list);
+    } else if (Array.isArray(lesson.learning_outcomes) && lesson.learning_outcomes.length) {
+      const list = document.createElement("div");
+      list.className = "learn-preview-choices";
+      lesson.learning_outcomes.slice(0, 4).forEach((outText, idx) => {
+        const row = document.createElement("div");
+        row.className = "learn-preview-choice-pill";
+        const keycap = document.createElement("span");
+        keycap.className = "learn-preview-keycap";
+        keycap.textContent = String(idx + 1);
+        const text = document.createElement("span");
+        text.textContent = outText;
+        row.append(keycap, text);
+        list.append(row);
+      });
+      bodyEl.append(list);
+    }
+
+    startBtn.disabled = false;
+    startBtn.dataset.previewLessonId = lesson.id;
+    startBtn.textContent = isDone ? "Practise Lesson Again →" : "Continue Lesson →";
   }
 
   function renderSkills(skills) {
@@ -1124,7 +1221,27 @@
       }
       if (state.catalog && state.progress) renderTracks(state.catalog.tracks, state.progress);
     });
-    $("#learning-home")?.addEventListener("click", showHome);
+    $("#learn-preview-start-btn")?.addEventListener("click", (event) => {
+      const id = event.currentTarget?.dataset?.previewLessonId;
+      if (id) startLesson(id);
+    });
+    $("#learn-preview-speed-bar")?.addEventListener("click", (event) => {
+      const pill = event.target.closest("[data-learn-speed]");
+      if (!pill) return;
+      const rate = Number(pill.dataset.learnSpeed || 1.0);
+      for (const b of document.querySelectorAll("#learn-preview-speed-bar [data-learn-speed]")) {
+        const on = b === pill;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", String(on));
+      }
+      try {
+        localStorage.setItem("prepped_tts_speed", String(rate));
+      } catch {}
+      window.PreppedVoice?.setPlaybackRate?.(rate);
+      const speedInput = document.getElementById("pref-tts-speed");
+      if (speedInput) speedInput.value = String(rate);
+    });
+        $("#learning-home")?.addEventListener("click", showHome);
     $("#learning-exit")?.addEventListener("click", exitLesson);
     $("#learning-hindi-toggle")?.addEventListener("click", () => {
       const hint = $("#learning-hindi-hint");
