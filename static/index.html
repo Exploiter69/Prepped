@@ -7,28 +7,28 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p8c">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p8c">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p8d">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p8d">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p8c">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p8c">
-    <script src="/static/audio-visualizer.js?v=atelier-p8c" defer></script>
-    <script src="/static/voice.js?v=atelier-p8c" defer></script>
-    <script src="/static/app.js?v=atelier-p8c" defer></script>
-    <script src="/static/learning.js?v=atelier-p8c" defer></script>
-    <script src="/static/memory.js?v=atelier-p8c" defer></script>
-    <script src="/static/career.js?v=atelier-p8c" defer></script>
-    <script src="/static/charts.js?v=atelier-p8c" defer></script>
-    <script src="/static/progress.js?v=atelier-p8c" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p8c" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p8c" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p8c" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p8c" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p8c" defer></script>
-    <script src="/static/motion.js?v=atelier-p8c" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p8c" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p8d">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p8d">
+    <script src="/static/audio-visualizer.js?v=atelier-p8d" defer></script>
+    <script src="/static/voice.js?v=atelier-p8d" defer></script>
+    <script src="/static/app.js?v=atelier-p8d" defer></script>
+    <script src="/static/learning.js?v=atelier-p8d" defer></script>
+    <script src="/static/memory.js?v=atelier-p8d" defer></script>
+    <script src="/static/career.js?v=atelier-p8d" defer></script>
+    <script src="/static/charts.js?v=atelier-p8d" defer></script>
+    <script src="/static/progress.js?v=atelier-p8d" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p8d" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p8d" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p8d" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p8d" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p8d" defer></script>
+    <script src="/static/motion.js?v=atelier-p8d" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p8d" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -217,39 +217,6 @@
       <!-- PROFILE (DEDICATED WORKSPACE) -->
       <section id="profile-view" class="scenario-panel profile-workspace hidden" aria-labelledby="profile-title" tabindex="-1">
         <div class="panel-topline"><span class="eyebrow">PROFILE &amp; GOALS</span><span id="profile-save-status" class="status">Stored on this device</span></div>
-        <div class="workspace-header-row">
-          <div>
-            <h2 id="profile-title">Your learning profile</h2>
-            <p id="profile-summary" class="scenario-description">Set your goals and focus areas. Your profile stays on this device and changing goals never deletes progress.</p>
-          </div>
-          <button id="profile-edit-toggle" class="button button-secondary" type="button" aria-controls="profile-form" aria-expanded="false">Set up profile</button>
-        </div>
-        <section id="profile-panel" class="profile-panel" aria-label="Profile editor">
-          <form id="profile-form" class="profile-form hidden">
-            <div class="profile-fields">
-              <div><label for="profile-name">Name (optional)</label><input id="profile-name" name="display_name" maxlength="80" autocomplete="given-name" placeholder="What should Prepped call you?"></div>
-              <div><label for="profile-year">Current study year</label><select id="profile-year" name="study_year"><option value="">Select year</option><option value="1">1st year</option><option value="2">2nd year</option><option value="3">3rd year</option><option value="4">4th year</option><option value="5">5th year</option><option value="6">6th year</option></select></div>
-              <div><label for="profile-branch">Branch / discipline</label><input id="profile-branch" name="branch" maxlength="100" placeholder="e.g. Computer Science and Engineering"></div>
-              <div><label for="profile-role">Target role (optional)</label><input id="profile-role" name="target_role" maxlength="120" placeholder="e.g. Software Engineer"></div>
-              <div><label for="profile-goal">Primary learning goal</label><select id="profile-goal" name="primary_goal"><option value="english_fluency">English fluency</option><option value="placement_interviews" selected>Placement interviews</option><option value="technical_interviews">Technical interviews</option><option value="project_communication">Explaining my projects</option><option value="professional_communication">Professional communication</option></select></div>
-              <div><label for="profile-confidence">How confident do you feel today?</label><select id="profile-confidence" name="confidence_level"><option value="beginner">I am just getting started</option><option value="developing" selected>I can do some of this, but need practice</option><option value="confident">I feel mostly confident</option></select></div>
-            </div>
-            <fieldset class="profile-areas"><legend>What would you most like to improve?</legend>
-              <label><input type="checkbox" name="improvement_areas" value="speaking_fluency"> Speaking fluency</label>
-              <label><input type="checkbox" name="improvement_areas" value="grammar"> Grammar and sentence construction</label>
-              <label><input type="checkbox" name="improvement_areas" value="vocabulary"> Vocabulary</label>
-              <label><input type="checkbox" name="improvement_areas" value="pronunciation"> Pronunciation and listening</label>
-              <label><input type="checkbox" name="improvement_areas" value="project_explanation"> Project explanation</label>
-              <label><input type="checkbox" name="improvement_areas" value="technical_interviews"> Technical interviews</label>
-              <label><input type="checkbox" name="improvement_areas" value="hr_interviews"> HR and behavioural interviews</label>
-              <label><input type="checkbox" name="improvement_areas" value="professional_communication"> Professional communication</label>
-              <label><input type="checkbox" name="improvement_areas" value="confidence"> Confidence while speaking</label>
-            </fieldset>
-            <p id="profile-error" class="inline-error" role="alert"></p>
-            <div class="form-actions"><button id="profile-cancel" class="button button-quiet" type="button">Cancel</button><button class="button button-primary" type="submit">Save my profile</button></div>
-          </form>
-        </section>
-
         <div class="settings-two-col">
           <nav class="settings-anchor-rail" aria-label="Settings categories">
             <a class="settings-anchor-link is-active" href="#profile-panel">Profile &amp; Goals</a>
@@ -260,6 +227,39 @@
             <a class="settings-anchor-link" href="#settings-offline-card">Offline &amp; Help</a>
           </nav>
           <div class="settings-cards-column">
+            <section id="profile-panel" class="settings-card profile-panel" aria-label="Profile editor">
+              <div class="workspace-header-row settings-profile-head">
+                <div>
+                  <div class="lab">PROFILE &amp; GOALS</div>
+                  <h2 id="profile-title">Your learning profile</h2>
+                  <p id="profile-summary" class="scenario-description">Set your goals and focus areas. Your profile stays on this device and changing goals never deletes progress.</p>
+                </div>
+                <button id="profile-edit-toggle" class="button button-secondary" type="button" aria-controls="profile-form" aria-expanded="false">Set up profile</button>
+              </div>
+              <form id="profile-form" class="profile-form hidden">
+                <div class="profile-fields">
+                  <div><label for="profile-name">Name (optional)</label><input id="profile-name" name="display_name" maxlength="80" autocomplete="given-name" placeholder="What should Prepped call you?"></div>
+                  <div><label for="profile-year">Current study year</label><select id="profile-year" name="study_year"><option value="">Select year</option><option value="1">1st year</option><option value="2">2nd year</option><option value="3">3rd year</option><option value="4">4th year</option><option value="5">5th year</option><option value="6">6th year</option></select></div>
+                  <div><label for="profile-branch">Branch / discipline</label><input id="profile-branch" name="branch" maxlength="100" placeholder="e.g. Computer Science and Engineering"></div>
+                  <div><label for="profile-role">Target role (optional)</label><input id="profile-role" name="target_role" maxlength="120" placeholder="e.g. Software Engineer"></div>
+                  <div><label for="profile-goal">Primary learning goal</label><select id="profile-goal" name="primary_goal"><option value="english_fluency">English fluency</option><option value="placement_interviews" selected>Placement interviews</option><option value="technical_interviews">Technical interviews</option><option value="project_communication">Explaining my projects</option><option value="professional_communication">Professional communication</option></select></div>
+                  <div><label for="profile-confidence">How confident do you feel today?</label><select id="profile-confidence" name="confidence_level"><option value="beginner">I am just getting started</option><option value="developing" selected>I can do some of this, but need practice</option><option value="confident">I feel mostly confident</option></select></div>
+                </div>
+                <fieldset class="profile-areas"><legend>What would you most like to improve?</legend>
+                  <label><input type="checkbox" name="improvement_areas" value="speaking_fluency"> Speaking fluency</label>
+                  <label><input type="checkbox" name="improvement_areas" value="grammar"> Grammar and sentence construction</label>
+                  <label><input type="checkbox" name="improvement_areas" value="vocabulary"> Vocabulary</label>
+                  <label><input type="checkbox" name="improvement_areas" value="pronunciation"> Pronunciation and listening</label>
+                  <label><input type="checkbox" name="improvement_areas" value="project_explanation"> Project explanation</label>
+                  <label><input type="checkbox" name="improvement_areas" value="technical_interviews"> Technical interviews</label>
+                  <label><input type="checkbox" name="improvement_areas" value="hr_interviews"> HR and behavioural interviews</label>
+                  <label><input type="checkbox" name="improvement_areas" value="professional_communication"> Professional communication</label>
+                  <label><input type="checkbox" name="improvement_areas" value="confidence"> Confidence while speaking</label>
+                </fieldset>
+                <p id="profile-error" class="inline-error" role="alert"></p>
+                <div class="form-actions"><button id="profile-cancel" class="button button-quiet" type="button">Cancel</button><button class="button button-primary" type="submit">Save my profile</button></div>
+              </form>
+            </section>
         <div class="profile-settings-grid">
           <section id="settings-appearance-card" class="settings-card" aria-labelledby="preferences-title">
             <div class="lab">PREFERENCES &amp; ACCESSIBILITY</div>
@@ -1060,40 +1060,60 @@
 
         <div class="progress-tab-panel" data-progress-panel="overview">
           <p id="progress-insight-note" class="progress-insight-note" role="status" aria-live="polite">Your saved activity will shape this overview.</p>
-          <div id="progress-summary" class="progress-summary progress-summary-stage5" aria-live="polite"></div>
-          <section class="progress-section" aria-labelledby="progress-activity-title">
-            <h3 id="progress-activity-title">This week</h3>
-            <p id="progress-week-summary" class="progress-week-summary">Your last seven days of saved activity.</p>
-            <div id="progress-week" class="progress-week"></div>
-            <div class="heatmap-wrap" aria-labelledby="heatmap-title">
-              <div class="heatmap-header">
-                <strong id="heatmap-title">12-week learning calendar</strong>
-                <div class="heatmap-legend" aria-hidden="true"><span>Less</span><i style="background:var(--surface-2)"></i><i style="background:#CBE8E0"></i><i style="background:#65BFB0"></i><i style="background:#0F766E"></i><i style="background:#0E2F2B"></i><span>More</span></div>
+          <div id="progress-summary" class="progress-summary progress-summary-stage5 progress-kpi-bento" aria-live="polite"></div>
+
+          <div class="progress-analytics-bento">
+            <section class="progress-section progress-trends-bento-card" aria-labelledby="trends-title">
+              <div class="trends-wrap">
+                <div class="heatmap-header">
+                  <div>
+                    <span class="meta-label">ACOUSTIC &amp; LEXICAL BASELINES</span>
+                    <h3 id="trends-title">Delivery trends (last 10 sessions)</h3>
+                  </div>
+                  <span id="progress-trends-sample" class="chip t">0 sessions</span>
+                </div>
+                <div id="progress-trends-grid" class="trends-grid"></div>
+                <p id="progress-trends-note" class="section-help">Complete practice sessions to plot WPM, fillers, MATTR lexical variety, and pauses/min locally.</p>
               </div>
-              <div id="progress-heatmap" class="heatmap-grid" role="group" aria-label="Twelve week saved activity calendar"></div>
-              <p id="progress-heatmap-readout" class="heatmap-readout" role="status" aria-live="polite">Select any day to inspect saved practice activity or filter History.</p>
-            </div>
-            <div class="trends-wrap" aria-labelledby="trends-title">
-              <div class="heatmap-header">
-                <strong id="trends-title">Delivery trends (last 10 practice sessions)</strong>
-                <span id="progress-trends-sample" class="chip">0 sessions</span>
+            </section>
+
+            <section class="progress-section progress-calendar-bento-card" aria-labelledby="progress-activity-title">
+              <div class="heatmap-wrap" aria-labelledby="heatmap-title">
+                <div class="heatmap-header">
+                  <div>
+                    <span class="meta-label">CONSISTENCY MATRIX</span>
+                    <h3 id="heatmap-title">12-week learning calendar</h3>
+                  </div>
+                  <div class="heatmap-legend" aria-hidden="true"><span>Less</span><i class="hm-leg-0"></i><i class="hm-leg-1"></i><i class="hm-leg-2"></i><i class="hm-leg-3"></i><i class="hm-leg-4"></i><span>More</span></div>
+                </div>
+                <div id="progress-heatmap" class="heatmap-grid" role="group" aria-label="Twelve week saved activity calendar"></div>
+                <p id="progress-heatmap-readout" class="heatmap-readout" role="status" aria-live="polite">Select any day to inspect saved practice activity or filter History.</p>
               </div>
-              <div id="progress-trends-grid" class="trends-grid"></div>
-              <p id="progress-trends-note" class="section-help">Complete practice sessions to plot WPM, fillers, MATTR lexical variety, and pauses/min locally.</p>
-            </div>
-          </section>
-          <section class="progress-section" aria-labelledby="progress-recommendations-title">
-            <h3 id="progress-recommendations-title">Suggested next steps</h3>
-            <div id="progress-recommendations" class="progress-list"></div>
-            <button id="progress-dismissed-toggle" class="button button-quiet" type="button" aria-expanded="false">Show dismissed suggestions (0)</button>
-            <div id="progress-dismissed-recommendations" class="progress-list hidden"></div>
-          </section>
-          <section class="progress-section" aria-labelledby="intelligence-recommendations-title">
-            <div class="learning-section-heading"><h3 id="intelligence-recommendations-title">Skill-based suggestions</h3><span id="intelligence-status" class="status" role="status" aria-live="polite">Loading evidence…</span></div>
-            <div id="intelligence-recommendations" class="progress-list"></div>
-            <button id="intelligence-dismissed-toggle" class="button button-quiet" type="button" aria-expanded="false">Show dismissed suggestions</button>
-            <div id="intelligence-dismissed" class="progress-list hidden"></div>
-          </section>
+              <div class="progress-week-subcard">
+                <div class="heatmap-header">
+                  <strong id="progress-activity-title">This week</strong>
+                </div>
+                <p id="progress-week-summary" class="progress-week-summary">Your last seven days of saved activity.</p>
+                <div id="progress-week" class="progress-week"></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="progress-suggestions-bento">
+            <section class="progress-section" aria-labelledby="progress-recommendations-title">
+              <span class="meta-label">NEXT RECOMMENDED ACTIONS</span>
+              <h3 id="progress-recommendations-title">Suggested next steps</h3>
+              <div id="progress-recommendations" class="progress-list"></div>
+              <button id="progress-dismissed-toggle" class="button button-quiet" type="button" aria-expanded="false">Show dismissed suggestions (0)</button>
+              <div id="progress-dismissed-recommendations" class="progress-list hidden"></div>
+            </section>
+            <section class="progress-section" aria-labelledby="intelligence-recommendations-title">
+              <div class="learning-section-heading"><div><span class="meta-label">EVIDENCE-LINKED</span><h3 id="intelligence-recommendations-title">Skill-based suggestions</h3></div><span id="intelligence-status" class="status" role="status" aria-live="polite">Loading evidence…</span></div>
+              <div id="intelligence-recommendations" class="progress-list"></div>
+              <button id="intelligence-dismissed-toggle" class="button button-quiet" type="button" aria-expanded="false">Show dismissed suggestions</button>
+              <div id="intelligence-dismissed" class="progress-list hidden"></div>
+            </section>
+          </div>
         </div>
 
         <div class="progress-tab-panel hidden" data-progress-panel="plan">
@@ -1417,7 +1437,16 @@
             <div class="history-control-field"><label for="history-filter">Type</label><select id="history-filter"><option value="all">Everything</option><option value="lesson">Lessons</option><option value="practice">Project practice</option><option value="interview">Career studios</option><option value="review">Memory reviews</option></select></div>
             <div class="history-control-field"><label for="history-date-filter">Date</label><input id="history-date-filter" type="date"></div>
           </div>
-          <div id="history-timeline-list" class="history-timeline-list"></div>
+          <div class="history-master-detail">
+            <div class="history-master-col">
+              <div id="history-timeline-list" class="history-timeline-list"></div>
+            </div>
+            <aside id="history-detail-pane" class="history-detail-pane" aria-labelledby="history-detail-title">
+              <span class="meta-label">SESSION INSPECTOR &amp; ATTEMPT COMPARISON</span>
+              <h3 id="history-detail-title">Select any activity to inspect</h3>
+              <p class="section-help">Choose a speaking session, lesson, interview, or review on the left to inspect its details, rubric signals, or side-by-side attempt deltas.</p>
+            </aside>
+          </div>
         </section>
 
         <section class="history-practice-archive history-tab-panel hidden" data-history-panel="sessions" aria-labelledby="history-practice-title">

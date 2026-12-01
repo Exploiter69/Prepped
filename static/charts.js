@@ -93,6 +93,21 @@
       })
     );
 
+    // Soft translucent area wash under the curve
+    const firstC = coords[0];
+    const lastC = coords[coords.length - 1];
+    const areaPts =
+      coords.map((c) => c.x.toFixed(1) + "," + c.y.toFixed(1)).join(" ") +
+      " " + lastC.x.toFixed(1) + "," + (h - padY + 4) +
+      " " + firstC.x.toFixed(1) + "," + (h - padY + 4);
+    svg.append(
+      svgEl("polygon", {
+        fill: strokeColor,
+        "fill-opacity": "0.14",
+        points: areaPts,
+      })
+    );
+
     // Trend polyline
     svg.append(
       svgEl("polyline", {

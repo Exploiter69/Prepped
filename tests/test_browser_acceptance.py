@@ -1986,3 +1986,53 @@ def test_phase8c_career_bento_mock_focus_and_memory_deck(
     assert page.locator("#memory-review .memory-rate-key").count() == 4
     dims = page.evaluate("() => ({ w: window.innerWidth, sw: document.documentElement.scrollWidth })")
     assert dims["sw"] <= dims["w"], dims
+
+
+def test_phase8d_progress_bento_history_master_detail_and_settings_layout(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Settings 2-col anchor rail encloses #profile-panel and stacks cards in 1 clean column (no clipping).
+    page.locator("#profile-nav-toggle").click()
+    page.locator("#profile-view").wait_for(state="visible")
+    settings_geo = page.evaluate("""() => {
+      const rail = document.querySelector('.settings-anchor-rail').getBoundingClientRect();
+      const prof = document.querySelector('#profile-panel').getBoundingClientRect();
+      const appCard = document.querySelector('#settings-appearance-card').getBoundingClientRect();
+      const aiCard = document.querySelector('#settings-ai-card').getBoundingClientRect();
+      return {
+        railRight: rail.right,
+        profLeft: prof.left,
+        aiBelowApp: aiCard.top >= appCard.bottom - 2,
+        w: window.innerWidth,
+        sw: document.documentElement.scrollWidth,
+      };
+    }""")
+    assert settings_geo["profLeft"] >= settings_geo["railRight"] - 2, settings_geo
+    assert settings_geo["aiBelowApp"], settings_geo
+    assert settings_geo["sw"] <= settings_geo["w"], settings_geo
+
+    # 2. Progress Evidence Bento: 6 tabular KPI tiles + 55/45 analytics bento.
+    page.locator("#progress-toggle").click()
+    page.wait_for_function("() => document.querySelectorAll('#progress-summary .progress-stat').length === 6")
+    prog_geo = page.evaluate("""() => {
+      const trends = document.querySelector('.progress-trends-bento-card').getBoundingClientRect();
+      const cal = document.querySelector('.progress-calendar-bento-card').getBoundingClientRect();
+      return { trendsRight: trends.right, calLeft: cal.left, w: window.innerWidth, sw: document.documentElement.scrollWidth };
+    }""")
+    assert prog_geo["calLeft"] >= prog_geo["trendsRight"] - 2, prog_geo
+    assert prog_geo["sw"] <= prog_geo["w"], prog_geo
+
+    # 3. History Master-Detail Split: left timeline list + right sticky #history-detail-pane.
+    page.locator("#history-toggle").click()
+    page.locator("#history-detail-pane").wait_for(state="visible")
+    hist_geo = page.evaluate("""() => {
+      const master = document.querySelector('.history-master-col').getBoundingClientRect();
+      const detail = document.querySelector('#history-detail-pane').getBoundingClientRect();
+      return { masterRight: master.right, detailLeft: detail.left, w: window.innerWidth, sw: document.documentElement.scrollWidth };
+    }""")
+    assert hist_geo["detailLeft"] >= hist_geo["masterRight"] - 2, hist_geo
+    assert hist_geo["sw"] <= hist_geo["w"], hist_geo
