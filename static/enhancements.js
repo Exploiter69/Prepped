@@ -902,9 +902,27 @@
     $("#mock-error").textContent = "";
     $("#mock-submit-answer-btn").textContent = qNum >= activeMock.question_count ? "Finish & view debrief →" : "Next question →";
 
+    const personaBadge = $("#mock-persona-badge");
+    if (personaBadge) {
+      if (q.persona_label && q.persona && q.persona !== "standard") {
+        personaBadge.textContent = q.persona_label;
+        personaBadge.classList.remove("hidden");
+      } else {
+        personaBadge.classList.add("hidden");
+      }
+    }
+    const pressureBanner = $("#mock-pressure-banner");
+    const pressureText = $("#mock-pressure-text");
+    if (pressureBanner) pressureBanner.classList.add("hidden");
+    const honestyOut = $("#mock-honesty-readout");
+    if (honestyOut) { honestyOut.textContent = ""; honestyOut.classList.add("hidden"); }
+
+    const turnStartedAt = Date.now();
+    const cutoffSec = Number(q.cutoff_seconds || 90);
     mockStartedAt = Date.now() - (activeMock.elapsed_seconds || 0) * 1000;
     const updateClock = () => {
       const elapsed = Math.floor((Date.now() - mockStartedAt) / 1000);
+      const turnElapsed = Math.floor((Date.now() - turnStartedAt) / 1000);
       const clock = $("#mock-timer-clock");
       if (!clock) return;
       if (activeMock.time_limit_seconds) {
@@ -912,6 +930,12 @@
         clock.textContent = formatMmSs(rem) + " left";
       } else {
         clock.textContent = formatMmSs(elapsed) + " elapsed";
+      }
+      if (pressureBanner && turnElapsed >= cutoffSec) {
+        if (pressureText) {
+          pressureText.textContent = `Passed ${cutoffSec}s on this turn — wrap up your concrete outcome in 15 seconds.`;
+        }
+        pressureBanner.classList.remove("hidden");
       }
     };
     updateClock();
@@ -998,7 +1022,7 @@
 
   $("#mock-start-btn")?.addEventListener("click", () => {
     const limit = Number($("#mock-time-select")?.value || 600);
-    startMockSession({ mode: "timed_mock", focus: $("#mock-focus-select")?.value || "mixed", question_count: 5, time_limit_seconds: limit > 0 ? limit : null });
+    startMockSession({ mode: "timed_mock", focus: $("#mock-focus-select")?.value || "mixed", persona: $("#mock-persona-select")?.value || "standard", question_count: 5, time_limit_seconds: limit > 0 ? limit : null });
   });
   $("#warmup-start-btn")?.addEventListener("click", () => startMockSession({ mode: "warmup", time_limit_seconds: 300 }));
   $("#fluency-432-start-btn")?.addEventListener("click", () => startMockSession({ mode: "fluency_432", time_limit_seconds: 240 }));
@@ -1515,4 +1539,279 @@
 
     loadPreferences();
   loadAiConfig();
+
+  /* ==========================================================================
+     Phase 9B — Repo Ingestion, Resume Defend-Every-Bullet & Honesty Drill
+     ========================================================================== */
+  let lastIngestedRepoQuestions = [];
+  let activeDefenseBullet = null;
+  let bulletTimerId = null;
+  let bulletSecondsLeft = 60;
+
+  function applyIngestedRepoResult(data) {
+    if (!data) return;
+    if ($("#proj-title") && data.title) $("#proj-title").value = data.title;
+    if ($("#proj-role") && data.personal_role) $("#proj-role").value = data.personal_role;
+    if ($("#proj-stack") && data.tech_stack) $("#proj-stack").value = data.tech_stack;
+    if ($("#proj-problem") && data.problem) $("#proj-problem").value = data.problem;
+    if ($("#proj-approach") && data.approach) $("#proj-approach").value = data.approach;
+    if ($("#proj-implementation") && data.implementation) $("#proj-implementation").value = data.implementation;
+    if ($("#proj-decisions") && data.decisions_tradeoffs) $("#proj-decisions").value = data.decisions_tradeoffs;
+    if ($("#proj-outcome") && data.outcome) $("#proj-outcome").value = data.outcome;
+    if ($("#proj-learning") && data.learning) $("#proj-learning").value = data.learning;
+
+    const statusEl = $("#repo-ingest-status");
+    if (statusEl) {
+      statusEl.textContent = data.note || "Repository scanned locally.";
+      statusEl.classList.remove("error");
+    }
+    lastIngestedRepoQuestions = Array.isArray(data.adversarial_questions) ? data.adversarial_questions : [];
+    const box = $("#repo-adversarial-box");
+    const list = $("#repo-adversarial-list");
+    if (box && list) {
+      list.replaceChildren();
+      if (!lastIngestedRepoQuestions.length) {
+        box.classList.add("hidden");
+      } else {
+        box.classList.remove("hidden");
+        for (const q of lastIngestedRepoQuestions) {
+          const item = document.createElement("article");
+          item.className = "career-project-item";
+          const chip = document.createElement("span");
+          chip.className = "chip a";
+          chip.textContent = q.topic || "Adversarial Probe";
+          const strong = document.createElement("strong");
+          strong.textContent = q.prompt;
+          const tip = document.createElement("small");
+          tip.className = "section-help";
+          tip.textContent = q.tip || "";
+          item.append(chip, strong, tip);
+          list.append(item);
+        }
+      }
+    }
+  }
+
+  $("#repo-scan-path-btn")?.addEventListener("click", async () => {
+    const pathVal = ($("#repo-path-input")?.value || "").trim();
+    const statusEl = $("#repo-ingest-status");
+    if (!pathVal) {
+      if (statusEl) { statusEl.textContent = "Enter a local project directory path first."; statusEl.classList.add("error"); }
+      return;
+    }
+    const btn = $("#repo-scan-path-btn");
+    if (btn) btn.disabled = true;
+    try {
+      const data = await api("/api/realworld/ingest-repo-path", {
+        method: "POST",
+        body: JSON.stringify({ path: pathVal }),
+      });
+      applyIngestedRepoResult(data);
+      window.PreppedToast?.("Scanned local repository and pre-filled Project Studio.");
+    } catch (err) {
+      if (statusEl) { statusEl.textContent = err.message || "Could not scan local path."; statusEl.classList.add("error"); }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+
+  $("#repo-folder-input")?.addEventListener("change", async (e) => {
+    const fileList = Array.from(e.target.files || []);
+    const statusEl = $("#repo-ingest-status");
+    if (!fileList.length) return;
+    const interesting = /\b(readme|package\.json|requirements\.txt|pyproject\.toml|dockerfile|docker-compose|makefile|cargo\.toml|go\.mod)\b|\.sql$/i;
+    const picked = fileList
+      .filter((f) => {
+        const rel = String(f.webkitRelativePath || f.name || "");
+        if (/(^|\/)(\.git|node_modules|\.venv|venv|__pycache__|dist|build)\//i.test(rel)) return false;
+        if (/(^|\/)\.env(\.|$)|\.(pem|key|sqlite3?|db)$/i.test(rel)) return false;
+        return interesting.test(rel) || f.size <= 32768;
+      })
+      .slice(0, 30);
+
+    const files = [];
+    for (const f of picked) {
+      try {
+        const txt = await f.text();
+        files.push({ path: String(f.webkitRelativePath || f.name), content: txt.slice(0, 32000) });
+      } catch {}
+    }
+    const rootName = String(fileList[0]?.webkitRelativePath || "").split("/")[0] || "Local Project";
+    try {
+      const data = await api("/api/realworld/ingest-repo-bundle", {
+        method: "POST",
+        body: JSON.stringify({ project_name: rootName, files }),
+      });
+      applyIngestedRepoResult(data);
+      window.PreppedToast?.("Scanned selected folder locally.");
+    } catch (err) {
+      if (statusEl) { statusEl.textContent = err.message || "Could not ingest selected folder."; statusEl.classList.add("error"); }
+    }
+  });
+
+  $("#repo-start-defense-btn")?.addEventListener("click", () => {
+    if (!lastIngestedRepoQuestions.length) return;
+    const title = ($("#proj-title")?.value || "Repo").trim();
+    startMockSession({
+      mode: "timed_mock",
+      persona: "skeptical_senior",
+      title: "Adversarial Repo Defense · " + title,
+      custom_questions: lastIngestedRepoQuestions,
+      time_limit_seconds: 600,
+    });
+  });
+
+  function stopBulletTimer() {
+    if (bulletTimerId) {
+      window.clearInterval(bulletTimerId);
+      bulletTimerId = null;
+    }
+  }
+
+  function openBulletDefense(bulletObj) {
+    activeDefenseBullet = bulletObj;
+    stopBulletTimer();
+    bulletSecondsLeft = 60;
+    const clock = $("#bullet-defense-clock");
+    if (clock) clock.textContent = "01:00";
+    if ($("#bullet-defense-original")) $("#bullet-defense-original").textContent = "Resume bullet: “" + bulletObj.text + "”";
+    if ($("#bullet-defense-question")) $("#bullet-defense-question").textContent = bulletObj.grilling_question;
+    if ($("#resume-bullet-defense-input")) $("#resume-bullet-defense-input").value = "";
+    $("#resume-bullet-improved-box")?.classList.add("hidden");
+    $("#resume-bullet-defense-box")?.classList.remove("hidden");
+    $("#resume-bullet-defense-input")?.focus();
+  }
+
+  async function runResumeBulletStressAudit() {
+    const raw = ($("#resume-text-input")?.value || "").trim();
+    if (raw.length < 15) {
+      window.PreppedToast?.("Paste or upload your resume bullets on the left first.");
+      return;
+    }
+    const panel = $("#resume-bullet-stress-panel");
+    const list = $("#resume-bullets-list");
+    const summary = $("#resume-bullets-summary");
+    try {
+      const res = await api("/api/realworld/resume-bullets/analyze", {
+        method: "POST",
+        body: JSON.stringify({ resume_text: raw, max_bullets: 8 }),
+      });
+      if (summary) summary.textContent = res.note || "";
+      if (list) {
+        list.replaceChildren();
+        for (const b of res.bullets || []) {
+          const row = document.createElement("article");
+          row.className = "rw-habit-row";
+          const copy = document.createElement("div");
+          copy.className = "rw-habit-copy";
+          const meta = document.createElement("div");
+          meta.className = "rw-habit-meta";
+          if ((b.flags || []).length) {
+            for (const f of b.flags) {
+              const c = document.createElement("span");
+              c.className = "chip a";
+              c.textContent = f.label;
+              meta.append(c);
+            }
+          } else {
+            const okChip = document.createElement("span");
+            okChip.className = "chip g";
+            okChip.textContent = "Grounded claim";
+            meta.append(okChip);
+          }
+          const strong = document.createElement("strong");
+          strong.textContent = b.text;
+          copy.append(meta, strong);
+
+          const defendBtn = document.createElement("button");
+          defendBtn.type = "button";
+          defendBtn.className = "button button-secondary rw-habit-save-btn";
+          defendBtn.textContent = "Defend (60s)";
+          defendBtn.addEventListener("click", () => openBulletDefense(b));
+
+          row.append(copy, defendBtn);
+          list.append(row);
+        }
+      }
+      panel?.classList.remove("hidden");
+    } catch (err) {
+      window.PreppedToast?.(err.message || "Could not analyze resume bullets.");
+    }
+  }
+
+  $("#resume-stress-bullets-btn")?.addEventListener("click", runResumeBulletStressAudit);
+
+  $("#resume-bullet-timer-btn")?.addEventListener("click", () => {
+    stopBulletTimer();
+    bulletSecondsLeft = 60;
+    const clock = $("#bullet-defense-clock");
+    if (clock) clock.textContent = "01:00";
+    bulletTimerId = window.setInterval(() => {
+      bulletSecondsLeft = Math.max(0, bulletSecondsLeft - 1);
+      if (clock) clock.textContent = formatMmSs(bulletSecondsLeft);
+      if (bulletSecondsLeft === 0) {
+        stopBulletTimer();
+        window.PreppedToast?.("60s up — synthesize your honest bullet now.");
+      }
+    }, 1000);
+  });
+
+  $("#resume-bullet-close-btn")?.addEventListener("click", () => {
+    stopBulletTimer();
+    $("#resume-bullet-defense-box")?.classList.add("hidden");
+  });
+
+  $("#resume-bullet-synthesize-btn")?.addEventListener("click", async () => {
+    if (!activeDefenseBullet) return;
+    const defense = ($("#resume-bullet-defense-input")?.value || "").trim();
+    if (defense.length < 15) {
+      window.PreppedToast?.("Explain your defense in 1–2 concrete sentences first.");
+      return;
+    }
+    stopBulletTimer();
+    try {
+      const res = await api("/api/realworld/resume-bullets/defend", {
+        method: "POST",
+        body: JSON.stringify({ bullet: activeDefenseBullet.text, defense_text: defense }),
+      });
+      $("#resume-bullet-improved-box")?.classList.remove("hidden");
+      if ($("#resume-bullet-improved-out")) $("#resume-bullet-improved-out").textContent = "• " + res.improved_bullet;
+      if ($("#resume-bullet-defense-status")) {
+        const missing = (res.missing_signals || []).length ? " Missing: " + res.missing_signals.join(" · ") : "";
+        $("#resume-bullet-defense-status").textContent = res.note + missing;
+      }
+    } catch (err) {
+      window.PreppedToast?.(err.message || "Could not synthesize bullet.");
+    }
+  });
+
+  $("#honesty-drill-btn")?.addEventListener("click", () => {
+    startMockSession({
+      mode: "honesty_drill",
+      persona: $("#mock-persona-select")?.value || "skeptical_senior",
+      time_limit_seconds: 300,
+    });
+  });
+
+  $("#mock-honesty-check-btn")?.addEventListener("click", async () => {
+    const ans = ($("#mock-answer-input")?.value || "").trim();
+    const out = $("#mock-honesty-readout");
+    if (!ans) {
+      window.PreppedToast?.("Speak or type your response first to check boundary framing.");
+      return;
+    }
+    try {
+      const res = await api("/api/realworld/honesty-check", {
+        method: "POST",
+        body: JSON.stringify({ response_text: ans }),
+      });
+      if (out) {
+        out.textContent = res.verdict_note;
+        out.classList.remove("hidden");
+        out.classList.toggle("is-verified", Boolean(res.honest_boundary && res.first_principles));
+      }
+    } catch (err) {
+      window.PreppedToast?.(err.message || "Could not evaluate response.");
+    }
+  });
 })();

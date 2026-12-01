@@ -2143,3 +2143,51 @@ def test_phase9a_spoken_loop_phone_screen_and_memory_verify(
     page.locator("#memory-recall-verify-input").fill("I have two years of project experience")
     page.locator("#memory-recall-verify-btn").click()
     page.wait_for_function("() => document.querySelectorAll('#memory-review .memory-rate-btn.is-suggested').length === 1")
+
+
+def test_phase9b_repo_ingestion_bullet_defense_and_mock_persona(
+    local_app_url: str, browser_page, tmp_path
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Career -> Project Studio: Local Repo Path Ingestion auto-fills brief & adversarial questions.
+    sample_repo = tmp_path / "mini-api"
+    sample_repo.mkdir()
+    (sample_repo / "README.md").write_text("# Mini API\n\nA local FastAPI and SQLite service.\n", encoding="utf-8")
+    (sample_repo / "requirements.txt").write_text("fastapi\npytest\n", encoding="utf-8")
+
+    page.locator("#career-toggle").click()
+    page.locator('#career-stage-tabs button[data-career-nav="projects"]').click()
+    page.locator("#repo-path-input").fill(str(sample_repo))
+    page.locator("#repo-scan-path-btn").click()
+    page.locator("#repo-adversarial-box").wait_for(state="visible")
+    assert "FastAPI" in page.locator("#proj-stack").input_value()
+
+    # 2. Career -> Resume Prep: Defend Every Bullet audit + 60s defense synthesis.
+    page.locator('#career-stage-tabs button[data-career-nav="resume"]').click()
+    page.locator("#resume-text-input").fill("- Worked on backend APIs for campus portal.\n- Built a FastAPI service verified by 40 tests.")
+    page.locator("#resume-stress-bullets-btn").click()
+    page.locator("#resume-bullet-stress-panel").wait_for(state="visible")
+    page.locator("#resume-bullets-list button").first.click()
+    page.locator("#resume-bullet-defense-box").wait_for(state="visible")
+    page.locator("#resume-bullet-defense-input").fill(
+        "I designed 4 FastAPI endpoints on SQLite because offline reliability mattered and verified them with 30 pytest tests."
+    )
+    page.locator("#resume-bullet-synthesize-btn").click()
+    page.locator("#resume-bullet-improved-box").wait_for(state="visible")
+    assert "Designed" in page.locator("#resume-bullet-improved-out").inner_text()
+
+    # 3. Career -> Timed Mock: Impatient Panelist persona + Honesty Drill launch & check.
+    page.locator('#career-stage-tabs button[data-career-nav="mock"]').click()
+    page.locator("#mock-persona-select").select_option("impatient_panelist")
+    page.locator("#honesty-drill-btn").click()
+    page.locator("#mock-active-panel").wait_for(state="visible")
+    assert "Impatient Panelist" in page.locator("#mock-persona-badge").inner_text()
+    page.locator("#mock-answer-input").fill(
+        "I haven't used eBPF in production yet, so let me reason from fundamentals and verify with docs and a benchmark."
+    )
+    page.locator("#mock-honesty-check-btn").click()
+    page.locator("#mock-honesty-readout").wait_for(state="visible")
+    assert "structured honesty" in page.locator("#mock-honesty-readout").inner_text().lower()

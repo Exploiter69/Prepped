@@ -13,7 +13,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from prepped.speaking_analytics import (
@@ -531,6 +531,549 @@ def verify_memory_recall(
     }
 
 
+
+
+# ============================================================================
+# Phase 9B — Real-Artifact Career Defense (Repo Ingestion, Bullet Stress-Test,
+# and Structured "I Don't Know" Honesty Verification)
+# ============================================================================
+
+REPO_SKIP_DIRS: frozenset[str] = frozenset({
+    ".git", "node_modules", ".venv", "venv", "__pycache__", ".mypy_cache",
+    ".pytest_cache", "dist", "build", ".next", ".nuxt", "target", ".idea", ".vscode",
+})
+
+REPO_SECRET_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"(?:^|/)\.env(?:\.|$)", re.I),
+    re.compile(r"\.(?:pem|key|p12|pfx|crt|sqlite3?|db)$", re.I),
+    re.compile(r"(?:^|/)(?:id_rsa|id_ed25519|credentials|secrets?)(?:\.|$)", re.I),
+)
+
+REPO_INTERESTING_FILES: frozenset[str] = frozenset({
+    "readme.md", "readme.txt", "readme", "package.json", "requirements.txt",
+    "pyproject.toml", "dockerfile", "docker-compose.yml", "docker-compose.yaml",
+    "makefile", "cargo.toml", "go.mod", "pom.xml", "build.gradle",
+})
+
+STACK_DETECTORS: tuple[tuple[str, re.Pattern[str], str, str], ...] = (
+    (
+        "FastAPI",
+        re.compile(r"\bfastapi\b", re.I),
+        "FastAPI Async & Concurrency",
+        "Why did you choose FastAPI here, and how do sync vs. async route handlers affect blocking I/O or SQLite calls under concurrent traffic?",
+    ),
+    (
+        "SQLite",
+        re.compile(r"\bsqlite(?:3)?\b", re.I),
+        "SQLite Locking & Durability",
+        "Your repo relies on SQLite. How do you prevent SQLITE_BUSY write-lock errors, and what breaks first if write concurrency grows 10x?",
+    ),
+    (
+        "PostgreSQL",
+        re.compile(r"\b(?:postgres(?:ql)?|psycopg2?|asyncpg)\b", re.I),
+        "PostgreSQL Indexing & Queries",
+        "Which table in your PostgreSQL schema grows fastest, and how did you design indexes or connection pooling to keep query latency flat?",
+    ),
+    (
+        "Redis",
+        re.compile(r"\bredis\b", re.I),
+        "Redis Eviction & Stale Data",
+        "What happens in this project if Redis restarts or drops keys—how do you avoid a cache stampede or stale reads?",
+    ),
+    (
+        "React / Frontend",
+        re.compile(r"\b(?:react|next\.?js|vite|vue|svelte|astro|tailwind)\b", re.I),
+        "Frontend State & Rendering",
+        "Walk through the trickiest state synchronization or rendering bottleneck in your frontend and why you structured components this way.",
+    ),
+    (
+        "Docker / Containers",
+        re.compile(r"\b(?:dockerfile|docker-compose|podman|kubernetes|FROM\s+[a-z0-9_/-]+)\b", re.I),
+        "Container Build & Rollback",
+        "Looking at your container setup, how do you keep image size small, avoid running as root, and roll back a broken deploy cleanly?",
+    ),
+    (
+        "Playwright / Pytest",
+        re.compile(r"\b(?:pytest|playwright|jest|vitest|cypress)\b", re.I),
+        "Automated Verification",
+        "Your repo includes automated tests—walk me through one real regression bug a test caught and one edge case that still isn't covered.",
+    ),
+    (
+        "Python",
+        re.compile(r"\b(?:python|pydantic|uvicorn|django|flask|pandas|numpy|torch|scikit-learn)\b", re.I),
+        "Python Runtime & Packaging",
+        "How did you structure module boundaries and input validation in Python so bad payloads fail safely instead of crashing requests?",
+    ),
+    (
+        "TypeScript / Node.js",
+        re.compile(r"\b(?:typescript|express|nestjs|node|fastify|prisma)\b", re.I),
+        "Node Event Loop & Types",
+        "Where could CPU-heavy work block the Node event loop in this codebase, and how do you enforce runtime validation beyond compile-time types?",
+    ),
+    (
+        "Auth / Security",
+        re.compile(r"\b(?:jwt|oauth|bcrypt|argon2|csrf|csp|helmet|cors|0600|loopback)\b", re.I),
+        "Security & Trust Boundaries",
+        "What is the highest-risk untrusted input entering this application, and how did you verify authorization or injection defenses?",
+    ),
+    (
+        "AI / Speech Pipeline",
+        re.compile(r"\b(?:whisper|vosk|piper|kokoro|gemini|groq|openai|langchain|ollama|rag|embedding)\b", re.I),
+        "AI / Voice Reliability",
+        "How does your app behave when the AI or speech engine returns garbage, times out, or is completely unavailable offline?",
+    ),
+)
+
+SQL_CREATE_TABLE_RE = re.compile(
+    r'CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?[`"\']?([A-Za-z0-9_]+)[`"\']?',
+    re.I,
+)
+
+
+def _is_secret_path(rel_path: str) -> bool:
+    norm = rel_path.replace("\\", "/")
+    return any(pat.search(norm) for pat in REPO_SECRET_PATTERNS)
+
+
+def _extract_readme_summary(readme_text: str) -> tuple[str, str]:
+    lines = [ln.strip() for ln in readme_text.splitlines()]
+    title = ""
+    paras: list[str] = []
+    cur: list[str] = []
+    in_code = False
+    for ln in lines:
+        if ln.startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
+        if ln.startswith("# ") and not title:
+            title = ln.lstrip("# ").strip()[:120]
+            continue
+        if ln.startswith("#") or ln.startswith("![") or ln.startswith("[!["):
+            if cur:
+                paras.append(" ".join(cur))
+                cur = []
+            continue
+        if not ln:
+            if cur:
+                paras.append(" ".join(cur))
+                cur = []
+            continue
+        cur.append(ln)
+    if cur:
+        paras.append(" ".join(cur))
+    clean_paras = [re.sub(r"\s+", " ", p).strip() for p in paras if len(p.strip()) >= 25]
+    summary = clean_paras[0][:420] if clean_paras else ""
+    return title, summary
+
+
+def ingest_repo_bundle(
+    *,
+    project_name: str = "",
+    files: list[dict[str, str]],
+) -> dict[str, Any]:
+    """Deterministically inspect repo manifests, README, and SQL schemas to pre-fill Project Studio
+    and generate stack-specific adversarial defense questions."""
+    safe_files: list[tuple[str, str]] = []
+    skipped_secrets: list[str] = []
+
+    for item in (files or [])[:40]:
+        rel = str(item.get("path") or item.get("name") or "").strip().replace("\\", "/")
+        if not rel:
+            continue
+        if _is_secret_path(rel):
+            skipped_secrets.append(rel)
+            continue
+        content = str(item.get("content") or "")[:65_536]
+        safe_files.append((rel, content))
+
+    if not safe_files:
+        return {
+            "title": project_name.strip() or "My Engineering Project",
+            "personal_role": "Core developer & system owner",
+            "tech_stack": "",
+            "problem": "",
+            "approach": "",
+            "implementation": "",
+            "decisions_tradeoffs": "",
+            "outcome": "",
+            "learning": "",
+            "detected_files": [],
+            "skipped_secret_files": skipped_secrets,
+            "adversarial_questions": [],
+            "note": "No readable text manifests or README files were found. Select a project folder or paste your README.",
+        }
+
+    readme_title = ""
+    readme_summary = ""
+    sql_tables: list[str] = []
+    combined_corpus_parts: list[str] = []
+    detected_names: list[str] = []
+
+    for rel, content in safe_files:
+        detected_names.append(rel)
+        low = rel.lower().rsplit("/", 1)[-1]
+        combined_corpus_parts.append(rel + "\n" + content[:8000])
+        if low.startswith("readme") and not readme_summary:
+            readme_title, readme_summary = _extract_readme_summary(content)
+        if low.endswith(".sql") or "create table" in content.lower():
+            for m in SQL_CREATE_TABLE_RE.finditer(content):
+                tbl = m.group(1)
+                if tbl not in sql_tables:
+                    sql_tables.append(tbl)
+
+    corpus = "\n".join(combined_corpus_parts)
+    detected_stack: list[str] = []
+    adversarial_questions: list[dict[str, str]] = []
+
+    for label, pat, topic, question in STACK_DETECTORS:
+        if pat.search(corpus):
+            detected_stack.append(label)
+            adversarial_questions.append({
+                "id": "repo_" + re.sub(r"[^a-z0-9]+", "_", label.lower()).strip("_"),
+                "topic": topic,
+                "prompt": question,
+                "tip": f"Anchor your answer in your actual {label} code inside this repository—name the file, trade-off, and verification check.",
+            })
+
+    if sql_tables:
+        table_sample = ", ".join(sql_tables[:5])
+        adversarial_questions.insert(
+            0,
+            {
+                "id": "repo_sql_schema",
+                "topic": "Schema & Data Model",
+                "prompt": f"I see tables like {table_sample} in your schema. Why did you model the relationships this way, and which query slows down first at 100k rows?",
+                "tip": "Explain normalization vs. denormalization, primary/foreign keys, and which index covers your hottest read path.",
+            },
+        )
+
+    if len(adversarial_questions) < 3:
+        adversarial_questions.append({
+            "id": "repo_failure_mode",
+            "topic": "Production Failure Mode",
+            "prompt": "If a reviewer ran this repository right now with malformed inputs or a dropped network connection, what would break first?",
+            "tip": "Be candid about one known limitation and explain how you would harden it next.",
+        })
+
+    inferred_title = project_name.strip() or readme_title or (detected_names[0].split("/")[0] if "/" in detected_names[0] else "Local Project")
+    stack_str = ", ".join(detected_stack[:8]) if detected_stack else "General software stack"
+    manifest_summary = ", ".join(detected_names[:6]) + (f" (+{len(detected_names) - 6} more)" if len(detected_names) > 6 else "")
+
+    problem_draft = readme_summary or f"Built {inferred_title} to solve a concrete workflow bottleneck without unnecessary external complexity."
+    approach_draft = f"Structured the architecture around {stack_str} (detected across {manifest_summary})."
+    impl_draft = (
+        f"Implemented core modules and data tables ({', '.join(sql_tables[:5])}) using {stack_str}."
+        if sql_tables
+        else f"Implemented core application modules and configuration across {manifest_summary}."
+    )
+    tradeoff_draft = (
+        f"Chose {detected_stack[0]} over heavier alternatives to keep local iteration and debugging predictable; verify the scaling trade-off in your own words."
+        if detected_stack
+        else "Document one alternative architecture you rejected and why."
+    )
+    outcome_draft = (
+        "Verified core paths with automated tests detected in the repo; add one real latency, error-rate, or user check you observed."
+        if any("Playwright" in s or "Pytest" in s for s in detected_stack)
+        else "State honestly how you tested this project (manual checks, edge cases, or automated tests)."
+    )
+    learning_draft = "Highlight one architectural bottleneck you would refactor next if traffic or team size doubled."
+
+    return {
+        "title": inferred_title[:140],
+        "personal_role": "End-to-end developer (edit to your exact module ownership)",
+        "tech_stack": stack_str[:400],
+        "problem": problem_draft[:2000],
+        "approach": approach_draft[:2000],
+        "implementation": impl_draft[:2000],
+        "decisions_tradeoffs": tradeoff_draft[:2000],
+        "outcome": outcome_draft[:2000],
+        "learning": learning_draft[:2000],
+        "detected_files": detected_names[:20],
+        "skipped_secret_files": skipped_secrets,
+        "adversarial_questions": adversarial_questions[:6],
+        "note": f"Scanned {len(safe_files)} safe project file(s) locally (skipped {len(skipped_secrets)} sensitive file(s)). Review and edit every field so it reflects your true personal work.",
+    }
+
+
+def ingest_local_repo_path(raw_path: str) -> dict[str, Any]:
+    """Safely scan a local project directory on disk (read-only, skips secrets & vendor folders)."""
+    cleaned = str(raw_path or "").strip()
+    if not cleaned:
+        raise ValueError("Enter a local project folder path to scan.")
+    root = Path(cleaned).expanduser().resolve()
+    if not root.exists() or not root.is_dir():
+        raise ValueError("Directory not found on this machine. Check the folder path or use the browser folder picker.")
+
+    collected: list[dict[str, str]] = []
+    max_depth = 3
+
+    def _walk(current: Path, depth: int) -> None:
+        if len(collected) >= 35 or depth > max_depth:
+            return
+        try:
+            entries = sorted(current.iterdir(), key=lambda p: (not p.is_file(), p.name.lower()))
+        except OSError:
+            return
+        for entry in entries:
+            if len(collected) >= 35:
+                return
+            name = entry.name
+            if entry.is_dir():
+                if name in REPO_SKIP_DIRS or name.startswith("."):
+                    continue
+                _walk(entry, depth + 1)
+                continue
+            rel = str(entry.relative_to(root)).replace("\\", "/")
+            if _is_secret_path(rel):
+                continue
+            low = name.lower()
+            is_manifest = low in REPO_INTERESTING_FILES or low.endswith(".sql") or low.startswith("readme")
+            is_small_code = depth <= 2 and low.endswith((".py", ".ts", ".tsx", ".js", ".go", ".rs", ".java"))
+            if not (is_manifest or is_small_code):
+                continue
+            try:
+                size = entry.stat().st_size
+                if size > 128_000:
+                    continue
+                text = entry.read_text(encoding="utf-8", errors="ignore")[:32_000]
+            except OSError:
+                continue
+            collected.append({"path": rel, "content": text})
+
+    _walk(root, 0)
+    return ingest_repo_bundle(project_name=root.name, files=collected)
+
+
+VAGUE_VERB_RE = re.compile(
+    r"^(?:worked\s+on|helped(?:\s+with)?|assisted(?:\s+in|\s+with)?|handled|responsible\s+for|involved\s+in|participated\s+in|did)\b",
+    re.I,
+)
+METRIC_RE = re.compile(
+    r"\b\d+(?:\.\d+)?\s*(?:%|(?:ms|s|sec|seconds|min|minutes|x|kb|mb|gb|users?|requests?|qps|rps|(?:automated\s+)?tests?|endpoints?|tables?|files?|rows?|days?|weeks?|months?)\b)",
+    re.I,
+)
+PASSIVE_TEAM_RE = re.compile(r"\b(?:we|our\s+team|team\s+of|collaborated\s+on)\b", re.I)
+
+
+def analyze_resume_bullets(resume_text: str, *, max_bullets: int = 8) -> dict[str, Any]:
+    """Split resume text into individual bullets and flag vague/unquantified claims for 60s defense."""
+    raw = str(resume_text or "").strip()
+    if len(raw) < 15:
+        return {"bullets": [], "count": 0, "flagged_count": 0, "note": "Paste at least one resume bullet or project sentence first."}
+
+    candidates: list[str] = []
+    for raw_line in raw.splitlines():
+        ln = raw_line.strip()
+        if not ln:
+            continue
+        is_bullet = bool(re.match(r"^(?:[-*•–—]|\d+[.)])\s+", ln))
+        cleaned = re.sub(r"^(?:[-*•–—]|\d+[.)])\s+", "", ln).strip()
+        words = cleaned.split()
+        if len(words) < 4:
+            continue
+        if cleaned.isupper() or (not is_bullet and len(words) < 6):
+            continue
+        if cleaned not in candidates:
+            candidates.append(cleaned[:320])
+        if len(candidates) >= max_bullets:
+            break
+
+    if not candidates:
+        for _, _, sent in _sentences_with_spans(raw):
+            s = sent.strip()
+            if len(s.split()) >= 5:
+                candidates.append(s[:320])
+            if len(candidates) >= max_bullets:
+                break
+
+    analyzed: list[dict[str, Any]] = []
+    for idx, bullet in enumerate(candidates, start=1):
+        flags: list[dict[str, str]] = []
+        if VAGUE_VERB_RE.search(bullet):
+            flags.append({"code": "vague_verb", "label": "Vague verb"})
+        if not METRIC_RE.search(bullet):
+            flags.append({"code": "missing_metric", "label": "No metric / scale"})
+        if PASSIVE_TEAM_RE.search(bullet):
+            flags.append({"code": "passive_ownership", "label": "Team phrasing ('we')"})
+        if len(bullet.split()) < 8:
+            flags.append({"code": "thin_detail", "label": "Low detail"})
+
+        claim_probe = generate_claim_followups(bullet, max_items=1)
+        if any(f["code"] == "vague_verb" for f in flags):
+            grilling_q = f"This bullet opens weakly: “{bullet}”. Drop 'worked on / helped' — what exact module did YOU code, and what broke when you tested it?"
+        elif any(f["code"] == "passive_ownership" for f in flags):
+            grilling_q = f"In “{bullet}”, separate your work from the team: which specific file, API, or decision was 100% yours?"
+        elif any(f["code"] == "missing_metric" for f in flags):
+            grilling_q = f"You claim “{bullet}”, but there is no scale or verification evidence. How many users/records/tests did you verify this against, and what changed?"
+        elif claim_probe.get("primary_question"):
+            grilling_q = claim_probe["primary_question"]
+        else:
+            grilling_q = f"Defend “{bullet}” in 60 seconds: what alternative did you reject, and how did you verify the outcome?"
+
+        analyzed.append({
+            "id": f"bullet_{idx}",
+            "text": bullet,
+            "flags": flags,
+            "status": "needs_defense" if flags else "grounded",
+            "grilling_question": grilling_q,
+        })
+
+    flagged = sum(1 for b in analyzed if b["status"] == "needs_defense")
+    return {
+        "bullets": analyzed,
+        "count": len(analyzed),
+        "flagged_count": flagged,
+        "note": f"Audited {len(analyzed)} resume bullet(s): {flagged} flagged for sharper ownership, specificity, or verification evidence.",
+    }
+
+
+def defend_resume_bullet(*, bullet: str, defense_text: str) -> dict[str, Any]:
+    """Evaluate a 60s bullet defense and synthesize an honest, evidence-backed improved resume bullet."""
+    orig = str(bullet or "").strip()
+    defense = str(defense_text or "").strip()
+    if len(defense) < 15:
+        return {
+            "passed": False,
+            "improved_bullet": orig,
+            "signals": [],
+            "missing_signals": ["Give at least 1–2 concrete sentences explaining what you personally built and how you tested it."],
+            "note": "Defense is too brief to synthesize a stronger honest bullet.",
+        }
+
+    has_i_verb = bool(
+        re.search(
+            r"\bI\s+(?:built|designed|implemented|wrote|tested|created|engineered|debugged|fixed|migrated|refactored|configured|owned|led|verified|reduced|optimized|optimised)\b",
+            defense,
+            re.I,
+        )
+    )
+    has_metric = bool(METRIC_RE.search(defense))
+    has_verify = bool(re.search(r"\b(?:test(?:s|ed|ing)?|pytest|playwright|verif(?:y|ied)|benchmark|measured|latency|coverage|regression|verified)\b", defense, re.I))
+    has_tradeoff = bool(re.search(r"\b(?:because|instead\s+of|rather\s+than|trade-?off|over|to\s+avoid|to\s+prevent|so\s+that)\b", defense, re.I))
+
+    signals: list[str] = []
+    missing: list[str] = []
+    if has_i_verb:
+        signals.append("Personal ownership ('I' action verb)")
+    else:
+        missing.append("State explicitly what YOU built or decided (e.g., 'I built...', 'I debugged...')")
+    if has_tradeoff:
+        signals.append("Clear engineering rationale / trade-off")
+    else:
+        missing.append("Explain WHY you chose this design over an alternative")
+    if has_verify or has_metric:
+        signals.append("Concrete verification or measured scale")
+    else:
+        missing.append("Add how you verified it (test suite, observed metric, or honest boundary — never fabricate numbers)")
+
+    cleaned = _clean_phrasing_text(defense)
+    improved = re.sub(r"^(?:Specifically,\s*)?I\s+([a-z]+)", lambda m: m.group(1).capitalize(), cleaned, count=1, flags=re.I)
+    sentences = [s for _, _, s in _sentences_with_spans(improved)]
+    improved_bullet = " ".join(sentences[:2]).strip()
+    if len(improved_bullet) > 220:
+        improved_bullet = improved_bullet[:220].rsplit(" ", 1)[0].rstrip(" ,;") + "."
+
+    passed = has_i_verb and (has_verify or has_metric or has_tradeoff)
+    note = (
+        "Strong defense — synthesized an honest bullet directly from your explanation (zero invented metrics)."
+        if passed
+        else "Good start — strengthen the missing signal(s) below and re-run to tighten your bullet further."
+    )
+    return {
+        "passed": passed,
+        "improved_bullet": improved_bullet,
+        "signals": signals,
+        "missing_signals": missing,
+        "note": note,
+    }
+
+
+def evaluate_honesty_response(response_text: str) -> dict[str, Any]:
+    """Check whether a learner handled an out-of-scope question with structured intellectual honesty
+    instead of bluffing."""
+    text = str(response_text or "").strip()
+    if len(text) < 12:
+        return {
+            "honest_boundary": False,
+            "first_principles": False,
+            "verification_plan": False,
+            "bluff_warning": False,
+            "verdict_note": "Add a full response practicing: (1) Honest boundary, (2) First-principles reasoning, (3) How you would verify.",
+        }
+
+    honest_boundary = bool(
+        re.search(
+            r"\b(?:haven't\s+used|have\s+not\s+used|don't\s+know|do\s+not\s+know|not\s+sure|haven't\s+worked\s+with|outside\s+my\s+direct\s+experience|cannot\s+claim|won't\s+guess|to\s+be\s+honest)\b",
+            text,
+            re.I,
+        )
+    )
+    first_principles = bool(
+        re.search(
+            r"\b(?:fundamental|first\s+principles?|from\s+what\s+i\s+know|conceptually|similar\s+to|trade-?off|bottleneck|latency|memory|lock|state|consistency|reason)\b",
+            text,
+            re.I,
+        )
+    )
+    verification_plan = bool(
+        re.search(
+            r"\b(?:check\s+the\s+docs|documentation|benchmark|profile|test|reproduce|measure|prototype|inspect\s+logs|verify)\b",
+            text,
+            re.I,
+        )
+    )
+    bluff_warning = not honest_boundary and bool(
+        re.search(r"\b(?:definitely|always|obviously|easily|100%|of\s+course)\b", text, re.I)
+    )
+
+    if honest_boundary and first_principles and verification_plan:
+        verdict = "Excellent structured honesty — clear boundary, grounded fundamentals, and a concrete verification step."
+    elif honest_boundary and (first_principles or verification_plan):
+        verdict = "Honest boundary set! Add one step on how you would verify or reason from fundamentals."
+    elif bluff_warning:
+        verdict = "Careful — sounding overly certain without acknowledging the gap risks looking like bluffing. Own the boundary first."
+    else:
+        verdict = "Practice opening cleanly with 'I haven't used X directly in production yet, so let me reason from fundamentals and explain how I'd verify it.'"
+
+    return {
+        "honest_boundary": honest_boundary,
+        "first_principles": first_principles,
+        "verification_plan": verification_plan,
+        "bluff_warning": bluff_warning,
+        "verdict_note": verdict,
+    }
+
+
+class RepoFileItem(BaseModel):
+    path: str = Field(min_length=1, max_length=260)
+    content: str = Field(default="", max_length=65536)
+
+
+class RepoBundleRequest(BaseModel):
+    project_name: str = Field(default="", max_length=140)
+    files: list[RepoFileItem] = Field(default_factory=list, max_length=40)
+
+
+class RepoPathRequest(BaseModel):
+    path: str = Field(min_length=1, max_length=600)
+
+
+class ResumeBulletsAnalyzeRequest(BaseModel):
+    resume_text: str = Field(min_length=1, max_length=50000)
+    max_bullets: int = Field(default=8, ge=1, le=12)
+
+
+class ResumeBulletDefendRequest(BaseModel):
+    bullet: str = Field(min_length=1, max_length=400)
+    defense_text: str = Field(min_length=1, max_length=6000)
+
+
+class HonestyCheckRequest(BaseModel):
+    response_text: str = Field(min_length=1, max_length=6000)
+
+
 class ClaimFollowupRequest(BaseModel):
     transcript: str = Field(max_length=6000)
     question_prompt: str = Field(default="", max_length=1000)
@@ -592,5 +1135,31 @@ def create_realworld_router(db_path: Path) -> APIRouter:
             spoken_response=payload.spoken_response,
             item_type=payload.item_type,
         )
+
+    @router.post("/ingest-repo-bundle")
+    def post_ingest_repo_bundle(payload: RepoBundleRequest) -> dict[str, Any]:
+        return ingest_repo_bundle(
+            project_name=payload.project_name,
+            files=[{"path": f.path, "content": f.content} for f in payload.files],
+        )
+
+    @router.post("/ingest-repo-path")
+    def post_ingest_repo_path(payload: RepoPathRequest) -> dict[str, Any]:
+        try:
+            return ingest_local_repo_path(payload.path)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @router.post("/resume-bullets/analyze")
+    def post_analyze_resume_bullets(payload: ResumeBulletsAnalyzeRequest) -> dict[str, Any]:
+        return analyze_resume_bullets(payload.resume_text, max_bullets=payload.max_bullets)
+
+    @router.post("/resume-bullets/defend")
+    def post_defend_resume_bullet(payload: ResumeBulletDefendRequest) -> dict[str, Any]:
+        return defend_resume_bullet(bullet=payload.bullet, defense_text=payload.defense_text)
+
+    @router.post("/honesty-check")
+    def post_honesty_check(payload: HonestyCheckRequest) -> dict[str, Any]:
+        return evaluate_honesty_response(payload.response_text)
 
     return router

@@ -7,28 +7,28 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p9a">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p9a">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p9b">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p9b">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p9a">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p9a">
-    <script src="/static/audio-visualizer.js?v=atelier-p9a" defer></script>
-    <script src="/static/voice.js?v=atelier-p9a" defer></script>
-    <script src="/static/app.js?v=atelier-p9a" defer></script>
-    <script src="/static/learning.js?v=atelier-p9a" defer></script>
-    <script src="/static/memory.js?v=atelier-p9a" defer></script>
-    <script src="/static/career.js?v=atelier-p9a" defer></script>
-    <script src="/static/charts.js?v=atelier-p9a" defer></script>
-    <script src="/static/progress.js?v=atelier-p9a" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p9a" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p9a" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p9a" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p9a" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p9a" defer></script>
-    <script src="/static/motion.js?v=atelier-p9a" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p9a" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p9b">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p9b">
+    <script src="/static/audio-visualizer.js?v=atelier-p9b" defer></script>
+    <script src="/static/voice.js?v=atelier-p9b" defer></script>
+    <script src="/static/app.js?v=atelier-p9b" defer></script>
+    <script src="/static/learning.js?v=atelier-p9b" defer></script>
+    <script src="/static/memory.js?v=atelier-p9b" defer></script>
+    <script src="/static/career.js?v=atelier-p9b" defer></script>
+    <script src="/static/charts.js?v=atelier-p9b" defer></script>
+    <script src="/static/progress.js?v=atelier-p9b" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p9b" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p9b" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p9b" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p9b" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p9b" defer></script>
+    <script src="/static/motion.js?v=atelier-p9b" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p9b" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -758,6 +758,29 @@
               <div class="lab">STRUCTURED PROJECT FRAMEWORK</div>
               <h3 id="career-projects-title">Prepare your own project</h3>
               <p class="section-help">Organise Problem, Approach, Implementation, Decisions &amp; Trade-offs, Outcome, and Learning locally, then rehearse tailored interview questions.</p>
+              <div id="repo-ingest-card" class="rw-inline-card repo-ingest-card" aria-label="Ingest local repository or project folder">
+                <div class="rw-card-topline">
+                  <span class="chip t">REAL REPO INGESTION · LOCAL ONLY</span>
+                  <span class="section-help">Skips .env, keys, .git &amp; node_modules automatically</span>
+                </div>
+                <div class="repo-ingest-row">
+                  <label for="repo-path-input" class="sr-only">Local repository folder path</label>
+                  <input id="repo-path-input" type="text" maxlength="500" placeholder="/path/to/your/local/project-repo">
+                  <button id="repo-scan-path-btn" class="button button-secondary" type="button">Scan local path</button>
+                </div>
+                <div class="repo-ingest-row">
+                  <label for="repo-folder-input" class="sr-only">Or pick a local folder in browser</label>
+                  <input id="repo-folder-input" type="file" webkitdirectory multiple>
+                </div>
+                <p id="repo-ingest-status" class="section-help" role="status" aria-live="polite">Scan a real repo to auto-fill this 6-step brief and generate stack-specific adversarial defense questions.</p>
+                <div id="repo-adversarial-box" class="repo-adversarial-box hidden">
+                  <div class="rw-card-topline">
+                    <span class="meta-label">STACK-SPECIFIC ADVERSARIAL QUESTIONS</span>
+                    <button id="repo-start-defense-btn" class="button button-primary" type="button">Start Adversarial Defense Mock →</button>
+                  </div>
+                  <div id="repo-adversarial-list" class="progress-list"></div>
+                </div>
+              </div>
               <input id="proj-edit-id" type="hidden">
               <label for="proj-title">Project title</label>
               <input id="proj-title" maxlength="140" required placeholder="e.g. Campus Study Planner API">
@@ -821,7 +844,36 @@
               <div id="resume-questions-list" class="progress-list"><p class="section-help">Paste your resume details on the left to generate questions locally.</p></div>
               <div class="career-project-actions">
                 <button id="resume-start-mock-btn" class="button button-primary hidden" type="button">Practise these questions →</button>
+                <button id="resume-stress-bullets-btn" class="button button-secondary" type="button">Defend every bullet (60s stress-test)</button>
                 <button id="resume-ai-questions-btn" class="button button-secondary hidden" type="button">Refine with optional Cloud AI…</button>
+              </div>
+              <div id="resume-bullet-stress-panel" class="rw-inline-card hidden" aria-labelledby="resume-bullets-title">
+                <div class="rw-card-topline">
+                  <span class="chip a">DEFEND EVERY BULLET</span>
+                  <span id="resume-bullets-summary" class="section-help"></span>
+                </div>
+                <h4 id="resume-bullets-title">Claim audit &amp; 60-second defense</h4>
+                <div id="resume-bullets-list" class="rw-habits-list"></div>
+                <div id="resume-bullet-defense-box" class="bullet-defense-box hidden" role="region" aria-label="60-second bullet defense">
+                  <div class="rw-card-topline">
+                    <span class="meta-label">60-SECOND BULLET GRILL</span>
+                    <span id="bullet-defense-clock" class="recording-clock">01:00</span>
+                  </div>
+                  <p id="bullet-defense-original" class="rw-quoted-claim"></p>
+                  <p id="bullet-defense-question" class="rw-probe-question"></p>
+                  <label for="resume-bullet-defense-input" class="sr-only">Explain what you personally built, why, and how you tested it</label>
+                  <textarea id="resume-bullet-defense-input" rows="3" maxlength="3000" placeholder="Defend this bullet honestly: What did YOU build? What alternative did you reject? How did you verify it?"></textarea>
+                  <div class="rw-card-actions">
+                    <button id="resume-bullet-timer-btn" class="button button-quiet" type="button">Start 60s timer</button>
+                    <button id="resume-bullet-synthesize-btn" class="button button-primary" type="button">Synthesize Honest Bullet →</button>
+                    <button id="resume-bullet-close-btn" class="button button-quiet" type="button">Close</button>
+                  </div>
+                  <div id="resume-bullet-improved-box" class="bullet-improved-box hidden">
+                    <span class="meta-label">HONEST IMPROVED BULLET (ZERO INVENTED METRICS)</span>
+                    <p id="resume-bullet-improved-out" class="rw-target-phrasing"></p>
+                    <p id="resume-bullet-defense-status" class="section-help" role="status" aria-live="polite"></p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -856,6 +908,15 @@
                   <option value="0">Untimed</option>
                 </select>
               </div>
+              <div>
+                <label for="mock-persona-select">Interviewer persona</label>
+                <select id="mock-persona-select">
+                  <option value="standard" selected>Standard panelist (90s cue)</option>
+                  <option value="friendly_hr">Friendly HR (collaborative)</option>
+                  <option value="skeptical_senior">Skeptical Senior Engineer (trade-offs &amp; proof)</option>
+                  <option value="impatient_panelist">Impatient Panelist (60s bottom-line cutoff)</option>
+                </select>
+              </div>
             </div>
             <div class="career-project-actions">
               <button id="mock-start-btn" class="button button-primary" type="button">Start timed mock →</button>
@@ -864,6 +925,7 @@
               <button id="precision-3x60-start-btn" class="button button-secondary" type="button">3×60 Precision polish (60s → 60s → 60s)</button>
               <button id="interleaved-drill-btn" class="button button-secondary" type="button">Interleaved placement drill (mixed frames)</button>
               <button id="btech-viva-btn" class="button button-secondary" type="button">B.Tech viva defense studio</button>
+              <button id="honesty-drill-btn" class="button button-secondary" type="button">“I Don't Know” honesty drill</button>
             </div>
             <div class="divider"></div>
             <div class="studio-topic-pickers">
@@ -942,8 +1004,11 @@
               <span class="section-help">Progress is saved after each submitted prompt</span>
             </div>
             <div class="mock-timer-banner">
-              <div><strong id="mock-active-title">Timed Mock</strong> <span id="mock-active-progress">Question 1 of 5</span></div>
+              <div><strong id="mock-active-title">Timed Mock</strong> <span id="mock-active-progress">Question 1 of 5</span> <span id="mock-persona-badge" class="chip t hidden"></span></div>
               <span id="mock-timer-clock" class="mock-timer-clock" aria-live="off">10:00</span>
+            </div>
+            <div id="mock-pressure-banner" class="al al-attention mock-pressure-banner hidden" role="status" aria-live="polite">
+              <strong id="mock-pressure-text">Passed 90s on this question — wrap up your concrete outcome in 15 seconds.</strong>
             </div>
             <div class="career-prompt-card">
               <span id="mock-question-topic" class="meta-label">TOPIC</span>
@@ -991,7 +1056,11 @@
                 <div><label for="sd-note-tradeoff">4. Bottlenecks &amp; trade-offs</label><textarea id="sd-note-tradeoff" rows="2" maxlength="800" placeholder="Single points of failure, rejected alternatives…"></textarea></div>
               </div>
             </details>
-            <label for="mock-answer-input">Your response</label>
+            <div class="rw-card-topline">
+              <label for="mock-answer-input">Your response</label>
+              <button id="mock-honesty-check-btn" class="button button-quiet" type="button">Check honesty / boundary framing</button>
+            </div>
+            <p id="mock-honesty-readout" class="section-help hidden" role="status" aria-live="polite"></p>
             <textarea id="mock-answer-input" rows="6" maxlength="6000" placeholder="Speak or type your response here…"></textarea>
             <details id="mock-peer-rubric-panel" class="peer-rubric-box">
               <summary>Two-Student Peer Mode ("Hostel Pramp") — optional partner rubric</summary>

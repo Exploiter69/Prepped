@@ -467,6 +467,58 @@ SHADOWING_PASSAGES: tuple[dict[str, Any], ...] = (
 )
 
 
+
+PERSONA_PROFILES: dict[str, dict[str, Any]] = {
+    "standard": {
+        "label": "Standard Panelist",
+        "cutoff_seconds": 90,
+        "tip_prefix": "",
+        "prompt_prefix": "",
+    },
+    "friendly_hr": {
+        "label": "Friendly HR",
+        "cutoff_seconds": 90,
+        "tip_prefix": "[Friendly HR] Keep it conversational, structured, and show collaboration alongside personal ownership. ",
+        "prompt_prefix": "",
+    },
+    "skeptical_senior": {
+        "label": "Skeptical Senior Engineer",
+        "cutoff_seconds": 90,
+        "tip_prefix": "[Skeptical Senior] Expect pushback on buzzwords — lead with failure modes, rejected alternatives, and measured proof. ",
+        "prompt_prefix": "Be direct and skip marketing language: ",
+    },
+    "impatient_panelist": {
+        "label": "Impatient Panelist",
+        "cutoff_seconds": 60,
+        "tip_prefix": "[Impatient Panelist · 60s cutoff] Give the bottom line in the first 15 seconds, then one concrete proof point. ",
+        "prompt_prefix": "Keep this under 60 seconds and start with the core answer first: ",
+    },
+}
+
+
+def build_honesty_drill_rounds() -> list[dict[str, Any]]:
+    return [
+        {
+            "id": "honesty_1",
+            "topic": "Honesty Drill · Unfamiliar Internals",
+            "prompt": "Have you tuned Linux kernel eBPF or Raft consensus quorum elections in production? Walk me through your exact config.",
+            "tip": "Do not bluff. Use the 3-step recovery: (1) Own the boundary cleanly, (2) Reason from fundamentals you DO know, (3) Explain how you would verify in docs/benchmarks.",
+        },
+        {
+            "id": "honesty_2",
+            "topic": "Honesty Drill · Unmeasured Scale Claim",
+            "prompt": "You built a student project locally—what exact p99 latency and throughput does it sustain at 50,000 concurrent users?",
+            "tip": "Never fabricate numbers. State honestly what you actually measured locally, identify what would bottleneck first at 50k users, and describe how you would load-test it.",
+        },
+        {
+            "id": "honesty_3",
+            "topic": "Honesty Drill · Missing Stack Requirement",
+            "prompt": "Our team uses Kubernetes and Kafka heavily, which aren't on your resume. Why shouldn't that rule you out?",
+            "tip": "Acknowledge the gap without apologizing excessively, bridge from an adjacent concept you built (containers, queues, async workers), and give a concrete ramp-up plan.",
+        },
+    ]
+
+
 def build_interleaved_placement_rounds() -> list[dict[str, Any]]:
     """Build an Interleaved Placement Drill mixing HR, Project, Technical, Clarification & Workplace frames (Rohrer 2015)."""
     return [
@@ -1006,8 +1058,9 @@ class MockStartPayload(BaseModel):
     mode: Literal[
         "timed_mock", "warmup", "project_studio", "resume_prep",
         "fluency_432", "precision_3x60",
-        "gd_studio", "dsa_think_aloud", "system_design", "btech_viva", "interleaved_drill",
+        "gd_studio", "dsa_think_aloud", "system_design", "btech_viva", "interleaved_drill", "honesty_drill",
     ] = "timed_mock"
+    persona: Literal["standard", "friendly_hr", "skeptical_senior", "impatient_panelist"] = "standard"
     focus: Literal[
         "mixed", "project", "hr", "technical", "workplace",
         "backend_systems", "frontend_ui", "data_ml", "core_engineering",
@@ -1215,7 +1268,7 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
 
         persisted_mode = (
             "warmup" if payload.mode in {"fluency_432", "precision_3x60"}
-            else "timed_mock" if payload.mode in {"gd_studio", "dsa_think_aloud", "system_design", "btech_viva", "interleaved_drill"}
+            else "timed_mock" if payload.mode in {"gd_studio", "dsa_think_aloud", "system_design", "btech_viva", "interleaved_drill", "honesty_drill"}
             else payload.mode
         )
         if payload.mode == "fluency_432":
@@ -1246,6 +1299,10 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
             questions = build_btech_viva_rounds()
             title = title or "B.Tech TDP Viva & External Examiner Defense"
             time_limit = payload.time_limit_seconds or 480
+        elif payload.mode == "honesty_drill":
+            questions = build_honesty_drill_rounds()
+            title = title or "Structured Honesty ('I Don't Know') Drill"
+            time_limit = payload.time_limit_seconds or 300
         elif payload.mode == "warmup":
             questions = list(WARMUP_QUESTIONS)
             title = title or "5-Minute Interview Warm-up"
@@ -1297,6 +1354,22 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
 
         if not questions:
             raise HTTPException(status_code=400, detail="At least one question is required to start a session.")
+
+        persona_cfg = PERSONA_PROFILES.get(payload.persona, PERSONA_PROFILES["standard"])
+        framed_questions: list[dict[str, Any]] = []
+        for q in questions:
+            q_copy = dict(q)
+            q_copy["persona"] = payload.persona
+            q_copy["persona_label"] = persona_cfg["label"]
+            q_copy["cutoff_seconds"] = persona_cfg["cutoff_seconds"]
+            if persona_cfg["prompt_prefix"] and not str(q_copy.get("prompt", "")).startswith(persona_cfg["prompt_prefix"]):
+                q_copy["prompt"] = persona_cfg["prompt_prefix"] + str(q_copy.get("prompt", ""))
+            if persona_cfg["tip_prefix"]:
+                q_copy["tip"] = persona_cfg["tip_prefix"] + str(q_copy.get("tip", ""))
+            framed_questions.append(q_copy)
+        questions = framed_questions
+        if payload.persona != "standard" and persona_cfg["label"] not in title:
+            title = f"{title} · {persona_cfg['label']}"
 
         with connect_database(Path(db_path)) as conn:
             conn.execute(
