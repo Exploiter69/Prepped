@@ -173,7 +173,7 @@ def test_security_headers_and_local_origin_guard(tmp_path: Path) -> None:
         assert response.headers["referrer-policy"] == "no-referrer"
         assert response.headers["cross-origin-resource-policy"] == "same-origin"
         assert response.headers["cross-origin-opener-policy"] == "same-origin"
-        assert response.headers["permissions-policy"] == "camera=(), microphone=(self), geolocation=()"
+        assert response.headers["permissions-policy"] == "camera=(self), microphone=(self), geolocation=()"
         policy = response.headers["content-security-policy"]
         assert "default-src 'self'" in policy
         assert "script-src 'self'" in policy

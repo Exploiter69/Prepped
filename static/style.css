@@ -6496,3 +6496,199 @@ input[type="file"]::file-selector-button:hover {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   Phase 9E — Local Webcam Presence Mirror & Hands-Free Walk / Commute Loop
+   ========================================================================== */
+.webcam-mirror-toggle.is-active {
+  background: var(--primary-soft) !important;
+  color: var(--primary-text) !important;
+  border-color: var(--primary) !important;
+}
+.webcam-mirror-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.webcam-video-wrap {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #080d0c;
+  border: 1px solid var(--border-default);
+  aspect-ratio: 16 / 9;
+}
+.webcam-video-wrap.is-self-hidden video {
+  opacity: 0.04;
+}
+.webcam-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.webcam-replay-wrap .webcam-video {
+  transform: none;
+  border-radius: var(--radius-md);
+  background: #080d0c;
+  max-height: 220px;
+}
+.webcam-lens-guide {
+  position: absolute;
+  inset: auto 8px 8px 8px;
+  font-size: 11px;
+  color: #e6f1ee;
+  background: rgba(11, 16, 15, 0.72);
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  pointer-events: none;
+}
+.webcam-hide-row {
+  font-size: 12.5px;
+}
+.mock-webcam-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 700px) {
+  .mock-webcam-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.commute-launch-btn {
+  width: 100%;
+  justify-content: center;
+}
+.commute-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: var(--bg-canvas);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+.commute-shell {
+  width: min(100%, 540px);
+  margin: auto;
+  padding: 22px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-2);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.commute-topbar,
+.commute-topic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.commute-topic-row select {
+  flex: 1 1 200px;
+}
+.commute-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+.commute-prompt-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 3.6vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--text-primary);
+}
+.commute-cue-box {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--primary);
+  border-left: 4px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.commute-cue-text {
+  margin: 0;
+  font-size: var(--type-body);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.commute-pulse-btn {
+  width: 192px;
+  height: 192px;
+  border-radius: 999px;
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 0 0 10px var(--primary-soft);
+  transition: transform var(--dur-fast) var(--ease-standard), background var(--dur-fast) var(--ease-standard);
+}
+.commute-pulse-btn:hover {
+  transform: scale(1.02);
+}
+.commute-pulse-btn.is-listening {
+  background: var(--error);
+  border-color: var(--error);
+  box-shadow: 0 0 0 14px rgba(214, 69, 69, 0.22);
+}
+.commute-secondary-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.commute-text-fallback {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+.commute-fallback-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.commute-fallback-row input {
+  flex: 1;
+}
+
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 84px;
+    scroll-padding-bottom: 104px;
+  }
+  :where(button, input, select, textarea, a) {
+    scroll-margin-block: 96px;
+  }
+}

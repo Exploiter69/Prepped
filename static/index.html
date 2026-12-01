@@ -7,28 +7,29 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p9d">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p9d">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p9e">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p9e">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p9d">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p9d">
-    <script src="/static/audio-visualizer.js?v=atelier-p9d" defer></script>
-    <script src="/static/voice.js?v=atelier-p9d" defer></script>
-    <script src="/static/app.js?v=atelier-p9d" defer></script>
-    <script src="/static/learning.js?v=atelier-p9d" defer></script>
-    <script src="/static/memory.js?v=atelier-p9d" defer></script>
-    <script src="/static/career.js?v=atelier-p9d" defer></script>
-    <script src="/static/charts.js?v=atelier-p9d" defer></script>
-    <script src="/static/progress.js?v=atelier-p9d" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p9d" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p9d" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p9d" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p9d" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p9d" defer></script>
-    <script src="/static/motion.js?v=atelier-p9d" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p9d" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p9e">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p9e">
+    <script src="/static/audio-visualizer.js?v=atelier-p9e" defer></script>
+    <script src="/static/voice.js?v=atelier-p9e" defer></script>
+    <script src="/static/app.js?v=atelier-p9e" defer></script>
+    <script src="/static/learning.js?v=atelier-p9e" defer></script>
+    <script src="/static/memory.js?v=atelier-p9e" defer></script>
+    <script src="/static/career.js?v=atelier-p9e" defer></script>
+    <script src="/static/charts.js?v=atelier-p9e" defer></script>
+    <script src="/static/progress.js?v=atelier-p9e" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p9e" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p9e" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p9e" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p9e" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p9e" defer></script>
+    <script src="/static/motion.js?v=atelier-p9e" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p9e" defer></script>
+    <script src="/static/presence-commute.js?v=atelier-p9e" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1050,8 +1051,36 @@
               <button id="mock-tts-btn" class="button button-secondary" type="button">Play question aloud</button>
               <button id="mock-record-btn" class="button button-secondary" type="button">Record answer</button>
               <button id="mock-stop-record-btn" class="button button-quiet" type="button" disabled>Stop recording</button>
+              <button id="mock-webcam-toggle" class="button button-quiet webcam-mirror-toggle" type="button" aria-pressed="false">Presence Mirror: Off</button>
               <span id="mock-voice-status" class="voice-status" role="status" aria-live="polite">Voice optional · text always works</span>
             </div>
+            <section id="mock-webcam-panel" class="rw-inline-card webcam-mirror-panel hidden" aria-label="Mock interview webcam presence mirror">
+              <div class="rw-card-topline">
+                <span class="meta-label">MOCK PRESENCE MIRROR</span>
+                <span class="chip g">RAM-ONLY · ZERO UPLOAD</span>
+              </div>
+              <div class="mock-webcam-grid">
+                <div id="mock-webcam-live-wrap" class="webcam-video-wrap">
+                  <video id="mock-webcam-live-video" class="webcam-video" muted playsinline autoplay></video>
+                </div>
+                <div class="mock-webcam-controls">
+                  <label class="settings-inline-row webcam-hide-row">
+                    <span>Hide live preview while speaking</span>
+                    <input id="mock-webcam-hide-live" type="checkbox">
+                  </label>
+                  <div class="rw-card-actions">
+                    <button id="mock-webcam-record-btn" class="button button-secondary" type="button">Record 60s video</button>
+                    <button id="mock-webcam-stop-btn" class="button button-quiet" type="button" disabled>Stop</button>
+                    <button id="mock-webcam-discard-btn" class="button button-quiet" type="button">Discard</button>
+                  </div>
+                  <p id="mock-webcam-status" class="section-help" role="status" aria-live="polite">Camera stays in memory only — never written to disk.</p>
+                </div>
+              </div>
+              <div id="mock-webcam-replay-wrap" class="webcam-replay-wrap hidden">
+                <span class="meta-label">TEMPORARY REPLAY (RAM ONLY)</span>
+                <video id="mock-webcam-replay-video" class="webcam-video" controls playsinline></video>
+              </div>
+            </section>
             <div id="mock-gd-entry-bar" class="gd-entry-window-bar hidden" role="region" aria-label="Group Discussion 20-second entry window">
               <div class="gd-entry-copy">
                 <strong>20-second polite entry window</strong>
@@ -1421,6 +1450,7 @@
               </div>
             </div>
             <div class="primary-action"><button id="start-button" class="button button-primary" type="button" disabled>Start practice <span aria-hidden="true">→</span></button><span class="action-note">Your answers stay on this device.</span></div>
+            <button id="commute-mode-open-btn" class="button button-secondary commute-launch-btn" type="button">Hands-Free Walk / Commute Mode →</button>
           </aside>
         </div>
       </section>
@@ -1431,6 +1461,7 @@
           <div><span class="eyebrow">PROJECT PRACTICE</span><span class="practice-session-label"><span aria-hidden="true"></span> PRIVATE LOCAL SESSION</span></div>
           <div class="practice-topline-right">
             <button id="phone-screen-toggle" class="button button-quiet phone-screen-toggle" type="button" aria-pressed="false" title="Audio-Only Phone Screen Mode: hides prompt text, auto-plays question, and auto-stops after silence">Phone Screen: Off</button>
+            <button id="webcam-mirror-toggle" class="button button-quiet webcam-mirror-toggle" type="button" aria-pressed="false" title="Optional local-only webcam presence mirror (RAM only, zero disk storage or upload)">Presence Mirror: Off</button>
             <span id="practice-progress" class="status">Question 1 of 5</span>
           </div>
         </div>
@@ -1572,6 +1603,30 @@
                 <div class="cue-beat-row"><span class="cue-check" aria-hidden="true">✓</span><div><strong>Verification</strong><small>How was the outcome tested?</small></div></div>
               </div>
             </details>
+            <section id="webcam-mirror-panel" class="speak-rail-card webcam-mirror-panel hidden" aria-label="Local-only webcam presence mirror">
+              <div class="rw-card-topline">
+                <span class="meta-label">PRESENCE MIRROR</span>
+                <span class="chip g">RAM-ONLY · ZERO UPLOAD</span>
+              </div>
+              <div id="webcam-live-wrap" class="webcam-video-wrap">
+                <video id="webcam-live-video" class="webcam-video" muted playsinline autoplay></video>
+                <span class="webcam-lens-guide" aria-hidden="true">Look at the camera lens · eye-level posture</span>
+              </div>
+              <label class="settings-inline-row webcam-hide-row">
+                <span>Hide live preview while speaking</span>
+                <input id="webcam-hide-live" type="checkbox">
+              </label>
+              <div class="rw-card-actions">
+                <button id="webcam-record-btn" class="button button-secondary" type="button">Record 60s video</button>
+                <button id="webcam-stop-btn" class="button button-quiet" type="button" disabled>Stop</button>
+                <button id="webcam-discard-btn" class="button button-quiet" type="button">Discard</button>
+              </div>
+              <p id="webcam-mirror-status" class="section-help" role="status" aria-live="polite">Opt-in local camera check. Discarded automatically when you leave.</p>
+              <div id="webcam-replay-wrap" class="webcam-replay-wrap hidden">
+                <span class="meta-label">TEMPORARY 60S REPLAY (IN MEMORY ONLY)</span>
+                <video id="webcam-replay-video" class="webcam-video" controls playsinline></video>
+              </div>
+            </section>
             <details id="practice-previous-turns" class="structure-cue-hud speak-rail-card hidden">
               <summary id="practice-previous-turns-summary">Previous turns in this session (0)</summary>
               <div id="practice-previous-turns-list" class="previous-turns-list"></div>
@@ -1925,5 +1980,58 @@
     </div>
 
         <div id="app-toast" class="app-toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- PHASE 9E: HANDS-FREE WALK / COMMUTE VOICE LOOP -->
+    <div id="commute-mode-overlay" class="commute-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="commute-title">
+      <div class="commute-shell">
+        <header class="commute-topbar">
+          <div>
+            <span class="chip t">HANDS-FREE COMMUTE LOOP</span>
+            <h2 id="commute-title" class="sr-only">Hands-Free Walk and Commute Voice Practice</h2>
+          </div>
+          <button id="commute-exit-btn" class="button button-quiet" type="button">Exit</button>
+        </header>
+
+        <div class="commute-topic-row">
+          <label for="commute-scenario-select" class="sr-only">Choose walk scenario</label>
+          <select id="commute-scenario-select">
+            <option value="self-introduction-60s" selected>60-Second Self-Introduction</option>
+            <option value="project-explanation">Explain Your Project</option>
+            <option value="daily-standup-45s">45-Second Daily Standup</option>
+            <option value="cold-recruiter-screen">Cold Recruiter Call</option>
+            <option value="pr-code-review-pushback">PR Code-Review Pushback</option>
+            <option value="bug-postmortem">Technical Bug Post-Mortem</option>
+          </select>
+          <span id="commute-turn-counter" class="meta-label">Prompt 1 of 3</span>
+        </div>
+
+        <div class="commute-stage">
+          <span id="commute-state-pill" class="chip a" role="status" aria-live="polite">Ready · Tap to listen &amp; speak</span>
+          <p id="commute-prompt-text" class="commute-prompt-text">Loading prompt…</p>
+
+          <div id="commute-cue-box" class="commute-cue-box hidden" role="status" aria-live="polite">
+            <span class="meta-label">10-SECOND SPOKEN COACHING CUE</span>
+            <p id="commute-cue-text" class="commute-cue-text"></p>
+            <p id="commute-cue-followup" class="section-help"></p>
+          </div>
+
+          <button id="commute-main-btn" class="commute-pulse-btn" type="button">Tap to speak prompt &amp; listen</button>
+
+          <div class="commute-secondary-actions">
+            <button id="commute-followup-btn" class="button button-primary hidden" type="button">Ask Follow-Up →</button>
+            <button id="commute-next-btn" class="button button-secondary" type="button">Next prompt →</button>
+          </div>
+
+          <details class="commute-text-fallback">
+            <summary>Noisy bus/train? Type a quick turn instead</summary>
+            <div class="commute-fallback-row">
+              <label for="commute-fallback-input" class="sr-only">Quick text response for commute loop</label>
+              <input id="commute-fallback-input" type="text" maxlength="1000" placeholder="Speak or type 1–2 sentences to get your 10s cue &amp; follow-up…">
+              <button id="commute-fallback-send-btn" class="button button-secondary" type="button">Get cue</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

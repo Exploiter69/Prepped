@@ -2268,3 +2268,39 @@ def test_phase9d_workplace_scenarios_clarity_coach_and_benchmark_vault(
     page.locator("#vault-pin-snapshot-btn").click()
     page.wait_for_function("() => document.querySelector('#benchmark-vault-grid').textContent.includes('Progress Snapshot')")
     page.locator("#vault-wipe-btn").wait_for(state="visible")
+
+
+def test_phase9e_webcam_presence_mirror_and_commute_mode(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Speak Active: Local-only Webcam Presence Mirror toggles open cleanly with RAM-only badge.
+    page.locator("#practice-toggle").click()
+    page.locator("#start-button").click()
+    page.locator("#practice-view").wait_for(state="visible")
+    page.locator("#webcam-mirror-toggle").click()
+    page.locator("#webcam-mirror-panel").wait_for(state="visible")
+    assert "RAM-ONLY" in page.locator("#webcam-mirror-panel").inner_text()
+    page.locator("#webcam-mirror-toggle").click()
+    assert page.locator("#webcam-mirror-panel").is_hidden()
+
+    # 2. Hands-Free Walk / Commute Mode on mobile viewport (390x844): 10s cue + follow-up loop, zero overflow.
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.locator("#practice-toggle").click()
+    page.locator("#commute-mode-open-btn").click()
+    page.locator("#commute-mode-overlay").wait_for(state="visible")
+    page.wait_for_function("() => document.querySelector('#commute-prompt-text').textContent.length > 12")
+    page.locator(".commute-text-fallback summary").click()
+    page.locator("#commute-fallback-input").fill(
+        "Basically I built a FastAPI app on SQLite and basically verified the endpoints."
+    )
+    page.locator("#commute-fallback-send-btn").click()
+    page.locator("#commute-cue-box").wait_for(state="visible")
+    assert "SQLite" in page.locator("#commute-cue-followup").inner_text()
+    dims = page.evaluate("() => ({ w: window.innerWidth, sw: document.documentElement.scrollWidth })")
+    assert dims["sw"] <= dims["w"], dims
+    page.locator("#commute-exit-btn").click()
+    assert page.locator("#commute-mode-overlay").is_hidden()

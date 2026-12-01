@@ -1666,6 +1666,95 @@ class MicroPrescriptionRequest(BaseModel):
     max_items: int = Field(default=3, ge=1, le=5)
 
 
+
+
+# ============================================================================
+# Phase 9E — Hands-Free Walk / Commute 10-Second Spoken Coaching Cue
+# ============================================================================
+
+def build_commute_coaching_cue(
+    transcript: str,
+    *,
+    question_prompt: str = "",
+) -> dict[str, Any]:
+    """Build a crisp ~10-second TTS-friendly coaching cue + claim-triggered follow-up for hands-free walk mode."""
+    cleaned = str(transcript or "").strip()
+    if len(cleaned) < 10:
+        return {
+            "strength": "You stepped up to practice aloud.",
+            "improvement": "Give two full sentences naming what you built and one trade-off.",
+            "spoken_cue": "Good start. Try giving two complete sentences: state what you personally built and one concrete trade-off or test.",
+            "followup_question": "What specific part of that system did you personally design or debug?",
+            "filler_count": 0,
+            "word_count": len(cleaned.split()),
+        }
+
+    words = [m.group(0) for m in _word_tokens(cleaned)]
+    word_count = len(words)
+    filler_count = sum(len(pat.findall(cleaned)) for _, pat in FILLER_PATTERNS)
+
+    has_i_action = bool(
+        re.search(
+            r"\bI\s+(?:built|designed|implemented|wrote|tested|created|engineered|debugged|fixed|migrated|refactored|configured|owned|led|verified)\b",
+            cleaned,
+            re.I,
+        )
+    )
+    has_tradeoff = bool(re.search(r"\b(?:because|instead\s+of|rather\s+than|trade-?off|over|compared)\b", cleaned, re.I))
+    has_verify = bool(re.search(r"\b(?:test(?:s|ed|ing)?|pytest|playwright|verif(?:y|ied)|benchmark|measured|latency)\b", cleaned, re.I))
+
+    if has_i_action and has_verify:
+        strength = "Clear personal ownership backed by concrete verification."
+    elif has_i_action:
+        strength = "Strong personal ownership using direct 'I' action verbs."
+    elif has_tradeoff:
+        strength = "Good reasoning explaining why you chose your approach."
+    else:
+        strength = "Solid direct opening with clear momentum."
+
+    l1_hit = next(
+        (
+            suggestion
+            for rule_id, pat, _, _, suggestion in GRAMMAR_HEURISTICS
+            if rule_id not in {"passive_team_only", "passive_team_claim"} and pat.search(cleaned)
+        ),
+        None,
+    )
+
+    if filler_count >= 2:
+        improvement = f"Pause silently for one beat instead of repeating {filler_count} filler words."
+    elif l1_hit:
+        improvement = l1_hit
+    elif not has_i_action and re.search(r"\bwe\b", cleaned, re.I):
+        improvement = "Follow 'we' with one sentence starting with 'Specifically, I built or tested...'."
+    elif not has_tradeoff:
+        improvement = "Name one alternative you rejected and why."
+    elif not has_verify:
+        improvement = "Finish with one concrete test or observed result."
+    elif word_count > 150:
+        improvement = "Trim your answer under 90 seconds by leading with the bottom line first."
+    else:
+        improvement = "Keep that steady cadence and sharpen the opening hook."
+
+    spoken_cue = f"{strength} Next time: {improvement}"
+    probe = generate_claim_followups(cleaned, question_prompt=question_prompt, max_items=1)
+    followup_q = probe.get("primary_question") or "What was the single hardest trade-off or failure case in that work?"
+
+    return {
+        "strength": strength,
+        "improvement": improvement,
+        "spoken_cue": spoken_cue,
+        "followup_question": followup_q,
+        "filler_count": filler_count,
+        "word_count": word_count,
+    }
+
+
+class CommuteCueRequest(BaseModel):
+    transcript: str = Field(max_length=6000)
+    question_prompt: str = Field(default="", max_length=1000)
+
+
 class ClaimFollowupRequest(BaseModel):
     transcript: str = Field(max_length=6000)
     question_prompt: str = Field(default="", max_length=1000)
@@ -1942,5 +2031,12 @@ def create_realworld_router(db_path: Path) -> APIRouter:
             "categories": ["All", "Systems", "Databases", "DevOps & Web"],
             "note": "Focused on clear word stress and intelligibility for Indian engineering interviews—never accent erasure.",
         }
+
+    @router.post("/commute-cue")
+    def post_commute_cue(payload: CommuteCueRequest) -> dict[str, Any]:
+        return build_commute_coaching_cue(
+            payload.transcript,
+            question_prompt=payload.question_prompt,
+        )
 
     return router

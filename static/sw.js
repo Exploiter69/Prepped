@@ -2,8 +2,8 @@
    Privacy-strict cache strategy:
    - Caches ONLY static application shell assets (HTML/CSS/JS/SVG/PNG/manifest).
    - NEVER caches /api/* requests, learner transcripts, audio, or personal data. */
-const CACHE_NAME = "prepped-shell-v22";
-const ASSET_V = "atelier-p9d";
+const CACHE_NAME = "prepped-shell-v23";
+const ASSET_V = "atelier-p9e";
 const SHELL_ASSETS = [
   "/",
   "/manifest.webmanifest",
@@ -26,6 +26,7 @@ const SHELL_ASSETS = [
   `/static/command-palette.js?v=${ASSET_V}`,
   `/static/motion.js?v=${ASSET_V}`,
   `/static/enhancements.js?v=${ASSET_V}`,
+  `/static/presence-commute.js?v=${ASSET_V}`,
   "/static/assets/icons.svg",
   "/static/assets/prepped-icon.svg",
   "/static/assets/prepped-icon-192.png",
