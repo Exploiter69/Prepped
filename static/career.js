@@ -461,47 +461,55 @@
       list.append(make("p", "No interview sessions or timed mocks yet. Start with any studio or drill above.", "section-help"));
       return;
     }
-    for (const entry of unified.slice(0, 20)) {
+    const maxVisible = state.showAllCareerHistory ? unified.length : 6;
+    for (const entry of unified.slice(0, maxVisible)) {
       const row = make("div", null, "career-history-row");
-      const info = make("div");
+      const info = make("div", null, "career-history-info");
+      const actions = make("div", null, "career-history-actions");
       if (entry.kind === "studio") {
         const session = entry.data;
         info.append(make("strong", session.studio_title));
         info.append(make("p", "Studio · " + new Date(session.created_at).toLocaleString() + " · " + session.status.replace("_", " ") + " · attempt " + session.attempt_number, "section-help"));
-        row.append(info);
-        const open = make("button", "Open", "button button-quiet");
+        const open = make("button", "Open", "button button-secondary");
         open.type = "button";
         open.dataset.sessionId = session.id;
         open.addEventListener("click", () => openSession(session.id));
-        row.append(open);
-        const remove = make("button", "Delete", "button button-quiet");
+        const remove = make("button", "Delete", "button button-quiet button-danger-text");
         remove.type = "button";
         remove.addEventListener("click", async () => {
           if (!window.confirm("Delete this interview and its answers from this device?")) return;
           try { await api("/api/career/sessions/" + session.id, { method: "DELETE" }); await loadHistory(); }
           catch (error) { status(error.message, true); }
         });
-        row.append(remove);
+        actions.append(open, remove);
       } else {
         const mock = entry.data;
         info.append(make("strong", mock.title + " (" + mock.answered_count + "/" + mock.question_count + " answered)"));
         info.append(make("p", "Timed Mock / Drill · " + new Date(mock.created_at).toLocaleString() + " · " + mock.status.replace("_", " "), "section-help"));
-        row.append(info);
-        const openMock = make("button", mock.status === "completed" ? "View debrief" : "Resume mock", "button button-quiet");
+        const openMock = make("button", mock.status === "completed" ? "View debrief" : "Resume mock", "button button-secondary");
         openMock.type = "button";
         openMock.dataset.mockId = mock.id;
         openMock.addEventListener("click", () => window.PreppedOpenMockById?.(mock.id));
-        row.append(openMock);
-        const removeMock = make("button", "Delete", "button button-quiet");
+        const removeMock = make("button", "Delete", "button button-quiet button-danger-text");
         removeMock.type = "button";
         removeMock.addEventListener("click", async () => {
           if (!window.confirm("Delete this mock round from this device?")) return;
           try { await api("/api/career/mocks/" + encodeURIComponent(mock.id), { method: "DELETE" }); await loadHistory(); }
           catch (error) { status(error.message, true); }
         });
-        row.append(removeMock);
+        actions.append(openMock, removeMock);
       }
+      row.append(info, actions);
       list.append(row);
+    }
+    if (unified.length > 6) {
+      const toggleBtn = make("button", state.showAllCareerHistory ? "Show fewer rounds" : "Show all rounds (" + unified.length + ")", "button button-quiet career-history-toggle");
+      toggleBtn.type = "button";
+      toggleBtn.addEventListener("click", () => {
+        state.showAllCareerHistory = !state.showAllCareerHistory;
+        renderHistory(sessions, mocks);
+      });
+      list.append(toggleBtn);
     }
   }
   async function openSession(id) {

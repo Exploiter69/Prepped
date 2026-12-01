@@ -377,6 +377,19 @@
       heroNote.textContent = "You finished every planned item for today. Take a breather or run an optional speaking rep.";
     }
 
+    const heroLearnBtn = $("#dashboard-learn-button");
+    if (heroLearnBtn) {
+      const recTitle = String(topRec?.title || "").toLowerCase();
+      const recKind = String(topRec?.kind || "").toLowerCase();
+      if (!planDone && (recKind.includes("resume") || recTitle.includes("resume"))) {
+        heroLearnBtn.textContent = "Resume lesson →";
+      } else if (!planDone && recKind.includes("lesson") && topRec?.target_id) {
+        heroLearnBtn.textContent = "Start recommended lesson →";
+      } else {
+        heroLearnBtn.textContent = "Explore learning path →";
+      }
+    }
+
     const stepper = $("#dashboard-hero-stepper");
     const badge = $("#dashboard-hero-progress-badge");
     if (stepper) {
@@ -484,12 +497,16 @@
           memTarget.append(node("p", "dashboard-muted", "No cards due right now. Open Memory to install a 1-click Starter Deck."));
         } else {
           if (estMin) memTarget.append(node("p", "dashboard-muted", q.length + " FSRS-6 card(s) due · ~" + estMin + " min"));
-          q.slice(0, 2).forEach((item) => {
+          q.slice(0, 3).forEach((item) => {
             const row = node("div", "dashboard-memory-item");
-            row.append(node("span", "chip t", item.item_type || "card"), node("strong", "", item.front));
+            row.append(node("span", "chip t", item.item_type || "card"), node("strong", "dashboard-memory-front", item.front));
             memTarget.append(row);
           });
-          if (q.length > 2) memTarget.append(node("p", "dashboard-muted", (q.length - 2) + " more due in Memory."));
+          if (q.length > 3) memTarget.append(node("p", "dashboard-muted", (q.length - 3) + " more due in Memory."));
+          const memCta = node("button", "button button-quiet dashboard-memory-cta", "Start review queue →");
+          memCta.type = "button";
+          memCta.addEventListener("click", () => $("#memory-toggle")?.click());
+          memTarget.append(memCta);
         }
       }
 
@@ -516,7 +533,19 @@
 
   $("#home-toggle")?.addEventListener("click", () => openView("dashboard-view"));
   $("#practice-toggle")?.addEventListener("click", () => openView("home-view"));
-  $("#dashboard-learn-button")?.addEventListener("click", () => $("#learning-toggle")?.click());
+  $("#dashboard-learn-button")?.addEventListener("click", () => {
+    const rec = activeHeroRecommendation;
+    const recKind = String(rec?.kind || "").toLowerCase();
+    if (rec?.target_id && recKind.includes("resume")) {
+      window.dispatchEvent(new CustomEvent("prepped:open-learning-source", { detail: { attemptId: rec.target_id } }));
+      return;
+    }
+    if (rec?.target_id && recKind.includes("lesson")) {
+      window.dispatchEvent(new CustomEvent("prepped:start-lesson", { detail: { lessonId: rec.target_id } }));
+      return;
+    }
+    $("#learning-toggle")?.click();
+  });
   $("#dashboard-refresh")?.addEventListener("click",loadDashboard);
   $("#dashboard-path-link")?.addEventListener("click", () => $("#learning-toggle")?.click());
   $("#dashboard-practice-button")?.addEventListener("click", () => openView("home-view"));

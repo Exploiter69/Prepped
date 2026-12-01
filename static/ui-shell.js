@@ -913,4 +913,30 @@
       if (err) err.textContent = error.message || "Could not save profile.";
     }
   });
+
+  /* --- Settings Anchor Rail Click & Scroll-Spy Active Tracking --- */
+  const anchorLinks = Array.from(document.querySelectorAll(".settings-anchor-rail .settings-anchor-link"));
+  if (anchorLinks.length) {
+    const setAnchorActive = (href) => {
+      anchorLinks.forEach((lnk) => lnk.classList.toggle("is-active", lnk.getAttribute("href") === href));
+    };
+    anchorLinks.forEach((lnk) => {
+      lnk.addEventListener("click", () => setAnchorActive(lnk.getAttribute("href")));
+    });
+    if ("IntersectionObserver" in window) {
+      const targets = anchorLinks
+        .map((lnk) => document.querySelector(lnk.getAttribute("href")))
+        .filter(Boolean);
+      const spy = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((e) => e.isIntersecting);
+          if (visible && visible.target.id) {
+            setAnchorActive("#" + visible.target.id);
+          }
+        },
+        { rootMargin: "-90px 0px -65% 0px", threshold: 0 }
+      );
+      targets.forEach((t) => spy.observe(t));
+    }
+  }
 })();

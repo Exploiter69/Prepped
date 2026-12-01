@@ -5710,3 +5710,416 @@ summary.learning-unit-summary:hover {
     position: static;
   }
 }
+
+
+/* ==========================================================================
+   Prepped Bento Redesign — Patch 8E: Fluid Full-Width Canvas, All P0 Bug Fixes
+   & Post-Implementation Micro-Polish
+   ========================================================================== */
+
+/* --- 1. Fluid Full-Width Desktop Canvas (Eliminates Huge Side Margins on 1366-1920px) --- */
+@media (min-width: 1081px) {
+  .app-main {
+    width: min(1680px, calc(100% - var(--sidebar-width))) !important;
+    max-width: none !important;
+    margin-left: max(var(--sidebar-width), calc(var(--sidebar-width) + (100% - var(--sidebar-width) - 1680px) / 2)) !important;
+    margin-right: 0 !important;
+    padding: 20px clamp(24px, 2.8vw, 44px) 48px !important;
+  }
+  footer,
+  .offline-banner {
+    margin-left: var(--sidebar-width) !important;
+    padding-inline: clamp(24px, 2.8vw, 44px) !important;
+  }
+  body.sidebar-collapsed .app-main {
+    width: min(1760px, calc(100% - var(--sidebar-rail-width))) !important;
+    margin-left: max(var(--sidebar-rail-width), calc(var(--sidebar-rail-width) + (100% - var(--sidebar-rail-width) - 1760px) / 2)) !important;
+  }
+  body.sidebar-collapsed footer,
+  body.sidebar-collapsed .offline-banner {
+    margin-left: var(--sidebar-rail-width) !important;
+  }
+}
+
+/* --- 2. P0-4: Collapsed Sidebar Footer (Zero Overlap Between Lock Dot & Expand Button) --- */
+@media (min-width: 1081px) {
+  body.sidebar-collapsed .sidebar-footer {
+    padding: 12px 6px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  body.sidebar-collapsed .sidebar-footer-top {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: 100%;
+  }
+  body.sidebar-collapsed .sidebar-footer-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+  body.sidebar-collapsed #sidebar-engine-status,
+  body.sidebar-collapsed .sidebar-footer-copy {
+    display: none !important;
+  }
+  body.sidebar-collapsed .sidebar-collapse-btn {
+    margin: 0 !important;
+    width: 36px;
+    height: 36px;
+    min-height: 36px !important;
+    padding: 0 !important;
+    justify-content: center;
+  }
+}
+
+/* --- 3. P0-5 & P1-1: Today Stats Order Fix + Balanced Subsidiary Cards --- */
+.dashboard-view > * {
+  order: initial !important;
+}
+.today-bento-subsidiary {
+  align-items: stretch !important;
+}
+.today-bento-subsidiary .dashboard-memory-card,
+.today-bento-subsidiary .dashboard-heatmap-card {
+  display: flex;
+  flex-direction: column;
+}
+.today-bento-subsidiary .dashboard-memory-preview {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dashboard-memory-item {
+  min-width: 0;
+}
+.dashboard-memory-item .chip {
+  flex: none;
+}
+.dashboard-memory-front {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13.5px;
+}
+.dashboard-memory-cta {
+  margin-top: auto;
+  align-self: flex-start;
+  padding-inline: 0 !important;
+  color: var(--primary-text) !important;
+  min-height: 34px !important;
+}
+.today-goal-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+}
+
+/* --- 4. P0-1 & P1-2: Learn Dark-Mode Recorded Activity Fix + Crisp Unit Headers + Preview Launch --- */
+.learning-overview article,
+.learning-progress > *,
+.learning-progress-item {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+.learning-progress-item strong {
+  color: var(--text-primary) !important;
+}
+.learning-progress-item span {
+  color: var(--text-muted) !important;
+}
+.learning-continue-bar {
+  margin-top: 8px !important;
+  margin-bottom: 10px !important;
+}
+.learning-recommendation {
+  padding: 16px 20px !important;
+  margin: 12px 0 16px !important;
+}
+.learning-unit-summary {
+  gap: 10px !important;
+  padding: 14px 18px !important;
+}
+.unit-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.unit-summary-left h5 {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 1rem !important;
+  line-height: 1.3;
+}
+.unit-stage-chip,
+.unit-summary-right .chip {
+  white-space: nowrap;
+  flex: none;
+}
+.unit-summary-right {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.learn-preview-subcap {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+button.learn-preview-choice-pill.is-launchable {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+  transition: border-color var(--dur-fast) var(--ease-standard), background var(--dur-fast) var(--ease-standard);
+}
+button.learn-preview-choice-pill.is-launchable:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* --- 5. P1-3: Speak Compact Acoustic Stage + Scenario Picker Grid --- */
+#voice-recorder-panel[data-state="ready"] #stop-recording-button:disabled {
+  display: none;
+}
+#voice-fluency-readout {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 10px;
+  margin: 6px 0;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--primary-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.scenario-picker-bar {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.scenario-picker-bar .scenario-chip {
+  text-align: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 900px) {
+  .scenario-picker-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .scenario-picker-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- 6. P0-2 & P1-4: Career Dark-Mode File Input, Active Studio Focus, History Actions, Sticky Projects --- */
+input[type="file"] {
+  background: var(--bg-surface-subtle) !important;
+  color: var(--text-secondary) !important;
+  border: 1px dashed var(--border-default) !important;
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  width: 100%;
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  margin-right: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover {
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+#career-view[data-career-stage="session"] .career-heading,
+#career-view[data-career-stage="session"] .career-local-note {
+  display: none !important;
+}
+.career-history-row {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.career-history-info {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.career-history-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.career-history-toggle {
+  margin-top: 8px;
+}
+@media (min-width: 960px) {
+  .career-pack-grid > :last-child {
+    position: sticky;
+    top: 72px;
+    align-self: start;
+  }
+}
+
+/* --- 7. P1-5: Memory Collapsible Starter Decks (Eliminates Vertical Void) --- */
+.memory-starter-disclosure summary.memory-starter-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.memory-starter-disclosure summary.memory-starter-summary::-webkit-details-marker {
+  display: none;
+}
+.memory-starter-disclosure summary.memory-starter-summary::after {
+  content: "▾";
+  font-size: 13px;
+  color: var(--text-muted);
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+.memory-starter-disclosure:not([open]) summary.memory-starter-summary::after {
+  transform: rotate(-90deg);
+}
+.memory-starter-disclosure[open] summary.memory-starter-summary {
+  margin-bottom: 8px;
+}
+
+/* --- 8. P0-3: Progress Fluid Non-Clipping Heatmap + Clean Trends Header --- */
+.progress-calendar-bento-card .heatmap-wrap {
+  overflow: hidden;
+}
+.progress-calendar-bento-card .heatmap-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+.progress-calendar-bento-card .heatmap-grid {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+}
+.progress-calendar-bento-card .heatmap-week-col {
+  display: grid !important;
+  grid-template-rows: repeat(7, 13px) !important;
+  gap: 3px !important;
+  min-width: 0;
+}
+.progress-calendar-bento-card .heatmap-cell {
+  width: 100% !important;
+  height: 13px !important;
+  min-height: 13px !important;
+  border-radius: 3px !important;
+}
+.progress-trends-bento-card .trends-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+.progress-trends-bento-card .chart-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+.progress-trends-bento-card .chart-card-title {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.progress-trends-bento-card .chart-card-metric {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+@media (max-width: 680px) {
+  .progress-trends-bento-card .trends-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* --- 9. P1-6: Settings Anchor Clearance & Profile Header Alignment --- */
+.settings-cards-column .settings-card {
+  scroll-margin-top: 84px;
+}
+.settings-profile-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+.settings-profile-head > button {
+  flex: none;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .settings-profile-head {
+    flex-wrap: wrap;
+  }
+}
+
+/* --- 10. P1-7: History Single-Row Filter Toolbar + Bounded Linear Master Scroll --- */
+.history-timeline-controls {
+  display: grid !important;
+  grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr) minmax(160px, 1fr) !important;
+  gap: 12px !important;
+  align-items: end;
+}
+@media (max-width: 780px) {
+  .history-timeline-controls {
+    grid-template-columns: 1fr !important;
+  }
+}
+@media (min-width: 981px) {
+  .history-master-col {
+    max-height: calc(100vh - 260px);
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+}
+.history-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.history-meta-cell {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--text-primary);
+}

@@ -860,8 +860,14 @@
           state.lastDurationSeconds = af.total_duration_seconds;
         }
         const fluencyEl = document.querySelector("#voice-fluency-readout");
-        if (fluencyEl && af.note) {
-          fluencyEl.textContent = af.note;
+        if (fluencyEl && (af.note || af.pause_count != null)) {
+          const bits = [];
+          if (af.pause_count != null) bits.push(af.pause_count + (af.pause_count === 1 ? " pause" : " pauses"));
+          if (af.articulation_syllables_per_sec != null) bits.push(Number(af.articulation_syllables_per_sec).toFixed(1) + " syl/s");
+          if (af.mean_length_of_run_seconds != null) bits.push(Number(af.mean_length_of_run_seconds).toFixed(1) + "s run");
+          if (af.phonation_ratio != null) bits.push(Math.round(Number(af.phonation_ratio) * 100) + "% spoken");
+          fluencyEl.textContent = bits.length ? bits.join(" · ") + " · in-memory VAD" : af.note;
+          fluencyEl.title = af.note || "";
           fluencyEl.classList.remove("hidden");
         }
       }

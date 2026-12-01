@@ -57,10 +57,24 @@
   function renderRecommendations(recommendations, progress) {
     const completed = new Set(progress.completed_lesson_ids || []);
     const lessons = new Map((state.catalog?.tracks || []).flatMap((track) => track.lessons.map((lesson) => [lesson.id, lesson])));
+    const humanizeSlugs = (text) => {
+      if (!text) return "";
+      const map = {
+        hr_interviews: "HR interviews",
+        technical_interviews: "technical interviews",
+        project_explanation: "project explanation",
+        speaking_fluency: "speaking fluency",
+        professional_communication: "professional communication",
+        placement_interviews: "placement interviews",
+        english_fluency: "English fluency",
+        project_communication: "project communication",
+      };
+      return String(text).replace(/\b[a-z]+_[a-z_]+\b/g, (slug) => map[slug] || slug.replaceAll("_", " "));
+    };
     $("#learning-route-title").textContent = recommendations.track_title;
-    $("#learning-route-goal").textContent = recommendations.goal.replaceAll("_", " ");
+    $("#learning-route-goal").textContent = humanizeSlugs(recommendations.goal);
     $("#learning-route-description").textContent = recommendations.track_description;
-    $("#learning-route-note").textContent = recommendations.note;
+    $("#learning-route-note").textContent = humanizeSlugs(recommendations.note);
     const container = $("#learning-recommendations");
     container.replaceChildren();
     const allItems = recommendations.items || [];
@@ -88,7 +102,7 @@
       description.textContent = item.summary;
       const why = document.createElement("p");
       why.className = "learning-why";
-      why.textContent = item.why;
+      why.textContent = humanizeSlugs(item.why);
       const lesson = lessons.get(item.lesson_id);
       const missing = (lesson?.prerequisites || []).filter((id) => !completed.has(id));
       const action = makeButton(isDone ? "Practise again →" : "Start lesson →",
@@ -350,17 +364,23 @@
 
     const opts = Array.isArray(firstEx?.options) ? firstEx.options : [];
     if (opts.length) {
+      const cap = document.createElement("span");
+      cap.className = "meta-label learn-preview-subcap";
+      cap.textContent = "SAMPLE EXERCISE PREVIEW · CLICK ANY OPTION TO LAUNCH";
+      bodyEl.append(cap);
       const list = document.createElement("div");
       list.className = "learn-preview-choices";
       opts.slice(0, 4).forEach((opt, idx) => {
-        const row = document.createElement("div");
-        row.className = "learn-preview-choice-pill";
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "learn-preview-choice-pill is-launchable";
         const keycap = document.createElement("span");
         keycap.className = "learn-preview-keycap";
         keycap.textContent = String(idx + 1);
         const text = document.createElement("span");
         text.textContent = typeof opt === "string" ? opt : (opt.label || opt.text || "");
         row.append(keycap, text);
+        row.addEventListener("click", () => startLesson(lesson.id));
         list.append(row);
       });
       bodyEl.append(list);

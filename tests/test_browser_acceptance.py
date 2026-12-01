@@ -2036,3 +2036,60 @@ def test_phase8d_progress_bento_history_master_detail_and_settings_layout(
     }""")
     assert hist_geo["detailLeft"] >= hist_geo["masterRight"] - 2, hist_geo
     assert hist_geo["sw"] <= hist_geo["w"], hist_geo
+
+
+def test_phase8e_fluid_canvas_dark_polish_and_layout_fixes(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1920, "height": 1080})
+    page.goto(local_app_url)
+    page.locator("#dashboard-view").wait_for(state="visible")
+
+    # 1. Fluid canvas on 1920x1080 fills >1400px width (no huge dead margins) both expanded & collapsed.
+    exp_w = page.evaluate("() => document.querySelector('.app-main').getBoundingClientRect().width")
+    assert exp_w >= 1400, exp_w
+    page.locator("#sidebar-collapse-btn").click()
+    page.wait_for_function("() => document.body.classList.contains('sidebar-collapsed')")
+    col_w = page.evaluate("() => document.querySelector('.app-main').getBoundingClientRect().width")
+    assert col_w >= 1500, col_w
+    page.locator("#sidebar-collapse-btn").click()
+
+    # 2. Today stats strip stays ABOVE subsidiary bento (not pushed to bottom by legacy order:2).
+    today_order = page.evaluate("""() => {
+      const stats = document.querySelector('.today-compact-stats').getBoundingClientRect();
+      const sub = document.querySelector('.today-bento-subsidiary').getBoundingClientRect();
+      return { statsBottom: stats.bottom, subTop: sub.top };
+    }""")
+    assert today_order["statsBottom"] <= today_order["subTop"] + 4, today_order
+
+    # 3. Switch to Obsidian Spruce Dark Mode & verify Learn Recorded Activity cards are dark (not #FFFCF7).
+    page.locator("#theme-quick-toggle").click()
+    page.wait_for_function("() => document.documentElement.getAttribute('data-theme') === 'dark'")
+    page.locator("#learning-toggle").click()
+    page.wait_for_function("() => document.querySelector('#learning-status').textContent.includes('skills')")
+    page.locator("#learning-view details.learn-secondary-disclosure summary").click()
+    page.wait_for_function("() => document.querySelectorAll('#learning-progress .learning-progress-item').length >= 1")
+    lp_bg = page.evaluate("() => getComputedStyle(document.querySelector('#learning-progress .learning-progress-item')).backgroundColor")
+    assert lp_bg != "rgb(255, 252, 247)", lp_bg
+
+    # 4. Progress 12-week heatmap stays strictly inside its calendar card at 1366x768 (zero right-edge clip).
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.locator("#progress-toggle").click()
+    page.wait_for_function("() => document.querySelectorAll('#progress-heatmap .heatmap-cell').length === 84")
+    hm_geo = page.evaluate("""() => {
+      const card = document.querySelector('.progress-calendar-bento-card').getBoundingClientRect();
+      const grid = document.querySelector('#progress-heatmap').getBoundingClientRect();
+      return { gridRight: grid.right, cardRight: card.right };
+    }""")
+    assert hm_geo["gridRight"] <= hm_geo["cardRight"] + 2, hm_geo
+
+    # 5. History filter toolbar renders all 3 controls on a single horizontal row.
+    page.locator("#history-toggle").click()
+    page.locator("#history-search").wait_for(state="visible")
+    hist_row = page.evaluate("""() => {
+      const s = document.querySelector('#history-search').getBoundingClientRect();
+      const d = document.querySelector('#history-date-filter').getBoundingClientRect();
+      return { searchTop: s.top, dateTop: d.top };
+    }""")
+    assert abs(hist_row["searchTop"] - hist_row["dateTop"]) <= 4, hist_row

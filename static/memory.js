@@ -116,6 +116,20 @@
   function renderStarterDecks() {
     const target = $("#memory-starter-decks");
     if (!target) return;
+    const detailsEl = $("#memory-starter-decks-details");
+    if (detailsEl) {
+      if (!detailsEl.dataset.toggleBound) {
+        detailsEl.dataset.toggleBound = "1";
+        detailsEl.addEventListener("toggle", () => {
+          if (detailsEl.dataset.programmatic !== "1") detailsEl.dataset.userToggled = "1";
+        });
+      }
+      if (!detailsEl.dataset.userToggled) {
+        detailsEl.dataset.programmatic = "1";
+        detailsEl.open = state.items.length === 0;
+        detailsEl.dataset.programmatic = "";
+      }
+    }
     target.replaceChildren();
     for (const deck of state.starterDecks || []) {
       const row = node("div", undefined, "starter-deck-item");
@@ -168,6 +182,12 @@
   }
 
   function renderItems() {
+    const detailsEl = $("#memory-starter-decks-details");
+    if (detailsEl && !detailsEl.dataset.userToggled) {
+      detailsEl.dataset.programmatic = "1";
+      detailsEl.open = state.items.length === 0;
+      detailsEl.dataset.programmatic = "";
+    }
     const target = $("#memory-items");
     target.replaceChildren();
     if (!state.items.length) {

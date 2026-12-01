@@ -152,6 +152,47 @@
       return;
     }
 
+    if(item.type==="interview" && item.id) {
+      const body=el("div","history-compare-stage");
+      body.append(el("p","section-help","Loading local interview details…"));
+      pane.append(body,actions);
+      try {
+        const isMock=item.subtype==="mock";
+        const resp=await fetch(isMock?"/api/career/mocks":"/api/career/sessions",{cache:"no-store"});
+        if(selectedKey!==String(item.type)+":"+String(item.id||item.occurred_at||item.title)) return;
+        body.replaceChildren();
+        const data=resp.ok?await resp.json():{};
+        const listData=isMock?(data.mocks||[]):(data.sessions||[]);
+        const rec=listData.find(x=>String(x.id)===String(item.id));
+        if(rec) {
+          const badgeRow=el("div","history-detail-badges");
+          badgeRow.append(el("span","chip t",isMock?"Timed Mock / Drill":"Career Studio"));
+          if(rec.status) badgeRow.append(el("span","chip "+(rec.status==="completed"?"g":"a"),String(rec.status).replaceAll("_"," ")));
+          if(rec.difficulty) badgeRow.append(el("span","chip",String(rec.difficulty)+" pace"));
+          if(rec.attempt_number) badgeRow.append(el("span","chip","Attempt "+rec.attempt_number));
+          body.append(badgeRow);
+          const grid=el("div","history-meta-grid");
+          if(isMock) {
+            grid.append(
+              el("div","history-meta-cell","Prompts answered: "+Number(rec.answered_count||0)+" / "+Number(rec.question_count||0)),
+              el("div","history-meta-cell","Time used: "+Math.floor(Number(rec.elapsed_seconds||0)/60)+"m "+String(Number(rec.elapsed_seconds||0)%60).padStart(2,"0")+"s")
+            );
+          } else {
+            grid.append(
+              el("div","history-meta-cell","Questions answered: "+Number(rec.answered_primary_count||0)+" / "+Number(rec.primary_question_count||0)),
+              el("div","history-meta-cell","Studio: "+(rec.studio_title||item.title))
+            );
+          }
+          body.append(grid);
+        } else {
+          body.append(el("p","section-help",item.detail||"Saved locally on this device. Open Career to inspect full prompts and debrief."));
+        }
+      } catch {
+        body.replaceChildren(el("p","section-help","Open Career to review saved responses and debrief."));
+      }
+      return;
+    }
+
     const summaryCard=el("div","history-detail-summary-card");
     summaryCard.append(
       el("p","",item.detail||"Saved locally on this device. Open the workspace to continue or review.")
