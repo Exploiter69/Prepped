@@ -7,28 +7,28 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p7">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p7">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p8a">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p8a">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p7">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p7">
-    <script src="/static/audio-visualizer.js?v=atelier-p7" defer></script>
-    <script src="/static/voice.js?v=atelier-p7" defer></script>
-    <script src="/static/app.js?v=atelier-p7" defer></script>
-    <script src="/static/learning.js?v=atelier-p7" defer></script>
-    <script src="/static/memory.js?v=atelier-p7" defer></script>
-    <script src="/static/career.js?v=atelier-p7" defer></script>
-    <script src="/static/charts.js?v=atelier-p7" defer></script>
-    <script src="/static/progress.js?v=atelier-p7" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p7" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p7" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p7" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p7" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p7" defer></script>
-    <script src="/static/motion.js?v=atelier-p7" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p7" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p8a">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p8a">
+    <script src="/static/audio-visualizer.js?v=atelier-p8a" defer></script>
+    <script src="/static/voice.js?v=atelier-p8a" defer></script>
+    <script src="/static/app.js?v=atelier-p8a" defer></script>
+    <script src="/static/learning.js?v=atelier-p8a" defer></script>
+    <script src="/static/memory.js?v=atelier-p8a" defer></script>
+    <script src="/static/career.js?v=atelier-p8a" defer></script>
+    <script src="/static/charts.js?v=atelier-p8a" defer></script>
+    <script src="/static/progress.js?v=atelier-p8a" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p8a" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p8a" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p8a" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p8a" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p8a" defer></script>
+    <script src="/static/motion.js?v=atelier-p8a" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p8a" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -97,22 +97,46 @@
           </div>
         </header>
 
-        <section class="dashboard-hero today-next-up" aria-labelledby="dashboard-hero-title">
-          <div class="dashboard-hero-copy">
-            <span class="dashboard-kicker">NEXT ACTION</span>
-            <h2 id="dashboard-hero-title">Pick up where you left off</h2>
-            <p id="dashboard-hero-note">Choose a guided lesson or rehearse explaining your project aloud. Voice is optional; text always works.</p>
-            <p id="dashboard-hero-why" class="dashboard-hero-why hidden"></p>
-            <div class="dashboard-hero-actions">
-              <button id="dashboard-learn-button" class="button button-primary" type="button">Explore learning path <span aria-hidden="true">→</span></button>
-              <button id="dashboard-practice-button" class="button button-light" type="button">Practise speaking</button>
-              <button id="dashboard-hero-dismiss" class="button button-quiet hidden" type="button">Not now</button>
+        <div class="today-bento-primary">
+          <section class="dashboard-hero today-next-up" aria-labelledby="dashboard-hero-title">
+            <div class="dashboard-hero-copy">
+              <div class="today-hero-topline">
+                <span class="dashboard-kicker">ACTIVE FOCUS</span>
+                <span id="dashboard-hero-progress-badge" class="today-hero-badge">Ready</span>
+              </div>
+              <h2 id="dashboard-hero-title">Pick up where you left off</h2>
+              <p id="dashboard-hero-note">Choose a guided lesson or rehearse explaining your project aloud. Voice is optional; text always works.</p>
+              <p id="dashboard-hero-why" class="dashboard-hero-why hidden"></p>
+              <div class="dashboard-hero-actions">
+                <button id="dashboard-learn-button" class="button button-primary" type="button">Explore learning path <span aria-hidden="true">→</span></button>
+                <button id="dashboard-practice-button" class="button button-light" type="button">Practise speaking</button>
+                <button id="dashboard-hero-dismiss" class="button button-quiet hidden" type="button">Not now</button>
+              </div>
             </div>
+            <div class="today-hero-visual">
+              <div id="dashboard-hero-stepper" class="today-hero-stepper" aria-label="Session step progression"></div>
+              <img class="dashboard-mascot hidden" src="/static/assets/prepped-icon.svg" alt="" width="64" height="64">
+            </div>
+          </section>
+
+          <div class="today-bento-right-stack">
+            <section id="dashboard-rhythm-card" class="dashboard-card dashboard-rhythm-card" aria-labelledby="dashboard-rhythm-title">
+              <div class="dashboard-card-heading">
+                <div><span class="dashboard-kicker">DAILY PRACTICE RHYTHM</span><h2 id="dashboard-rhythm-title">Consistency</h2></div>
+                <button id="dashboard-rhythm-link" class="text-link" type="button">Details <span aria-hidden="true">→</span></button>
+              </div>
+              <div id="dashboard-7day-strip" class="today-7day-strip" aria-label="Last seven days of practice activity"></div>
+              <div id="dashboard-active-goal" class="today-goal-box"></div>
+            </section>
+
+            <section class="dashboard-card dashboard-pace-card" aria-labelledby="dashboard-pace-title">
+              <div class="dashboard-card-heading">
+                <div><span class="dashboard-kicker">WEEKLY REHEARSAL PACE</span><h2 id="dashboard-pace-title">Activity &amp; WPM</h2></div>
+              </div>
+              <div id="dashboard-sparklines" class="today-sparkline-grid"></div>
+            </section>
           </div>
-          <div class="dashboard-mascot-wrap" aria-hidden="true">
-            <img class="dashboard-mascot hidden" src="/static/assets/prepped-icon.svg" alt="" width="112" height="112">
-          </div>
-        </section>
+        </div>
 
         <div id="dashboard-profile-callout" class="today-profile-callout hidden" role="region" aria-label="Optional profile setup">
           <div>
@@ -125,70 +149,68 @@
           </div>
         </div>
 
+        <section id="dashboard-first-time-card" class="dashboard-card today-teaching-empty hidden" aria-labelledby="first-time-title">
+          <span class="dashboard-kicker">START WITH ONE LOW-PRESSURE REP</span>
+          <h2 id="first-time-title">Pick your first 3-minute warm-up</h2>
+          <p class="dashboard-muted">No scores, no account, no judgment. Choose a short diagnostic or speak a 60-second introduction to see evidence-linked feedback.</p>
+          <div class="today-first-time-actions">
+            <button id="today-start-baseline-btn" class="button button-primary" type="button">Start 3-minute baseline check →</button>
+            <button id="today-start-intro-btn" class="button button-secondary" type="button">Try 60-second self-introduction</button>
+          </div>
+        </section>
+
         <section class="dashboard-stats today-compact-stats" aria-label="Activity summary">
           <article class="dashboard-stat"><span class="dashboard-stat-icon mint" aria-hidden="true">✓</span><div><strong id="dashboard-lessons-completed">—</strong><span>Lessons completed</span></div></article>
           <article class="dashboard-stat"><span class="dashboard-stat-icon lavender" aria-hidden="true">✦</span><div><strong id="dashboard-skills-active">—</strong><span>Skills with activity</span></div></article>
           <article class="dashboard-stat"><span class="dashboard-stat-icon amber" aria-hidden="true">↻</span><div><strong id="dashboard-reviews-due">—</strong><span>Reviews due</span></div></article>
         </section>
 
-        <div class="dashboard-columns">
-          <div class="dashboard-main-column">
-            <section id="dashboard-first-time-card" class="dashboard-card today-teaching-empty hidden" aria-labelledby="first-time-title">
-              <span class="dashboard-kicker">START WITH ONE LOW-PRESSURE REP</span>
-              <h2 id="first-time-title">Pick your first 3-minute warm-up</h2>
-              <p class="dashboard-muted">No scores, no account, no judgment. Choose a short diagnostic or speak a 60-second introduction to see evidence-linked feedback.</p>
-              <div class="today-first-time-actions">
-                <button id="today-start-baseline-btn" class="button button-primary" type="button">Start 3-minute baseline check →</button>
-                <button id="today-start-intro-btn" class="button button-secondary" type="button">Try 60-second self-introduction</button>
-              </div>
-            </section>
+        <div class="today-bento-subsidiary">
+          <section class="dashboard-card dashboard-path-card" aria-labelledby="dashboard-path-title">
+            <div class="dashboard-card-heading">
+              <div><span class="dashboard-kicker">RECOMMENDED LESSON PATH</span><h2 id="dashboard-path-title">Recommended lessons</h2></div>
+              <button id="dashboard-path-link" class="text-link" type="button">All lessons <span aria-hidden="true">→</span></button>
+            </div>
+            <p id="dashboard-track-description" class="dashboard-muted">Loading your recommended learning path…</p>
+            <div id="dashboard-path-preview" class="dashboard-path-preview" aria-live="polite"></div>
+            <p id="dashboard-load-status" class="dashboard-load-status" role="status" aria-live="polite">Loading your saved learning activity…</p>
+          </section>
 
-            <section class="dashboard-card dashboard-path-card" aria-labelledby="dashboard-path-title">
-              <div class="dashboard-card-heading">
-                <div><span class="dashboard-kicker">YOUR PATH</span><h2 id="dashboard-path-title">Recommended lessons</h2></div>
-                <button id="dashboard-path-link" class="text-link" type="button">All lessons <span aria-hidden="true">→</span></button>
-              </div>
-              <p id="dashboard-track-description" class="dashboard-muted">Loading your recommended learning path…</p>
-              <div id="dashboard-path-preview" class="dashboard-path-preview" aria-live="polite"></div>
-              <p id="dashboard-load-status" class="dashboard-load-status" role="status" aria-live="polite">Loading your saved learning activity…</p>
-            </section>
-          </div>
-          <aside class="dashboard-side-column">
-            <section class="dashboard-card dashboard-plan-card" aria-labelledby="dashboard-plan-title">
-              <div class="dashboard-card-heading">
-                <div><span class="dashboard-kicker">TODAY'S FOCUSED QUEUE</span><h2 id="dashboard-plan-title">Daily plan</h2></div>
-                <button id="dashboard-progress-link" class="text-link" type="button">Manage <span aria-hidden="true">→</span></button>
-              </div>
-              <div class="today-quick-plan-row" aria-label="Quick warm-up">
-                <button id="dashboard-hostel-warmup" class="button button-secondary" type="button">2-min speaking warm-up</button>
-              </div>
-              <div id="dashboard-plan-preview" class="dashboard-plan-preview"><p class="dashboard-muted">Checking your saved plan…</p></div>
-            </section>
+          <section class="dashboard-card dashboard-memory-card" aria-labelledby="dashboard-memory-title">
+            <div class="dashboard-card-heading">
+              <div><span class="dashboard-kicker">MEMORY CARDS DUE</span><h2 id="dashboard-memory-title">Spaced recall</h2></div>
+              <button id="dashboard-memory-link" class="button button-secondary" type="button">Review</button>
+            </div>
+            <div id="dashboard-memory-preview" class="dashboard-memory-preview"><p class="dashboard-muted">Checking cards due today…</p></div>
+          </section>
 
-            <section id="dashboard-rhythm-card" class="dashboard-card dashboard-rhythm-card" aria-labelledby="dashboard-rhythm-title">
-              <div class="dashboard-card-heading">
-                <div><span class="dashboard-kicker">WEEKLY RHYTHM &amp; GOAL</span><h2 id="dashboard-rhythm-title">Consistency</h2></div>
-                <button id="dashboard-rhythm-link" class="text-link" type="button">Details <span aria-hidden="true">→</span></button>
-              </div>
-              <div id="dashboard-7day-strip" class="today-7day-strip" aria-label="Last seven days of practice activity"></div>
-              <div id="dashboard-active-goal" class="today-goal-box"></div>
-              <div id="dashboard-sparklines" class="today-sparkline-grid"></div>
-            </section>
+          <section class="dashboard-card dashboard-heatmap-card" aria-labelledby="dashboard-heatmap-title">
+            <div class="dashboard-card-heading">
+              <div><span class="dashboard-kicker">12-WEEK CONSISTENCY MATRIX</span><h2 id="dashboard-heatmap-title">Practice log</h2></div>
+            </div>
+            <div id="dashboard-mini-heatmap" class="today-mini-heatmap" aria-label="Twelve week consistency matrix"></div>
+            <p id="dashboard-mini-heatmap-note" class="section-help">Each square represents one day of saved local activity.</p>
+          </section>
+        </div>
 
-            <section class="dashboard-card dashboard-memory-card" aria-labelledby="dashboard-memory-title">
-              <div class="dashboard-card-heading">
-                <div><span class="dashboard-kicker">DUE FOR REVIEW</span><h2 id="dashboard-memory-title">Memory cards</h2></div>
-                <button id="dashboard-memory-link" class="button button-secondary" type="button">Review</button>
-              </div>
-              <div id="dashboard-memory-preview" class="dashboard-memory-preview"><p class="dashboard-muted">Checking cards due today…</p></div>
-            </section>
-            <section class="dashboard-card dashboard-career-card" aria-labelledby="dashboard-career-title">
-              <span class="dashboard-kicker">CAREER STUDIOS</span>
-              <h2 id="dashboard-career-title">Try a mock interview round</h2>
-              <p>Practise Project, HR, and Technical questions with follow-ups.</p>
-              <div class="career-project-actions"><button id="dashboard-career-button" class="button button-sun" type="button">Open studios <span aria-hidden="true">→</span></button><button id="dashboard-warmup-button" class="button button-light" type="button">5-min warm-up</button></div>
-            </section>
-          </aside>
+        <div class="today-bento-bottom">
+          <section class="dashboard-card dashboard-plan-card" aria-labelledby="dashboard-plan-title">
+            <div class="dashboard-card-heading">
+              <div><span class="dashboard-kicker">TODAY'S FOCUSED QUEUE</span><h2 id="dashboard-plan-title">Daily plan</h2></div>
+              <button id="dashboard-progress-link" class="text-link" type="button">Manage <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="today-quick-plan-row" aria-label="Quick warm-up">
+              <button id="dashboard-hostel-warmup" class="button button-secondary" type="button">2-min speaking warm-up</button>
+            </div>
+            <div id="dashboard-plan-preview" class="dashboard-plan-preview"><p class="dashboard-muted">Checking your saved plan…</p></div>
+          </section>
+
+          <section class="dashboard-card dashboard-career-card" aria-labelledby="dashboard-career-title">
+            <span class="dashboard-kicker">CAREER STUDIOS</span>
+            <h2 id="dashboard-career-title">Try a mock interview round</h2>
+            <p>Practise Project, HR, and Technical questions with follow-ups.</p>
+            <div class="career-project-actions"><button id="dashboard-career-button" class="button button-sun" type="button">Open studios <span aria-hidden="true">→</span></button><button id="dashboard-warmup-button" class="button button-light" type="button">5-min warm-up</button></div>
+          </section>
         </div>
       </section>
 

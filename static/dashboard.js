@@ -171,12 +171,14 @@
       return x.toFixed(1) + "," + y.toFixed(1);
     });
     const lastPt = pts[pts.length - 1].split(",");
+    const areaPts = pts.join(" ") + " " + lastPt[0] + "," + (h - 2) + " 3," + (h - 2);
     const svg = svgEl(
       "svg",
       { class: "today-spark-svg", viewBox: "0 0 " + w + " " + h, role: "img", "aria-label": ariaSummary },
       [
-        svgEl("polyline", { fill: "none", stroke: "currentColor", "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round", points: pts.join(" ") }),
-        svgEl("circle", { cx: lastPt[0], cy: lastPt[1], r: "2.5", fill: "currentColor" }),
+        svgEl("polygon", { class: "today-spark-area", points: areaPts }),
+        svgEl("polyline", { fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", points: pts.join(" ") }),
+        svgEl("circle", { cx: lastPt[0], cy: lastPt[1], r: "3", fill: "currentColor" }),
       ]
     );
     tile.append(svg);
@@ -259,6 +261,31 @@
         wpms.length ? "Speaking pace trend, latest " + latestWpm : "No spoken WPM trend yet"
       )
     );
+
+    // 4. Compact 12-week Consistency Matrix on Today
+    const hmTarget = $("#dashboard-mini-heatmap");
+    const hmNote = $("#dashboard-mini-heatmap-note");
+    if (hmTarget) {
+      hmTarget.replaceChildren();
+      const cells = Array.isArray(progressOverview?.activity_heatmap) ? progressOverview.activity_heatmap : [];
+      if (!cells.length) {
+        hmTarget.append(node("p", "dashboard-muted", "Complete your first session to light up your 12-week matrix."));
+      } else {
+        let activeDays = 0;
+        for (const cell of cells.slice(-84)) {
+          const count = Number(cell.count || 0);
+          if (count > 0) activeDays += 1;
+          const level = count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : 3;
+          const sq = node("span", "mini-hm-cell lvl-" + level);
+          sq.title = (cell.date || "") + " · " + count + " activities";
+          sq.setAttribute("aria-label", (cell.date || "Day") + ": " + count + " activities");
+          hmTarget.append(sq);
+        }
+        if (hmNote) {
+          hmNote.textContent = activeDays + " active day(s) recorded across the last 12 weeks.";
+        }
+      }
+    }
   }
 
   async function generateQuickPlan(minutes) {
@@ -348,6 +375,30 @@
 
     if (heroNote && planDone) {
       heroNote.textContent = "You finished every planned item for today. Take a breather or run an optional speaking rep.";
+    }
+
+    const stepper = $("#dashboard-hero-stepper");
+    const badge = $("#dashboard-hero-progress-badge");
+    if (stepper) {
+      stepper.replaceChildren();
+      const totalSteps = Math.max(3, Math.min(5, planItems.length || 5));
+      const completedSteps = planItems.length
+        ? planItems.filter((i) => i.status === "completed").length
+        : Math.min(totalSteps, doneLessons);
+      if (badge) {
+        badge.textContent = planDone
+          ? "Completed"
+          : "Step " + Math.min(completedSteps + 1, totalSteps) + " of " + totalSteps;
+      }
+      for (let i = 1; i <= totalSteps; i += 1) {
+        const isDone = i <= completedSteps;
+        const isCurrent = !planDone && i === completedSteps + 1;
+        const item = node("div", "hero-step-node" + (isDone ? " is-done" : isCurrent ? " is-current" : ""));
+        const circle = node("span", "hero-step-circle", isDone ? "✓" : String(i).padStart(2, "0"));
+        const lbl = node("span", "hero-step-idx", String(i).padStart(2, "0"));
+        item.append(circle, lbl);
+        stepper.append(item);
+      }
     }
   }
 

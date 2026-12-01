@@ -4556,3 +4556,242 @@ body.sidebar-collapsed .sidebar-footer-top {
   background: var(--record-hover);
   border-color: var(--record-hover);
 }
+
+
+/* ==========================================================================
+   Prepped Bento Redesign — Patch 8A: Today Bento + Dark-Mode Bug Fixes
+   ========================================================================== */
+
+/* --- Live Recording Bug Fixes --- */
+/* 1. Prevent blinding white cards in Obsidian Spruce Dark Mode (Progress recs, Career reminder) */
+[data-theme="dark"] .progress-rec-card,
+[data-theme="dark"] .intelligence-rec-card,
+[data-theme="dark"] .recommendation-card,
+[data-theme="dark"] .career-reminder-card,
+[data-theme="dark"] .career-setup-note,
+[data-theme="dark"] .career-setup-reminder,
+[data-theme="dark"] .progress-recommendation,
+[data-theme="dark"] .intelligence-item,
+[data-theme="dark"] .dash-card {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+[data-theme="dark"] .progress-rec-card p,
+[data-theme="dark"] .intelligence-rec-card p,
+[data-theme="dark"] .career-reminder-card p,
+[data-theme="dark"] .career-setup-note p,
+[data-theme="dark"] .progress-recommendation p,
+[data-theme="dark"] .intelligence-item p {
+  color: var(--text-secondary) !important;
+}
+
+/* 2. Native date/select controls respect Obsidian Spruce dark scheme */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  color-scheme: dark;
+}
+
+/* 3. Keep Sidebar Footer 'Local Mode · Private' on a single clean line */
+.sidebar-footer-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+}
+
+/* --- Today Primary Bento Area (65% Active Focus Hero + 35% Rhythm/Pace Stack) --- */
+.today-bento-primary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+.today-bento-primary .dashboard-hero.today-next-up {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 20px;
+  align-items: center;
+  padding: 24px 26px;
+  background: var(--bg-surface);
+  background-image: var(--ambient-wash);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-xl);
+}
+.today-hero-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.today-hero-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-text);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--primary-soft);
+}
+.today-hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+.today-hero-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+  position: relative;
+}
+.today-hero-stepper::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: var(--border-default);
+  z-index: 0;
+}
+.hero-step-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.hero-step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-default);
+  color: var(--text-muted);
+}
+.hero-step-node.is-done .hero-step-circle {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+.hero-step-node.is-current .hero-step-circle {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+.hero-step-idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.hero-step-node.is-current .hero-step-idx {
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.today-bento-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.today-bento-right-stack .dashboard-card {
+  margin: 0;
+}
+.today-spark-svg {
+  color: var(--primary);
+}
+.today-spark-area {
+  fill: var(--primary);
+  opacity: 0.14;
+}
+
+/* --- Today Subsidiary Bento Area (3-Column Grid: Path, Memory, 12-Week Matrix) --- */
+.today-bento-subsidiary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: start;
+}
+.today-bento-subsidiary .dashboard-card {
+  margin: 0;
+  height: 100%;
+}
+.today-mini-heatmap {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  margin: 12px 0 8px;
+}
+.mini-hm-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+.mini-hm-cell.lvl-1 {
+  background: var(--primary-soft);
+  border-color: transparent;
+}
+.mini-hm-cell.lvl-2 {
+  background: var(--primary);
+  opacity: 0.65;
+  border-color: transparent;
+}
+.mini-hm-cell.lvl-3 {
+  background: var(--primary);
+  border-color: transparent;
+}
+
+/* --- Today Bottom Secondary Row (Daily Plan + Career Studios) --- */
+.today-bento-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.today-bento-bottom .dashboard-card {
+  margin: 0;
+}
+
+@media (max-width: 1120px) {
+  .today-bento-primary {
+    grid-template-columns: 1fr;
+  }
+  .today-bento-subsidiary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .today-bento-subsidiary .dashboard-heatmap-card {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .today-bento-primary .dashboard-hero.today-next-up {
+    grid-template-columns: 1fr;
+  }
+  .today-bento-subsidiary,
+  .today-bento-bottom {
+    grid-template-columns: 1fr;
+  }
+}

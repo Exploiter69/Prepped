@@ -1643,7 +1643,8 @@ def test_motion_system_assets_tabs_and_reduced_motion_safety(
     page.locator("#dashboard-view").wait_for(state="visible")
 
     # Living inline SVG owl hydrates cleanly and sound toggle starts OFF.
-    assert page.locator(".living-owl").is_visible()
+    page.wait_for_function("() => document.querySelectorAll('#dashboard-hero-stepper .hero-step-node').length >= 3")
+    page.locator("#dashboard-hero-stepper").wait_for(state="visible")
     sound_btn = page.locator("#sound-toggle-btn")
     assert sound_btn.get_attribute("aria-pressed") == "false"
     sound_btn.click()
@@ -1887,3 +1888,22 @@ def test_phase7_complete_atelier_fidelity_features(
     assert not page.locator("#purge-execute-btn").is_disabled()
     page.locator("#purge-cancel-btn").click()
     assert page.locator("#purge-confirm-dialog").is_hidden()
+
+
+def test_phase8a_today_bento_stepper_heatmap_and_dark_surfaces(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+    page.locator("#dashboard-view").wait_for(state="visible")
+
+    # Today Primary Bento renders live 5-node stepper & 12-week mini heatmap.
+    page.wait_for_function("() => document.querySelectorAll('#dashboard-hero-stepper .hero-step-node').length >= 3")
+    assert page.locator("#dashboard-mini-heatmap .mini-hm-cell").count() > 0
+
+    # Switch to Obsidian Spruce dark theme and verify zero horizontal overflow on 1366x768.
+    page.locator("#theme-quick-toggle").click()
+    page.wait_for_function("() => document.documentElement.getAttribute('data-theme') === 'dark'")
+    dims = page.evaluate("() => ({ w: window.innerWidth, sw: document.documentElement.scrollWidth })")
+    assert dims["sw"] <= dims["w"], dims
