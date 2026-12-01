@@ -7,28 +7,28 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p9c">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p9c">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p9d">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p9d">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p9c">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p9c">
-    <script src="/static/audio-visualizer.js?v=atelier-p9c" defer></script>
-    <script src="/static/voice.js?v=atelier-p9c" defer></script>
-    <script src="/static/app.js?v=atelier-p9c" defer></script>
-    <script src="/static/learning.js?v=atelier-p9c" defer></script>
-    <script src="/static/memory.js?v=atelier-p9c" defer></script>
-    <script src="/static/career.js?v=atelier-p9c" defer></script>
-    <script src="/static/charts.js?v=atelier-p9c" defer></script>
-    <script src="/static/progress.js?v=atelier-p9c" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p9c" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p9c" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p9c" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p9c" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p9c" defer></script>
-    <script src="/static/motion.js?v=atelier-p9c" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p9c" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p9d">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p9d">
+    <script src="/static/audio-visualizer.js?v=atelier-p9d" defer></script>
+    <script src="/static/voice.js?v=atelier-p9d" defer></script>
+    <script src="/static/app.js?v=atelier-p9d" defer></script>
+    <script src="/static/learning.js?v=atelier-p9d" defer></script>
+    <script src="/static/memory.js?v=atelier-p9d" defer></script>
+    <script src="/static/career.js?v=atelier-p9d" defer></script>
+    <script src="/static/charts.js?v=atelier-p9d" defer></script>
+    <script src="/static/progress.js?v=atelier-p9d" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p9d" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p9d" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p9d" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p9d" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p9d" defer></script>
+    <script src="/static/motion.js?v=atelier-p9d" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p9d" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -499,6 +499,23 @@
             <button id="learning-diagnostic-start" class="button button-secondary" type="button">Start starting-point check →</button>
             <div id="learning-diagnostic-history" class="learning-diagnostic-history"></div>
           </div>
+        </section>
+
+        <section id="tech-clarity-coach-card" class="learning-diagnostic tech-clarity-section" aria-labelledby="tech-clarity-title">
+          <div class="learning-section-heading">
+            <div>
+              <span class="meta-label">INTELLIGIBILITY &amp; WORD STRESS · 16 ENGINEERING TERMS</span>
+              <h3 id="tech-clarity-title">Tech-term clarity coach</h3>
+            </div>
+            <div id="tech-clarity-filters" class="seg-tabs" role="tablist" aria-label="Filter technical terms">
+              <button class="seg-tab is-active" type="button" role="tab" aria-selected="true" data-clarity-cat="All">All</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-clarity-cat="Systems">Systems</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-clarity-cat="Databases">Databases</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-clarity-cat="DevOps &amp; Web">DevOps &amp; Web</button>
+            </div>
+          </div>
+          <p class="section-help">Clear pacing and syllable stress on frequently misread engineering terms — focused on listener clarity, never fake accents. Listen at 1.0× or 0.75× via local TTS and save tricky words to Memory.</p>
+          <div id="tech-clarity-grid" class="tech-clarity-grid"></div>
         </section>
 
         <details class="learn-secondary-disclosure">
@@ -1266,7 +1283,22 @@
             </section>
           </div>
 
-          <div class="progress-suggestions-bento">
+          <section id="progress-benchmark-vault" class="progress-section benchmark-vault-section" aria-labelledby="benchmark-vault-title">
+            <div class="rw-card-topline">
+              <div>
+                <span class="meta-label">OPT-IN PRIVATE BROWSER VAULT · NEVER UPLOADED</span>
+                <h3 id="benchmark-vault-title">Day 1 vs. Today — Audio Benchmark Vault</h3>
+              </div>
+              <div class="career-project-actions">
+                <button id="vault-pin-snapshot-btn" class="button button-secondary" type="button">Log text snapshot</button>
+                <button id="vault-wipe-btn" class="button button-quiet button-danger-text hidden" type="button">Wipe audio vault</button>
+              </div>
+            </div>
+            <p class="section-help">Audio clips are only saved here when you explicitly click <strong>Pin Day 1 Baseline</strong> or <strong>Pin Latest</strong> after recording in Speak. Stored strictly in your browser's local IndexedDB — zero server files or uploads.</p>
+            <div id="benchmark-vault-grid" class="benchmark-vault-grid"></div>
+          </section>
+
+                    <div class="progress-suggestions-bento">
             <section class="progress-section" aria-labelledby="progress-recommendations-title">
               <span class="meta-label">NEXT RECOMMENDED ACTIONS</span>
               <h3 id="progress-recommendations-title">Suggested next steps</h3>
@@ -1468,10 +1500,15 @@
                   <p id="voice-slow-hint" class="voice-slow-hint hidden" role="status" aria-live="polite">Still working. You can wait, cancel, or type instead.</p>
                   <p id="voice-error" class="inline-error voice-error" role="alert"></p>
                   <p id="voice-fluency-readout" class="voice-fluency-readout hidden" role="status" aria-live="polite"></p>
+                  <p id="voice-pace-guardrail" class="voice-pace-guardrail hidden" role="status" aria-live="polite"></p>
                   <div id="ephemeral-replay-box" class="ephemeral-replay-box hidden" aria-label="Temporary recording replay">
                     <div class="ephemeral-replay-top">
                       <strong>Replay your recording (temporary · not saved to disk)</strong>
-                      <button id="ephemeral-replay-clear" class="button button-quiet" type="button">Discard audio</button>
+                      <div class="ephemeral-replay-actions">
+                        <button id="ephemeral-pin-day1-btn" class="button button-secondary" type="button" title="Opt-in: store this clip privately inside your browser IndexedDB as your Day 1 baseline">Pin Day 1 Baseline</button>
+                        <button id="ephemeral-pin-latest-btn" class="button button-quiet" type="button" title="Opt-in: store this clip privately inside your browser IndexedDB as your Latest benchmark">Pin Latest</button>
+                        <button id="ephemeral-replay-clear" class="button button-quiet" type="button">Discard audio</button>
+                      </div>
                     </div>
                     <audio id="ephemeral-replay-audio" controls preload="metadata"></audio>
                   </div>
@@ -1585,6 +1622,12 @@
               <span class="section-help">Optional phrasing &amp; structure prompts — not automated scores or accent grades</span>
             </div>
             <section id="feedback-top-fix" class="feedback-top-fix hidden" data-fb-zone="coaching" aria-label="Top focused next improvement"></section>
+            <section id="feedback-prescriptions-card" class="feedback-section-card rw-feedback-card hidden" data-fb-zone="coaching" aria-labelledby="feedback-prescriptions-title">
+              <div class="lab">JUST-IN-TIME MICRO-PRESCRIPTIONS</div>
+              <h3 id="feedback-prescriptions-title">Targeted 3-minute drills for this attempt</h3>
+              <p class="section-help">Directly linked to the rubric or delivery signals flagged in this session — jump straight into a focused curriculum lesson.</p>
+              <div id="feedback-prescriptions-list" class="rw-habits-list"></div>
+            </section>
             <section id="feedback-habits-card" class="feedback-section-card rw-feedback-card hidden" data-fb-zone="coaching" aria-labelledby="feedback-habits-title">
               <div class="rw-card-topline">
                 <div>

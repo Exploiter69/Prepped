@@ -2231,3 +2231,40 @@ def test_phase9c_countdown_sprint_and_post_interview_autopsy(
     page.locator("#autopsy-history-list button").filter(has_text="Launch Recovery Mock").first.click()
     page.locator("#mock-active-panel").wait_for(state="visible")
     assert "Recovery Mock · Razorpay" in page.locator("#mock-active-title").inner_text()
+
+
+def test_phase9d_workplace_scenarios_clarity_coach_and_benchmark_vault(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Learn: Tech-Term Clarity Coach renders curated engineering terms & category filters.
+    page.locator("#learning-toggle").click()
+    page.wait_for_function("() => document.querySelectorAll('#tech-clarity-grid .tech-clarity-card').length >= 16")
+    page.locator('#tech-clarity-filters button[data-clarity-cat="Databases"]').click()
+    assert page.locator("#tech-clarity-grid .tech-clarity-card").count() == 4
+
+    # 2. Speak: Launch new 45-Second Daily Standup scenario & verify Just-in-Time Micro-Prescriptions in Feedback.
+    page.locator("#practice-toggle").click()
+    page.locator('#scenario-picker-bar button[data-scenario-id="daily-standup-45s"]').click()
+    page.wait_for_function("() => document.querySelector('#scenario-title').textContent.includes('Standup')")
+    page.locator("#start-button").click()
+    page.locator("#practice-view").wait_for(state="visible")
+    for idx in range(3):
+        page.locator("#answer-input").fill("Basically um we worked on the task yesterday.")
+        page.locator("#submit-button").click()
+        if idx < 2:
+            page.wait_for_function(f"() => document.querySelector('#practice-progress').textContent.includes('{idx + 2}')")
+
+    page.locator("#feedback-view").wait_for(state="visible")
+    page.locator("#feedback-prescriptions-card").wait_for(state="visible")
+    assert page.locator("#feedback-prescriptions-list button").count() >= 1
+
+    # 3. Progress: Opt-In Local Browser Benchmark Vault logs Day 1 & Latest snapshots privately.
+    page.locator("#progress-toggle").click()
+    page.locator("#progress-benchmark-vault").wait_for(state="visible")
+    page.locator("#vault-pin-snapshot-btn").click()
+    page.wait_for_function("() => document.querySelector('#benchmark-vault-grid').textContent.includes('Progress Snapshot')")
+    page.locator("#vault-wipe-btn").wait_for(state="visible")

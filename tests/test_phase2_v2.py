@@ -136,7 +136,7 @@ def test_phase2_six_practice_scenarios_pdf_resume_jd_gap_and_olm_trends(tmp_path
 
     with TestClient(create_app(db_path=tmp_path / "p2_full.sqlite3")) as client:
         sc = client.get("/api/scenarios").json()
-        assert sc["count"] == 6
+        assert sc["count"] >= 6
         ids = {item["id"] for item in sc["scenarios"]}
         assert {"project-explanation", "self-introduction-60s", "bug-postmortem", "non-technical-recruiter", "hackathon-internship-deep-dive", "behavioral-conflict"} <= ids
 

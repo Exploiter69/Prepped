@@ -41,6 +41,7 @@
     autoStopOnSilence: false,
     hadSpeechInTake: false,
     ephemeralUrl: null,
+    ephemeralBlob: null,
   };
 
   const ui = {};
@@ -158,6 +159,7 @@
       URL.revokeObjectURL(state.ephemeralUrl);
       state.ephemeralUrl = null;
     }
+    state.ephemeralBlob = null;
     if (ui.replayBox) ui.replayBox.classList.add("hidden");
   }
 
@@ -165,6 +167,7 @@
     clearEphemeralReplay();
     const allowed = window.PreppedPrefs ? window.PreppedPrefs.ephemeralAudioReplay !== false : true;
     if (!allowed || !blob || !blob.size || !ui.replayAudio || !ui.replayBox) return;
+    state.ephemeralBlob = blob;
     state.ephemeralUrl = URL.createObjectURL(blob);
     ui.replayAudio.src = state.ephemeralUrl;
     ui.replayBox.classList.remove("hidden");
@@ -286,12 +289,22 @@
               state.inPause = true;
               state.pauseCount += 1;
             }
+            const paceEl = document.getElementById("voice-pace-guardrail");
+            if (paceEl && state.hadSpeechInTake && !state.paused && nowMs - silentStart >= 3000) {
+              paceEl.textContent = "3s+ stall detected — breathe calmly and bridge with 'Specifically,' or 'Next,'";
+              paceEl.classList.remove("hidden", "is-steady");
+              paceEl.classList.add("is-warn");
+            }
             if (state.autoStopOnSilence && state.hadSpeechInTake && !state.paused && nowMs - silentStart >= 3200) {
               stopRecording(false, "Auto-stopped after 3.2s pause — transcribing…");
               return;
             }
           } else {
-            if (frameRms >= 0.024) state.hadSpeechInTake = true;
+            if (frameRms >= 0.024) {
+              state.hadSpeechInTake = true;
+              const paceEl = document.getElementById("voice-pace-guardrail");
+              if (paceEl && paceEl.classList.contains("is-warn")) paceEl.classList.add("hidden");
+            }
             silentStart = 0;
             state.inPause = false;
           }
@@ -879,6 +892,24 @@
           fluencyEl.classList.remove("hidden");
         }
       }
+      const paceEl = document.getElementById("voice-pace-guardrail");
+      if (paceEl && state.lastDurationSeconds && state.lastDurationSeconds >= 4) {
+        const words = text.split(/\s+/).filter(Boolean).length;
+        const wpm = Math.round((words / state.lastDurationSeconds) * 60);
+        if (wpm > 165) {
+          paceEl.textContent = `Pace guardrail: ${wpm} WPM (>165) — slow down slightly and pause at clause boundaries.`;
+          paceEl.classList.remove("hidden", "is-steady");
+          paceEl.classList.add("is-warn");
+        } else if (wpm < 95 && words >= 8) {
+          paceEl.textContent = `Pace guardrail: ${wpm} WPM — connect thoughts smoothly without trailing off.`;
+          paceEl.classList.remove("hidden", "is-steady");
+          paceEl.classList.add("is-warn");
+        } else if (words >= 6) {
+          paceEl.textContent = `Steady pace: ${wpm} WPM — clear intelligibility window (110–155 WPM target).`;
+          paceEl.classList.remove("hidden", "is-warn");
+          paceEl.classList.add("is-steady");
+        }
+      }
       insertTranscript(text);
     } catch (error) {
       if (error.name !== "AbortError" && generation === state.generation) {
@@ -1030,5 +1061,13 @@
     state.autoStopOnSilence = Boolean(enabled);
   }
 
-  window.PreppedVoice = { init, setQuestion, stopAll, setBusy, consumeLastMetrics, clearEphemeralReplay, playQuestion, setAutoStopOnSilence };
+  function getEphemeralSnapshot() {
+    return {
+      blob: state.ephemeralBlob,
+      durationSeconds: state.lastDurationSeconds,
+      pauseCount: state.lastPauseCount,
+    };
+  }
+
+  window.PreppedVoice = { init, setQuestion, stopAll, setBusy, consumeLastMetrics, clearEphemeralReplay, playQuestion, setAutoStopOnSilence, getEphemeralSnapshot };
 })();

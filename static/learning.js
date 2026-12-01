@@ -568,6 +568,7 @@
       progress.lesson_titles = titles;
       renderProgress(progress);
       $("#learning-status").textContent = catalog.skills.length + " skills · " + catalog.tracks.length + " paths";
+      loadTechClarityDeck();
     } catch (error) {
       $("#learning-status").textContent = "Could not load curriculum";
       $("#learning-route-note").textContent = error.message;
@@ -1303,5 +1304,125 @@
       stopLearningRecording(true);
       stopListeningAudio();
     });
+  });
+
+  let techClarityTerms = [];
+  let techClarityCategory = "All";
+
+  async function speakClarityTerm(text, speed, btn) {
+    const orig = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "…"; }
+    try {
+      const res = await fetch("/api/voice/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, speed }),
+      });
+      if (!res.ok) throw new Error("Local TTS unavailable.");
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      audio.onended = () => URL.revokeObjectURL(url);
+      await audio.play();
+    } catch {
+      window.PreppedToast?.("Local TTS unavailable — practice the stressed syllables aloud.");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = orig; }
+    }
+  }
+
+  function renderTechClarityDeck() {
+    const grid = $("#tech-clarity-grid");
+    if (!grid) return;
+    grid.replaceChildren();
+    const visible = techClarityTerms.filter((t) => techClarityCategory === "All" || t.category === techClarityCategory);
+    for (const item of visible) {
+      const card = document.createElement("article");
+      card.className = "tech-clarity-card";
+      const top = document.createElement("div");
+      top.className = "rw-card-topline";
+      const term = document.createElement("strong");
+      term.className = "tech-clarity-term";
+      term.textContent = item.term;
+      const cat = document.createElement("span");
+      cat.className = "chip";
+      cat.textContent = item.category;
+      top.append(term, cat);
+
+      const stress = document.createElement("div");
+      stress.className = "tech-clarity-stress";
+      stress.textContent = `${item.stress} · ${item.ipa}`;
+      const slip = document.createElement("p");
+      slip.className = "section-help";
+      slip.textContent = item.common_slip;
+      const ex = document.createElement("p");
+      ex.className = "tech-clarity-example";
+      ex.textContent = "“" + item.example + "”";
+
+      const actions = document.createElement("div");
+      actions.className = "rw-card-actions";
+      const playNormal = document.createElement("button");
+      playNormal.type = "button";
+      playNormal.className = "button button-secondary";
+      playNormal.textContent = "▶ 1.0×";
+      playNormal.addEventListener("click", () => speakClarityTerm(item.term + ". " + item.example, 1.0, playNormal));
+      const playSlow = document.createElement("button");
+      playSlow.type = "button";
+      playSlow.className = "button button-quiet";
+      playSlow.textContent = "0.75×";
+      playSlow.addEventListener("click", () => speakClarityTerm(item.term, 0.75, playSlow));
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "button button-quiet";
+      saveBtn.textContent = "+ Memory";
+      saveBtn.addEventListener("click", async () => {
+        saveBtn.disabled = true;
+        try {
+          await request("/api/memory/items", {
+            method: "POST",
+            body: JSON.stringify({
+              item_type: "word",
+              front: `Pronounce clearly: ${item.term}`,
+              back: `${item.stress} (${item.ipa}). ${item.common_slip} Example: ${item.example}`,
+              source_type: "learning",
+              source_title: "Tech-Term Clarity Coach",
+              source_excerpt: item.example,
+            }),
+          });
+          saveBtn.textContent = "Saved ✓";
+          window.PreppedToast?.(`Saved '${item.term}' to FSRS-6 Memory.`);
+        } catch (err) {
+          saveBtn.textContent = String(err.message || "").toLowerCase().includes("already exists") ? "In Memory ✓" : "+ Memory";
+          if (saveBtn.textContent === "+ Memory") saveBtn.disabled = false;
+        }
+      });
+      actions.append(playNormal, playSlow, saveBtn);
+      card.append(top, stress, slip, ex, actions);
+      grid.append(card);
+    }
+  }
+
+  async function loadTechClarityDeck() {
+    if (techClarityTerms.length) {
+      renderTechClarityDeck();
+      return;
+    }
+    try {
+      const data = await request("/api/realworld/tech-clarity-deck");
+      techClarityTerms = Array.isArray(data.terms) ? data.terms : [];
+      renderTechClarityDeck();
+    } catch {}
+  }
+
+  $("#tech-clarity-filters")?.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-clarity-cat]");
+    if (!btn) return;
+    techClarityCategory = btn.dataset.clarityCat || "All";
+    for (const tab of document.querySelectorAll("#tech-clarity-filters [data-clarity-cat]")) {
+      const on = tab === btn;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", String(on));
+    }
+    renderTechClarityDeck();
   });
 })();

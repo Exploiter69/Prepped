@@ -11,7 +11,7 @@ import unicodedata
 from typing import Any
 
 from prepped.speaking_analytics import analyze_transcript, summarize_session_delivery
-from prepped.realworld import build_sharper_retake, extract_spoken_habit_proposals
+from prepped.realworld import build_micro_prescriptions, build_sharper_retake, extract_spoken_habit_proposals
 
 
 # These are deliberately small, inspectable phrase lists, not a language model.
@@ -451,9 +451,18 @@ def build_feedback(session: dict[str, Any], answers: list[dict[str, Any]]) -> di
         "answered_questions": sum(bool(by_question.get(q["id"], "").strip()) for q in questions),
         "total_questions": len(questions),
         "total_words": total_words,
-        "delivery_summary": summarize_session_delivery(all_question_analytics),
+        "delivery_summary": (delivery_summary := summarize_session_delivery(all_question_analytics)),
         "question_feedback": question_feedback,
         "rubric_feedback": rubric_feedback,
+        "micro_prescriptions": build_micro_prescriptions(
+            rubric_feedback=rubric_feedback,
+            delivery_summary=delivery_summary,
+            grammar_signals=[
+                sig
+                for qa in all_question_analytics
+                for sig in (qa.get("grammar_signals") or [])
+            ],
+        ),
         "habit_proposals": extract_spoken_habit_proposals(
             combined,
             source_title=str(session.get("scenario", {}).get("title") or session.get("scenario_id") or "Speaking practice"),

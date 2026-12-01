@@ -442,6 +442,7 @@
       renderSkills(overview.skills);
       renderWeek(overview.weekly_activity);
       renderHeatmap(overview.activity_heatmap || []);
+      renderBenchmarkVault();
       renderDeliveryTrends(overview.delivery_trends);
       renderGoals(goals.goals.filter(goal => goal.status === "active"),
         goals.goals.filter(goal => goal.status === "archived"));
@@ -567,4 +568,176 @@
       $("#progress-view").addEventListener("focusin", () => {});
     }
   });
+
+
+  /* ==========================================================================
+     Phase 9D — Opt-In Browser-Local "Day 1 vs. Today" Audio Benchmark Vault
+     Stored strictly in browser IndexedDB (zero server uploads or disk files).
+     ========================================================================== */
+  const VAULT_DB_NAME = "prepped_audio_vault_v1";
+  const VAULT_STORE = "benchmarks";
+  let vaultAudioUrls = [];
+
+  function openVaultDb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) { reject(new Error("IndexedDB unavailable.")); return; }
+      const req = window.indexedDB.open(VAULT_DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(VAULT_STORE)) {
+          db.createObjectStore(VAULT_STORE, { keyPath: "slot" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("Could not open local vault."));
+    });
+  }
+
+  async function saveBenchmarkSlot(slot, record) {
+    const db = await openVaultDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE, "readwrite");
+      tx.objectStore(VAULT_STORE).put({ slot, ...record });
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  }
+
+  async function loadAllBenchmarks() {
+    const db = await openVaultDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE, "readonly");
+      const req = tx.objectStore(VAULT_STORE).getAll();
+      req.onsuccess = () => { db.close(); resolve(req.result || []); };
+      req.onerror = () => { db.close(); reject(req.error); };
+    });
+  }
+
+  async function deleteBenchmarkSlot(slot) {
+    const db = await openVaultDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE, "readwrite");
+      tx.objectStore(VAULT_STORE).delete(slot);
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  }
+
+  async function wipeBenchmarkVault() {
+    const db = await openVaultDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE, "readwrite");
+      tx.objectStore(VAULT_STORE).clear();
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  }
+
+  async function renderBenchmarkVault() {
+    const grid = $("#benchmark-vault-grid");
+    const wipeBtn = $("#vault-wipe-btn");
+    if (!grid) return;
+    vaultAudioUrls.forEach((u) => URL.revokeObjectURL(u));
+    vaultAudioUrls = [];
+
+    let items = [];
+    try { items = await loadAllBenchmarks(); } catch { items = []; }
+    const bySlot = Object.fromEntries(items.map((it) => [it.slot, it]));
+    wipeBtn?.classList.toggle("hidden", items.length === 0);
+
+    grid.replaceChildren();
+    const defs = [
+      { slot: "day1", title: "Day 1 Baseline", empty: "Record a 60s pitch in Speak and click 'Pin Day 1 Baseline' (or log a snapshot above) to lock your starting point." },
+      { slot: "latest", title: "Latest Benchmark", empty: "Pin a newer take weeks later to hear and compare your pacing and clarity side-by-side." },
+    ];
+    for (const def of defs) {
+      const rec = bySlot[def.slot];
+      const card = node("article", "benchmark-slot-card");
+      const head = node("div", "rw-card-topline");
+      head.append(node("strong", "", def.title));
+      if (rec) {
+        head.append(node("span", "chip t", new Date(rec.savedAt).toLocaleDateString()));
+      } else {
+        head.append(node("span", "chip", "Not pinned yet"));
+      }
+      card.append(head);
+
+      if (!rec) {
+        card.append(node("p", "section-help", def.empty));
+      } else {
+        const metaBits = [rec.label || "Speaking benchmark"];
+        if (rec.durationSeconds) metaBits.push(`${Math.round(rec.durationSeconds)}s`);
+        if (rec.wpm) metaBits.push(`${rec.wpm} WPM`);
+        card.append(node("p", "section-help", metaBits.join(" · ")));
+        if (rec.excerpt) {
+          card.append(node("p", "benchmark-excerpt", "“" + String(rec.excerpt).slice(0, 180) + "”"));
+        }
+        if (rec.audioBlob instanceof Blob && rec.audioBlob.size > 0) {
+          const url = URL.createObjectURL(rec.audioBlob);
+          vaultAudioUrls.push(url);
+          const audio = document.createElement("audio");
+          audio.controls = true;
+          audio.preload = "metadata";
+          audio.src = url;
+          card.append(audio);
+        }
+        const del = node("button", "button button-quiet button-danger-text", "Remove clip");
+        del.type = "button";
+        del.addEventListener("click", async () => {
+          await deleteBenchmarkSlot(def.slot);
+          await renderBenchmarkVault();
+          window.PreppedToast?.(`Removed ${def.title} from browser vault.`);
+        });
+        card.append(del);
+      }
+      grid.append(card);
+    }
+  }
+
+  async function pinCurrentSpeakTake(slot) {
+    const snap = window.PreppedVoice?.getEphemeralSnapshot?.() || {};
+    const draft = ($("#answer-input")?.value || "").trim();
+    const words = draft ? draft.split(/\s+/).filter(Boolean).length : 0;
+    const wpm = snap.durationSeconds && words ? Math.round((words / snap.durationSeconds) * 60) : null;
+    try {
+      await saveBenchmarkSlot(slot, {
+        label: $("#scenario-title")?.textContent || "Speaking practice",
+        savedAt: new Date().toISOString(),
+        durationSeconds: snap.durationSeconds || null,
+        wpm,
+        excerpt: draft.slice(0, 240),
+        audioBlob: snap.blob || null,
+      });
+      await renderBenchmarkVault();
+      window.PreppedToast?.(`Pinned ${slot === "day1" ? "Day 1 Baseline" : "Latest Benchmark"} privately in browser vault.`);
+    } catch {
+      window.PreppedToast?.("Could not access browser IndexedDB vault.");
+    }
+  }
+
+  $("#ephemeral-pin-day1-btn")?.addEventListener("click", () => pinCurrentSpeakTake("day1"));
+  $("#ephemeral-pin-latest-btn")?.addEventListener("click", () => pinCurrentSpeakTake("latest"));
+  $("#vault-pin-snapshot-btn")?.addEventListener("click", async () => {
+    let existing = [];
+    try { existing = await loadAllBenchmarks(); } catch {}
+    const slot = existing.some((x) => x.slot === "day1") ? "latest" : "day1";
+    const summary = state.overview?.summary || {};
+    await saveBenchmarkSlot(slot, {
+      label: `Progress Snapshot (${summary.practice_sessions_completed || 0} sessions)`,
+      savedAt: new Date().toISOString(),
+      durationSeconds: null,
+      wpm: state.overview?.delivery_trends?.points?.slice(-1)?.[0]?.wpm || null,
+      excerpt: `Logged ${summary.lessons_completed || 0} lessons, ${summary.practice_sessions_completed || 0} practice sessions, and ${summary.memory_reviews_completed || 0} memory reviews.`,
+      audioBlob: null,
+    });
+    await renderBenchmarkVault();
+    window.PreppedToast?.(`Saved ${slot === "day1" ? "Day 1 Baseline" : "Latest Benchmark"} snapshot privately in browser vault.`);
+  });
+  $("#vault-wipe-btn")?.addEventListener("click", async () => {
+    if (!window.confirm("Wipe all pinned Day 1 / Today benchmark clips from this browser?")) return;
+    await wipeBenchmarkVault();
+    await renderBenchmarkVault();
+    window.PreppedToast?.("Browser audio benchmark vault wiped.");
+  });
+  window.PreppedWipeBenchmarkVault = wipeBenchmarkVault;
 })();

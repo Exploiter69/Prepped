@@ -1,0 +1,49 @@
+{
+  "id": "ctc-offer-negotiation",
+  "version": "1.0.0",
+  "title": "CTC & Offer Expectation Conversation",
+  "description": "Navigate early-career compensation and offer questions with composure: avoid freezing or under-selling, anchor on value and market bands, and clarify total comp.",
+  "role": "HR Compensation Partner",
+  "estimated_minutes": 5,
+  "questions": [
+    {
+      "id": "ctc_expected",
+      "prompt": "We liked your technical round. Before we prepare an offer, what is your expected CTC or stipend range?"
+    },
+    {
+      "id": "ctc_value",
+      "prompt": "Our standard fresher band is slightly lower than what you mentioned. Why do you believe your background justifies the top of the band?"
+    },
+    {
+      "id": "ctc_clarify",
+      "prompt": "We have shared the offer letter with fixed pay, variable bonus, and joining location. What clarifying questions would you ask politely before accepting?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a listener immediately grasp the main point without decoding jargon?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are the context, personal action, trade-off, and next step presented in logical order?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete files, metrics, blockers, or verification steps?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the response crisp and free of unnecessary rambling or repetition?"
+    }
+  ]
+}

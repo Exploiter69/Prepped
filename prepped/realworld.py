@@ -1413,6 +1413,259 @@ class AutopsyCreateRequest(BaseModel):
     auto_queue_memory: bool = True
 
 
+
+
+# ============================================================================
+# Phase 9D — Just-in-Time Micro-Prescriptions & Tech-Term Clarity Coach
+# ============================================================================
+
+MICRO_PRESCRIPTION_CATALOG: dict[str, dict[str, Any]] = {
+    "clarity": {
+        "lesson_id": "concise-technical-sentences",
+        "title": "Trim clutter for crisp spoken sentences",
+        "minutes": 4,
+        "trigger_label": "Clarity signal",
+        "reason": "Practice leading with one direct topic sentence before adding technical details.",
+    },
+    "structure": {
+        "lesson_id": "structured-project-summary",
+        "title": "Structure a project summary",
+        "minutes": 4,
+        "trigger_label": "Structure signal",
+        "reason": "Lock Problem -> Ownership -> Trade-Off -> Verification ordering so listeners never get lost.",
+    },
+    "specificity": {
+        "lesson_id": "specific-explanations",
+        "title": "Make explanations specific",
+        "minutes": 4,
+        "trigger_label": "Specificity signal",
+        "reason": "Replace generic claims with one named artifact, rejected alternative, and test check.",
+    },
+    "conciseness": {
+        "lesson_id": "speaking-432-fluency",
+        "title": "Build oral fluency with the 4/3/2 method",
+        "minutes": 5,
+        "trigger_label": "Conciseness & pacing",
+        "reason": "Compress the same explanation into tighter time windows to cut repetition.",
+    },
+    "fillers": {
+        "lesson_id": "speaking-thinking-aloud",
+        "title": "Pause calmly instead of using filler words",
+        "minutes": 3,
+        "trigger_label": "Repeated vocal fillers",
+        "reason": "Train a calm 1-second silent pause instead of bridging with 'basically', 'um', or 'like'.",
+    },
+    "fast_pace": {
+        "lesson_id": "pronunciation-thought-groups",
+        "title": "Chunk speech into natural thought groups",
+        "minutes": 4,
+        "trigger_label": "Fast pace (>165 WPM)",
+        "reason": "Insert micro-pauses between engineering clauses so interviewers absorb every trade-off.",
+    },
+    "passive_ownership": {
+        "lesson_id": "project-personal-ownership",
+        "title": "Separate your role from the team's work",
+        "minutes": 4,
+        "trigger_label": "Passive 'we' phrasing",
+        "reason": "Follow team context immediately with concrete 'I built / I debugged / I tested' statements.",
+    },
+    "l1_grammar": {
+        "lesson_id": "tense-control-storytelling",
+        "title": "Control verb tenses in project stories",
+        "minutes": 4,
+        "trigger_label": "Workplace phrasing slip",
+        "reason": "Clean up common verb tense, article, and L1-transfer patterns for international panels.",
+    },
+}
+
+TECH_CLARITY_DECK: tuple[dict[str, str], ...] = (
+    {
+        "id": "cache",
+        "term": "cache",
+        "category": "Systems",
+        "ipa": "/kæʃ/",
+        "stress": "CASH (1 syllable)",
+        "common_slip": "Avoid saying 'cash-ay' (that's cachet) or 'catch'.",
+        "example": "We added an in-memory cache to cut repeated database lookups.",
+    },
+    {
+        "id": "daemon",
+        "term": "daemon",
+        "category": "Systems",
+        "ipa": "/ˈdiː.mən/",
+        "stress": "DEE-muhn",
+        "common_slip": "Stress the first syllable cleanly; rhymes with 'demon', not 'day-mon'.",
+        "example": "The background daemon watches the queue and restarts failed workers.",
+    },
+    {
+        "id": "tuple",
+        "term": "tuple",
+        "category": "Systems",
+        "ipa": "/ˈtuː.pəl/ or /ˈtʌp.əl/",
+        "stress": "TOO-puhl or TUH-puhl",
+        "common_slip": "Keep the ending '-puhl' light; both 'TOO-puhl' and 'TUH-puhl' are standard.",
+        "example": "Python returns an immutable tuple of status code and payload.",
+    },
+    {
+        "id": "queue",
+        "term": "queue",
+        "category": "Systems",
+        "ipa": "/kjuː/",
+        "stress": "KYOO (identical to the letter 'Q')",
+        "common_slip": "Never pronounce the silent '-ueue' as 'kway' or 'kyoo-ee'.",
+        "example": "Jobs wait in a FIFO queue before worker threads process them.",
+    },
+    {
+        "id": "async",
+        "term": "async / asynchronous",
+        "category": "Systems",
+        "ipa": "/ˈeɪ.sɪŋk/ · /eɪˈsɪŋ.krə.nəs/",
+        "stress": "AY-sink · ay-SINK-ruh-nuhs",
+        "common_slip": "Keep the 'k' crisp in 'sink' rather than swallowing the middle syllable.",
+        "example": "FastAPI uses async handlers so I/O calls do not block other requests.",
+    },
+    {
+        "id": "mutex",
+        "term": "mutex",
+        "category": "Systems",
+        "ipa": "/ˈmjuː.teks/",
+        "stress": "MYOO-teks",
+        "common_slip": "Short for 'mutual exclusion'; avoid 'muh-teks'.",
+        "example": "A mutex guards the shared counter against race conditions.",
+    },
+    {
+        "id": "hierarchy",
+        "term": "hierarchy",
+        "category": "Systems",
+        "ipa": "/ˈhaɪ.ə.rɑːr.ki/",
+        "stress": "HY-uh-rar-kee",
+        "common_slip": "Avoid dropping the second syllable ('hire-kee'); enunciate 'HY-uh-rar-kee'.",
+        "example": "The memory hierarchy trades size for speed from L1 cache down to disk.",
+    },
+    {
+        "id": "heuristic",
+        "term": "heuristic",
+        "category": "Systems",
+        "ipa": "/hjʊəˈrɪs.tɪk/",
+        "stress": "hyoo-RIS-tik",
+        "common_slip": "Stress lands on '-RIS-', not the first syllable.",
+        "example": "Prepped uses a transparent deterministic heuristic rather than an opaque score.",
+    },
+    {
+        "id": "schema",
+        "term": "schema",
+        "category": "Databases",
+        "ipa": "/ˈskiː.mə/",
+        "stress": "SKEE-muh",
+        "common_slip": "Hard 'sk' sound (like 'scheme'), not 'shee-mah'.",
+        "example": "We versioned the SQLite schema so local migrations stay safe.",
+    },
+    {
+        "id": "sqlite",
+        "term": "SQLite",
+        "category": "Databases",
+        "ipa": "/ˌɛs.kjuː.ɛlˈlaɪt/ or /ˈsiː.kwəl.laɪt/",
+        "stress": "S-Q-L-ite or SEE-kwuhl-lite",
+        "common_slip": "Pause briefly between 'SQL' and 'lite' so it stays crisp.",
+        "example": "SQLite runs embedded inside the process with zero external server setup.",
+    },
+    {
+        "id": "postgresql",
+        "term": "PostgreSQL / Postgres",
+        "category": "Databases",
+        "ipa": "/ˈpoʊst.ɡrɛs/",
+        "stress": "POST-gres",
+        "common_slip": "Do not rush into 'pos-gray'; keep the 't' and 'gres' clear.",
+        "example": "We used Postgres indexing to cut p95 query latency under 20 milliseconds.",
+    },
+    {
+        "id": "idempotent",
+        "term": "idempotent",
+        "category": "Databases",
+        "ipa": "/ˌaɪ.dɛmˈpoʊ.tənt/",
+        "stress": "eye-dem-POH-tuhnt",
+        "common_slip": "Stress '-POH-' cleanly so interviewers catch this high-signal distributed term.",
+        "example": "Making webhook handlers idempotent prevented duplicate database inserts on retries.",
+    },
+    {
+        "id": "linux",
+        "term": "Linux",
+        "category": "DevOps & Web",
+        "ipa": "/ˈlɪn.əks/",
+        "stress": "LIN-uhks",
+        "common_slip": "Short 'i' as in 'pin', not 'LYE-nuks'.",
+        "example": "I run my daily development stack on Linux with containers and systemd.",
+    },
+    {
+        "id": "kubernetes",
+        "term": "Kubernetes",
+        "category": "DevOps & Web",
+        "ipa": "/ˌkuː.bərˈnɛt.iːz/",
+        "stress": "koo-ber-NET-eez",
+        "common_slip": "Pronounce the final '-eez' syllable cleanly; or say 'K8s' (K-eights) casually.",
+        "example": "Kubernetes automates rolling updates and container health checks.",
+    },
+    {
+        "id": "nginx",
+        "term": "NGINX",
+        "category": "DevOps & Web",
+        "ipa": "/ˌɛn.dʒɪnˈɛks/",
+        "stress": "Engine-X",
+        "common_slip": "Never spell out 'N-G-I-N-X'; always pronounce 'Engine-X'.",
+        "example": "We placed NGINX as a reverse proxy in front of our FastAPI workers.",
+    },
+    {
+        "id": "archive",
+        "term": "archive",
+        "category": "DevOps & Web",
+        "ipa": "/ˈɑːr.kaɪv/",
+        "stress": "AR-kyve",
+        "common_slip": "Hard 'k' sound ('AR-kyve'), not 'AR-chive'.",
+        "example": "We verified the model archive checksum before extracting it locally.",
+    },
+)
+
+
+def build_micro_prescriptions(
+    *,
+    rubric_feedback: list[dict[str, Any]] | None = None,
+    delivery_summary: dict[str, Any] | None = None,
+    grammar_signals: list[dict[str, Any]] | None = None,
+    max_items: int = 3,
+) -> list[dict[str, Any]]:
+    """Map failed rubric criteria, pace/filler issues, or L1 slips to targeted 3-5 min Learn lessons."""
+    chosen_keys: list[str] = []
+
+    for item in rubric_feedback or []:
+        cid = str(item.get("criterion_id") or "")
+        status = str(item.get("status") or "")
+        if status != "evidence_found" and cid in MICRO_PRESCRIPTION_CATALOG and cid not in chosen_keys:
+            chosen_keys.append(cid)
+
+    ds = delivery_summary or {}
+    if int(ds.get("total_fillers") or 0) >= 3 and "fillers" not in chosen_keys:
+        chosen_keys.append("fillers")
+    wpm = ds.get("average_wpm")
+    if isinstance(wpm, (int, float)) and wpm > 165 and "fast_pace" not in chosen_keys:
+        chosen_keys.append("fast_pace")
+
+    for sig in grammar_signals or []:
+        rule_id = str(sig.get("rule_id") or sig.get("id") or "")
+        if rule_id in {"passive_team_only", "passive_team_claim"} and "passive_ownership" not in chosen_keys:
+            chosen_keys.append("passive_ownership")
+        elif rule_id and "l1_grammar" not in chosen_keys:
+            chosen_keys.append("l1_grammar")
+
+    return [dict(MICRO_PRESCRIPTION_CATALOG[k]) for k in chosen_keys[:max_items]]
+
+
+class MicroPrescriptionRequest(BaseModel):
+    rubric_feedback: list[dict[str, Any]] = Field(default_factory=list)
+    delivery_summary: dict[str, Any] = Field(default_factory=dict)
+    grammar_signals: list[dict[str, Any]] = Field(default_factory=list)
+    max_items: int = Field(default=3, ge=1, le=5)
+
+
 class ClaimFollowupRequest(BaseModel):
     transcript: str = Field(max_length=6000)
     question_prompt: str = Field(default="", max_length=1000)
@@ -1670,5 +1923,24 @@ def create_realworld_router(db_path: Path) -> APIRouter:
             if cur.rowcount == 0:
                 raise HTTPException(status_code=404, detail="Autopsy log not found.")
         return None
+
+    @router.post("/micro-prescriptions")
+    def post_micro_prescriptions(payload: MicroPrescriptionRequest) -> dict[str, Any]:
+        items = build_micro_prescriptions(
+            rubric_feedback=payload.rubric_feedback,
+            delivery_summary=payload.delivery_summary,
+            grammar_signals=payload.grammar_signals,
+            max_items=payload.max_items,
+        )
+        return {"prescriptions": items, "count": len(items)}
+
+    @router.get("/tech-clarity-deck")
+    def get_tech_clarity_deck() -> dict[str, Any]:
+        return {
+            "terms": list(TECH_CLARITY_DECK),
+            "count": len(TECH_CLARITY_DECK),
+            "categories": ["All", "Systems", "Databases", "DevOps & Web"],
+            "note": "Focused on clear word stress and intelligibility for Indian engineering interviews—never accent erasure.",
+        }
 
     return router

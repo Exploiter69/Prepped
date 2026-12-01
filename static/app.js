@@ -816,6 +816,7 @@ function renderFeedback(feedback) {
     }
     rubricTarget.append(card);
   }
+  renderFeedbackPrescriptions(feedback);
   renderFeedbackHabitsAndSharper(feedback);
   syncFeedbackMobileTab("all");
 }
@@ -1546,3 +1547,46 @@ $("#feedback-sharper-verify-btn")?.addEventListener("click", async () => {
     if (statusEl) statusEl.textContent = error.message || "Could not verify phrasing.";
   }
 });
+
+
+function renderFeedbackPrescriptions(feedback) {
+  const card = $("#feedback-prescriptions-card");
+  const list = $("#feedback-prescriptions-list");
+  if (!card || !list) return;
+  const items = Array.isArray(feedback?.micro_prescriptions) ? feedback.micro_prescriptions : [];
+  list.replaceChildren();
+  if (!items.length) {
+    card.classList.add("hidden");
+    return;
+  }
+  card.classList.remove("hidden");
+  items.forEach((rx) => {
+    const row = document.createElement("article");
+    row.className = "rw-habit-row";
+    const copy = document.createElement("div");
+    copy.className = "rw-habit-copy";
+    const meta = document.createElement("div");
+    meta.className = "rw-habit-meta";
+    const chip = document.createElement("span");
+    chip.className = "chip t";
+    chip.textContent = `${rx.trigger_label || "Targeted drill"} · ${rx.minutes || 3} min`;
+    meta.append(chip);
+    const title = document.createElement("strong");
+    title.textContent = rx.title;
+    const reason = document.createElement("p");
+    reason.className = "section-help";
+    reason.textContent = rx.reason || "";
+    copy.append(meta, title, reason);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "button button-primary rw-habit-save-btn";
+    btn.dataset.prescriptionLessonId = rx.lesson_id;
+    btn.textContent = "Start 3-min drill →";
+    btn.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("prepped:start-lesson", { detail: { lessonId: rx.lesson_id } }));
+    });
+    row.append(copy, btn);
+    list.append(row);
+  });
+}

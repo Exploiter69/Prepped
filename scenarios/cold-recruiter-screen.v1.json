@@ -1,0 +1,49 @@
+{
+  "id": "cold-recruiter-screen",
+  "version": "1.0.0",
+  "title": "Cold Recruiter Screening Call",
+  "description": "Handle an unscheduled 10-minute recruiter call smoothly: 45-second value pitch, availability/location clarity, and smart closing questions.",
+  "role": "Technical Recruiter",
+  "estimated_minutes": 5,
+  "questions": [
+    {
+      "id": "rec_pitch",
+      "prompt": "Hi! Thanks for picking up—can you give me a quick 45-second overview of your background and the strongest project you've built?"
+    },
+    {
+      "id": "rec_fit",
+      "prompt": "This role focuses on backend APIs and shipping reliable code quickly. Why are you interested in our team, and what is your graduation or joining timeline?"
+    },
+    {
+      "id": "rec_questions",
+      "prompt": "Before I pass your profile to the hiring manager, what 1–2 questions do you have about the role or interview process?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a listener immediately grasp the main point without decoding jargon?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are the context, personal action, trade-off, and next step presented in logical order?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete files, metrics, blockers, or verification steps?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the response crisp and free of unnecessary rambling or repetition?"
+    }
+  ]
+}
