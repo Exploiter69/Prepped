@@ -8,10 +8,17 @@ Design principles:
 """
 from __future__ import annotations
 
+import json
 import re
+import sqlite3
+import unicodedata
 from collections import Counter
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
+
+from prepped.database import connect_database
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
@@ -1074,6 +1081,338 @@ class HonestyCheckRequest(BaseModel):
     response_text: str = Field(min_length=1, max_length=6000)
 
 
+
+
+# ============================================================================
+# Phase 9C — "Interview in N Days" Countdown Sprint Mode &
+# Post-Interview Autopsy Journal -> Custom Recovery Studio
+# ============================================================================
+
+REALWORLD_TABLES_SQL = """
+CREATE TABLE IF NOT EXISTS interview_sprints (
+    id TEXT PRIMARY KEY,
+    company TEXT NOT NULL,
+    role TEXT NOT NULL,
+    interview_date TEXT NOT NULL,
+    resume_summary TEXT NOT NULL DEFAULT '',
+    jd_text TEXT NOT NULL DEFAULT '',
+    focus_skills_json TEXT NOT NULL DEFAULT '[]',
+    days_json TEXT NOT NULL DEFAULT '[]',
+    status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'completed', 'archived')),
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS interview_autopsies (
+    id TEXT PRIMARY KEY,
+    company TEXT NOT NULL,
+    role TEXT NOT NULL,
+    round_name TEXT NOT NULL DEFAULT 'Technical Round',
+    interview_date TEXT NOT NULL,
+    questions_json TEXT NOT NULL DEFAULT '[]',
+    recovery_questions_json TEXT NOT NULL DEFAULT '[]',
+    memory_cards_json TEXT NOT NULL DEFAULT '[]',
+    notes TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+);
+"""
+
+
+def _rw_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _rw_norm_front(text: str) -> str:
+    return " ".join(unicodedata.normalize("NFKC", str(text or "")).casefold().split())
+
+
+def initialize_realworld_database(db_path: Path) -> None:
+    """Create Phase 9C real-world sprint and autopsy tables idempotently."""
+    with connect_database(Path(db_path)) as conn:
+        conn.executescript(REALWORLD_TABLES_SQL)
+
+
+def _extract_sprint_skills(jd_text: str, resume_summary: str) -> list[str]:
+    corpus = f"{jd_text}\n{resume_summary}"
+    found: list[str] = []
+    for label, pat, _, _ in STACK_DETECTORS:
+        if pat.search(corpus) and label not in found:
+            found.append(label)
+    extra = [
+        ("DSA / Algorithms", re.compile(r"\b(?:dsa|data\s+structures|algorithms?|leetcode|trees?|graphs?|dp)\b", re.I)),
+        ("System Design", re.compile(r"\b(?:system\s+design|scalability|microservices|load\s+balanc|distributed)\b", re.I)),
+        ("OS / Networks", re.compile(r"\b(?:operating\s+systems?|tcp|http|dns|networking|linux|threads?|deadlock)\b", re.I)),
+        ("DBMS / SQL", re.compile(r"\b(?:dbms|sql|acid|transactions?|normali[sz]ation|indexing)\b", re.I)),
+    ]
+    for label, pat in extra:
+        if pat.search(corpus) and label not in found:
+            found.append(label)
+    return found[:8]
+
+
+def build_countdown_sprint_plan(
+    *,
+    company: str,
+    role: str,
+    interview_date: str,
+    jd_text: str = "",
+    resume_summary: str = "",
+    today: date | None = None,
+) -> tuple[list[str], list[dict[str, Any]]]:
+    """Deterministically build an N-day (3 to 14 days) interview countdown sprint."""
+    target_dt = date.fromisoformat(interview_date.strip())
+    ref_today = today or date.today()
+    raw_delta = (target_dt - ref_today).days
+    total_days = max(3, min(14, raw_delta if raw_delta >= 1 else 3))
+    skills = _extract_sprint_skills(jd_text, resume_summary)
+    stack_hint = ", ".join(skills[:4]) if skills else "your core project stack & CS fundamentals"
+
+    templates: list[tuple[str, str, str, str]] = [
+        (
+            "Resume Bullet Defense & 60s Intro",
+            f"Run 'Defend Every Bullet' on your resume for {company} ({role}) and lock a crisp 60-second introduction with zero fillers.",
+            "resume",
+            "Open Resume Prep →",
+        ),
+        (
+            "Real Repo & Project Architecture Defense",
+            f"Scan your flagship project repo and defend concrete trade-offs, failure modes, and schema choices relevant to {stack_hint}.",
+            "projects",
+            "Open Project Studio →",
+        ),
+        (
+            "Stack-Matched Technical & DSA Think-Aloud",
+            f"Rehearse constraints, brute-force bottlenecks, and complexity aloud focused on {stack_hint}.",
+            "dsa",
+            "Launch DSA Think-Aloud →",
+        ),
+        (
+            "Audio-Only Phone Screen & Claim Probing",
+            "Switch Speak into Phone Screen Mode (prompt text masked) and answer 2+ dynamic claim follow-ups without reading notes.",
+            "speak",
+            "Open Speak Studio →",
+        ),
+        (
+            "System Design & Behavioral Trade-Offs",
+            f"Walk through a 4-block architecture design and 2 ownership/conflict stories tailored to {role}.",
+            "sd",
+            "Launch System Design →",
+        ),
+        (
+            "Full Timed Mock Under Pressure",
+            f"Run a full Timed Mock with the Skeptical Senior Engineer or Impatient Panelist persona (60s–90s cutoffs) + Honesty Drill.",
+            "mock",
+            "Launch Timed Mock →",
+        ),
+    ]
+
+    days: list[dict[str, Any]] = []
+    for idx in range(total_days):
+        day_num = idx + 1
+        sched_date = (ref_today + timedelta(days=idx)).isoformat()
+        if day_num == total_days:
+            title = "Final Day · Calm FSRS-6 Memory Revision Only"
+            detail = "Zero new cramming. Review your due FSRS-6 phrasing cards aloud, do a 2-minute warm-up, and rest well before the interview."
+            action_key = "memory"
+            action_label = "Open Memory Queue →"
+        elif day_num == total_days - 1:
+            title, detail, action_key, action_label = templates[5]
+        else:
+            title, detail, action_key, action_label = templates[idx % 5]
+        days.append({
+            "day": day_num,
+            "date": sched_date,
+            "title": title,
+            "detail": detail,
+            "action_key": action_key,
+            "action_label": action_label,
+            "completed": False,
+        })
+    return skills, days
+
+
+def _sync_fsrs_target_date(conn: sqlite3.Connection, interview_date: str) -> None:
+    """Sync sprint interview date to learner_preferences.placement_target_date so FSRS caps intervals."""
+    now = _rw_now()
+    try:
+        row = conn.execute("SELECT id FROM learner_preferences WHERE id = 1").fetchone()
+        if row:
+            conn.execute(
+                "UPDATE learner_preferences SET placement_target_date = ?, updated_at = ? WHERE id = 1",
+                (interview_date, now),
+            )
+        else:
+            conn.execute(
+                """
+                INSERT INTO learner_preferences
+                    (id, tts_speed, theme, text_size, ephemeral_audio_replay,
+                     placement_target_date, daily_review_cap, easy_days, enable_fuzz, updated_at)
+                VALUES (1, 1.0, 'light', 'normal', 1, ?, 30, '', 1, ?)
+                """,
+                (interview_date, now),
+            )
+    except sqlite3.OperationalError:
+        pass
+
+
+def _sprint_from_row(row: sqlite3.Row) -> dict[str, Any]:
+    d = dict(row)
+    days = json.loads(d.pop("days_json") or "[]")
+    skills = json.loads(d.pop("focus_skills_json") or "[]")
+    today_dt = date.today()
+    try:
+        target_dt = date.fromisoformat(d["interview_date"])
+        days_remaining = max(0, (target_dt - today_dt).days)
+    except ValueError:
+        days_remaining = 0
+    done_count = sum(1 for item in days if item.get("completed"))
+    next_milestone = next((item for item in days if not item.get("completed")), days[-1] if days else None)
+    return {
+        **d,
+        "focus_skills": skills,
+        "days": days,
+        "days_remaining": days_remaining,
+        "completed_days": done_count,
+        "total_days": len(days),
+        "today_milestone": next_milestone,
+    }
+
+
+def build_autopsy_recovery(
+    *,
+    company: str,
+    role: str,
+    round_name: str,
+    stumped_questions: list[dict[str, str]],
+) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    """Convert real stumped interview questions into a custom Recovery Studio + Memory cards."""
+    recovery_questions: list[dict[str, Any]] = []
+    memory_cards: list[dict[str, str]] = []
+
+    for idx, entry in enumerate(stumped_questions[:8], start=1):
+        q_text = str(entry.get("question") or "").strip()
+        if not q_text:
+            continue
+        what_said = str(entry.get("what_i_said") or "").strip()
+        ideal = str(entry.get("ideal_angle") or "").strip()
+
+        tip_parts = [f"Real question from {company} ({round_name})."]
+        if what_said:
+            tip_parts.append(f"Last time you said: “{what_said[:140]}”. Tighten your structure and lead with the direct answer.")
+        if ideal:
+            tip_parts.append(f"Anchor on: {ideal[:180]}.")
+        else:
+            tip_parts.append("Structure: 1-line direct answer -> concrete example/mechanism -> trade-off or honest boundary.")
+
+        recovery_questions.append({
+            "id": f"autopsy_q_{idx}",
+            "topic": f"Recovery · {company} ({round_name})",
+            "prompt": q_text[:500],
+            "tip": " ".join(tip_parts)[:320],
+        })
+
+        card_back = ideal or (
+            f"Give a direct 1-sentence answer first, then one concrete technical detail or trade-off. "
+            f"(Logged after {company} · {role} · {round_name})"
+        )
+        memory_cards.append({
+            "item_type": "concept",
+            "front": f"[{company}] {q_text}"[:240],
+            "back": card_back[:2000],
+            "source_excerpt": what_said[:220] if what_said else q_text[:220],
+        })
+
+    return recovery_questions, memory_cards
+
+
+def _insert_memory_cards_dedup(
+    conn: sqlite3.Connection,
+    cards: list[dict[str, str]],
+    *,
+    source_type: str,
+    source_id: str,
+    source_title: str,
+) -> int:
+    """Insert generated recovery cards into learning_memory with duplicate protection."""
+    now_iso = _rw_now()
+    added = 0
+    for card in cards:
+        front = str(card.get("front") or "").strip()[:240]
+        back = str(card.get("back") or "").strip()[:2000]
+        item_type = str(card.get("item_type") or "concept")
+        if item_type not in {"word", "phrase", "correction", "concept", "example"}:
+            item_type = "concept"
+        if not front or not back:
+            continue
+        norm = _rw_norm_front(front)
+        existing = conn.execute(
+            "SELECT id FROM learning_memory WHERE normalised_front = ? AND dismissed_at IS NULL",
+            (norm,),
+        ).fetchone()
+        if existing:
+            continue
+        conn.execute(
+            """
+            INSERT INTO learning_memory
+                (id, item_type, front, back, normalised_front, source_type, source_id,
+                 source_title, source_excerpt, status, created_at, updated_at, due_at,
+                 interval_days, repetitions, lapses, last_reviewed_at, last_rating,
+                 fsrs_stability, fsrs_difficulty, fsrs_state, fsrs_desired_retention)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, 0, 0, 0, NULL, NULL, 0.0, 5.0, 'new', 0.9)
+            """,
+            (
+                str(uuid4()),
+                item_type,
+                front,
+                back,
+                norm,
+                source_type,
+                source_id,
+                source_title[:200],
+                card.get("source_excerpt"),
+                now_iso,
+                now_iso,
+                now_iso,
+            ),
+        )
+        added += 1
+    return added
+
+
+def _autopsy_from_row(row: sqlite3.Row) -> dict[str, Any]:
+    d = dict(row)
+    return {
+        **d,
+        "questions": json.loads(d.pop("questions_json") or "[]"),
+        "recovery_questions": json.loads(d.pop("recovery_questions_json") or "[]"),
+        "memory_cards": json.loads(d.pop("memory_cards_json") or "[]"),
+    }
+
+
+class SprintCreateRequest(BaseModel):
+    company: str = Field(min_length=1, max_length=120)
+    role: str = Field(min_length=1, max_length=120)
+    interview_date: str = Field(min_length=8, max_length=20)
+    resume_summary: str = Field(default="", max_length=6000)
+    jd_text: str = Field(default="", max_length=15000)
+
+
+class AutopsyQuestionItem(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+    what_i_said: str = Field(default="", max_length=2000)
+    ideal_angle: str = Field(default="", max_length=2000)
+
+
+class AutopsyCreateRequest(BaseModel):
+    company: str = Field(min_length=1, max_length=120)
+    role: str = Field(default="Software Engineer", max_length=120)
+    round_name: str = Field(default="Technical Round", max_length=120)
+    interview_date: str = Field(default="", max_length=20)
+    stumped_questions: list[AutopsyQuestionItem] = Field(min_length=1, max_length=8)
+    notes: str = Field(default="", max_length=2000)
+    auto_queue_memory: bool = True
+
+
 class ClaimFollowupRequest(BaseModel):
     transcript: str = Field(max_length=6000)
     question_prompt: str = Field(default="", max_length=1000)
@@ -1161,5 +1500,175 @@ def create_realworld_router(db_path: Path) -> APIRouter:
     @router.post("/honesty-check")
     def post_honesty_check(payload: HonestyCheckRequest) -> dict[str, Any]:
         return evaluate_honesty_response(payload.response_text)
+
+    @router.get("/sprints")
+    def get_sprints() -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            rows = conn.execute(
+                "SELECT * FROM interview_sprints ORDER BY created_at DESC LIMIT 20"
+            ).fetchall()
+        sprints = [_sprint_from_row(r) for r in rows]
+        active = next((s for s in sprints if s["status"] == "active"), None)
+        return {"sprints": sprints, "active_sprint": active}
+
+    @router.post("/sprints", status_code=201)
+    def post_sprint(payload: SprintCreateRequest) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        try:
+            date.fromisoformat(payload.interview_date.strip())
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail="Use YYYY-MM-DD format for the interview date.") from exc
+
+        skills, days = build_countdown_sprint_plan(
+            company=payload.company.strip(),
+            role=payload.role.strip(),
+            interview_date=payload.interview_date.strip(),
+            jd_text=payload.jd_text,
+            resume_summary=payload.resume_summary,
+        )
+        sid = str(uuid4())
+        now = _rw_now()
+        with connect_database(Path(db_path)) as conn:
+            conn.execute("UPDATE interview_sprints SET status = 'archived', updated_at = ? WHERE status = 'active'", (now,))
+            conn.execute(
+                """
+                INSERT INTO interview_sprints
+                    (id, company, role, interview_date, resume_summary, jd_text,
+                     focus_skills_json, days_json, status, created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?)
+                """,
+                (
+                    sid,
+                    payload.company.strip()[:120],
+                    payload.role.strip()[:120],
+                    payload.interview_date.strip(),
+                    payload.resume_summary.strip()[:6000],
+                    payload.jd_text.strip()[:15000],
+                    json.dumps(skills, ensure_ascii=False),
+                    json.dumps(days, ensure_ascii=False),
+                    now,
+                    now,
+                ),
+            )
+            _sync_fsrs_target_date(conn, payload.interview_date.strip())
+            row = conn.execute("SELECT * FROM interview_sprints WHERE id = ?", (sid,)).fetchone()
+        return {
+            "sprint": _sprint_from_row(row),
+            "fsrs_synced": True,
+            "note": f"Locked {len(days)}-day countdown sprint for {payload.company.strip()} and synced Memory's FSRS-6 target date cap.",
+        }
+
+    @router.post("/sprints/{sprint_id}/days/{day_number}/toggle")
+    def post_toggle_sprint_day(sprint_id: str, day_number: int) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            row = conn.execute("SELECT * FROM interview_sprints WHERE id = ?", (sprint_id,)).fetchone()
+            if row is None:
+                raise HTTPException(status_code=404, detail="Sprint not found.")
+            days = json.loads(row["days_json"] or "[]")
+            matched = False
+            for d in days:
+                if int(d.get("day", -1)) == day_number:
+                    d["completed"] = not bool(d.get("completed"))
+                    matched = True
+                    break
+            if not matched:
+                raise HTTPException(status_code=404, detail="Sprint day not found.")
+            all_done = bool(days) and all(bool(d.get("completed")) for d in days)
+            next_status = "completed" if all_done else "active"
+            conn.execute(
+                "UPDATE interview_sprints SET days_json = ?, status = ?, updated_at = ? WHERE id = ?",
+                (json.dumps(days, ensure_ascii=False), next_status, _rw_now(), sprint_id),
+            )
+            updated = conn.execute("SELECT * FROM interview_sprints WHERE id = ?", (sprint_id,)).fetchone()
+        return {"sprint": _sprint_from_row(updated)}
+
+    @router.delete("/sprints/{sprint_id}", status_code=204)
+    def delete_sprint(sprint_id: str) -> None:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            cur = conn.execute("DELETE FROM interview_sprints WHERE id = ?", (sprint_id,))
+            if cur.rowcount == 0:
+                raise HTTPException(status_code=404, detail="Sprint not found.")
+        return None
+
+    @router.get("/autopsies")
+    def get_autopsies() -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            rows = conn.execute(
+                "SELECT * FROM interview_autopsies ORDER BY created_at DESC LIMIT 30"
+            ).fetchall()
+        return {"autopsies": [_autopsy_from_row(r) for r in rows]}
+
+    @router.post("/autopsies", status_code=201)
+    def post_autopsy(payload: AutopsyCreateRequest) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        q_dicts = [
+            {
+                "question": q.question.strip(),
+                "what_i_said": q.what_i_said.strip(),
+                "ideal_angle": q.ideal_angle.strip(),
+            }
+            for q in payload.stumped_questions
+            if q.question.strip()
+        ]
+        if not q_dicts:
+            raise HTTPException(status_code=400, detail="Add at least one stumped interview question.")
+        recovery_qs, mem_cards = build_autopsy_recovery(
+            company=payload.company.strip(),
+            role=payload.role.strip(),
+            round_name=payload.round_name.strip(),
+            stumped_questions=q_dicts,
+        )
+        aid = str(uuid4())
+        now = _rw_now()
+        interview_dt = payload.interview_date.strip() or date.today().isoformat()
+        queued_count = 0
+        with connect_database(Path(db_path)) as conn:
+            conn.execute(
+                """
+                INSERT INTO interview_autopsies
+                    (id, company, role, round_name, interview_date,
+                     questions_json, recovery_questions_json, memory_cards_json, notes, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    aid,
+                    payload.company.strip()[:120],
+                    payload.role.strip()[:120],
+                    payload.round_name.strip()[:120],
+                    interview_dt[:20],
+                    json.dumps(q_dicts, ensure_ascii=False),
+                    json.dumps(recovery_qs, ensure_ascii=False),
+                    json.dumps(mem_cards, ensure_ascii=False),
+                    payload.notes.strip()[:2000],
+                    now,
+                ),
+            )
+            if payload.auto_queue_memory and mem_cards:
+                queued_count = _insert_memory_cards_dedup(
+                    conn,
+                    mem_cards,
+                    source_type="autopsy",
+                    source_id=aid,
+                    source_title=f"Autopsy · {payload.company.strip()} ({payload.round_name.strip()})",
+                )
+            row = conn.execute("SELECT * FROM interview_autopsies WHERE id = ?", (aid,)).fetchone()
+        return {
+            "autopsy": _autopsy_from_row(row),
+            "memory_cards_queued": queued_count,
+            "note": f"Logged {len(q_dicts)} question(s) into a Recovery Studio" + (f" and queued {queued_count} card(s) in FSRS-6 Memory." if queued_count else "."),
+        }
+
+    @router.delete("/autopsies/{autopsy_id}", status_code=204)
+    def delete_autopsy(autopsy_id: str) -> None:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            cur = conn.execute("DELETE FROM interview_autopsies WHERE id = ?", (autopsy_id,))
+            if cur.rowcount == 0:
+                raise HTTPException(status_code=404, detail="Autopsy log not found.")
+        return None
 
     return router

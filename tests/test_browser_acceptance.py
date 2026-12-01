@@ -2191,3 +2191,43 @@ def test_phase9b_repo_ingestion_bullet_defense_and_mock_persona(
     page.locator("#mock-honesty-check-btn").click()
     page.locator("#mock-honesty-readout").wait_for(state="visible")
     assert "structured honesty" in page.locator("#mock-honesty-readout").inner_text().lower()
+
+
+def test_phase9c_countdown_sprint_and_post_interview_autopsy(
+    local_app_url: str, browser_page
+) -> None:
+    from datetime import date, timedelta
+
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Career -> Sprint: Lock a 6-day countdown sprint & confirm Today banner syncs.
+    target_date = (date.today() + timedelta(days=6)).isoformat()
+    page.locator("#career-toggle").click()
+    page.locator('#career-stage-tabs button[data-career-nav="sprint"]').click()
+    page.locator("#sprint-company").fill("Atlassian")
+    page.locator("#sprint-role").fill("Backend SDE Intern")
+    page.locator("#sprint-date").fill(target_date)
+    page.locator("#sprint-jd").fill("FastAPI, SQLite, DSA, System Design")
+    page.locator("#sprint-create-btn").click()
+    page.wait_for_function("() => document.querySelector('#sprint-active-heading').textContent.includes('Atlassian')")
+    assert page.locator("#sprint-days-list .sprint-day-row").count() == 6
+
+    # Check Today displays the active countdown sprint banner
+    page.locator("#home-toggle").click()
+    page.locator("#dashboard-sprint-banner").wait_for(state="visible")
+    assert "Atlassian" in page.locator("#dashboard-sprint-title").inner_text()
+
+    # 2. Career -> Autopsy: Log stumped question -> auto-queue Memory + launch Recovery Mock.
+    page.locator("#career-toggle").click()
+    page.locator('#career-stage-tabs button[data-career-nav="autopsy"]').click()
+    page.locator("#autopsy-company").fill("Razorpay")
+    page.locator("#autopsy-questions-input").fill("How does SQLite WAL mode avoid blocking readers?")
+    page.locator("#autopsy-ideal-angle").fill("WAL appends writes separately so readers never block writers.")
+    page.locator("#autopsy-save-btn").click()
+    page.wait_for_function("() => document.querySelector('#autopsy-history-list').textContent.includes('Razorpay')")
+
+    page.locator("#autopsy-history-list button").filter(has_text="Launch Recovery Mock").first.click()
+    page.locator("#mock-active-panel").wait_for(state="visible")
+    assert "Recovery Mock · Razorpay" in page.locator("#mock-active-title").inner_text()

@@ -6347,3 +6347,54 @@ input[type="file"]::file-selector-button:hover {
 .mock-pressure-banner {
   margin: 8px 0 12px;
 }
+
+
+/* ==========================================================================
+   Phase 9C — Countdown Sprint Banner & Post-Interview Autopsy Journal
+   ========================================================================== */
+.today-sprint-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--primary);
+  border-left: 4px solid var(--primary);
+}
+.today-sprint-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.today-sprint-copy strong {
+  color: var(--text-primary);
+  font-size: var(--type-ui);
+}
+.today-sprint-copy .section-help {
+  margin: 0;
+}
+.sprint-day-row.is-complete {
+  opacity: 0.72;
+}
+.sprint-day-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  flex-wrap: wrap;
+}
+.autopsy-q-list {
+  margin: 6px 0 10px;
+  padding-left: 18px;
+  font-size: var(--type-small);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

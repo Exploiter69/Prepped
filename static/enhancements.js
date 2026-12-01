@@ -1329,6 +1329,8 @@
     const stage = e.detail?.stage;
     if (stage === "projects") loadProjects();
     if (stage === "mock") { showMockPanel("setup"); loadMockHistory(); loadShadowingPassages(); }
+    if (stage === "sprint") loadSprints();
+    if (stage === "autopsy") loadAutopsies();
     if (stage === "warmup") startMockSession({ mode: "warmup", time_limit_seconds: 300 });
   });
 
@@ -1812,6 +1814,263 @@
       }
     } catch (err) {
       window.PreppedToast?.(err.message || "Could not evaluate response.");
+    }
+  });
+
+  /* ==========================================================================
+     Phase 9C — Countdown Sprint Mode & Post-Interview Autopsy Journal
+     ========================================================================== */
+  let activeSprintObj = null;
+
+  function launchSprintAction(actionKey) {
+    if (actionKey === "resume") {
+      window.PreppedCareerStage?.("resume");
+    } else if (actionKey === "projects") {
+      window.PreppedCareerStage?.("projects");
+    } else if (actionKey === "dsa") {
+      window.PreppedCareerStage?.("mock");
+      $("#dsa-think-aloud-btn")?.click();
+    } else if (actionKey === "sd") {
+      window.PreppedCareerStage?.("mock");
+      $("#system-design-btn")?.click();
+    } else if (actionKey === "speak") {
+      $("#practice-toggle")?.click();
+    } else if (actionKey === "memory") {
+      $("#memory-toggle")?.click();
+    } else {
+      window.PreppedCareerStage?.("mock");
+    }
+  }
+
+  function renderActiveSprint(sprint) {
+    activeSprintObj = sprint || null;
+    const heading = $("#sprint-active-heading");
+    const badge = $("#sprint-days-badge");
+    const chips = $("#sprint-skills-chips");
+    const list = $("#sprint-days-list");
+    const delBtn = $("#sprint-delete-btn");
+    if (!heading || !list) return;
+
+    list.replaceChildren();
+    if (chips) chips.replaceChildren();
+
+    if (!sprint) {
+      heading.textContent = "No active countdown sprint";
+      badge?.classList.add("hidden");
+      delBtn?.classList.add("hidden");
+      const p = document.createElement("p");
+      p.className = "section-help";
+      p.textContent = "Create a sprint on the left when you have an upcoming placement drive, internship round, or viva.";
+      list.append(p);
+      return;
+    }
+
+    heading.textContent = `${sprint.company} · ${sprint.role}`;
+    if (badge) {
+      const rem = Number(sprint.days_remaining ?? 0);
+      badge.textContent = rem === 0 ? "Interview Day" : `${rem} day${rem === 1 ? "" : "s"} left · ${sprint.interview_date}`;
+      badge.classList.remove("hidden");
+    }
+    delBtn?.classList.remove("hidden");
+    if (chips) {
+      for (const sk of sprint.focus_skills || []) {
+        const sp = document.createElement("span");
+        sp.className = "chip t";
+        sp.textContent = sk;
+        chips.append(sp);
+      }
+    }
+
+    for (const day of sprint.days || []) {
+      const row = document.createElement("article");
+      row.className = "rw-habit-row sprint-day-row" + (day.completed ? " is-complete" : "");
+      const copy = document.createElement("div");
+      copy.className = "rw-habit-copy";
+      const meta = document.createElement("div");
+      meta.className = "rw-habit-meta";
+      const dayChip = document.createElement("span");
+      dayChip.className = "chip " + (day.completed ? "g" : "t");
+      dayChip.textContent = `Day ${day.day} · ${day.date}`;
+      meta.append(dayChip);
+      const title = document.createElement("strong");
+      title.textContent = day.title;
+      const detail = document.createElement("p");
+      detail.className = "section-help";
+      detail.textContent = day.detail;
+      copy.append(meta, title, detail);
+
+      const actions = document.createElement("div");
+      actions.className = "sprint-day-actions";
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "button button-quiet";
+      toggleBtn.textContent = day.completed ? "Done ✓" : "Mark done";
+      toggleBtn.addEventListener("click", async () => {
+        try {
+          const res = await api(`/api/realworld/sprints/${encodeURIComponent(sprint.id)}/days/${day.day}/toggle`, { method: "POST" });
+          renderActiveSprint(res.sprint);
+          $("#dashboard-refresh")?.click();
+        } catch (err) {
+          window.PreppedToast?.(err.message);
+        }
+      });
+      const goBtn = document.createElement("button");
+      goBtn.type = "button";
+      goBtn.className = "button button-secondary";
+      goBtn.textContent = day.action_label || "Open →";
+      goBtn.addEventListener("click", () => launchSprintAction(day.action_key));
+      actions.append(toggleBtn, goBtn);
+
+      row.append(copy, actions);
+      list.append(row);
+    }
+  }
+
+  async function loadSprints() {
+    try {
+      const data = await api("/api/realworld/sprints");
+      renderActiveSprint(data.active_sprint || (data.sprints || [])[0] || null);
+    } catch {}
+  }
+
+  $("#sprint-create-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = $("#sprint-status");
+    try {
+      const res = await api("/api/realworld/sprints", {
+        method: "POST",
+        body: JSON.stringify({
+          company: $("#sprint-company").value,
+          role: $("#sprint-role").value,
+          interview_date: $("#sprint-date").value,
+          jd_text: ($("#sprint-jd")?.value || "").trim(),
+          resume_summary: ($("#sprint-resume")?.value || "").trim(),
+        }),
+      });
+      renderActiveSprint(res.sprint);
+      if (status) { status.textContent = res.note; status.classList.remove("error"); }
+      $("#dashboard-refresh")?.click();
+      window.PreppedToast?.("Countdown sprint locked & FSRS-6 target date synced.");
+    } catch (err) {
+      if (status) { status.textContent = err.message; status.classList.add("error"); }
+    }
+  });
+
+  $("#sprint-delete-btn")?.addEventListener("click", async () => {
+    if (!activeSprintObj) return;
+    if (!window.confirm("Delete this countdown sprint from your device?")) return;
+    try {
+      await api(`/api/realworld/sprints/${encodeURIComponent(activeSprintObj.id)}`, { method: "DELETE" });
+      await loadSprints();
+      $("#dashboard-refresh")?.click();
+      window.PreppedToast?.("Deleted countdown sprint.");
+    } catch (err) {
+      window.PreppedToast?.(err.message);
+    }
+  });
+
+  async function loadAutopsies() {
+    const target = $("#autopsy-history-list");
+    if (!target) return;
+    try {
+      const data = await api("/api/realworld/autopsies");
+      const items = data.autopsies || [];
+      target.replaceChildren();
+      if (!items.length) {
+        const p = document.createElement("p");
+        p.className = "section-help";
+        p.textContent = "No post-interview autopsies logged yet.";
+        target.append(p);
+        return;
+      }
+      for (const item of items) {
+        const card = document.createElement("article");
+        card.className = "career-project-item";
+        const head = document.createElement("div");
+        head.className = "rw-card-topline";
+        const strong = document.createElement("strong");
+        strong.textContent = `${item.company} · ${item.role}`;
+        const badge = document.createElement("span");
+        badge.className = "chip a";
+        badge.textContent = `${item.round_name} · ${item.interview_date}`;
+        head.append(strong, badge);
+
+        const qList = document.createElement("ul");
+        qList.className = "autopsy-q-list";
+        for (const q of item.questions || []) {
+          const li = document.createElement("li");
+          li.textContent = q.question;
+          qList.append(li);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "career-project-actions";
+        const recoverBtn = document.createElement("button");
+        recoverBtn.type = "button";
+        recoverBtn.className = "button button-primary";
+        recoverBtn.textContent = "Launch Recovery Mock →";
+        recoverBtn.addEventListener("click", () => {
+          startMockSession({
+            mode: "timed_mock",
+            persona: "skeptical_senior",
+            title: `Recovery Mock · ${item.company}`,
+            custom_questions: item.recovery_questions || [],
+            time_limit_seconds: 480,
+          });
+        });
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "button button-quiet button-danger-text";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", async () => {
+          if (!window.confirm("Delete this post-interview autopsy?")) return;
+          await api(`/api/realworld/autopsies/${encodeURIComponent(item.id)}`, { method: "DELETE" });
+          await loadAutopsies();
+        });
+        actions.append(recoverBtn, delBtn);
+        card.append(head, qList, actions);
+        target.append(card);
+      }
+    } catch {}
+  }
+
+  $("#autopsy-create-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = $("#autopsy-status");
+    const rawQs = ($("#autopsy-questions-input")?.value || "")
+      .split(/\n+/)
+      .map((s) => s.replace(/^[-*•\d.)\s]+/, "").trim())
+      .filter((s) => s.length >= 3);
+    if (!rawQs.length) {
+      if (status) { status.textContent = "Add at least one stumped interview question."; status.classList.add("error"); }
+      return;
+    }
+    const whatSaid = ($("#autopsy-what-said")?.value || "").trim();
+    const ideal = ($("#autopsy-ideal-angle")?.value || "").trim();
+    const stumped = rawQs.slice(0, 8).map((q) => ({
+      question: q,
+      what_i_said: whatSaid,
+      ideal_angle: ideal,
+    }));
+    try {
+      const res = await api("/api/realworld/autopsies", {
+        method: "POST",
+        body: JSON.stringify({
+          company: $("#autopsy-company").value,
+          role: $("#autopsy-role").value || "Software Engineer",
+          round_name: $("#autopsy-round").value || "Technical Round",
+          interview_date: ($("#autopsy-date")?.value || "").trim(),
+          stumped_questions: stumped,
+          auto_queue_memory: Boolean($("#autopsy-auto-memory")?.checked),
+        }),
+      });
+      $("#autopsy-create-form").reset();
+      if (status) { status.textContent = res.note; status.classList.remove("error"); }
+      await loadAutopsies();
+      $("#dashboard-refresh")?.click();
+      window.PreppedToast?.(res.note || "Recovery Studio & Memory cards created.");
+    } catch (err) {
+      if (status) { status.textContent = err.message; status.classList.add("error"); }
     }
   });
 })();

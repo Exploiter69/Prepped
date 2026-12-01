@@ -29,7 +29,7 @@ from prepped.portability import create_portability_router
 from prepped.preferences import create_preferences_router, initialize_preferences_database
 from prepped.career_prep import create_career_prep_router, initialize_career_prep_database
 from prepped.ai_provider import create_ai_router, initialize_ai_database
-from prepped.realworld import create_realworld_router
+from prepped.realworld import create_realworld_router, initialize_realworld_database
 from prepped.speaking_analytics import compare_attempts
 from prepped.scenarios import DEFAULT_SCENARIO_PATH, ScenarioValidationError, list_scenarios, load_scenario, load_scenario_by_id
 from prepped.security import RequestSizeLimitMiddleware
@@ -124,6 +124,7 @@ def create_app(
         initialize_preferences_database(Path(db_path))
         initialize_career_prep_database(Path(db_path))
         initialize_ai_database(Path(db_path))
+        initialize_realworld_database(Path(db_path))
         with connect_database(Path(db_path)) as ver_conn:
             ver_conn.execute("PRAGMA user_version = 6")
         validate_content_bundle(Path(curriculum_path))

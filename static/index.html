@@ -7,28 +7,28 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p9b">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p9b">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p9c">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p9c">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p9b">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p9b">
-    <script src="/static/audio-visualizer.js?v=atelier-p9b" defer></script>
-    <script src="/static/voice.js?v=atelier-p9b" defer></script>
-    <script src="/static/app.js?v=atelier-p9b" defer></script>
-    <script src="/static/learning.js?v=atelier-p9b" defer></script>
-    <script src="/static/memory.js?v=atelier-p9b" defer></script>
-    <script src="/static/career.js?v=atelier-p9b" defer></script>
-    <script src="/static/charts.js?v=atelier-p9b" defer></script>
-    <script src="/static/progress.js?v=atelier-p9b" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p9b" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p9b" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p9b" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p9b" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p9b" defer></script>
-    <script src="/static/motion.js?v=atelier-p9b" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p9b" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p9c">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p9c">
+    <script src="/static/audio-visualizer.js?v=atelier-p9c" defer></script>
+    <script src="/static/voice.js?v=atelier-p9c" defer></script>
+    <script src="/static/app.js?v=atelier-p9c" defer></script>
+    <script src="/static/learning.js?v=atelier-p9c" defer></script>
+    <script src="/static/memory.js?v=atelier-p9c" defer></script>
+    <script src="/static/career.js?v=atelier-p9c" defer></script>
+    <script src="/static/charts.js?v=atelier-p9c" defer></script>
+    <script src="/static/progress.js?v=atelier-p9c" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p9c" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p9c" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p9c" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p9c" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p9c" defer></script>
+    <script src="/static/motion.js?v=atelier-p9c" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p9c" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -96,6 +96,17 @@
             <button id="dashboard-refresh" class="button button-quiet dashboard-refresh" type="button">Refresh</button>
           </div>
         </header>
+
+        <section id="dashboard-sprint-banner" class="today-sprint-banner hidden" aria-label="Active interview countdown sprint">
+          <div class="today-sprint-copy">
+            <span id="dashboard-sprint-countdown" class="chip a">INTERVIEW SPRINT</span>
+            <strong id="dashboard-sprint-title"></strong>
+            <span id="dashboard-sprint-milestone" class="section-help"></span>
+          </div>
+          <div class="today-sprint-actions">
+            <button id="dashboard-sprint-open-btn" class="button button-primary" type="button">Open Sprint →</button>
+          </div>
+        </section>
 
         <div class="today-bento-primary">
           <section class="dashboard-hero today-next-up" aria-labelledby="dashboard-hero-title">
@@ -644,6 +655,8 @@
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="projects">Project Studio</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="resume">Resume Prep</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="mock">Timed Mock</button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="sprint">Sprint</button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="autopsy">Autopsy</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="warmup">Warm-up</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="history">History</button>
           </div>
@@ -1105,7 +1118,89 @@
           </div>
         </section>
 
-        <section id="career-history-stage" class="career-history hidden" aria-labelledby="career-history-title">
+        <section id="career-sprint-stage" class="career-stage-panel hidden" aria-labelledby="career-sprint-title">
+          <div class="career-pack-grid">
+            <form id="sprint-create-form" class="career-form-card">
+              <div class="lab">INTERVIEW IN N DAYS · COUNTDOWN SPRINT</div>
+              <h3 id="career-sprint-title">Lock a focused interview sprint</h3>
+              <p class="section-help">Enter your target company, role, and interview date. Prepped builds a day-by-day drill schedule and syncs Memory's FSRS-6 target date cap automatically.</p>
+              <div class="profile-fields">
+                <div><label for="sprint-company">Company / Drive</label><input id="sprint-company" maxlength="120" required placeholder="e.g. Atlassian / TCS Digital"></div>
+                <div><label for="sprint-role">Target role</label><input id="sprint-role" maxlength="120" required placeholder="e.g. Backend SDE Intern"></div>
+              </div>
+              <label for="sprint-date">Interview date</label>
+              <input id="sprint-date" type="date" required>
+              <label for="sprint-jd">Job description / stack keywords (optional)</label>
+              <textarea id="sprint-jd" rows="3" maxlength="15000" placeholder="Paste JD requirements (FastAPI, SQL, DSA, System Design…) to tailor sprint drills…"></textarea>
+              <label for="sprint-resume">Key project / resume focus (optional)</label>
+              <textarea id="sprint-resume" rows="2" maxlength="6000" placeholder="Which 1–2 projects must you defend cleanly?"></textarea>
+              <p id="sprint-status" class="status" role="status" aria-live="polite"></p>
+              <div class="form-actions">
+                <button id="sprint-create-btn" class="button button-primary" type="submit">Build countdown sprint →</button>
+              </div>
+            </form>
+
+            <div class="career-form-card">
+              <div class="rw-card-topline">
+                <div>
+                  <div class="lab">ACTIVE SPRINT ROADMAP</div>
+                  <h3 id="sprint-active-heading">No active countdown sprint</h3>
+                </div>
+                <span id="sprint-days-badge" class="chip a hidden"></span>
+              </div>
+              <div id="sprint-skills-chips" class="memory-compact-stats"></div>
+              <div id="sprint-days-list" class="rw-habits-list">
+                <p class="section-help">Create a sprint on the left when you have an upcoming placement drive, internship round, or viva.</p>
+              </div>
+              <div class="career-project-actions">
+                <button id="sprint-delete-btn" class="button button-quiet button-danger-text hidden" type="button">Delete active sprint</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="career-autopsy-stage" class="career-stage-panel hidden" aria-labelledby="career-autopsy-title">
+          <div class="career-pack-grid">
+            <form id="autopsy-create-form" class="career-form-card">
+              <div class="lab">2-MINUTE POST-INTERVIEW AUTOPSY</div>
+              <h3 id="career-autopsy-title">Turn real interview stumbles into a Recovery Studio</h3>
+              <p class="section-help">Log the exact questions that tripped you up right after a real round. Prepped turns them into a custom Recovery Mock and queues FSRS-6 Memory cards so you never miss the same question twice.</p>
+              <div class="profile-fields">
+                <div><label for="autopsy-company">Company</label><input id="autopsy-company" maxlength="120" required placeholder="e.g. Razorpay / Infosys SP"></div>
+                <div><label for="autopsy-role">Role</label><input id="autopsy-role" maxlength="120" value="Software Engineer" placeholder="e.g. SDE Intern"></div>
+              </div>
+              <div class="profile-fields">
+                <div><label for="autopsy-round">Round</label><input id="autopsy-round" maxlength="120" value="Technical Round 1" placeholder="e.g. Technical Round 1 / HR"></div>
+                <div><label for="autopsy-date">Interview date</label><input id="autopsy-date" type="date"></div>
+              </div>
+              <label for="autopsy-questions-input">Questions that stumped you (one per line)</label>
+              <textarea id="autopsy-questions-input" rows="4" maxlength="3000" required placeholder="How does SQLite handle concurrent writes in WAL mode?&#10;Why did you choose FastAPI over Django for your capstone?"></textarea>
+              <label for="autopsy-what-said">What you actually said / where you froze (optional)</label>
+              <textarea id="autopsy-what-said" rows="2" maxlength="2000" placeholder="I rambled about locks without explaining WAL checkpoints clearly…"></textarea>
+              <label for="autopsy-ideal-angle">Stronger framing / key fact to remember (optional)</label>
+              <textarea id="autopsy-ideal-angle" rows="2" maxlength="2000" placeholder="WAL lets readers run concurrently with one writer; tune busy_timeout and keep write transactions short."></textarea>
+              <label class="settings-inline-row">
+                <span>Auto-queue recovery cards into FSRS-6 Memory</span>
+                <input id="autopsy-auto-memory" type="checkbox" checked>
+              </label>
+              <p id="autopsy-status" class="status" role="status" aria-live="polite"></p>
+              <div class="form-actions">
+                <button id="autopsy-save-btn" class="button button-primary" type="submit">Log autopsy &amp; build Recovery Studio →</button>
+              </div>
+            </form>
+
+            <div class="career-form-card">
+              <div class="lab">SAVED AUTOPSY LOGS &amp; RECOVERY STUDIOS</div>
+              <h3>Past real interviews</h3>
+              <p class="section-help">Launch a targeted Skeptical Senior recovery mock from any logged interview round.</p>
+              <div id="autopsy-history-list" class="progress-list">
+                <p class="section-help">No post-interview autopsies logged yet.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+                <section id="career-history-stage" class="career-history hidden" aria-labelledby="career-history-title">
           <div class="career-history-heading"><div><span class="meta-label">SAVED ROUNDS</span><h3 id="career-history-title">Recent interview practice</h3><p class="section-help">Resume an unfinished round, revisit feedback, or remove a session from this device.</p></div><button id="career-refresh" class="button button-quiet" type="button">Refresh</button></div>
           <div id="career-history-list" class="career-history-list"></div>
         </section>

@@ -27,6 +27,8 @@
     $("#career-projects-stage")?.classList.toggle("hidden", stage !== "projects");
     $("#career-resume-stage")?.classList.toggle("hidden", stage !== "resume");
     $("#career-mock-stage")?.classList.toggle("hidden", stage !== "mock" && stage !== "warmup");
+    $("#career-sprint-stage")?.classList.toggle("hidden", stage !== "sprint");
+    $("#career-autopsy-stage")?.classList.toggle("hidden", stage !== "autopsy");
     $("#career-history-stage")?.classList.toggle("hidden", stage !== "history");
     const stageTabs = $("#career-stage-tabs");
     if (stageTabs) {

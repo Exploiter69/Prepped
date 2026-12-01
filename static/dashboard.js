@@ -427,6 +427,7 @@
         request("/api/intelligence/plan?plan_date=" + encodeURIComponent(localDate())),
         request("/api/memory/review/queue"),
         request("/api/progress/overview"),
+        request("/api/realworld/sprints"),
       ]);
       const [
         profileResult,
@@ -436,6 +437,7 @@
         planResult,
         memoryQueueResult,
         progressOverviewResult,
+        sprintsResult,
       ] = results;
 
       const failedSections = results
@@ -520,6 +522,29 @@
         progressOverviewResult.status === "fulfilled" ? progressOverviewResult.value : null,
         profileResult.status === "fulfilled" ? profileResult.value : null
       );
+
+      const sprintBanner = $("#dashboard-sprint-banner");
+      const activeSprint = sprintsResult?.status === "fulfilled" ? sprintsResult.value?.active_sprint : null;
+      if (sprintBanner) {
+        if (!activeSprint) {
+          sprintBanner.classList.add("hidden");
+        } else {
+          sprintBanner.classList.remove("hidden");
+          const daysLeft = Number(activeSprint.days_remaining ?? 0);
+          const countEl = $("#dashboard-sprint-countdown");
+          const titleEl = $("#dashboard-sprint-title");
+          const mileEl = $("#dashboard-sprint-milestone");
+          if (countEl) {
+            countEl.textContent = daysLeft === 0 ? "INTERVIEW DAY" : `INTERVIEW IN ${daysLeft} DAY${daysLeft === 1 ? "" : "S"}`;
+          }
+          if (titleEl) {
+            titleEl.textContent = `${activeSprint.company} · ${activeSprint.role} (${activeSprint.completed_days}/${activeSprint.total_days} days done)`;
+          }
+          if (mileEl && activeSprint.today_milestone) {
+            mileEl.textContent = `Next focus — Day ${activeSprint.today_milestone.day}: ${activeSprint.today_milestone.title}`;
+          }
+        }
+      }
     } catch (error) {
       $("#dashboard-track-description").textContent = error.message;
     } finally {
@@ -547,6 +572,10 @@
     $("#learning-toggle")?.click();
   });
   $("#dashboard-refresh")?.addEventListener("click",loadDashboard);
+  $("#dashboard-sprint-open-btn")?.addEventListener("click", () => {
+    window.PreppedApp?.showView?.("career-view");
+    window.PreppedCareerStage?.("sprint");
+  });
   $("#dashboard-path-link")?.addEventListener("click", () => $("#learning-toggle")?.click());
   $("#dashboard-practice-button")?.addEventListener("click", () => openView("home-view"));
   $("#dashboard-progress-link")?.addEventListener("click", () => {
