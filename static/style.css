@@ -6123,3 +6123,182 @@ input[type="file"]::file-selector-button:hover {
   font-size: 13px;
   color: var(--text-primary);
 }
+
+
+/* ==========================================================================
+   Phase 9A — Phone Screen Mode, Claim Follow-Ups, Say It Sharper,
+   Captured Spoken Habits & Voice-Verified FSRS Recall
+   ========================================================================== */
+
+.practice-topline-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.phone-screen-toggle.is-active,
+.memory-voice-verify-btn.is-active {
+  background: var(--primary-soft) !important;
+  color: var(--primary-text) !important;
+  border-color: var(--primary) !important;
+}
+.phone-screen-mask {
+  margin: 12px 0 14px;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-subtle);
+  border: 1px dashed var(--primary);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.phone-screen-copy {
+  margin: 0;
+  font-size: var(--type-body);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.speak-realworld-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.rw-inline-card {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+  border-left: 3px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rw-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rw-quoted-claim {
+  margin: 0;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+.rw-probe-question,
+.rw-target-phrasing {
+  margin: 0;
+  font-size: var(--type-body);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+.rw-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rw-habits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.rw-habit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+.rw-habit-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.rw-habit-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rw-habit-copy strong {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+.rw-habit-copy p {
+  margin: 0;
+}
+.rw-habit-save-btn {
+  flex: none;
+}
+.rw-habit-save-btn.is-saved {
+  border-color: var(--primary) !important;
+  color: var(--primary-text) !important;
+}
+.rw-sharper-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.rw-sharper-row input {
+  flex: 1;
+}
+.is-verified {
+  color: var(--primary-text) !important;
+  font-weight: 600;
+}
+
+.memory-review-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.memory-verify-panel {
+  margin: 12px 0 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.memory-verify-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.memory-verify-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.memory-verify-row input {
+  flex: 1;
+}
+.memory-verify-result {
+  margin: 0;
+  color: var(--primary-text);
+  font-weight: 500;
+}
+.memory-rate-btn.is-suggested {
+  border-color: var(--primary) !important;
+  background: var(--primary-soft) !important;
+  box-shadow: 0 0 0 1px var(--primary);
+}

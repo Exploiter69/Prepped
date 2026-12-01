@@ -11,6 +11,7 @@ import unicodedata
 from typing import Any
 
 from prepped.speaking_analytics import analyze_transcript, summarize_session_delivery
+from prepped.realworld import build_sharper_retake, extract_spoken_habit_proposals
 
 
 # These are deliberately small, inspectable phrase lists, not a language model.
@@ -453,6 +454,13 @@ def build_feedback(session: dict[str, Any], answers: list[dict[str, Any]]) -> di
         "delivery_summary": summarize_session_delivery(all_question_analytics),
         "question_feedback": question_feedback,
         "rubric_feedback": rubric_feedback,
+        "habit_proposals": extract_spoken_habit_proposals(
+            combined,
+            source_title=str(session.get("scenario", {}).get("title") or session.get("scenario_id") or "Speaking practice"),
+        ),
+        "sharper_retake": build_sharper_retake(
+            next((by_question.get(q["id"], "").strip() for q in questions if by_question.get(q["id"], "").strip()), combined)
+        ),
         "limitations": [
             "This is a transparent text heuristic, not an AI interviewer or validated assessment.",
             "Phrase patterns can miss good answers and can also match weak or inaccurate answers.",

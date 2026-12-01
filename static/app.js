@@ -323,6 +323,8 @@ function renderQuestion(session) {
   $("#question-prompt").textContent = current.prompt;
   renderPreviousTurnsAccordion(session);
   window.PreppedVoice?.setQuestion(current.prompt);
+  syncPhoneScreenMask(true);
+  resetPracticeRealworldCards();
 }
 
 function renderPreviousTurnsAccordion(session) {
@@ -814,6 +816,7 @@ function renderFeedback(feedback) {
     }
     rubricTarget.append(card);
   }
+  renderFeedbackHabitsAndSharper(feedback);
   syncFeedbackMobileTab("all");
 }
 
@@ -1219,3 +1222,327 @@ showView("dashboard-view");
 if (window.location.hash) routeFromHash();
 loadStarterData();
 loadProfile();
+
+
+/* ==========================================================================
+   Phase 9A — Audio-Only Phone Screen, Claim Follow-Ups, Say It Sharper,
+   and Auto-Captured Spoken Habits -> Memory
+   ========================================================================== */
+let phoneScreenMode = false;
+let currentFollowups = [];
+let currentFollowupIndex = 0;
+let currentPracticeSharper = null;
+
+function syncPhoneScreenMask(autoSpeak = false) {
+  const wrap = $("#practice-prompt-text-wrap");
+  const mask = $("#phone-screen-mask");
+  const toggleBtn = $("#phone-screen-toggle");
+  if (toggleBtn) {
+    toggleBtn.setAttribute("aria-pressed", String(phoneScreenMode));
+    toggleBtn.textContent = phoneScreenMode ? "Phone Screen: On" : "Phone Screen: Off";
+    toggleBtn.classList.toggle("is-active", phoneScreenMode);
+  }
+  window.PreppedVoice?.setAutoStopOnSilence?.(phoneScreenMode);
+  if (!wrap || !mask) return;
+  if (phoneScreenMode) {
+    wrap.classList.add("hidden");
+    mask.classList.remove("hidden");
+    if (autoSpeak) {
+      window.setTimeout(() => {
+        window.PreppedVoice?.playQuestion?.();
+      }, 180);
+    }
+  } else {
+    wrap.classList.remove("hidden");
+    mask.classList.add("hidden");
+  }
+}
+
+function resetPracticeRealworldCards() {
+  currentFollowups = [];
+  currentFollowupIndex = 0;
+  currentPracticeSharper = null;
+  $("#practice-followup-box")?.classList.add("hidden");
+  $("#practice-sharper-box")?.classList.add("hidden");
+  const sharperInput = $("#practice-sharper-input");
+  if (sharperInput) sharperInput.value = "";
+  const sharperStatus = $("#practice-sharper-status");
+  if (sharperStatus) sharperStatus.textContent = "";
+}
+
+function renderPracticeFollowupItem() {
+  const box = $("#practice-followup-box");
+  if (!box || !currentFollowups.length) return;
+  const item = currentFollowups[currentFollowupIndex % currentFollowups.length];
+  const angleEl = $("#practice-followup-angle");
+  const claimEl = $("#practice-followup-claim");
+  const qEl = $("#practice-followup-question");
+  const nextBtn = $("#practice-followup-next-btn");
+  if (angleEl) angleEl.textContent = item.claim_label + " · " + item.probe_angle;
+  if (claimEl) claimEl.textContent = "Your claim: “" + item.matched_claim + "”";
+  if (qEl) qEl.textContent = item.question;
+  if (nextBtn) {
+    nextBtn.classList.toggle("hidden", currentFollowups.length <= 1);
+  }
+  box.classList.remove("hidden");
+}
+
+async function probePracticeClaims() {
+  const text = ($("#answer-input")?.value || "").trim();
+  if (text.length < 12) {
+    window.PreppedToast?.("Speak or type at least one sentence first so Prepped can probe a specific claim.");
+    return;
+  }
+  const btn = $("#practice-probe-claims-btn");
+  if (btn) btn.disabled = true;
+  try {
+    const data = await api("/api/realworld/claim-followups", {
+      method: "POST",
+      body: JSON.stringify({
+        transcript: text,
+        question_prompt: $("#question-prompt")?.textContent || "",
+        max_items: 3,
+      }),
+    });
+    currentFollowups = Array.isArray(data.followups) ? data.followups : [];
+    currentFollowupIndex = 0;
+    if (!currentFollowups.length) {
+      window.PreppedToast?.(data.limitations || "Add a concrete technical detail to generate a cross-question.");
+      return;
+    }
+    renderPracticeFollowupItem();
+  } catch (error) {
+    window.PreppedToast?.(error.message || "Could not generate claim follow-up.");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function openPracticeSharperBox() {
+  const text = ($("#answer-input")?.value || "").trim();
+  if (!text) {
+    window.PreppedToast?.("Speak or type a draft sentence first to tighten it.");
+    return;
+  }
+  const btn = $("#practice-sharper-btn");
+  if (btn) btn.disabled = true;
+  try {
+    const data = await api("/api/realworld/sharper-retake", {
+      method: "POST",
+      body: JSON.stringify({ transcript: text }),
+    });
+    currentPracticeSharper = data;
+    const targetEl = $("#practice-sharper-target");
+    const changesEl = $("#practice-sharper-changes");
+    if (targetEl) targetEl.textContent = data.target_phrasing || text;
+    if (changesEl) changesEl.textContent = (data.changes_applied || []).join(" · ");
+    $("#practice-sharper-box")?.classList.remove("hidden");
+  } catch (error) {
+    window.PreppedToast?.(error.message || "Could not prepare sharper phrasing.");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function saveHabitProposalToMemory(habit, sessionId, btnEl) {
+  if (btnEl) btnEl.disabled = true;
+  try {
+    await api("/api/memory/items", {
+      method: "POST",
+      body: JSON.stringify({
+        item_type: habit.item_type || "phrase",
+        front: habit.front,
+        back: habit.back,
+        source_type: "practice",
+        source_id: sessionId || null,
+        source_title: habit.source_title || "Speaking practice",
+        source_excerpt: habit.source_excerpt || null,
+      }),
+    });
+    if (btnEl) {
+      btnEl.textContent = "Saved ✓";
+      btnEl.classList.add("is-saved");
+    }
+    return true;
+  } catch (error) {
+    const msg = String(error.message || "");
+    if (msg.toLowerCase().includes("already exists") && btnEl) {
+      btnEl.textContent = "In Memory ✓";
+      btnEl.classList.add("is-saved");
+      return true;
+    }
+    if (btnEl) btnEl.disabled = false;
+    window.PreppedToast?.(msg || "Could not save habit card.");
+    return false;
+  }
+}
+
+function renderFeedbackHabitsAndSharper(feedback) {
+  const habitsCard = $("#feedback-habits-card");
+  const habitsList = $("#feedback-habit-proposals");
+  const saveAllBtn = $("#feedback-save-all-habits-btn");
+  const proposals = Array.isArray(feedback?.habit_proposals) ? feedback.habit_proposals : [];
+
+  if (habitsCard && habitsList) {
+    habitsList.replaceChildren();
+    if (!proposals.length) {
+      habitsCard.classList.add("hidden");
+    } else {
+      habitsCard.classList.remove("hidden");
+      proposals.forEach((habit) => {
+        const row = document.createElement("article");
+        row.className = "rw-habit-row";
+        const copy = document.createElement("div");
+        copy.className = "rw-habit-copy";
+        const top = document.createElement("div");
+        top.className = "rw-habit-meta";
+        const chip = document.createElement("span");
+        chip.className = "chip " + (habit.item_type === "correction" ? "a" : "t");
+        chip.textContent = habit.item_type === "correction" ? "Correction" : "Spoken Habit";
+        const reason = document.createElement("span");
+        reason.className = "section-help";
+        reason.textContent = habit.reason || "";
+        top.append(chip, reason);
+
+        const front = document.createElement("strong");
+        front.textContent = habit.front;
+        const back = document.createElement("p");
+        back.className = "section-help";
+        back.textContent = habit.back.split("\n\nHindi note:")[0];
+        copy.append(top, front, back);
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "button button-secondary rw-habit-save-btn";
+        saveBtn.textContent = "Save card";
+        saveBtn.addEventListener("click", async () => {
+          const ok = await saveHabitProposalToMemory(habit, feedback.session_id, saveBtn);
+          if (ok) window.PreppedToast?.("Saved habit card to Memory.");
+        });
+
+        row.append(copy, saveBtn);
+        habitsList.append(row);
+      });
+
+      if (saveAllBtn) {
+        saveAllBtn.disabled = false;
+        saveAllBtn.textContent = "Save all to Memory";
+        saveAllBtn.onclick = async () => {
+          saveAllBtn.disabled = true;
+          const btns = Array.from(habitsList.querySelectorAll(".rw-habit-save-btn"));
+          let saved = 0;
+          for (let i = 0; i < proposals.length; i += 1) {
+            if (await saveHabitProposalToMemory(proposals[i], feedback.session_id, btns[i])) {
+              saved += 1;
+            }
+          }
+          saveAllBtn.textContent = "Saved (" + saved + ") ✓";
+          window.PreppedToast?.("Saved " + saved + " spoken habit card(s) to FSRS-6 Memory.");
+        };
+      }
+    }
+  }
+
+  const sharperCard = $("#feedback-sharper-card");
+  const sharper = feedback?.sharper_retake;
+  if (sharperCard) {
+    if (!sharper || !sharper.target_phrasing) {
+      sharperCard.classList.add("hidden");
+    } else {
+      sharperCard.classList.remove("hidden");
+      const targetEl = $("#feedback-sharper-target");
+      const changesEl = $("#feedback-sharper-changes");
+      const inputEl = $("#feedback-sharper-input");
+      const statusEl = $("#feedback-sharper-status");
+      if (targetEl) targetEl.textContent = sharper.target_phrasing;
+      if (changesEl) changesEl.textContent = (sharper.changes_applied || []).join(" · ");
+      if (inputEl) inputEl.value = "";
+      if (statusEl) statusEl.textContent = "";
+    }
+  }
+}
+
+$("#phone-screen-toggle")?.addEventListener("click", () => {
+  phoneScreenMode = !phoneScreenMode;
+  syncPhoneScreenMask(phoneScreenMode);
+});
+$("#phone-screen-peek-btn")?.addEventListener("click", () => {
+  $("#practice-prompt-text-wrap")?.classList.remove("hidden");
+  $("#phone-screen-mask")?.classList.add("hidden");
+});
+$("#practice-probe-claims-btn")?.addEventListener("click", probePracticeClaims);
+$("#practice-followup-next-btn")?.addEventListener("click", () => {
+  currentFollowupIndex += 1;
+  renderPracticeFollowupItem();
+});
+$("#practice-followup-close-btn")?.addEventListener("click", () => {
+  $("#practice-followup-box")?.classList.add("hidden");
+});
+$("#practice-followup-reply-btn")?.addEventListener("click", () => {
+  const q = $("#practice-followup-question")?.textContent || "";
+  const ta = $("#answer-input");
+  if (!ta) return;
+  const prefix = ta.value.trim() ? ta.value.trim() + "\n\nFollow-up (" + q + "): " : "";
+  ta.value = prefix;
+  ta.dispatchEvent(new Event("input", { bubbles: true }));
+  ta.focus();
+  $("#practice-followup-box")?.classList.add("hidden");
+});
+
+$("#practice-sharper-btn")?.addEventListener("click", openPracticeSharperBox);
+$("#practice-sharper-close-btn")?.addEventListener("click", () => {
+  $("#practice-sharper-box")?.classList.add("hidden");
+});
+$("#practice-sharper-check-btn")?.addEventListener("click", async () => {
+  const original = ($("#answer-input")?.value || "").trim();
+  const retake = ($("#practice-sharper-input")?.value || "").trim();
+  const statusEl = $("#practice-sharper-status");
+  if (!retake) {
+    if (statusEl) statusEl.textContent = "Type or dictate your sharper 1–2 sentence retake above first.";
+    return;
+  }
+  try {
+    const res = await api("/api/realworld/sharper-retake", {
+      method: "POST",
+      body: JSON.stringify({ transcript: original, retake_text: retake }),
+    });
+    if (statusEl && res.retake_verification) {
+      statusEl.textContent = res.retake_verification.verdict_note;
+      statusEl.classList.toggle("is-verified", Boolean(res.retake_verification.passed));
+    }
+  } catch (error) {
+    if (statusEl) statusEl.textContent = error.message || "Verification failed.";
+  }
+});
+$("#practice-sharper-apply-btn")?.addEventListener("click", () => {
+  const chosen = ($("#practice-sharper-input")?.value || "").trim() || ($("#practice-sharper-target")?.textContent || "").trim();
+  const ta = $("#answer-input");
+  if (ta && chosen) {
+    ta.value = chosen;
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
+    $("#practice-sharper-box")?.classList.add("hidden");
+    window.PreppedToast?.("Updated draft with sharper phrasing.");
+  }
+});
+
+$("#feedback-sharper-verify-btn")?.addEventListener("click", async () => {
+  const target = ($("#feedback-sharper-target")?.textContent || "").trim();
+  const retake = ($("#feedback-sharper-input")?.value || "").trim();
+  const statusEl = $("#feedback-sharper-status");
+  if (!retake) {
+    if (statusEl) statusEl.textContent = "Type or speak your tighter 1-sentence phrasing first.";
+    return;
+  }
+  try {
+    const res = await api("/api/realworld/sharper-retake", {
+      method: "POST",
+      body: JSON.stringify({ transcript: target, retake_text: retake }),
+    });
+    if (statusEl && res.retake_verification) {
+      statusEl.textContent = res.retake_verification.verdict_note;
+      statusEl.classList.toggle("is-verified", Boolean(res.retake_verification.passed));
+    }
+  } catch (error) {
+    if (statusEl) statusEl.textContent = error.message || "Could not verify phrasing.";
+  }
+});

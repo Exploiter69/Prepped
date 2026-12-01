@@ -7,28 +7,28 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p8e">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p8e">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p9a">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p9a">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p8e">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p8e">
-    <script src="/static/audio-visualizer.js?v=atelier-p8e" defer></script>
-    <script src="/static/voice.js?v=atelier-p8e" defer></script>
-    <script src="/static/app.js?v=atelier-p8e" defer></script>
-    <script src="/static/learning.js?v=atelier-p8e" defer></script>
-    <script src="/static/memory.js?v=atelier-p8e" defer></script>
-    <script src="/static/career.js?v=atelier-p8e" defer></script>
-    <script src="/static/charts.js?v=atelier-p8e" defer></script>
-    <script src="/static/progress.js?v=atelier-p8e" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p8e" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p8e" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p8e" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p8e" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p8e" defer></script>
-    <script src="/static/motion.js?v=atelier-p8e" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p8e" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p9a">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p9a">
+    <script src="/static/audio-visualizer.js?v=atelier-p9a" defer></script>
+    <script src="/static/voice.js?v=atelier-p9a" defer></script>
+    <script src="/static/app.js?v=atelier-p9a" defer></script>
+    <script src="/static/learning.js?v=atelier-p9a" defer></script>
+    <script src="/static/memory.js?v=atelier-p9a" defer></script>
+    <script src="/static/career.js?v=atelier-p9a" defer></script>
+    <script src="/static/charts.js?v=atelier-p9a" defer></script>
+    <script src="/static/progress.js?v=atelier-p9a" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p9a" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p9a" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p9a" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p9a" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p9a" defer></script>
+    <script src="/static/motion.js?v=atelier-p9a" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p9a" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -564,7 +564,10 @@
           <section class="memory-review-section" aria-labelledby="memory-review-title">
             <div class="learning-section-heading">
               <div><span class="meta-label">FLASHCARD REVIEW</span><h3 id="memory-review-title">Due for review</h3></div>
-              <span id="memory-queue-cap-pill" class="chip hidden"></span>
+              <div class="memory-review-head-actions">
+                <button id="memory-voice-verify-toggle" class="button button-quiet memory-voice-verify-btn" type="button" aria-pressed="false" title="Require spoken or typed recall check before revealing the card">Voice-Verified Recall: Off</button>
+                <span id="memory-queue-cap-pill" class="chip hidden"></span>
+              </div>
             </div>
             <div id="memory-backlog-banner" class="al al-attention memory-backlog-banner hidden" role="status">
               <div id="memory-backlog-text"></div>
@@ -1230,7 +1233,10 @@
       <section id="practice-view" class="practice-room scenario-panel hidden" aria-labelledby="practice-title" tabindex="-1">
         <div class="practice-room-topline">
           <div><span class="eyebrow">PROJECT PRACTICE</span><span class="practice-session-label"><span aria-hidden="true"></span> PRIVATE LOCAL SESSION</span></div>
-          <span id="practice-progress" class="status">Question 1 of 5</span>
+          <div class="practice-topline-right">
+            <button id="phone-screen-toggle" class="button button-quiet phone-screen-toggle" type="button" aria-pressed="false" title="Audio-Only Phone Screen Mode: hides prompt text, auto-plays question, and auto-stops after silence">Phone Screen: Off</button>
+            <span id="practice-progress" class="status">Question 1 of 5</span>
+          </div>
         </div>
         <div id="practice-progress-track" class="practice-progress-track" role="progressbar" aria-label="Practice questions completed" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="0 of 5 questions completed"><div id="progress-bar" class="progress-bar"></div></div>
 
@@ -1238,8 +1244,15 @@
           <div class="speak-primary-stage">
             <div class="practice-question-card">
               <div class="practice-question-kicker"><span>PROMPT</span><span id="practice-question-index">01 / 05</span></div>
-              <h2 id="practice-title">Question</h2>
-              <p id="question-prompt" class="question-prompt"></p>
+              <div id="practice-prompt-text-wrap" class="practice-prompt-text-wrap">
+                <h2 id="practice-title">Question</h2>
+                <p id="question-prompt" class="question-prompt"></p>
+              </div>
+              <div id="phone-screen-mask" class="phone-screen-mask hidden" role="region" aria-label="Audio-Only Phone Screen Mode">
+                <span class="chip t">AUDIO-ONLY PHONE SCREEN</span>
+                <p class="phone-screen-copy">Listen to the prompt aloud and respond without reading crutches. Recording auto-stops 3.2s after you finish speaking.</p>
+                <button id="phone-screen-peek-btn" class="button button-quiet" type="button">Reveal prompt text</button>
+              </div>
               <div class="spoken-prompt" aria-label="Spoken question controls">
                 <div class="spoken-prompt-copy"><span class="meta-label">LISTEN</span><span class="spoken-prompt-hint">Hear this prompt aloud</span></div>
                 <div class="voice-actions">
@@ -1306,6 +1319,38 @@
                 </section>
 
                 <div class="practice-text-column speak-draft-card">
+                  <div class="speak-realworld-toolbar" aria-label="Real-world rehearsal tools">
+                    <button id="practice-probe-claims-btn" class="button button-secondary" type="button">Probe my claims (follow-up)</button>
+                    <button id="practice-sharper-btn" class="button button-quiet" type="button">Say It Sharper</button>
+                  </div>
+                  <div id="practice-followup-box" class="rw-inline-card hidden" role="region" aria-label="Claim-triggered interviewer follow-up">
+                    <div class="rw-card-topline">
+                      <span class="chip a">INTERVIEWER CROSS-QUESTION</span>
+                      <span id="practice-followup-angle" class="meta-label"></span>
+                    </div>
+                    <p id="practice-followup-claim" class="rw-quoted-claim"></p>
+                    <p id="practice-followup-question" class="rw-probe-question"></p>
+                    <div class="rw-card-actions">
+                      <button id="practice-followup-reply-btn" class="button button-primary" type="button">Answer follow-up in draft</button>
+                      <button id="practice-followup-next-btn" class="button button-quiet hidden" type="button">Next claim probe</button>
+                      <button id="practice-followup-close-btn" class="button button-quiet" type="button">Dismiss</button>
+                    </div>
+                  </div>
+                  <div id="practice-sharper-box" class="rw-inline-card hidden" role="region" aria-label="Say It Sharper retake studio">
+                    <div class="rw-card-topline">
+                      <span class="chip t">SAY IT SHARPER · TARGET PHRASING</span>
+                      <button id="practice-sharper-close-btn" class="button button-quiet" type="button">Close</button>
+                    </div>
+                    <p id="practice-sharper-target" class="rw-target-phrasing"></p>
+                    <p id="practice-sharper-changes" class="section-help"></p>
+                    <label for="practice-sharper-input" class="sr-only">Speak or type your sharper 1-sentence retake</label>
+                    <input id="practice-sharper-input" type="text" maxlength="600" placeholder="Speak or type the sharper 1–2 sentence version here…">
+                    <div class="rw-card-actions">
+                      <button id="practice-sharper-check-btn" class="button button-primary" type="button">Verify retake</button>
+                      <button id="practice-sharper-apply-btn" class="button button-secondary" type="button">Replace draft with sharper line</button>
+                    </div>
+                    <p id="practice-sharper-status" class="section-help" role="status" aria-live="polite"></p>
+                  </div>
                   <div class="practice-transcript-heading"><label for="answer-input">Transcript Draft</label><span id="response-draft-state" class="response-draft-state">Nothing saved for this question yet.</span></div>
                   <textarea id="answer-input" name="answer" rows="5" maxlength="6000" placeholder="Speak to transcribe here, or type directly. Add specific details from your own work." aria-describedby="answer-help answer-count response-draft-state"></textarea>
                   <div class="input-meta"><span id="answer-help">Up to 6,000 characters. Review and edit before saving.</span><span id="answer-count">0 / 6000</span></div>
@@ -1376,6 +1421,28 @@
               <span class="section-help">Optional phrasing &amp; structure prompts — not automated scores or accent grades</span>
             </div>
             <section id="feedback-top-fix" class="feedback-top-fix hidden" data-fb-zone="coaching" aria-label="Top focused next improvement"></section>
+            <section id="feedback-habits-card" class="feedback-section-card rw-feedback-card hidden" data-fb-zone="coaching" aria-labelledby="feedback-habits-title">
+              <div class="rw-card-topline">
+                <div>
+                  <div class="lab">CLOSED-LOOP FSRS-6 MEMORY</div>
+                  <h3 id="feedback-habits-title">Captured spoken habits</h3>
+                </div>
+                <button id="feedback-save-all-habits-btn" class="button button-primary" type="button">Save all to Memory</button>
+              </div>
+              <p class="section-help">Recurring fillers, L1-transfer slips, and ownership gaps extracted from your exact words. Save any card to practice it with spaced recall.</p>
+              <div id="feedback-habit-proposals" class="rw-habits-list"></div>
+            </section>
+            <section id="feedback-sharper-card" class="feedback-section-card rw-feedback-card hidden" data-fb-zone="coaching" aria-labelledby="feedback-sharper-title">
+              <div class="lab">MUSCLE-MEMORY RETAKE</div>
+              <h3 id="feedback-sharper-title">Say it sharper (1-sentence drill)</h3>
+              <p id="feedback-sharper-target" class="rw-target-phrasing"></p>
+              <p id="feedback-sharper-changes" class="section-help"></p>
+              <div class="rw-sharper-row">
+                <input id="feedback-sharper-input" type="text" maxlength="600" placeholder="Type or dictate the tighter version once before retrying…">
+                <button id="feedback-sharper-verify-btn" class="button button-secondary" type="button">Verify phrasing</button>
+              </div>
+              <p id="feedback-sharper-status" class="section-help" role="status" aria-live="polite"></p>
+            </section>
             <div id="feedback-ai-output" class="ai-response-panel hidden" data-fb-zone="coaching" role="status" aria-live="polite"></div>
             <section class="feedback-decision-row feedback-heuristic-zone" data-fb-zone="coaching" aria-label="Local phrasing and vocabulary signals">
               <div id="feedback-grammar-card" class="dash-card feedback-heuristic-card">

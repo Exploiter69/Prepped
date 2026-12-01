@@ -38,6 +38,8 @@
     inPause: false,
     pauseCount: 0,
     silenceSeconds: 0,
+    autoStopOnSilence: false,
+    hadSpeechInTake: false,
     ephemeralUrl: null,
   };
 
@@ -242,6 +244,7 @@
       state.pauseCount = 0;
       state.silenceSeconds = 0;
       state.inPause = false;
+      state.hadSpeechInTake = false;
       let silentStart = 0;
       let lastFrameTime = performance.now();
       const center = (bars.length - 1) / 2;
@@ -283,7 +286,12 @@
               state.inPause = true;
               state.pauseCount += 1;
             }
+            if (state.autoStopOnSilence && state.hadSpeechInTake && !state.paused && nowMs - silentStart >= 3200) {
+              stopRecording(false, "Auto-stopped after 3.2s pause — transcribing…");
+              return;
+            }
           } else {
+            if (frameRms >= 0.024) state.hadSpeechInTake = true;
             silentStart = 0;
             state.inPause = false;
           }
@@ -1018,5 +1026,9 @@
     refreshStatus();
   }
 
-  window.PreppedVoice = { init, setQuestion, stopAll, setBusy, consumeLastMetrics, clearEphemeralReplay };
+  function setAutoStopOnSilence(enabled) {
+    state.autoStopOnSilence = Boolean(enabled);
+  }
+
+  window.PreppedVoice = { init, setQuestion, stopAll, setBusy, consumeLastMetrics, clearEphemeralReplay, playQuestion, setAutoStopOnSilence };
 })();

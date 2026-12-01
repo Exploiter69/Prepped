@@ -29,6 +29,7 @@ from prepped.portability import create_portability_router
 from prepped.preferences import create_preferences_router, initialize_preferences_database
 from prepped.career_prep import create_career_prep_router, initialize_career_prep_database
 from prepped.ai_provider import create_ai_router, initialize_ai_database
+from prepped.realworld import create_realworld_router
 from prepped.speaking_analytics import compare_attempts
 from prepped.scenarios import DEFAULT_SCENARIO_PATH, ScenarioValidationError, list_scenarios, load_scenario, load_scenario_by_id
 from prepped.security import RequestSizeLimitMiddleware
@@ -223,6 +224,7 @@ def create_app(
     application.include_router(create_preferences_router(Path(db_path)))
     application.include_router(create_career_prep_router(Path(db_path)))
     application.include_router(create_ai_router(Path(db_path)))
+    application.include_router(create_realworld_router(Path(db_path)))
 
     @application.get("/", include_in_schema=False)
     def home() -> FileResponse:

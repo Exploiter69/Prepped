@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const $ = (selector) => document.querySelector(selector);
-  const state = { items: [], queue: [], editingId: null, revealed: false, audio: null, audioUrl: null , calmBatchLimit: null };
+  const state = { items: [], queue: [], editingId: null, revealed: false, audio: null, audioUrl: null, calmBatchLimit: null, voiceVerifyMode: false, lastRecallVerification: null };
 
   async function speakMemoryText(text, triggerButton) {
     const clean = String(text || "").trim();
@@ -411,6 +411,10 @@
     listenPrompt.type = "button";
     listenPrompt.addEventListener("click", () => speakMemoryText(item.front, listenPrompt));
     card.append(listenPrompt);
+    if (state.voiceVerifyMode) {
+      card.append(buildRecallVerifyPanel(item));
+    }
+
     if (!state.revealed) {
       const reveal = node("button", "Show answer", "button button-secondary");
       reveal.type = "button";
@@ -485,12 +489,15 @@
       card.append(spokenWrap);
 
       const previews = item.interval_previews || {};
+      const suggestedRating = state.lastRecallVerification?.suggested_rating || "";
       const ratings = node("div", undefined, "memory-ratings memory-rating-dock");
       [["again", "Again", "1"], ["hard", "Hard", "2"], ["good", "Good", "3"], ["easy", "Easy", "4"]].forEach(([rating, label, key]) => {
         const days = previews[rating];
         const intervalText = days != null ? (Number(days) === 0 ? "10m" : days + "d") : "";
-        const button = node("button", undefined, "button button-secondary memory-rate-btn rate-" + rating);
+        const isSuggested = suggestedRating === rating;
+        const button = node("button", undefined, "button button-secondary memory-rate-btn rate-" + rating + (isSuggested ? " is-suggested" : ""));
         button.type = "button";
+        button.dataset.rating = rating;
         button.append(
           node("kbd", key, "memory-rate-key"),
           node("span", label, "memory-rate-label")
@@ -507,12 +514,83 @@
     target.append(deckWrap);
   }
 
+
+  function buildRecallVerifyPanel(item) {
+    const wrap = node("div", undefined, "memory-verify-panel");
+    wrap.id = "memory-recall-verify-box";
+    const head = node("div", undefined, "memory-verify-head");
+    head.append(
+      node("span", "RECALL VERIFICATION", "meta-label"),
+      node("span", "Speak or type the target phrasing before rating", "section-help")
+    );
+    const row = node("div", undefined, "memory-verify-row");
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = "memory-recall-verify-input";
+    input.maxLength = 600;
+    input.placeholder = "Type or speak the target phrasing from memory…";
+    const checkBtn = node("button", "Verify recall", "button button-secondary");
+    checkBtn.type = "button";
+    checkBtn.id = "memory-recall-verify-btn";
+    row.append(input, checkBtn);
+
+    const out = node("p", "", "section-help memory-verify-result");
+    out.id = "memory-recall-verify-result";
+    out.setAttribute("role", "status");
+    out.setAttribute("aria-live", "polite");
+    if (state.lastRecallVerification) {
+      out.textContent = state.lastRecallVerification.verdict_note;
+    }
+
+    checkBtn.addEventListener("click", async () => {
+      const spoken = input.value.trim();
+      if (!spoken) {
+        out.textContent = "Enter or speak your recall attempt first.";
+        return;
+      }
+      checkBtn.disabled = true;
+      try {
+        const res = await request("/api/realworld/verify-recall", {
+          method: "POST",
+          body: JSON.stringify({
+            front: item.front,
+            back: item.back,
+            spoken_response: spoken,
+            item_type: item.item_type || "phrase",
+          }),
+        });
+        state.lastRecallVerification = res;
+        state.revealed = true;
+        renderQueue();
+      } catch (error) {
+        out.textContent = error.message || "Could not verify recall.";
+        checkBtn.disabled = false;
+      }
+    });
+
+    wrap.append(head, row, out);
+    return wrap;
+  }
+
+  $("#memory-voice-verify-toggle")?.addEventListener("click", () => {
+    state.voiceVerifyMode = !state.voiceVerifyMode;
+    state.lastRecallVerification = null;
+    const btn = $("#memory-voice-verify-toggle");
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(state.voiceVerifyMode));
+      btn.textContent = state.voiceVerifyMode ? "Voice-Verified Recall: On" : "Voice-Verified Recall: Off";
+      btn.classList.toggle("is-active", state.voiceVerifyMode);
+    }
+    renderQueue();
+  });
+
   async function submitReview(item, rating) {
     try {
       const result = await request("/api/memory/items/" + encodeURIComponent(item.id) + "/review", {
         method: "POST", body: JSON.stringify({ rating }),
       });
       state.revealed = false;
+      state.lastRecallVerification = null;
       await load();
       setStatus(result.schedule_note);
     } catch (error) { setStatus(error.message, true); }

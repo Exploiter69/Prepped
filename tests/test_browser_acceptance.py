@@ -2093,3 +2093,53 @@ def test_phase8e_fluid_canvas_dark_polish_and_layout_fixes(
       return { searchTop: s.top, dateTop: d.top };
     }""")
     assert abs(hist_row["searchTop"] - hist_row["dateTop"]) <= 4, hist_row
+
+
+def test_phase9a_spoken_loop_phone_screen_and_memory_verify(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Speak: Audio-Only Phone Screen toggle masks prompt text & supports reveal.
+    page.locator("#practice-toggle").click()
+    page.locator("#start-button").click()
+    page.locator("#practice-view").wait_for(state="visible")
+    page.locator("#phone-screen-toggle").click()
+    page.locator("#phone-screen-mask").wait_for(state="visible")
+    assert page.locator("#practice-prompt-text-wrap").is_hidden()
+    page.locator("#phone-screen-peek-btn").click()
+    page.locator("#practice-prompt-text-wrap").wait_for(state="visible")
+
+    # 2. Claim-Triggered Dynamic Follow-Up probe quotes the learner's SQLite claim.
+    page.locator("#answer-input").fill(
+        "Basically I am having a FastAPI service backed by SQLite that we built for local practice."
+    )
+    page.locator("#practice-probe-claims-btn").click()
+    page.locator("#practice-followup-box").wait_for(state="visible")
+    assert "SQLite" in page.locator("#practice-followup-claim").inner_text()
+
+    # 3. Complete session & verify Captured Spoken Habits auto-save directly into FSRS-6 Memory.
+    for idx in range(5):
+        if idx > 0:
+            page.locator("#answer-input").fill(
+                f"I designed and tested turn {idx + 1} with automated regression checks."
+            )
+        page.locator("#submit-button").click()
+        if idx < 4:
+            page.wait_for_function(f"() => document.querySelector('#practice-progress').textContent.includes('{idx + 2}')")
+
+    page.locator("#feedback-view").wait_for(state="visible")
+    page.locator("#feedback-habits-card").wait_for(state="visible")
+    page.locator("#feedback-save-all-habits-btn").click()
+    page.wait_for_function("() => document.querySelector('#feedback-save-all-habits-btn').textContent.includes('Saved')")
+
+    # 4. Memory: Voice-Verified Recall checks typed/spoken recall and highlights suggested FSRS rating.
+    page.locator("#memory-toggle").click()
+    page.locator("#memory-view").wait_for(state="visible")
+    page.locator("#memory-voice-verify-toggle").click()
+    page.locator("#memory-recall-verify-box").wait_for(state="visible")
+    page.locator("#memory-recall-verify-input").fill("I have two years of project experience")
+    page.locator("#memory-recall-verify-btn").click()
+    page.wait_for_function("() => document.querySelectorAll('#memory-review .memory-rate-btn.is-suggested').length === 1")
