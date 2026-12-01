@@ -191,27 +191,30 @@
           : "Reviews paused until resumed";
       card.append(node("p", due, "section-help"));
       const actions = node("div", undefined, "memory-actions");
-      const listen = node("button", "Listen", "button button-quiet");
+      const primaryGroup = node("div", undefined, "memory-actions-primary");
+      const secondaryGroup = node("div", undefined, "memory-actions-secondary");
+      const listen = node("button", "Listen", "button button-secondary memory-primary-act");
       listen.type = "button";
       listen.addEventListener("click", () => speakMemoryText(item.front + ". " + item.back, listen));
-      actions.append(listen);
-      const edit = node("button", "Edit", "button button-quiet");
+      const edit = node("button", "Edit", "button button-secondary memory-primary-act");
       edit.type = "button";
       edit.addEventListener("click", () => editItem(item));
+      primaryGroup.append(listen, edit);
       if (item.dismissed_at) {
-        const restore = node("button", "Restore", "button button-quiet");
+        const restore = node("button", "Restore", "button button-quiet memory-secondary-act");
         restore.type = "button";
         restore.addEventListener("click", () => restoreItem(item));
-        actions.append(edit, restore);
+        secondaryGroup.append(restore);
       } else {
-        const pause = node("button", item.status === "active" ? "Suspend" : "Resume", "button button-quiet");
+        const pause = node("button", item.status === "active" ? "Suspend" : "Resume", "button button-quiet memory-secondary-act");
         pause.type = "button";
         pause.addEventListener("click", () => changeStatus(item, item.status === "active" ? "suspended" : "active"));
-        const dismiss = node("button", "Dismiss", "button button-quiet");
+        const dismiss = node("button", "Dismiss", "button button-quiet memory-secondary-act");
         dismiss.type = "button";
         dismiss.addEventListener("click", () => dismissItem(item));
-        actions.append(edit, pause, dismiss);
+        secondaryGroup.append(pause, dismiss);
       }
+      actions.append(primaryGroup, secondaryGroup);
       const history = node("button", "Review history", "button button-quiet");
       history.type = "button";
       history.addEventListener("click", async () => {
@@ -230,10 +233,11 @@
           card.append(list);
         } catch (error) { setStatus(error.message, true); }
       });
-      const remove = node("button", "Delete", "button button-quiet");
+      history.className = "button button-quiet memory-secondary-act";
+      const remove = node("button", "Delete", "button button-quiet memory-secondary-act button-danger-text");
       remove.type = "button";
       remove.addEventListener("click", () => deleteItem(item));
-      actions.append(history, remove);
+      secondaryGroup.append(history, remove);
       card.append(actions);
       target.append(card);
     }
@@ -370,14 +374,19 @@
     }
 
     const item = state.queue[0];
+    const deckWrap = node("div", undefined, "memory-deck-stack" + (effectiveTotal > 1 ? " has-stack" : ""));
     const card = node("article", undefined, "memory-review-card");
     const topMeta = node("div", undefined, "memory-card-top");
-    topMeta.append(
-      node("span", "CARD 1 OF " + effectiveTotal, "meta-label"),
-      node("span", item.item_type || "card", "chip t")
-    );
+    const typeChip = node("span", (typeLabels[item.item_type] || item.item_type || "Card").toUpperCase() + " · CARD 1 OF " + effectiveTotal, "chip a memory-type-pill");
+    topMeta.append(typeChip);
     card.append(topMeta);
-    card.append(node("h3", item.front));
+    const promptH3 = node("h3", undefined, "memory-deck-prompt");
+    if (item.item_type === "correction") {
+      promptH3.append(node("span", "Instead of: ", "memory-prefix-instead"), document.createTextNode(item.front));
+    } else {
+      promptH3.textContent = item.front;
+    }
+    card.append(promptH3);
     const listenPrompt = node("button", "▶ Listen to prompt", "button button-quiet memory-audio-btn");
     listenPrompt.type = "button";
     listenPrompt.addEventListener("click", () => speakMemoryText(item.front, listenPrompt));
@@ -388,7 +397,13 @@
       reveal.addEventListener("click", () => { state.revealed = true; renderQueue(); });
       card.append(reveal);
     } else {
-      card.append(node("p", item.back, "memory-review-answer"));
+      const ansEl = node("p", undefined, "memory-review-answer");
+      if (item.item_type === "correction") {
+        ansEl.append(node("span", "Say: ", "memory-prefix-say"), document.createTextNode(item.back));
+      } else {
+        ansEl.textContent = item.back;
+      }
+      card.append(ansEl);
       const listenAnswer = node("button", "▶ Listen to answer", "button button-quiet memory-audio-btn");
       listenAnswer.type = "button";
       listenAnswer.addEventListener("click", () => speakMemoryText(item.back, listenAnswer));
@@ -450,18 +465,26 @@
       card.append(spokenWrap);
 
       const previews = item.interval_previews || {};
-      const ratings = node("div", undefined, "memory-ratings");
-      [["again", "Again"], ["hard", "Hard"], ["good", "Good"], ["easy", "Easy"]].forEach(([rating, label]) => {
+      const ratings = node("div", undefined, "memory-ratings memory-rating-dock");
+      [["again", "Again", "1"], ["hard", "Hard", "2"], ["good", "Good", "3"], ["easy", "Easy", "4"]].forEach(([rating, label, key]) => {
         const days = previews[rating];
-        const btnLabel = days != null ? `${label} (${days}d)` : label;
-        const button = node("button", btnLabel, "button button-secondary");
+        const intervalText = days != null ? (Number(days) === 0 ? "10m" : days + "d") : "";
+        const button = node("button", undefined, "button button-secondary memory-rate-btn rate-" + rating);
         button.type = "button";
+        button.append(
+          node("kbd", key, "memory-rate-key"),
+          node("span", label, "memory-rate-label")
+        );
+        if (intervalText) {
+          button.append(node("span", "· " + intervalText, "memory-rate-interval"));
+        }
         button.addEventListener("click", () => submitReview(item, rating));
         ratings.append(button);
       });
       card.append(ratings);
     }
-    target.append(card);
+    deckWrap.append(card);
+    target.append(deckWrap);
   }
 
   async function submitReview(item, rating) {

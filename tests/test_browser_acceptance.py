@@ -1940,3 +1940,49 @@ def test_phase8b_learn_bento_preview_and_speak_68_32_studio(
     }""")
     assert layout["railLeft"] >= layout["stageRight"] - 2, layout
     assert layout["sw"] <= layout["w"], layout
+
+
+def test_phase8c_career_bento_mock_focus_and_memory_deck(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # Switch to Obsidian Spruce dark mode to verify zero white-card leaks in Career setup.
+    page.locator("#theme-quick-toggle").click()
+    page.wait_for_function("() => document.documentElement.getAttribute('data-theme') === 'dark'")
+
+    # 1. Career 3-column starter studios + 4 Specialized Engineering Studios strip.
+    page.locator("#career-toggle").click()
+    page.wait_for_function("() => document.querySelectorAll('.career-studio-card').length === 3")
+    assert page.locator("#career-specialized-strip .career-specialized-card").count() == 4
+
+    # Verify Career Setup reminder box uses dark surface (not legacy #FFFAF0).
+    page.locator(".career-studio-card button").first.click()
+    page.locator("#career-setup").wait_for(state="visible")
+    tip_bg = page.evaluate("() => getComputedStyle(document.querySelector('.career-setup-tip')).backgroundColor")
+    assert tip_bg != "rgb(255, 250, 240)", tip_bg
+    page.locator("#career-setup-back").click()
+
+    # Launch DSA Think-Aloud directly from Specialized Strip & confirm active-mock focus mode hides stage tabs.
+    page.locator('#career-specialized-strip button[data-special-studio="dsa"]').click()
+    page.locator("#mock-active-panel").wait_for(state="visible")
+    page.locator("#mock-dsa-scratchpad").wait_for(state="visible")
+    assert page.locator("#career-stage-tabs").is_hidden()
+    page.locator("#mock-active-exit-top").click()
+    page.locator("#career-stage-tabs").wait_for(state="visible")
+
+    # 2. Memory Stacked-Deck Active Recall Card + Boxed 1-4 Keycaps on Rating Dock.
+    page.locator("#memory-toggle").click()
+    page.locator("#memory-view").wait_for(state="visible")
+    page.locator("#memory-open-editor").click()
+    page.locator("#memory-type").select_option("correction")
+    page.locator("#memory-front").fill("I am having two years of project experience")
+    page.locator("#memory-back").fill("I have two years of project experience building backend APIs.")
+    page.locator("#memory-form-submit").click()
+    page.wait_for_function("() => document.querySelector('#memory-review').textContent.includes('Instead of:')")
+    page.locator("#memory-review button").filter(has_text="Show answer").click()
+    assert page.locator("#memory-review .memory-rate-key").count() == 4
+    dims = page.evaluate("() => ({ w: window.innerWidth, sw: document.documentElement.scrollWidth })")
+    assert dims["sw"] <= dims["w"], dims

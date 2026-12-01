@@ -776,6 +776,7 @@
     $("#mock-setup-panel")?.classList.toggle("hidden", which !== "setup");
     $("#mock-active-panel")?.classList.toggle("hidden", which !== "active");
     $("#mock-debrief-panel")?.classList.toggle("hidden", which !== "debrief");
+    $("#career-view")?.classList.toggle("career-mock-active", which === "active");
   }
 
   async function loadMockHistory() {

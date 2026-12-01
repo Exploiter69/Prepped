@@ -16,7 +16,10 @@
   }
   function setCareerStage(stage) {
     const view = $("#career-view");
-    if (view) view.dataset.careerStage = stage;
+    if (view) {
+      view.dataset.careerStage = stage;
+      if (stage !== "mock" && stage !== "warmup") view.classList.remove("career-mock-active");
+    }
     $("#career-catalog-stage")?.classList.toggle("hidden", stage !== "studios");
     $("#career-setup")?.classList.toggle("hidden", stage !== "setup");
     $("#career-active")?.classList.toggle("hidden", stage !== "session");
@@ -95,8 +98,16 @@
       meta.append(make("span", "·"));
       meta.append(make("span", studio.question_count + " main questions + follow-ups"));
       card.append(meta);
+      const diffRow = make("div", null, "career-studio-modes");
+      diffRow.setAttribute("aria-hidden", "true");
+      diffRow.append(
+        make("span", "Guided", "chip"),
+        make("span", "Standard", "chip t"),
+        make("span", "Challenging", "chip")
+      );
+      card.append(diffRow);
       card.append(make("p", studio.skills.join(" · "), "career-studio-skills"));
-      const button = make("button", "Choose studio →", "button button-secondary");
+      const button = make("button", "Start Studio →", "button button-primary career-studio-cta");
       button.type = "button";
       button.setAttribute("aria-label", "Choose " + studio.title);
       button.addEventListener("click", () => selectStudio(studio));
@@ -793,7 +804,21 @@
     $("#career-record").addEventListener("click", startRecording);
     $("#career-stop-record").addEventListener("click", () => stopRecording(false));
     $("#career-setup-back")?.addEventListener("click", () => setCareerStage("studios"));
-    $("#career-stage-tabs")?.addEventListener("click", (event) => {
+    $("#career-specialized-strip")?.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-special-studio]");
+      if (!btn) return;
+      const targetKey = btn.dataset.specialStudio;
+      const map = {
+        dsa: "#dsa-think-aloud-btn",
+        sd: "#system-design-btn",
+        gd: "#gd-studio-start-btn",
+        viva: "#btech-viva-btn",
+      };
+      setCareerStage("mock");
+      const trigger = map[targetKey] ? $(map[targetKey]) : null;
+      if (trigger) trigger.click();
+    });
+        $("#career-stage-tabs")?.addEventListener("click", (event) => {
       const tab = event.target.closest("[data-career-nav]");
       if (!tab) return;
       const target = tab.dataset.careerNav || "studios";

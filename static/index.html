@@ -7,28 +7,28 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p8b">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p8b">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p8c">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p8c">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p8b">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p8b">
-    <script src="/static/audio-visualizer.js?v=atelier-p8b" defer></script>
-    <script src="/static/voice.js?v=atelier-p8b" defer></script>
-    <script src="/static/app.js?v=atelier-p8b" defer></script>
-    <script src="/static/learning.js?v=atelier-p8b" defer></script>
-    <script src="/static/memory.js?v=atelier-p8b" defer></script>
-    <script src="/static/career.js?v=atelier-p8b" defer></script>
-    <script src="/static/charts.js?v=atelier-p8b" defer></script>
-    <script src="/static/progress.js?v=atelier-p8b" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p8b" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p8b" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p8b" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p8b" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p8b" defer></script>
-    <script src="/static/motion.js?v=atelier-p8b" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p8b" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p8c">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p8c">
+    <script src="/static/audio-visualizer.js?v=atelier-p8c" defer></script>
+    <script src="/static/voice.js?v=atelier-p8c" defer></script>
+    <script src="/static/app.js?v=atelier-p8c" defer></script>
+    <script src="/static/learning.js?v=atelier-p8c" defer></script>
+    <script src="/static/memory.js?v=atelier-p8c" defer></script>
+    <script src="/static/career.js?v=atelier-p8c" defer></script>
+    <script src="/static/charts.js?v=atelier-p8c" defer></script>
+    <script src="/static/progress.js?v=atelier-p8c" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p8c" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p8c" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p8c" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p8c" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p8c" defer></script>
+    <script src="/static/motion.js?v=atelier-p8c" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p8c" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -661,8 +661,40 @@
             </div>
           </div>
           <div class="career-studio-section">
-            <div id="career-studio-list" class="career-studio-list" aria-label="Available career practice studios"></div>
+            <div id="career-studio-list" class="career-studio-list" aria-label="Available career practice studios">
+              <div class="career-studio-skeleton" aria-hidden="true"></div>
+              <div class="career-studio-skeleton" aria-hidden="true"></div>
+              <div class="career-studio-skeleton" aria-hidden="true"></div>
+            </div>
           </div>
+          <section id="career-specialized-strip" class="career-specialized-section" aria-labelledby="career-specialized-heading">
+            <div class="career-specialized-head">
+              <span class="meta-label" id="career-specialized-heading">SPECIALIZED ENGINEERING STUDIOS</span>
+              <span class="section-help">Launch directly into domain-specific placement drills with dedicated scratchpads &amp; timers.</span>
+            </div>
+            <div class="career-specialized-grid">
+              <button class="career-specialized-card" type="button" data-special-studio="dsa">
+                <span class="career-spec-icon" aria-hidden="true">&lt;/&gt;</span>
+                <strong>DSA Think-Aloud</strong>
+                <span class="section-help">Monospace scratchpad · Constraints &amp; complexity</span>
+              </button>
+              <button class="career-specialized-card" type="button" data-special-studio="sd">
+                <span class="career-spec-icon" aria-hidden="true">⊞</span>
+                <strong>System Design Walkthrough</strong>
+                <span class="section-help">4-block architecture notes · Scale &amp; trade-offs</span>
+              </button>
+              <button class="career-specialized-card" type="button" data-special-studio="gd">
+                <span class="career-spec-icon" aria-hidden="true">◉</span>
+                <strong>Group Discussion (20s Entry)</strong>
+                <span class="section-help">20s polite entry timer · Simulated peer turns</span>
+              </button>
+              <button class="career-specialized-card" type="button" data-special-studio="viva">
+                <span class="career-spec-icon" aria-hidden="true">✓</span>
+                <strong>B.Tech Viva Defense</strong>
+                <span class="section-help">Examiner follow-ups · Personal ownership lens</span>
+              </button>
+            </div>
+          </section>
         </div>
 
         <section id="career-setup" class="career-setup hidden" aria-label="Interview setup">

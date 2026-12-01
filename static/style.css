@@ -5125,3 +5125,319 @@ summary.learning-unit-summary:hover {
     display: none;
   }
 }
+
+
+/* ==========================================================================
+   Prepped Bento Redesign — Patch 8C: Career Bento + Memory Stacked-Deck Studio
+   + Complete Dark-Mode Surface Leak Fixes
+   ========================================================================== */
+
+/* --- Complete Dark-Mode Surface Leak Fixes (Career Reminder & Progress Recs) --- */
+.career-setup-tip {
+  background: var(--bg-surface-subtle) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-left: 3px solid var(--warning) !important;
+  border-radius: var(--radius-md);
+}
+.career-setup-tip strong {
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .intelligence-recommendation,
+[data-theme="dark"] .intelligence-skill,
+[data-theme="dark"] .progress-row,
+[data-theme="dark"] .career-review-card,
+[data-theme="dark"] .career-comparison-card,
+[data-theme="dark"] .learning-diagnostic,
+[data-theme="dark"] .feedback-info-card {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+[data-theme="dark"] .intelligence-recommendation p,
+[data-theme="dark"] .intelligence-skill p,
+[data-theme="dark"] .progress-row p,
+[data-theme="dark"] .feedback-info-card p {
+  color: var(--text-secondary) !important;
+}
+[data-theme="dark"] .feedback-info-card .lab {
+  color: var(--primary-text) !important;
+}
+
+/* --- Career 3-Column Starter Studios Bento + Specialized Engineering Strip --- */
+.career-studio-skeleton {
+  height: 240px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+.career-studio-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+.career-studio-card:hover {
+  border-color: var(--border-default);
+}
+.career-studio-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+.career-studio-cta {
+  margin-top: auto;
+  width: 100%;
+  justify-content: center;
+}
+
+.career-specialized-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+.career-specialized-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.career-specialized-head p,
+.career-specialized-head .section-help {
+  margin: 0;
+}
+.career-specialized-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.career-specialized-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard), background var(--dur-fast) var(--ease-standard);
+}
+.career-specialized-card:hover {
+  border-color: var(--primary);
+  background: var(--bg-surface-subtle);
+}
+.career-spec-icon {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-text);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+}
+.career-specialized-card strong {
+  font-size: var(--type-ui);
+  color: var(--text-primary);
+}
+.career-specialized-card .section-help {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* Active Mock Focus Mode: hide tabs & local strip so mock answer fits cleanly above the fold */
+#career-view.career-mock-active #career-stage-tabs,
+#career-view.career-mock-active .career-local-note,
+#career-view.career-mock-active .career-heading {
+  display: none !important;
+}
+
+@media (max-width: 1080px) {
+  .career-specialized-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .career-specialized-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Memory Stacked-Deck Active Recall Studio (Centered Vertical Depth, Zero Overflow) --- */
+.memory-deck-stack {
+  position: relative;
+  max-width: 680px;
+  margin: 12px auto 26px;
+}
+.memory-deck-stack.has-stack::before,
+.memory-deck-stack.has-stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transform-origin: center bottom;
+  pointer-events: none;
+}
+.memory-deck-stack.has-stack::before {
+  transform: translateY(7px) scale(0.975);
+  opacity: 0.72;
+  z-index: 0;
+}
+.memory-deck-stack.has-stack::after {
+  transform: translateY(14px) scale(0.95);
+  opacity: 0.42;
+  z-index: 0;
+}
+.memory-deck-stack .memory-review-card {
+  position: relative;
+  z-index: 1;
+  max-width: none;
+  margin: 0;
+  padding: clamp(24px, 4vw, 36px) clamp(20px, 4vw, 34px);
+  text-align: left;
+  border-radius: var(--radius-xl) !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-default) !important;
+  box-shadow: var(--shadow-2);
+}
+.memory-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.memory-type-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+.memory-deck-prompt {
+  margin: 0 0 16px !important;
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 2.5vw, 1.85rem) !important;
+  font-weight: 500;
+  line-height: 1.35 !important;
+  color: var(--text-primary);
+}
+.memory-prefix-instead {
+  color: var(--error);
+  font-weight: 600;
+}
+.memory-deck-stack .memory-review-answer {
+  margin: 16px 0 !important;
+  max-width: none !important;
+  padding: 16px 18px !important;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-subtle) !important;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--primary) !important;
+  font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-primary) !important;
+}
+.memory-prefix-say {
+  color: var(--primary-text);
+  font-weight: 700;
+}
+.memory-source-chip {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+.memory-source-chip p {
+  margin: 4px 0 0;
+}
+.memory-rating-dock {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px !important;
+}
+.memory-rate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 10px !important;
+  font-size: var(--type-small) !important;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+}
+.memory-rate-btn:hover {
+  border-color: var(--primary);
+}
+.memory-rate-key {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: var(--radius-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+.memory-rate-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.memory-rate-interval {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Quiet Decluttered Memory Library Card Chrome (all actions accessible, zero noise) */
+.memory-item .memory-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+.memory-actions-primary,
+.memory-actions-secondary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.memory-primary-act {
+  min-height: 36px !important;
+  padding: 5px 12px !important;
+  font-size: 13px !important;
+}
+.memory-secondary-act {
+  min-height: 32px !important;
+  padding: 4px 8px !important;
+  font-size: 12.5px !important;
+  color: var(--text-muted) !important;
+}
+.memory-secondary-act:hover {
+  color: var(--text-primary) !important;
+}
+
+@media (max-width: 680px) {
+  .memory-rating-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
