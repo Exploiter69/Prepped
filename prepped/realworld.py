@@ -21,6 +21,7 @@ from uuid import uuid4
 from prepped.database import connect_database
 
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from prepped.speaking_analytics import (
@@ -1115,6 +1116,31 @@ CREATE TABLE IF NOT EXISTS interview_autopsies (
     notes TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS community_packs (
+    id TEXT PRIMARY KEY,
+    pack_slug TEXT NOT NULL UNIQUE,
+    title TEXT NOT NULL,
+    author TEXT NOT NULL DEFAULT 'Community',
+    version TEXT NOT NULL DEFAULT '1.0.0',
+    description TEXT NOT NULL DEFAULT '',
+    tags_json TEXT NOT NULL DEFAULT '[]',
+    studio_json TEXT NOT NULL DEFAULT '{}',
+    memory_cards_json TEXT NOT NULL DEFAULT '[]',
+    installed_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS peer_mock_sessions (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    candidate_name TEXT NOT NULL DEFAULT 'Candidate',
+    interviewer_name TEXT NOT NULL DEFAULT 'Peer Interviewer',
+    pack_title TEXT NOT NULL DEFAULT 'Core Placement Deck',
+    turns_json TEXT NOT NULL DEFAULT '[]',
+    summary_json TEXT NOT NULL DEFAULT '{}',
+    memory_cards_queued INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+);
 """
 
 
@@ -1755,6 +1781,517 @@ class CommuteCueRequest(BaseModel):
     question_prompt: str = Field(default="", max_length=1000)
 
 
+
+
+# ============================================================================
+# Phase 9F — Shareable .prepped-pack.json Community Packs &
+# 2-Person Peer-Mock Facilitator Mode
+# ============================================================================
+
+PACK_FORMAT_NAME = "prepped-community-pack"
+PACK_FORMAT_VERSION = 1
+MAX_PACK_BYTES = 256 * 1024
+
+FORBIDDEN_EXEC_RE = re.compile(
+    r"(?:<\s*script\b|javascript\s*:|data\s*:\s*text/html|\bon(?:error|load|click|mouseover)\s*=|\beval\s*\(|\bnew\s+Function\s*\()",
+    re.I,
+)
+
+ALLOWED_PACK_ROOT_KEYS: frozenset[str] = frozenset({
+    "format", "format_version", "id", "title", "author", "version",
+    "description", "tags", "studio", "memory_cards",
+})
+
+BUILTIN_COMMUNITY_PACKS: tuple[dict[str, Any], ...] = (
+    {
+        "format": PACK_FORMAT_NAME,
+        "format_version": PACK_FORMAT_VERSION,
+        "id": "cybersecurity-intern-pack",
+        "title": "Cybersecurity & AppSec Intern Defense Pack",
+        "author": "Prepped Community",
+        "version": "1.0.0",
+        "description": "High-signal Red/Blue team interview prompts covering OWASP Top 10, auth threat models, Linux hardening, and incident triage.",
+        "tags": ["cybersecurity", "appsec", "linux", "red-blue-team"],
+        "studio": {
+            "role": "Security Engineering Panel",
+            "rubric_focus": ["Threat modeling", "Concrete mitigation", "Verification evidence"],
+            "questions": [
+                {
+                    "id": "sec_1",
+                    "topic": "Auth & Session Security",
+                    "prompt": "Walk through how you would design authentication and session storage for a web API so stolen cookies or CSRF tokens cannot hijack user accounts.",
+                    "tip": "Cover HttpOnly/SameSite cookies, short-lived tokens, server-side revocation, and how you would test unauthorized replay.",
+                    "followups": [
+                        "What happens if an attacker steals a valid JWT before it expires?",
+                        "How do you verify CSRF protection is not bypassed by a misconfigured CORS header?",
+                    ],
+                },
+                {
+                    "id": "sec_2",
+                    "topic": "SQLi & Input Boundaries",
+                    "prompt": "Beyond saying 'use parameterized queries', how do you audit an entire Python/FastAPI service for injection, path traversal, and unsafe deserialization?",
+                    "tip": "Name exact trust boundaries (file paths, subprocess calls, SQL identifiers, JSON limits) and automated tests.",
+                    "followups": [
+                        "Can parameterized queries protect dynamic ORDER BY column names? How do you handle that?",
+                        "How would you prevent zip-slip or symlink escapes during archive extraction?",
+                    ],
+                },
+                {
+                    "id": "sec_3",
+                    "topic": "Linux & Network Triage",
+                    "prompt": "A Linux server suddenly shows high outbound traffic and unknown listening sockets. Walk through your first 3 minutes of live investigation.",
+                    "tip": "Use concrete commands (ss/netstat, ps/lsof, journalctl, iptables) and explain containment before wiping evidence.",
+                    "followups": [
+                        "Why capture volatile state before restarting or killing the suspicious process?",
+                        "How do you confirm persistence wasn't left in cron, systemd units, or SSH authorized_keys?",
+                    ],
+                },
+                {
+                    "id": "sec_4",
+                    "topic": "Responsible Disclosure & Ethics",
+                    "prompt": "You spot an exposed API endpoint on a college portal while exploring network traffic. What exact steps do you take—and what do you avoid?",
+                    "tip": "Emphasize strict authorization boundaries, zero data exfiltration, minimal proof-of-concept, and coordinated reporting.",
+                    "followups": [
+                        "Where is the line between passive observation and unauthorized testing?",
+                    ],
+                },
+            ],
+        },
+        "memory_cards": [
+            {
+                "item_type": "concept",
+                "front": "Defense-in-depth phrasing for auth & input validation",
+                "back": "I enforce allowlist validation at the API boundary, parameterized queries at the DB layer, and least-privilege file permissions (0600).",
+            },
+            {
+                "item_type": "phrase",
+                "front": "Threat-model framing under security cross-questioning",
+                "back": "The highest-risk untrusted input here is X; we mitigated it with Y and verified rejection via an automated negative test.",
+            },
+            {
+                "item_type": "concept",
+                "front": "Containment before cleanup in Linux incident response",
+                "back": "Isolate network access and snapshot volatile process/socket evidence first so root cause and persistence mechanisms are not destroyed.",
+            },
+        ],
+    },
+    {
+        "format": PACK_FORMAT_NAME,
+        "format_version": PACK_FORMAT_VERSION,
+        "id": "campus-placement-sp-pack",
+        "title": "Campus Placement SP / Product SDE Pack",
+        "author": "Prepped Community",
+        "version": "1.0.0",
+        "description": "Tailored for TCS Digital, Infosys SP, and product SDE fresher drives: DSA complexity defense, DBMS ACID, REST trade-offs, and HR ownership.",
+        "tags": ["placement", "sde", "dsa", "dbms"],
+        "studio": {
+            "role": "Campus Technical Interviewer",
+            "rubric_focus": ["Time/space trade-off", "Personal ownership", "Clear structure"],
+            "questions": [
+                {
+                    "id": "sp_1",
+                    "topic": "DSA Complexity Trade-Off",
+                    "prompt": "Explain a problem where you traded extra memory for faster lookup time. When would that hash-map trade-off actually backfire?",
+                    "tip": "Discuss O(1) average lookup vs. O(N) memory, cache locality, hash collisions, and memory-constrained environments.",
+                    "followups": [
+                        "What if the input array is already sorted—would you still use a hash map?",
+                        "How does worst-case hash collision degrade time complexity?",
+                    ],
+                },
+                {
+                    "id": "sp_2",
+                    "topic": "DBMS Indexing & Transactions",
+                    "prompt": "Why does adding an index speed up SELECT queries but slow down INSERT/UPDATE operations? Explain ACID isolation with one real race condition.",
+                    "tip": "Explain B-Tree maintenance overhead on writes and walk through a concrete double-booking or lost-update scenario.",
+                    "followups": [
+                        "Why does a composite index on (a, b) help queries filtering by a, but not always by b alone?",
+                    ],
+                },
+                {
+                    "id": "sp_3",
+                    "topic": "Capstone Project Ownership",
+                    "prompt": "In your final-year or semester project, what is one architectural decision you would change today if you had to support 10x more users?",
+                    "tip": "Be specific: name the exact current bottleneck (blocking I/O, unindexed query, single-node state) and the incremental migration path.",
+                    "followups": [
+                        "How would you benchmark whether that refactor actually improved p95 latency?",
+                    ],
+                },
+            ],
+        },
+        "memory_cards": [
+            {
+                "item_type": "phrase",
+                "front": "Structured DSA trade-off opener",
+                "back": "The brute-force approach runs in O(n²); by indexing seen elements in a hash map, I cut runtime to O(n) at the cost of O(n) extra space.",
+            },
+            {
+                "item_type": "concept",
+                "front": "B-Tree index read vs. write trade-off",
+                "back": "Indexes turn full table scans into O(log N) lookups, but every INSERT or UPDATE must also rebalance and write the index pages.",
+            },
+        ],
+    },
+    {
+        "format": PACK_FORMAT_NAME,
+        "format_version": PACK_FORMAT_VERSION,
+        "id": "gate-psu-viva-pack",
+        "title": "GATE / PSU Technical Panel & B.Tech Viva Pack",
+        "author": "Prepped Community",
+        "version": "1.0.0",
+        "description": "Core CS oral defense prompts for GATE/PSU interviews and external B.Tech viva panels covering OS, Computer Architecture, Networks, and honest bounds.",
+        "tags": ["gate", "psu", "viva", "core-cs"],
+        "studio": {
+            "role": "PSU / External Viva Examiner",
+            "rubric_focus": ["First-principles clarity", "Core CS accuracy", "Calm pacing"],
+            "questions": [
+                {
+                    "id": "viva_1",
+                    "topic": "OS · Processes, Threads & Deadlock",
+                    "prompt": "Why is a thread context switch cheaper than a process context switch, and which resource is still private to each thread?",
+                    "tip": "Highlight shared address space / page tables (no TLB flush) vs. per-thread stack and CPU registers.",
+                    "followups": [
+                        "If threads share heap memory, what synchronization bug occurs without a mutex?",
+                    ],
+                },
+                {
+                    "id": "viva_2",
+                    "topic": "Computer Architecture · Memory & ALU",
+                    "prompt": "Why do modern CPUs use multi-level caches (L1/L2/L3) instead of one huge fast SRAM, and what causes a cache miss penalty?",
+                    "tip": "Explain spatial/temporal locality, SRAM cost/area/latency physics, and compulsory vs. conflict vs. capacity misses.",
+                    "followups": [
+                        "How does row-major vs. column-major matrix traversal affect L1 cache hit rate?",
+                    ],
+                },
+                {
+                    "id": "viva_3",
+                    "topic": "Computer Networks · TCP vs UDP",
+                    "prompt": "Walk through what happens on the wire between typing a URL and receiving the first HTTP byte—DNS, TCP 3-way handshake, and TLS.",
+                    "tip": "Keep the timeline crisp: DNS resolution -> SYN/SYN-ACK/ACK -> TLS handshake -> HTTP request/response.",
+                    "followups": [
+                        "Why does HTTP/3 move from TCP to QUIC over UDP to solve head-of-line blocking?",
+                    ],
+                },
+            ],
+        },
+        "memory_cards": [
+            {
+                "item_type": "concept",
+                "front": "Thread vs. process context switch (oral viva)",
+                "back": "Threads share the same virtual address space and page tables, avoiding expensive TLB flushes, while each thread keeps its own stack and registers.",
+            },
+            {
+                "item_type": "concept",
+                "front": "CPU cache hierarchy trade-off (oral viva)",
+                "back": "Multi-level caches exploit temporal and spatial locality because small SRAM near the core is fast but expensive, whereas large DRAM is dense but high-latency.",
+            },
+        ],
+    },
+)
+
+PEER_CHECKLIST_SIGNALS: tuple[dict[str, str], ...] = (
+    {"id": "owned_it", "label": "Owned it ('I' action)", "kind": "strength"},
+    {"id": "good_tradeoff", "label": "Good trade-off", "kind": "strength"},
+    {"id": "verified_proof", "label": "Verified with test/metric", "kind": "strength"},
+    {"id": "honest_boundary", "label": "Honest boundary", "kind": "strength"},
+    {"id": "vague_claim", "label": "Vague claim", "kind": "gap"},
+    {"id": "rambling", "label": "Rambling (>90s)", "kind": "gap"},
+    {"id": "passive_we", "label": "Passive 'we' only", "kind": "gap"},
+    {"id": "filler_overload", "label": "Filler overload", "kind": "gap"},
+)
+
+PEER_GAP_MEMORY_TEMPLATES: dict[str, tuple[str, str]] = {
+    "vague_claim": (
+        "Replace vague claims with 1 artifact + 1 verification check",
+        "State the exact file/module you built and the specific test or metric that confirmed it worked.",
+    ),
+    "rambling": (
+        "Lead with the 1-sentence bottom line before details (<90s)",
+        "Answer the core question in the first 15 seconds, give one trade-off, then stop cleanly.",
+    ),
+    "passive_we": (
+        "Follow 'we' with one concrete 'Specifically, I built/tested…'",
+        "Acknowledge the team in one clause, then isolate the exact code or debugging decision you personally owned.",
+    ),
+    "filler_overload": (
+        "Hold a 1-second silent pause instead of 'um / basically / like'",
+        "Silent pauses sound calm and deliberate; use signposts like 'First,' or 'As a trade-off,' to bridge thoughts.",
+    ),
+}
+
+
+def _assert_safe_text(val: Any, field_name: str, *, max_len: int, required: bool = False) -> str:
+    if not isinstance(val, str):
+        if not required and val is None:
+            return ""
+        raise ValueError(f"Field '{field_name}' must be a string.")
+    cleaned = val.strip()
+    if required and not cleaned:
+        raise ValueError(f"Field '{field_name}' cannot be blank.")
+    if len(cleaned) > max_len:
+        raise ValueError(f"Field '{field_name}' exceeds max length ({max_len}).")
+    if FORBIDDEN_EXEC_RE.search(cleaned):
+        raise ValueError(f"Field '{field_name}' contains disallowed script or executable content.")
+    return cleaned
+
+
+def validate_community_pack(raw: Any) -> dict[str, Any]:
+    """Strictly validate a .prepped-pack.json payload (schema allowlist, zero executable code)."""
+    if not isinstance(raw, dict):
+        raise ValueError("Pack JSON root must be an object.")
+    raw_serialized = json.dumps(raw, ensure_ascii=False)
+    if len(raw_serialized.encode("utf-8")) > MAX_PACK_BYTES:
+        raise ValueError("Pack exceeds the 256 KB local safety limit.")
+
+    unknown_root = set(raw.keys()) - ALLOWED_PACK_ROOT_KEYS
+    if unknown_root:
+        raise ValueError(f"Disallowed top-level pack field(s): {', '.join(sorted(unknown_root))}.")
+    if raw.get("format") != PACK_FORMAT_NAME:
+        raise ValueError(f"Pack 'format' must be '{PACK_FORMAT_NAME}'.")
+    if raw.get("format_version") != PACK_FORMAT_VERSION:
+        raise ValueError(f"Pack 'format_version' must be {PACK_FORMAT_VERSION}.")
+
+    raw_slug = _assert_safe_text(raw.get("id"), "id", max_len=80, required=True)
+    slug = re.sub(r"[^a-z0-9-]+", "-", raw_slug.lower()).strip("-")
+    if len(slug) < 3:
+        raise ValueError("Pack 'id' must contain at least 3 alphanumeric characters.")
+    title = _assert_safe_text(raw.get("title"), "title", max_len=140, required=True)
+    author = _assert_safe_text(raw.get("author") or "Community", "author", max_len=80)
+    version = _assert_safe_text(raw.get("version") or "1.0.0", "version", max_len=32)
+    description = _assert_safe_text(raw.get("description") or "", "description", max_len=600)
+
+    tags_raw = raw.get("tags") or []
+    if not isinstance(tags_raw, list) or len(tags_raw) > 10:
+        raise ValueError("Pack 'tags' must be a list of up to 10 short labels.")
+    tags = [_assert_safe_text(t, "tags[]", max_len=40, required=True) for t in tags_raw]
+
+    studio_raw = raw.get("studio")
+    if not isinstance(studio_raw, dict):
+        raise ValueError("Pack 'studio' must be an object containing questions.")
+    role = _assert_safe_text(studio_raw.get("role") or "Interviewer", "studio.role", max_len=100)
+    rubric_raw = studio_raw.get("rubric_focus") or []
+    if not isinstance(rubric_raw, list) or len(rubric_raw) > 8:
+        raise ValueError("studio.rubric_focus must be a list of up to 8 items.")
+    rubric_focus = [_assert_safe_text(r, "studio.rubric_focus[]", max_len=80, required=True) for r in rubric_raw]
+
+    qs_raw = studio_raw.get("questions")
+    if not isinstance(qs_raw, list) or not (1 <= len(qs_raw) <= 12):
+        raise ValueError("Pack studio must include between 1 and 12 questions.")
+    questions: list[dict[str, Any]] = []
+    for idx, q in enumerate(qs_raw, start=1):
+        if not isinstance(q, dict):
+            raise ValueError("Each question in studio.questions must be an object.")
+        qid = _assert_safe_text(q.get("id") or f"q_{idx}", "question.id", max_len=60, required=True)
+        topic = _assert_safe_text(q.get("topic") or "Topic", "question.topic", max_len=80, required=True)
+        prompt = _assert_safe_text(q.get("prompt"), "question.prompt", max_len=500, required=True)
+        tip = _assert_safe_text(q.get("tip") or "Give a structured, evidence-backed response.", "question.tip", max_len=320)
+        fups_raw = q.get("followups") or []
+        if not isinstance(fups_raw, list) or len(fups_raw) > 5:
+            raise ValueError("question.followups must be a list of up to 5 prompts.")
+        followups = [_assert_safe_text(f, "question.followups[]", max_len=320, required=True) for f in fups_raw]
+        questions.append({
+            "id": qid,
+            "topic": topic,
+            "prompt": prompt,
+            "tip": tip,
+            "followups": followups,
+        })
+
+    cards_raw = raw.get("memory_cards") or []
+    if not isinstance(cards_raw, list) or len(cards_raw) > 40:
+        raise ValueError("Pack 'memory_cards' must be a list of up to 40 items.")
+    memory_cards: list[dict[str, str]] = []
+    for c in cards_raw:
+        if not isinstance(c, dict):
+            raise ValueError("Each item in memory_cards must be an object.")
+        itype = _assert_safe_text(c.get("item_type") or "phrase", "memory_cards.item_type", max_len=30, required=True)
+        if itype not in {"word", "phrase", "correction", "concept", "example"}:
+            itype = "phrase"
+        front = _assert_safe_text(c.get("front"), "memory_cards.front", max_len=240, required=True)
+        back = _assert_safe_text(c.get("back"), "memory_cards.back", max_len=2000, required=True)
+        memory_cards.append({"item_type": itype, "front": front, "back": back})
+
+    return {
+        "format": PACK_FORMAT_NAME,
+        "format_version": PACK_FORMAT_VERSION,
+        "id": slug,
+        "title": title,
+        "author": author,
+        "version": version,
+        "description": description,
+        "tags": tags,
+        "studio": {
+            "role": role,
+            "rubric_focus": rubric_focus,
+            "questions": questions,
+        },
+        "memory_cards": memory_cards,
+    }
+
+
+def _pack_from_row(row: sqlite3.Row) -> dict[str, Any]:
+    d = dict(row)
+    studio = json.loads(d.pop("studio_json") or "{}")
+    cards = json.loads(d.pop("memory_cards_json") or "[]")
+    tags = json.loads(d.pop("tags_json") or "[]")
+    return {
+        "id": d["id"],
+        "pack_slug": d["pack_slug"],
+        "format": PACK_FORMAT_NAME,
+        "format_version": PACK_FORMAT_VERSION,
+        "title": d["title"],
+        "author": d["author"],
+        "version": d["version"],
+        "description": d["description"],
+        "tags": tags,
+        "studio": studio,
+        "memory_cards": cards,
+        "question_count": len(studio.get("questions") or []),
+        "card_count": len(cards),
+        "installed_at": d["installed_at"],
+    }
+
+
+def _persist_validated_pack(
+    conn: sqlite3.Connection,
+    validated: dict[str, Any],
+    *,
+    install_memory_cards: bool = True,
+) -> tuple[dict[str, Any], int]:
+    now = _rw_now()
+    existing = conn.execute(
+        "SELECT id FROM community_packs WHERE pack_slug = ?",
+        (validated["id"],),
+    ).fetchone()
+    pid = existing["id"] if existing else str(uuid4())
+    if existing:
+        conn.execute(
+            """
+            UPDATE community_packs
+            SET title = ?, author = ?, version = ?, description = ?,
+                tags_json = ?, studio_json = ?, memory_cards_json = ?, installed_at = ?
+            WHERE id = ?
+            """,
+            (
+                validated["title"],
+                validated["author"],
+                validated["version"],
+                validated["description"],
+                json.dumps(validated["tags"], ensure_ascii=False),
+                json.dumps(validated["studio"], ensure_ascii=False),
+                json.dumps(validated["memory_cards"], ensure_ascii=False),
+                now,
+                pid,
+            ),
+        )
+    else:
+        conn.execute(
+            """
+            INSERT INTO community_packs
+                (id, pack_slug, title, author, version, description,
+                 tags_json, studio_json, memory_cards_json, installed_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                pid,
+                validated["id"],
+                validated["title"],
+                validated["author"],
+                validated["version"],
+                validated["description"],
+                json.dumps(validated["tags"], ensure_ascii=False),
+                json.dumps(validated["studio"], ensure_ascii=False),
+                json.dumps(validated["memory_cards"], ensure_ascii=False),
+                now,
+            ),
+        )
+    queued = 0
+    if install_memory_cards and validated["memory_cards"]:
+        queued = _insert_memory_cards_dedup(
+            conn,
+            validated["memory_cards"],
+            source_type="community_pack",
+            source_id=pid,
+            source_title=f"Pack · {validated['title']}",
+        )
+    row = conn.execute("SELECT * FROM community_packs WHERE id = ?", (pid,)).fetchone()
+    return _pack_from_row(row), queued
+
+
+def build_peer_mock_summary(turns: list[dict[str, Any]]) -> tuple[dict[str, Any], list[dict[str, str]]]:
+    """Summarize 2-person Peer-Mock Facilitator evidence tags and build Memory cards for flagged gaps."""
+    strength_counts: Counter[str] = Counter()
+    gap_counts: Counter[str] = Counter()
+    valid_strengths = {s["id"]: s["label"] for s in PEER_CHECKLIST_SIGNALS if s["kind"] == "strength"}
+    valid_gaps = {s["id"]: s["label"] for s in PEER_CHECKLIST_SIGNALS if s["kind"] == "gap"}
+
+    total_seconds = 0
+    for turn in turns:
+        total_seconds += max(0, int(turn.get("duration_seconds") or 0))
+        for tag in turn.get("tags") or []:
+            if tag in valid_strengths:
+                strength_counts[tag] += 1
+            elif tag in valid_gaps:
+                gap_counts[tag] += 1
+
+    memory_cards: list[dict[str, str]] = []
+    for gap_id, cnt in gap_counts.most_common(4):
+        front, back = PEER_GAP_MEMORY_TEMPLATES.get(
+            gap_id,
+            (f"Peer feedback focus: {valid_gaps[gap_id]}", "Tighten your response on this pattern during your next live mock."),
+        )
+        memory_cards.append({
+            "item_type": "phrase",
+            "front": front,
+            "back": f"{back} (Flagged {cnt}x by your peer interviewer.)",
+        })
+
+    top_strengths = [{"id": k, "label": valid_strengths[k], "count": c} for k, c in strength_counts.most_common(4)]
+    top_gaps = [{"id": k, "label": valid_gaps[k], "count": c} for k, c in gap_counts.most_common(4)]
+
+    summary = {
+        "turn_count": len(turns),
+        "total_duration_seconds": total_seconds,
+        "strengths": top_strengths,
+        "gaps": top_gaps,
+        "verdict_note": (
+            f"Completed {len(turns)} peer-facilitated turn(s): "
+            f"{sum(strength_counts.values())} strength signal(s) and {sum(gap_counts.values())} improvement signal(s) logged."
+        ),
+    }
+    return summary, memory_cards
+
+
+def _peer_mock_from_row(row: sqlite3.Row) -> dict[str, Any]:
+    d = dict(row)
+    return {
+        **d,
+        "turns": json.loads(d.pop("turns_json") or "[]"),
+        "summary": json.loads(d.pop("summary_json") or "{}"),
+    }
+
+
+class PackImportRequest(BaseModel):
+    pack: dict[str, Any]
+    install_memory_cards: bool = True
+
+
+class PeerTurnPayload(BaseModel):
+    prompt: str = Field(min_length=1, max_length=500)
+    topic: str = Field(default="Question", max_length=100)
+    tags: list[str] = Field(default_factory=list, max_length=12)
+    notes: str = Field(default="", max_length=2000)
+    duration_seconds: int = Field(default=0, ge=0, le=1800)
+
+
+class PeerMockSaveRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=160)
+    candidate_name: str = Field(default="Candidate", max_length=80)
+    interviewer_name: str = Field(default="Peer Interviewer", max_length=80)
+    pack_title: str = Field(default="Core Placement Deck", max_length=140)
+    turns: list[PeerTurnPayload] = Field(min_length=1, max_length=12)
+    auto_queue_memory: bool = True
+
+
 class ClaimFollowupRequest(BaseModel):
     transcript: str = Field(max_length=6000)
     question_prompt: str = Field(default="", max_length=1000)
@@ -2038,5 +2575,178 @@ def create_realworld_router(db_path: Path) -> APIRouter:
             payload.transcript,
             question_prompt=payload.question_prompt,
         )
+
+    @router.get("/packs")
+    def get_community_packs() -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            rows = conn.execute("SELECT * FROM community_packs ORDER BY installed_at DESC").fetchall()
+        installed = [_pack_from_row(r) for r in rows]
+        installed_slugs = {p["pack_slug"] for p in installed}
+        builtins = [
+            {
+                "id": bp["id"],
+                "title": bp["title"],
+                "author": bp["author"],
+                "version": bp["version"],
+                "description": bp["description"],
+                "tags": bp["tags"],
+                "question_count": len(bp["studio"]["questions"]),
+                "card_count": len(bp["memory_cards"]),
+                "installed": bp["id"] in installed_slugs,
+            }
+            for bp in BUILTIN_COMMUNITY_PACKS
+        ]
+        return {"installed": installed, "builtins": builtins}
+
+    @router.post("/packs/import", status_code=201)
+    def post_import_pack(payload: PackImportRequest) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        try:
+            validated = validate_community_pack(payload.pack)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        with connect_database(Path(db_path)) as conn:
+            pack_obj, queued = _persist_validated_pack(
+                conn,
+                validated,
+                install_memory_cards=payload.install_memory_cards,
+            )
+        return {
+            "pack": pack_obj,
+            "memory_cards_queued": queued,
+            "note": f"Installed '{pack_obj['title']}' ({pack_obj['question_count']} questions)" + (f" and added {queued} Memory card(s)." if queued else "."),
+        }
+
+    @router.post("/packs/install-builtin/{pack_slug}", status_code=201)
+    def post_install_builtin_pack(pack_slug: str) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        match = next((bp for bp in BUILTIN_COMMUNITY_PACKS if bp["id"] == pack_slug), None)
+        if match is None:
+            raise HTTPException(status_code=404, detail="Built-in community pack not found.")
+        validated = validate_community_pack(match)
+        with connect_database(Path(db_path)) as conn:
+            pack_obj, queued = _persist_validated_pack(conn, validated, install_memory_cards=True)
+        return {
+            "pack": pack_obj,
+            "memory_cards_queued": queued,
+            "note": f"Installed '{pack_obj['title']}' locally" + (f" (+{queued} Memory cards)." if queued else "."),
+        }
+
+    @router.get("/packs/{pack_id}/export")
+    def get_export_pack(pack_id: str) -> Response:
+        initialize_realworld_database(Path(db_path))
+        exported: dict[str, Any] | None = None
+        with connect_database(Path(db_path)) as conn:
+            row = conn.execute(
+                "SELECT * FROM community_packs WHERE id = ? OR pack_slug = ?",
+                (pack_id, pack_id),
+            ).fetchone()
+            if row is not None:
+                p = _pack_from_row(row)
+                exported = {
+                    "format": PACK_FORMAT_NAME,
+                    "format_version": PACK_FORMAT_VERSION,
+                    "id": p["pack_slug"],
+                    "title": p["title"],
+                    "author": p["author"],
+                    "version": p["version"],
+                    "description": p["description"],
+                    "tags": p["tags"],
+                    "studio": p["studio"],
+                    "memory_cards": p["memory_cards"],
+                }
+        if exported is None:
+            match = next((bp for bp in BUILTIN_COMMUNITY_PACKS if bp["id"] == pack_id), None)
+            if match is not None:
+                exported = dict(match)
+        if exported is None:
+            raise HTTPException(status_code=404, detail="Community pack not found.")
+        slug = re.sub(r"[^a-z0-9-]+", "-", str(exported["id"]).lower()).strip("-") or "prepped-pack"
+        return Response(
+            content=json.dumps(exported, indent=2, ensure_ascii=False) + "\n",
+            media_type="application/json",
+            headers={"Content-Disposition": f'attachment; filename="{slug}.prepped-pack.json"'},
+        )
+
+    @router.delete("/packs/{pack_id}", status_code=204)
+    def delete_community_pack(pack_id: str) -> None:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            cur = conn.execute("DELETE FROM community_packs WHERE id = ? OR pack_slug = ?", (pack_id, pack_id))
+            if cur.rowcount == 0:
+                raise HTTPException(status_code=404, detail="Community pack not found.")
+        return None
+
+    @router.get("/peer-mocks")
+    def get_peer_mocks() -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            rows = conn.execute("SELECT * FROM peer_mock_sessions ORDER BY created_at DESC LIMIT 30").fetchall()
+        return {
+            "peer_mocks": [_peer_mock_from_row(r) for r in rows],
+            "checklist_signals": list(PEER_CHECKLIST_SIGNALS),
+        }
+
+    @router.post("/peer-mocks", status_code=201)
+    def post_peer_mock(payload: PeerMockSaveRequest) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        turns = [
+            {
+                "prompt": t.prompt.strip(),
+                "topic": t.topic.strip(),
+                "tags": list(dict.fromkeys(t.tags)),
+                "notes": t.notes.strip(),
+                "duration_seconds": t.duration_seconds,
+            }
+            for t in payload.turns
+        ]
+        summary, gap_cards = build_peer_mock_summary(turns)
+        pmid = str(uuid4())
+        now = _rw_now()
+        queued = 0
+        with connect_database(Path(db_path)) as conn:
+            if payload.auto_queue_memory and gap_cards:
+                queued = _insert_memory_cards_dedup(
+                    conn,
+                    gap_cards,
+                    source_type="peer_mock",
+                    source_id=pmid,
+                    source_title=f"Peer Mock · {payload.title.strip()}",
+                )
+            conn.execute(
+                """
+                INSERT INTO peer_mock_sessions
+                    (id, title, candidate_name, interviewer_name, pack_title,
+                     turns_json, summary_json, memory_cards_queued, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    pmid,
+                    payload.title.strip()[:160],
+                    payload.candidate_name.strip()[:80] or "Candidate",
+                    payload.interviewer_name.strip()[:80] or "Peer Interviewer",
+                    payload.pack_title.strip()[:140] or "Core Placement Deck",
+                    json.dumps(turns, ensure_ascii=False),
+                    json.dumps(summary, ensure_ascii=False),
+                    queued,
+                    now,
+                ),
+            )
+            row = conn.execute("SELECT * FROM peer_mock_sessions WHERE id = ?", (pmid,)).fetchone()
+        return {
+            "peer_mock": _peer_mock_from_row(row),
+            "memory_cards_queued": queued,
+            "note": f"Saved peer debrief to History" + (f" and queued {queued} targeted FSRS-6 Memory card(s)." if queued else "."),
+        }
+
+    @router.delete("/peer-mocks/{peer_mock_id}", status_code=204)
+    def delete_peer_mock(peer_mock_id: str) -> None:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            cur = conn.execute("DELETE FROM peer_mock_sessions WHERE id = ?", (peer_mock_id,))
+            if cur.rowcount == 0:
+                raise HTTPException(status_code=404, detail="Peer mock debrief not found.")
+        return None
 
     return router

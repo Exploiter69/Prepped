@@ -6692,3 +6692,62 @@ input[type="file"]::file-selector-button:hover {
     scroll-margin-block: 96px;
   }
 }
+
+
+/* ==========================================================================
+   Phase 9F — Community Packs (.prepped-pack.json) & Peer-Mock Facilitator
+   ========================================================================== */
+.peer-live-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.peer-cues-box {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+.peer-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+@media (max-width: 900px) {
+  .peer-checklist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.peer-tag-btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color var(--dur-fast) var(--ease-standard), background var(--dur-fast) var(--ease-standard);
+}
+.peer-tag-btn.kind-strength.is-selected {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-text);
+  font-weight: 600;
+}
+.peer-tag-btn.kind-gap.is-selected {
+  background: var(--warning-soft);
+  border-color: var(--warning);
+  color: var(--warning);
+  font-weight: 600;
+}
+.mock-timer-clock.is-overtime {
+  color: var(--warning) !important;
+}
+.packs-author-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

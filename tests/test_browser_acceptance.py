@@ -2304,3 +2304,34 @@ def test_phase9e_webcam_presence_mirror_and_commute_mode(
     assert dims["sw"] <= dims["w"], dims
     page.locator("#commute-exit-btn").click()
     assert page.locator("#commute-mode-overlay").is_hidden()
+
+
+def test_phase9f_community_packs_and_peer_mock_facilitator(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Career -> Packs: 1-click install built-in Cybersecurity Intern Pack & verify it renders in Installed list.
+    page.locator("#career-toggle").click()
+    page.locator('#career-stage-tabs button[data-career-nav="packs"]').click()
+    page.locator('button[data-install-builtin="cybersecurity-intern-pack"]').wait_for(state="visible")
+    page.locator('button[data-install-builtin="cybersecurity-intern-pack"]').click()
+    page.wait_for_function("() => document.querySelector('#packs-installed-list').textContent.includes('Cybersecurity')")
+
+    # 2. Career -> Peer Mock: Run a full 2-person facilitated mock with 1-click evidence checklist & save debrief.
+    page.locator('#career-stage-tabs button[data-career-nav="peer"]').click()
+    page.locator("#peer-candidate-name").fill("Alok")
+    page.locator("#peer-interviewer-name").fill("Aditya")
+    page.locator("#peer-deck-select").select_option("backend_systems")
+    page.locator("#peer-start-btn").click()
+    page.locator("#peer-live-stage").wait_for(state="visible")
+
+    for _ in range(2):
+        page.locator('button[data-peer-tag="owned_it"]').click()
+        page.locator('button[data-peer-tag="vague_claim"]').click()
+        page.locator("#peer-turn-notes").fill("Clear structure; add one test metric.")
+        page.locator("#peer-next-turn-btn").click()
+
+    page.wait_for_function("() => document.querySelector('#peer-debrief-history').textContent.includes('Backend & Systems Defense')")

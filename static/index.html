@@ -7,29 +7,30 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p9e">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p9e">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p9f">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p9f">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p9e">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p9e">
-    <script src="/static/audio-visualizer.js?v=atelier-p9e" defer></script>
-    <script src="/static/voice.js?v=atelier-p9e" defer></script>
-    <script src="/static/app.js?v=atelier-p9e" defer></script>
-    <script src="/static/learning.js?v=atelier-p9e" defer></script>
-    <script src="/static/memory.js?v=atelier-p9e" defer></script>
-    <script src="/static/career.js?v=atelier-p9e" defer></script>
-    <script src="/static/charts.js?v=atelier-p9e" defer></script>
-    <script src="/static/progress.js?v=atelier-p9e" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p9e" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p9e" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p9e" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p9e" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p9e" defer></script>
-    <script src="/static/motion.js?v=atelier-p9e" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p9e" defer></script>
-    <script src="/static/presence-commute.js?v=atelier-p9e" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p9f">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p9f">
+    <script src="/static/audio-visualizer.js?v=atelier-p9f" defer></script>
+    <script src="/static/voice.js?v=atelier-p9f" defer></script>
+    <script src="/static/app.js?v=atelier-p9f" defer></script>
+    <script src="/static/learning.js?v=atelier-p9f" defer></script>
+    <script src="/static/memory.js?v=atelier-p9f" defer></script>
+    <script src="/static/career.js?v=atelier-p9f" defer></script>
+    <script src="/static/charts.js?v=atelier-p9f" defer></script>
+    <script src="/static/progress.js?v=atelier-p9f" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p9f" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p9f" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p9f" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p9f" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p9f" defer></script>
+    <script src="/static/motion.js?v=atelier-p9f" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p9f" defer></script>
+    <script src="/static/presence-commute.js?v=atelier-p9f" defer></script>
+    <script src="/static/packs-peer.js?v=atelier-p9f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -675,6 +676,8 @@
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="mock">Timed Mock</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="sprint">Sprint</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="autopsy">Autopsy</button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="peer">Peer Mock</button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="packs">Packs</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="warmup">Warm-up</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="history">History</button>
           </div>
@@ -1246,7 +1249,117 @@
           </div>
         </section>
 
-                <section id="career-history-stage" class="career-history hidden" aria-labelledby="career-history-title">
+                <section id="career-peer-stage" class="career-stage-panel hidden" aria-labelledby="career-peer-title">
+          <div id="peer-setup-grid" class="career-pack-grid">
+            <div class="career-form-card">
+              <div class="lab">2-PERSON PEER-MOCK FACILITATOR</div>
+              <h3 id="career-peer-title">Practice live with a friend — structured cues included</h3>
+              <p class="section-help">Friend A acts as the interviewer using live prompt + follow-up cue cards and a 1-click evidence checklist while Friend B answers aloud. Debriefs save straight into History &amp; FSRS-6 Memory.</p>
+              <label for="peer-deck-select">Choose interview deck or installed Community Pack</label>
+              <select id="peer-deck-select">
+                <option value="core_placement" selected>Core Placement Round (Project · Tech · HR)</option>
+                <option value="backend_systems">Backend &amp; Systems Defense</option>
+              </select>
+              <div class="profile-fields">
+                <div><label for="peer-candidate-name">Candidate name</label><input id="peer-candidate-name" maxlength="80" value="Candidate" placeholder="e.g. Alok"></div>
+                <div><label for="peer-interviewer-name">Peer interviewer name</label><input id="peer-interviewer-name" maxlength="80" value="Peer Interviewer" placeholder="e.g. Aditya"></div>
+              </div>
+              <label class="settings-inline-row">
+                <span>Auto-queue FSRS-6 Memory cards for flagged gaps</span>
+                <input id="peer-auto-memory" type="checkbox" checked>
+              </label>
+              <div class="form-actions">
+                <button id="peer-start-btn" class="button button-primary" type="button">Start 2-Person Peer Mock →</button>
+              </div>
+            </div>
+
+            <div class="career-form-card">
+              <div class="lab">SAVED HUMAN DEBRIEFS</div>
+              <h3>Recent peer mock sessions</h3>
+              <div id="peer-debrief-history" class="progress-list">
+                <p class="section-help">No 2-person peer debriefs saved yet.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="peer-live-stage" class="career-form-card peer-live-stage hidden" role="region" aria-label="Live 2-person peer facilitator console">
+            <div class="rw-card-topline">
+              <div>
+                <span class="chip t">LIVE PEER FACILITATOR</span>
+                <strong id="peer-live-heading"></strong>
+              </div>
+              <div class="practice-topline-right">
+                <span id="peer-live-progress" class="status">Prompt 1 of 3</span>
+                <span id="peer-turn-clock" class="mock-timer-clock">00:00</span>
+                <button id="peer-cancel-btn" class="button button-quiet" type="button">Exit</button>
+              </div>
+            </div>
+            <div class="career-prompt-card">
+              <span id="peer-live-topic" class="meta-label">TOPIC</span>
+              <h3 id="peer-live-prompt" class="career-prompt"></h3>
+              <div class="peer-cues-box">
+                <span class="meta-label">INTERVIEWER FOLLOW-UP CUE CARDS (ASK THESE IF NEEDED)</span>
+                <ul id="peer-followup-cues" class="autopsy-q-list"></ul>
+              </div>
+            </div>
+            <div>
+              <span class="meta-label">1-CLICK LIVE EVIDENCE CHECKLIST (TAP WHILE CANDIDATE SPEAKS)</span>
+              <div id="peer-evidence-checklist" class="peer-checklist-grid"></div>
+            </div>
+            <label for="peer-turn-notes">Quick peer quote or note (optional)</label>
+            <textarea id="peer-turn-notes" rows="2" maxlength="2000" placeholder="e.g. Strong SQLite WAL explanation; paused well before answering trade-off follow-up."></textarea>
+            <div class="form-actions">
+              <button id="peer-next-turn-btn" class="button button-primary" type="button">Log Turn &amp; Next Prompt →</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="career-packs-stage" class="career-stage-panel hidden" aria-labelledby="career-packs-title">
+          <div class="career-pack-grid">
+            <div class="career-form-card">
+              <div class="lab">SHAREABLE .PREPPED-PACK.JSON · ZERO EXECUTABLE CODE</div>
+              <h3 id="career-packs-title">Import or author a community pack</h3>
+              <p class="section-help">Share custom placement drives, GATE/PSU oral viva packs, or domain studios as strictly schema-validated <code>.prepped-pack.json</code> files — zero scripts, 100% offline.</p>
+              <label for="packs-file-input">Import a .prepped-pack.json file</label>
+              <input id="packs-file-input" type="file" accept=".json,application/json">
+              <label for="packs-json-input">Or paste .prepped-pack.json text</label>
+              <textarea id="packs-json-input" rows="4" maxlength="250000" placeholder='{"format":"prepped-community-pack","format_version":1,...}'></textarea>
+              <label class="settings-inline-row">
+                <span>Also install pack's starter Memory cards into FSRS-6</span>
+                <input id="packs-import-memory" type="checkbox" checked>
+              </label>
+              <p id="packs-import-status" class="status" role="status" aria-live="polite"></p>
+              <div class="form-actions">
+                <button id="packs-import-btn" class="button button-primary" type="button">Validate &amp; Install Pack →</button>
+              </div>
+              <div class="divider"></div>
+              <form id="packs-author-form" class="packs-author-form">
+                <span class="meta-label">QUICK PACK BUILDER (FOR COLLEGE GROUPS / TELEGRAM)</span>
+                <div class="profile-fields">
+                  <div><label for="pack-author-title">Pack title</label><input id="pack-author-title" maxlength="120" required placeholder="e.g. VGU Campus Placement 2026"></div>
+                  <div><label for="pack-author-name">Author / Club</label><input id="pack-author-name" maxlength="80" placeholder="e.g. CSE Coding Club"></div>
+                </div>
+                <label for="pack-author-desc">Short description (optional)</label>
+                <input id="pack-author-desc" maxlength="400" placeholder="What role or exam does this pack prepare for?">
+                <label for="pack-author-questions">Interview questions (one per line)</label>
+                <textarea id="pack-author-questions" rows="3" maxlength="4000" required placeholder="Explain how your capstone handles database failures.&#10;Compare processes and threads in Linux."></textarea>
+                <button id="packs-author-create-btn" class="button button-secondary" type="submit">Create &amp; Install Shareable Pack</button>
+              </form>
+            </div>
+
+            <div class="career-form-card">
+              <div class="lab">CURATED STARTER PACKS (1-CLICK INSTALL OR EXPORT)</div>
+              <h3>Ready-to-share packs</h3>
+              <div id="packs-builtin-list" class="progress-list"></div>
+              <div class="divider"></div>
+              <div class="lab">INSTALLED ON THIS DEVICE</div>
+              <h3>Your local community packs</h3>
+              <div id="packs-installed-list" class="progress-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="career-history-stage" class="career-history hidden" aria-labelledby="career-history-title">
           <div class="career-history-heading"><div><span class="meta-label">SAVED ROUNDS</span><h3 id="career-history-title">Recent interview practice</h3><p class="section-help">Resume an unfinished round, revisit feedback, or remove a session from this device.</p></div><button id="career-refresh" class="button button-quiet" type="button">Refresh</button></div>
           <div id="career-history-list" class="career-history-list"></div>
         </section>

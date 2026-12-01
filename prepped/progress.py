@@ -169,6 +169,23 @@ def _recent_activity(conn: sqlite3.Connection, limit: int = 30) -> list[dict[str
             })
     except sqlite3.OperationalError:
         pass
+    try:
+        for row in conn.execute("SELECT id, title, candidate_name, interviewer_name, summary_json, created_at FROM peer_mock_sessions ORDER BY created_at DESC LIMIT 50"):
+            summary_note = ""
+            try:
+                summary_note = json.loads(row["summary_json"] or "{}").get("verdict_note", "")
+            except (TypeError, json.JSONDecodeError):
+                pass
+            items.append({
+                "id": row["id"],
+                "type": "interview",
+                "subtype": "peer_mock",
+                "title": f"Peer Mock: {row['title']} ({row['candidate_name']} & {row['interviewer_name']})",
+                "detail": summary_note,
+                "occurred_at": row["created_at"],
+            })
+    except sqlite3.OperationalError:
+        pass
     for row in conn.execute("SELECT id, rating, reviewed_at FROM learning_memory_reviews ORDER BY reviewed_at DESC LIMIT 100"):
         items.append({"id": row["id"], "type": "review", "title": "Learning memory reviewed · " + row["rating"].title(), "occurred_at": row["reviewed_at"]})
     items.sort(key=lambda item: item["occurred_at"] or "", reverse=True)
