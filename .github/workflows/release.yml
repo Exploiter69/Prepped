@@ -1,0 +1,76 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install & run full verification suite
+        run: |
+          python -m pip install -e ".[dev,browser-test,voice-cloud]"
+          python -m prepped.content_lint
+          python -m playwright install --with-deps chromium
+          python -m pytest -q
+
+  build-desktop:
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - os: macos-latest
+            target: aarch64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux WebKitGTK deps
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - name: Build PyInstaller Sidecar
+        env:
+          TAURI_TARGET_TRIPLE: ${{ matrix.target }}
+        shell: bash
+        run: |
+          python -m pip install -e ".[voice-cloud]" pyinstaller
+          bash packaging/scripts/build_sidecar.sh
+      - name: Upload Sidecar Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepped-sidecar-${{ matrix.target }}
+          path: desktop/src-tauri/binaries/
+
+  package-web-demo:
+    needs: verify
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Zero-Install Web Demo JS syntax
+        run: node --check web-demo/demo.js
+      - name: Upload Web Demo Static Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepped-web-demo-static
+          path: web-demo/

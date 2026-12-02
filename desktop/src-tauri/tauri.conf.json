@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Prepped",
+  "version": "1.0.0",
+  "identifier": "in.prepped.desktop",
+  "build": {
+    "frontendDist": "../../static"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Prepped \u2014 Local-First Interview & Speaking Coach",
+        "url": "http://127.0.0.1:18421/",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 420,
+        "minHeight": 640,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "appimage",
+      "deb",
+      "msi",
+      "nsis",
+      "dmg"
+    ],
+    "externalBin": [
+      "binaries/prepped-sidecar"
+    ],
+    "icon": [
+      "../../static/assets/prepped-icon-512.png"
+    ],
+    "shortDescription": "Private, offline-first spoken interview & English fluency coach.",
+    "longDescription": "Local-first interview rehearsal, FSRS-6 spaced recall, repo/resume defense, and TPO batch readiness platform for Indian engineering students."
+  }
+}

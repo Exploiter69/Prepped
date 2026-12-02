@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import os
 import sqlite3
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -34,11 +35,12 @@ from prepped.speaking_analytics import compare_attempts
 from prepped.scenarios import DEFAULT_SCENARIO_PATH, ScenarioValidationError, list_scenarios, load_scenario, load_scenario_by_id
 from prepped.security import RequestSizeLimitMiddleware
 from prepped.voice import VoiceService, build_voice_service
+from prepped.runtime import bundle_root, default_db_path
 from prepped.voice.routes import create_voice_router
 
 
-ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DB_PATH = ROOT / "data" / "prepped.sqlite3"
+ROOT = bundle_root()
+DEFAULT_DB_PATH = default_db_path()
 INDEX_PATH = ROOT / "static" / "index.html"
 SCENARIO_ID = "project-explanation"
 
@@ -164,14 +166,41 @@ def create_app(
             and request.client.host == "testclient"
         )
         loopback_peer = False
+        private_lan_peer = False
         if request.client is not None:
             try:
-                loopback_peer = ipaddress.ip_address(request.client.host).is_loopback
+                peer_ip = ipaddress.ip_address(request.client.host)
+                loopback_peer = peer_ip.is_loopback
+                private_lan_peer = peer_ip.is_private and not peer_ip.is_global
             except ValueError:
                 loopback_peer = False
+                private_lan_peer = False
+
+        allow_lan = os.environ.get("PREPPED_ALLOW_LAN", "").strip().lower() in {"1", "true", "yes"}
+        lan_allowed = False
+        if allow_lan and valid_host_authority and (loopback_peer or private_lan_peer) and hostname:
+            extra_hosts = {
+                h.strip().lower()
+                for h in os.environ.get("PREPPED_ALLOWED_HOSTS", "").split(",")
+                if h.strip()
+            }
+            host_is_private_ip = False
+            try:
+                hip = ipaddress.ip_address(hostname)
+                host_is_private_ip = hip.is_loopback or (hip.is_private and not hip.is_global)
+            except ValueError:
+                host_is_private_ip = False
+            lan_allowed = (
+                loopback_host
+                or host_is_private_ip
+                or hostname.lower().endswith(".local")
+                or hostname.lower() in extra_hosts
+            )
+
         # A spoofed loopback Host is not enough if Uvicorn is accidentally
-        # exposed on a wildcard/LAN interface: require a loopback TCP peer.
-        if not (loopback_host and loopback_peer) and not in_process_test:
+        # exposed on a wildcard/LAN interface: require a loopback TCP peer
+        # unless PREPPED_ALLOW_LAN=1 is explicitly set for a college lab LAN.
+        if not (loopback_host and loopback_peer) and not in_process_test and not lan_allowed:
             return PlainTextResponse("Prepped accepts local connections only.", status_code=400)
 
         if request.method in {"POST", "PUT", "PATCH", "DELETE"}:

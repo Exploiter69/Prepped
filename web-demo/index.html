@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prepped Web Demo — Zero-Install Local-First Interview Coach</title>
+  <meta name="description" content="Try Prepped right in your browser with zero install. Optional WebGPU/WASM on-device speech, deterministic claim probing, and ₹0 cloud cost.">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <header class="demo-header">
+    <div class="demo-brand">
+      <span class="demo-badge">PREPPED · ZERO-INSTALL BROWSER DEMO</span>
+      <h1>Practice real technical interviews — 100% inside your browser</h1>
+      <p>No login, no account, zero audio uploads. Rehearse a 60-second pitch, stress-test claims, or enable optional on-device WebGPU/WASM speech.</p>
+    </div>
+    <div class="demo-cta-row">
+      <a class="btn btn-primary" href="https://github.com/Exploiter69/Prepped/releases" target="_blank" rel="noopener noreferrer">Download 1-Click Desktop App →</a>
+      <span id="demo-webgpu-badge" class="chip">Checking WebGPU…</span>
+    </div>
+  </header>
+
+  <main class="demo-grid">
+    <section class="demo-card" aria-labelledby="demo-practice-title">
+      <div class="card-head">
+        <div>
+          <span class="kicker">INSTANT 60-SECOND REHEARSAL</span>
+          <h2 id="demo-practice-title">Speak or type your answer</h2>
+        </div>
+        <label for="demo-prompt-select" class="sr-only">Choose practice prompt</label>
+        <select id="demo-prompt-select">
+          <option value="intro">60-Second Self-Introduction</option>
+          <option value="project">Defend Your Flagship Project</option>
+          <option value="standup">45-Second Daily Standup</option>
+          <option value="bullet">Stress-Test a Resume Bullet</option>
+        </select>
+      </div>
+
+      <p id="demo-prompt-text" class="prompt-box"></p>
+
+      <div class="voice-bar">
+        <button id="demo-tts-btn" class="btn btn-secondary" type="button">▶ Read prompt aloud</button>
+        <button id="demo-stt-btn" class="btn btn-secondary" type="button">🎙 Dictate (Browser / WebGPU)</button>
+        <button id="demo-load-webgpu-btn" class="btn btn-quiet" type="button">Enable On-Device Whisper WebGPU (Optional)</button>
+      </div>
+      <p id="demo-voice-status" class="help" role="status" aria-live="polite">Voice stays strictly inside this browser tab — zero audio is sent to any server.</p>
+
+      <label for="demo-answer-input" class="sr-only">Your spoken or typed answer</label>
+      <textarea id="demo-answer-input" rows="6" maxlength="4000" placeholder="Speak or type 2–4 sentences about what you personally built, one trade-off, and how you verified it…"></textarea>
+
+      <div class="action-row">
+        <button id="demo-analyze-btn" class="btn btn-primary" type="button">Analyze &amp; Generate Follow-Up →</button>
+        <button id="demo-sample-btn" class="btn btn-quiet" type="button">Load sample draft</button>
+      </div>
+    </section>
+
+    <section class="demo-card" aria-labelledby="demo-feedback-title">
+      <span class="kicker">EVIDENCE-BASED LOCAL FEEDBACK · NO FAKE SCORES</span>
+      <h2 id="demo-feedback-title">Delivery signals &amp; dynamic follow-up</h2>
+      <div id="demo-metrics-row" class="metrics-row"></div>
+      <div id="demo-feedback-output" class="feedback-stack">
+        <p class="help">Submit a short pitch on the left to see filler checks, Indian-English L1 clarity tips, personal-ownership checks, and a claim-triggered interviewer cross-question.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <p><strong>Full Prepped Desktop &amp; Campus Edition</strong> adds FSRS-6 Memory + Podcast Revision, Local Repo AST/Git Defense, 14 Scenarios, 6 Regional L1 Packs, Countdown Sprints, Post-Interview Autopsies, WebRTC Peer Rooms, and B2B TPO NAAC Dashboards.</p>
+  </footer>
+
+  <script src="./demo.js" defer></script>
+</body>
+</html>
