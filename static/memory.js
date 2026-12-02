@@ -1,7 +1,44 @@
 (() => {
   "use strict";
   const $ = (selector) => document.querySelector(selector);
-  const state = { items: [], queue: [], editingId: null, revealed: false };
+  const state = { items: [], queue: [], editingId: null, revealed: false, audio: null, audioUrl: null, calmBatchLimit: null, voiceVerifyMode: false, lastRecallVerification: null };
+
+  async function speakMemoryText(text, triggerButton) {
+    const clean = String(text || "").trim();
+    if (!clean) return;
+    if (state.audio) { state.audio.pause(); state.audio = null; }
+    if (state.audioUrl) { URL.revokeObjectURL(state.audioUrl); state.audioUrl = null; }
+    const origLabel = triggerButton ? triggerButton.textContent : "";
+    if (triggerButton) { triggerButton.disabled = true; triggerButton.textContent = "Loading audio…"; }
+    try {
+      const speed = Number(window.PreppedPrefs?.ttsSpeed || 1.0);
+      const res = await fetch("/api/voice/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: clean.slice(0, 1000), speed }),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(typeof body.detail === "string" ? body.detail : "Spoken audio is unavailable right now.");
+      }
+      const blob = await res.blob();
+      state.audioUrl = URL.createObjectURL(blob);
+      const audio = new Audio(state.audioUrl);
+      state.audio = audio;
+      audio.onended = () => {
+        if (triggerButton) { triggerButton.disabled = false; triggerButton.textContent = origLabel; }
+      };
+      audio.onerror = () => {
+        setStatus("Audio playback could not start. You can continue reviewing by reading.", true);
+        if (triggerButton) { triggerButton.disabled = false; triggerButton.textContent = origLabel; }
+      };
+      await audio.play();
+      if (triggerButton) { triggerButton.disabled = false; triggerButton.textContent = origLabel; }
+    } catch (error) {
+      setStatus(error.message || "Audio is unavailable. Review remains fully usable by reading.", true);
+      if (triggerButton) { triggerButton.disabled = false; triggerButton.textContent = origLabel; }
+    }
+  }
   const typeLabels = { word: "Word", phrase: "Phrase", correction: "Correction", concept: "Concept", example: "Example" };
 
   async function request(url, options = {}) {
@@ -37,48 +74,120 @@
 
   async function load() {
     try {
-      const [items, queue, stats] = await Promise.all([
+      const [items, queue, stats, decksRes, prefsRes] = await Promise.all([
         request("/api/memory/items?status=all"),
         request("/api/memory/review/queue"),
         request("/api/memory/stats"),
+        request("/api/memory/starter-decks").catch(() => ({ decks: [] })),
+        request("/api/preferences").catch(() => ({ preferences: {} })),
       ]);
       state.items = items.items;
       state.queue = queue.items;
+      state.starterDecks = decksRes.decks || [];
+      const p = prefsRes.preferences || {};
+      if ($("#memory-target-date")) $("#memory-target-date").value = p.placement_target_date || "";
+      if ($("#memory-daily-cap")) $("#memory-daily-cap").value = String(p.daily_review_cap || 30);
+      if ($("#memory-enable-fuzz")) $("#memory-enable-fuzz").checked = p.enable_fuzz !== false;
+      const easySet = new Set(Array.isArray(p.easy_days) ? p.easy_days : []);
+      for (const cb of document.querySelectorAll('input[name="memory-easy-day"]')) {
+        cb.checked = easySet.has(cb.value);
+      }
       renderStats(stats);
+      renderStarterDecks();
       renderItems();
       renderQueue();
-      setStatus("Stored locally");
+      setStatus("FSRS-6 · Stored locally");
     } catch (error) {
       setStatus(error.message, true);
+    }
+  }
+
+  function openMemoryEditorModal() {
+    const modal = $("#memory-editor-modal");
+    if (!modal) return;
+    modal.classList.remove("hidden");
+    $("#memory-front")?.focus();
+  }
+
+  function closeMemoryEditorModal() {
+    $("#memory-editor-modal")?.classList.add("hidden");
+  }
+
+  function renderStarterDecks() {
+    const target = $("#memory-starter-decks");
+    if (!target) return;
+    const detailsEl = $("#memory-starter-decks-details");
+    if (detailsEl) {
+      if (!detailsEl.dataset.toggleBound) {
+        detailsEl.dataset.toggleBound = "1";
+        detailsEl.addEventListener("toggle", () => {
+          if (detailsEl.dataset.programmatic !== "1") detailsEl.dataset.userToggled = "1";
+        });
+      }
+      if (!detailsEl.dataset.userToggled) {
+        detailsEl.dataset.programmatic = "1";
+        detailsEl.open = state.items.length === 0;
+        detailsEl.dataset.programmatic = "";
+      }
+    }
+    target.replaceChildren();
+    for (const deck of state.starterDecks || []) {
+      const row = node("div", undefined, "starter-deck-item");
+      const copy = node("div");
+      copy.append(node("strong", deck.title), node("small", deck.card_count + " cards · " + deck.description, "section-help"));
+      const btn = node("button", "Install", "button button-quiet");
+      btn.type = "button";
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        try {
+          const res = await request("/api/memory/starter-decks/" + encodeURIComponent(deck.id) + "/install", { method: "POST" });
+          window.PreppedToast?.(res.added ? `Added ${res.added} cards from ${deck.title}.` : `${deck.title} is already in your deck.`);
+          await load();
+        } catch (err) {
+          setStatus(err.message, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+      row.append(copy, btn);
+      target.append(row);
     }
   }
 
   function renderStats(stats) {
     const target = $("#memory-stats");
     target.replaceChildren();
-    [
-      [stats.active, "Active cards"],
-      [stats.due, "Due to review"],
-      [stats.suspended, "Paused"],
-      [stats.dismissed, "Dismissed"],
-      [stats.reviews_completed, "Reviews completed"],
-    ].forEach(([value, label]) => {
-      const item = node("div", undefined, "learning-progress-item");
-      item.append(node("strong", String(value)), node("span", label));
-      target.append(item);
+    const pills = [
+      [stats.due, "Due today", stats.due > 0 ? "chip a" : "chip t"],
+      [stats.active, "Active cards", "chip"],
+      [stats.reviews_completed, "Reviews completed", "chip g"],
+    ];
+    if (stats.suspended > 0) pills.push([stats.suspended, "Paused", "chip"]);
+    if (stats.dismissed > 0) pills.push([stats.dismissed, "Dismissed", "chip"]);
+    pills.forEach(([value, label, cls]) => {
+      const pill = node("span", undefined, cls);
+      pill.append(node("strong", String(value)), document.createTextNode(" " + label));
+      target.append(pill);
     });
   }
 
-  function resetForm() {
+  function resetForm(closeModal = true) {
     state.editingId = null;
     $("#memory-form").reset();
     $("#memory-form-title").textContent = "Save something worth remembering";
     $("#memory-form-submit").textContent = "Save to memory";
     $("#memory-form-cancel").classList.add("hidden");
-    $("#memory-source-note").textContent = "Manual items stay local. Lesson items keep a link to their source context.";
+    $("#memory-source-note").textContent = "Saved locally on this device. Items from lessons keep a link to their source.";
+    if (closeModal) closeMemoryEditorModal();
   }
 
   function renderItems() {
+    const detailsEl = $("#memory-starter-decks-details");
+    if (detailsEl && !detailsEl.dataset.userToggled) {
+      detailsEl.dataset.programmatic = "1";
+      detailsEl.open = state.items.length === 0;
+      detailsEl.dataset.programmatic = "";
+    }
     const target = $("#memory-items");
     target.replaceChildren();
     if (!state.items.length) {
@@ -102,23 +211,30 @@
           : "Reviews paused until resumed";
       card.append(node("p", due, "section-help"));
       const actions = node("div", undefined, "memory-actions");
-      const edit = node("button", "Edit", "button button-quiet");
+      const primaryGroup = node("div", undefined, "memory-actions-primary");
+      const secondaryGroup = node("div", undefined, "memory-actions-secondary");
+      const listen = node("button", "Listen", "button button-secondary memory-primary-act");
+      listen.type = "button";
+      listen.addEventListener("click", () => speakMemoryText(item.front + ". " + item.back, listen));
+      const edit = node("button", "Edit", "button button-secondary memory-primary-act");
       edit.type = "button";
       edit.addEventListener("click", () => editItem(item));
+      primaryGroup.append(listen, edit);
       if (item.dismissed_at) {
-        const restore = node("button", "Restore", "button button-quiet");
+        const restore = node("button", "Restore", "button button-quiet memory-secondary-act");
         restore.type = "button";
         restore.addEventListener("click", () => restoreItem(item));
-        actions.append(edit, restore);
+        secondaryGroup.append(restore);
       } else {
-        const pause = node("button", item.status === "active" ? "Suspend" : "Resume", "button button-quiet");
+        const pause = node("button", item.status === "active" ? "Suspend" : "Resume", "button button-quiet memory-secondary-act");
         pause.type = "button";
         pause.addEventListener("click", () => changeStatus(item, item.status === "active" ? "suspended" : "active"));
-        const dismiss = node("button", "Dismiss", "button button-quiet");
+        const dismiss = node("button", "Dismiss", "button button-quiet memory-secondary-act");
         dismiss.type = "button";
         dismiss.addEventListener("click", () => dismissItem(item));
-        actions.append(edit, pause, dismiss);
+        secondaryGroup.append(pause, dismiss);
       }
+      actions.append(primaryGroup, secondaryGroup);
       const history = node("button", "Review history", "button button-quiet");
       history.type = "button";
       history.addEventListener("click", async () => {
@@ -137,10 +253,11 @@
           card.append(list);
         } catch (error) { setStatus(error.message, true); }
       });
-      const remove = node("button", "Delete", "button button-quiet");
+      history.className = "button button-quiet memory-secondary-act";
+      const remove = node("button", "Delete", "button button-quiet memory-secondary-act button-danger-text");
       remove.type = "button";
       remove.addEventListener("click", () => deleteItem(item));
-      actions.append(history, remove);
+      secondaryGroup.append(history, remove);
       card.append(actions);
       target.append(card);
     }
@@ -156,8 +273,7 @@
     $("#memory-form-cancel").textContent = "Cancel edit";
     $("#memory-form-cancel").classList.remove("hidden");
     $("#memory-source-note").textContent = "Editing preserves the original source and review history.";
-    $("#memory-front").focus();
-    $("#memory-form").scrollIntoView({ behavior: "smooth", block: "center" });
+    openMemoryEditorModal();
   }
 
   async function changeStatus(item, status) {
@@ -183,46 +299,290 @@
     } catch (error) { setStatus(error.message, true); }
   }
 
+  let lastDeletedItem = null;
+  let undoHideTimer = null;
+
   async function deleteItem(item) {
-    if (!window.confirm("Delete this saved item and its review history? This cannot be undone.")) return;
+    if (!window.confirm("Delete this saved item and its review history? You can undo right after deleting.")) return;
     try {
       await request("/api/memory/items/" + encodeURIComponent(item.id), { method: "DELETE" });
+      lastDeletedItem = {
+        item_type: item.item_type || "phrase",
+        front: item.front || "",
+        back: item.back || "",
+        source_type: item.source_type || "manual",
+        source_id: item.source_id || null,
+        source_title: item.source_title || null,
+        source_excerpt: item.source_excerpt || null,
+      };
       if (state.editingId === item.id) resetForm();
       await load();
+      const undoBar = $("#memory-undo-bar");
+      const undoText = $("#memory-undo-text");
+      if (undoBar && undoText) {
+        undoText.textContent = "Deleted “" + lastDeletedItem.front.slice(0, 60) + "”.";
+        undoBar.classList.remove("hidden");
+        window.clearTimeout(undoHideTimer);
+        undoHideTimer = window.setTimeout(() => { undoBar.classList.add("hidden"); lastDeletedItem = null; }, 8000);
+      }
     } catch (error) { setStatus(error.message, true); }
   }
 
   function renderQueue() {
     const target = $("#memory-review");
+    const backlogBanner = $("#memory-backlog-banner");
+    const backlogText = $("#memory-backlog-text");
+    const calmBtn = $("#memory-calm-batch-btn");
+    const fullBtn = $("#memory-show-all-due-btn");
+    const capPill = $("#memory-queue-cap-pill");
     target.replaceChildren();
-    if (!state.queue.length) {
-      target.append(node("p", "You're clear for now. Saved active cards will appear here when their review date arrives.", "history-empty"));
+
+    const totalDue = state.queue.length;
+    if (backlogBanner && backlogText) {
+      if (totalDue > 30) {
+        backlogBanner.classList.remove("hidden");
+        if (state.calmBatchLimit) {
+          backlogText.textContent = "Calm batch active: reviewing 15 of " + totalDue + " due cards today so you rebuild momentum without burnout.";
+          calmBtn?.classList.add("hidden");
+          fullBtn?.classList.remove("hidden");
+        } else {
+          backlogText.textContent = "You have " + totalDue + " due cards after a break — review a calm batch of 15 today?";
+          calmBtn?.classList.remove("hidden");
+          fullBtn?.classList.add("hidden");
+        }
+      } else {
+        backlogBanner.classList.add("hidden");
+        state.calmBatchLimit = null;
+      }
+    }
+
+    const effectiveTotal = state.calmBatchLimit ? Math.min(totalDue, state.calmBatchLimit) : totalDue;
+    if (capPill) {
+      if (totalDue > 0) {
+        capPill.textContent = effectiveTotal + " in session" + (state.calmBatchLimit ? " · capped" : "");
+        capPill.classList.remove("hidden");
+      } else {
+        capPill.classList.add("hidden");
+      }
+    }
+
+    if (!totalDue) {
+      const emptyBox = node("div", undefined, "memory-caught-up");
+      if (!state.items.length) {
+        emptyBox.append(
+          node("span", "GETTING STARTED", "chip t"),
+          node("h4", "Save phrases from your real speaking turns"),
+          node("p", "When feedback flags a sharper phrasing or correction in Speak, Learn, or Career, click Save to Memory — or add your first card now.", "section-help")
+        );
+        const addBtn = node("button", "+ Add your first card", "button button-primary");
+        addBtn.type = "button";
+        addBtn.addEventListener("click", () => $("#memory-open-editor")?.click());
+        emptyBox.append(addBtn);
+      } else {
+        emptyBox.append(
+          node("span", "ALL CAUGHT UP", "chip g"),
+          node("h4", "You're clear for today"),
+          node("p", "You're clear for now. Saved active cards will appear here when their review date arrives.", "history-empty")
+        );
+        const speakBtn = node("button", "Practice speaking aloud →", "button button-secondary");
+        speakBtn.type = "button";
+        speakBtn.addEventListener("click", () => $("#practice-toggle")?.click());
+        emptyBox.append(speakBtn);
+      }
+      target.append(emptyBox);
       return;
     }
+
     const item = state.queue[0];
+    const deckWrap = node("div", undefined, "memory-deck-stack" + (effectiveTotal > 1 ? " has-stack" : ""));
     const card = node("article", undefined, "memory-review-card");
-    card.append(node("span", "CARD 1 OF " + state.queue.length, "meta-label"));
-    card.append(node("h3", item.front));
+    const topMeta = node("div", undefined, "memory-card-top");
+    const typeChip = node("span", (typeLabels[item.item_type] || item.item_type || "Card").toUpperCase() + " · CARD 1 OF " + effectiveTotal, "chip a memory-type-pill");
+    topMeta.append(typeChip);
+    card.append(topMeta);
+    const promptH3 = node("h3", undefined, "memory-deck-prompt");
+    if (item.item_type === "correction") {
+      promptH3.append(node("span", "Instead of: ", "memory-prefix-instead"), document.createTextNode(item.front));
+    } else {
+      promptH3.textContent = item.front;
+    }
+    card.append(promptH3);
+    const listenPrompt = node("button", "▶ Listen to prompt", "button button-quiet memory-audio-btn");
+    listenPrompt.type = "button";
+    listenPrompt.addEventListener("click", () => speakMemoryText(item.front, listenPrompt));
+    card.append(listenPrompt);
+    if (state.voiceVerifyMode) {
+      card.append(buildRecallVerifyPanel(item));
+    }
+
     if (!state.revealed) {
       const reveal = node("button", "Show answer", "button button-secondary");
       reveal.type = "button";
       reveal.addEventListener("click", () => { state.revealed = true; renderQueue(); });
       card.append(reveal);
     } else {
-      card.append(node("p", item.back, "memory-review-answer"));
-      const prompt = node("p", "How well did you recall it?", "section-help");
+      const ansEl = node("p", undefined, "memory-review-answer");
+      if (item.item_type === "correction") {
+        ansEl.append(node("span", "Say: ", "memory-prefix-say"), document.createTextNode(item.back));
+      } else {
+        ansEl.textContent = item.back;
+      }
+      card.append(ansEl);
+      const listenAnswer = node("button", "▶ Listen to answer", "button button-quiet memory-audio-btn");
+      listenAnswer.type = "button";
+      listenAnswer.addEventListener("click", () => speakMemoryText(item.back, listenAnswer));
+      card.append(listenAnswer);
+      if (item.source_title || item.source_excerpt) {
+        const srcChip = node("div", undefined, "memory-source-chip");
+        srcChip.append(
+          node("span", "Source: " + (item.source_title || item.source_type || "Local session"), "meta-label")
+        );
+        if (item.source_excerpt) {
+          srcChip.append(node("p", "“" + String(item.source_excerpt).slice(0, 180) + "”", "section-help"));
+        }
+        card.append(srcChip);
+      }
+      const prompt = node("p", "Say the phrasing aloud once, then rate your recall honestly:", "section-help");
       card.append(prompt);
-      const ratings = node("div", undefined, "memory-ratings");
-      [["again", "Again"], ["hard", "Hard"], ["good", "Good"], ["easy", "Easy"]].forEach(([rating, label]) => {
-        const button = node("button", label, "button button-secondary");
+      const fsrsMeta = [];
+      if (item.fsrs_stability > 0) fsrsMeta.push("Stability " + Number(item.fsrs_stability).toFixed(1) + "d");
+      if (item.retrievability != null) fsrsMeta.push("Recall " + Math.round(item.retrievability * 100) + "%");
+      if (fsrsMeta.length) card.append(node("p", "FSRS-6 · " + fsrsMeta.join(" · "), "section-help"));
+
+      const spokenWrap = node("div", undefined, "memory-spoken-recall");
+      const spokenBtn = node("button", "Check aloud (mic)", "button button-quiet memory-audio-btn");
+      spokenBtn.type = "button";
+      const spokenOut = node("p", "", "section-help");
+      spokenBtn.addEventListener("click", async () => {
+        if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+          spokenOut.textContent = "Microphone check unavailable in this browser.";
+          return;
+        }
+        spokenBtn.disabled = true;
+        spokenOut.textContent = "Listening for 4 seconds… speak the phrase aloud.";
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const rec = new MediaRecorder(stream);
+          const chunks = [];
+          rec.ondataavailable = (ev) => { if (ev.data?.size) chunks.push(ev.data); };
+          rec.onstop = async () => {
+            stream.getTracks().forEach((t) => t.stop());
+            const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+            try {
+              const resp = await fetch("/api/voice/transcribe", { method: "POST", headers: { "Content-Type": blob.type || "application/octet-stream" }, body: blob });
+              const data = await resp.json().catch(() => ({}));
+              spokenOut.textContent = resp.ok && data.text ? "Heard: “" + data.text + "”" : (data.detail || "No speech detected.");
+            } catch {
+              spokenOut.textContent = "Local STT unavailable right now.";
+            } finally {
+              spokenBtn.disabled = false;
+            }
+          };
+          rec.start();
+          window.setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, 4000);
+        } catch {
+          spokenOut.textContent = "Microphone permission denied.";
+          spokenBtn.disabled = false;
+        }
+      });
+      spokenWrap.append(spokenBtn, spokenOut);
+      card.append(spokenWrap);
+
+      const previews = item.interval_previews || {};
+      const suggestedRating = state.lastRecallVerification?.suggested_rating || "";
+      const ratings = node("div", undefined, "memory-ratings memory-rating-dock");
+      [["again", "Again", "1"], ["hard", "Hard", "2"], ["good", "Good", "3"], ["easy", "Easy", "4"]].forEach(([rating, label, key]) => {
+        const days = previews[rating];
+        const intervalText = days != null ? (Number(days) === 0 ? "10m" : days + "d") : "";
+        const isSuggested = suggestedRating === rating;
+        const button = node("button", undefined, "button button-secondary memory-rate-btn rate-" + rating + (isSuggested ? " is-suggested" : ""));
         button.type = "button";
+        button.dataset.rating = rating;
+        button.append(
+          node("kbd", key, "memory-rate-key"),
+          node("span", label, "memory-rate-label")
+        );
+        if (intervalText) {
+          button.append(node("span", "· " + intervalText, "memory-rate-interval"));
+        }
         button.addEventListener("click", () => submitReview(item, rating));
         ratings.append(button);
       });
       card.append(ratings);
     }
-    target.append(card);
+    deckWrap.append(card);
+    target.append(deckWrap);
   }
+
+
+  function buildRecallVerifyPanel(item) {
+    const wrap = node("div", undefined, "memory-verify-panel");
+    wrap.id = "memory-recall-verify-box";
+    const head = node("div", undefined, "memory-verify-head");
+    head.append(
+      node("span", "RECALL VERIFICATION", "meta-label"),
+      node("span", "Speak or type the target phrasing before rating", "section-help")
+    );
+    const row = node("div", undefined, "memory-verify-row");
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = "memory-recall-verify-input";
+    input.maxLength = 600;
+    input.placeholder = "Type or speak the target phrasing from memory…";
+    const checkBtn = node("button", "Verify recall", "button button-secondary");
+    checkBtn.type = "button";
+    checkBtn.id = "memory-recall-verify-btn";
+    row.append(input, checkBtn);
+
+    const out = node("p", "", "section-help memory-verify-result");
+    out.id = "memory-recall-verify-result";
+    out.setAttribute("role", "status");
+    out.setAttribute("aria-live", "polite");
+    if (state.lastRecallVerification) {
+      out.textContent = state.lastRecallVerification.verdict_note;
+    }
+
+    checkBtn.addEventListener("click", async () => {
+      const spoken = input.value.trim();
+      if (!spoken) {
+        out.textContent = "Enter or speak your recall attempt first.";
+        return;
+      }
+      checkBtn.disabled = true;
+      try {
+        const res = await request("/api/realworld/verify-recall", {
+          method: "POST",
+          body: JSON.stringify({
+            front: item.front,
+            back: item.back,
+            spoken_response: spoken,
+            item_type: item.item_type || "phrase",
+          }),
+        });
+        state.lastRecallVerification = res;
+        state.revealed = true;
+        renderQueue();
+      } catch (error) {
+        out.textContent = error.message || "Could not verify recall.";
+        checkBtn.disabled = false;
+      }
+    });
+
+    wrap.append(head, row, out);
+    return wrap;
+  }
+
+  $("#memory-voice-verify-toggle")?.addEventListener("click", () => {
+    state.voiceVerifyMode = !state.voiceVerifyMode;
+    state.lastRecallVerification = null;
+    const btn = $("#memory-voice-verify-toggle");
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(state.voiceVerifyMode));
+      btn.textContent = state.voiceVerifyMode ? "Voice-Verified Recall: On" : "Voice-Verified Recall: Off";
+      btn.classList.toggle("is-active", state.voiceVerifyMode);
+    }
+    renderQueue();
+  });
 
   async function submitReview(item, rating) {
     try {
@@ -230,6 +590,7 @@
         method: "POST", body: JSON.stringify({ rating }),
       });
       state.revealed = false;
+      state.lastRecallVerification = null;
       await load();
       setStatus(result.schedule_note);
     } catch (error) { setStatus(error.message, true); }
@@ -276,14 +637,19 @@
     }
   });
 
-  $("#memory-form-cancel").addEventListener("click", resetForm);
+  $("#memory-open-editor")?.addEventListener("click", () => {
+    resetForm(false);
+    openMemoryEditorModal();
+  });
+  $("#memory-form-cancel").addEventListener("click", () => resetForm(true));
   $("#memory-refresh").addEventListener("click", load);
   document.addEventListener("prepped:memory-save", (event) => {
     const detail = event.detail || {};
-    if ($("#learning-view")?.classList.contains("hidden")) {
-      $("#learning-toggle")?.click();
+    if (!detail.stayInView && $("#memory-view")?.classList.contains("hidden")) {
+      window.PreppedApp?.showView("memory-view", { focus: false });
+      load();
     }
-    resetForm();
+    resetForm(false);
     $("#memory-type").value = detail.item_type || "correction";
     $("#memory-form-cancel").textContent = "Discard suggestion";
     $("#memory-form-cancel").classList.remove("hidden");
@@ -294,14 +660,79 @@
     $("#memory-source-title").value = detail.source_title || "";
     $("#memory-source-excerpt").value = detail.source_excerpt || "";
     $("#memory-source-note").textContent = "Review this suggestion, edit it, then choose Save to memory. Nothing is saved until you submit.";
-    $("#memory-form").scrollIntoView({ behavior: "smooth", block: "center" });
-    $("#memory-front").focus();
+    openMemoryEditorModal();
   });
 
   document.addEventListener("DOMContentLoaded", () => {
     if ($("#memory-view")) load();
-    $("#learning-toggle")?.addEventListener("click", () => {
-      if (!$("#learning-view")?.classList.contains("hidden")) load();
+    $("#memory-toggle")?.addEventListener("click", () => load());
+    $("#memory-mode-tabs")?.addEventListener("click", (event) => {
+      const tab = event.target.closest("[data-memory-mode]");
+      if (!tab) return;
+      const mode = tab.dataset.memoryMode || "all";
+      for (const b of document.querySelectorAll("#memory-mode-tabs [data-memory-mode]")) {
+        const on = b === tab;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", String(on));
+      }
+      $(".memory-review-grid")?.classList.toggle("hidden", mode === "library");
+      $(".memory-library-section")?.classList.toggle("hidden", mode === "queue");
+    });
+    $("#memory-undo-btn")?.addEventListener("click", async () => {
+      if (!lastDeletedItem) return;
+      const restoreCopy = lastDeletedItem;
+      lastDeletedItem = null;
+      window.clearTimeout(undoHideTimer);
+      $("#memory-undo-bar")?.classList.add("hidden");
+      try {
+        await request("/api/memory/items", { method: "POST", body: JSON.stringify(restoreCopy) });
+        await load();
+        window.PreppedToast?.("Card restored to Memory.");
+      } catch (err) {
+        setStatus(err.message, true);
+      }
+    });
+        $("#memory-calm-batch-btn")?.addEventListener("click", () => {
+      state.calmBatchLimit = 15;
+      renderQueue();
+      window.PreppedToast?.("Calm review batch set to 15 cards.");
+    });
+    $("#memory-show-all-due-btn")?.addEventListener("click", () => {
+      state.calmBatchLimit = null;
+      renderQueue();
+    });
+    document.addEventListener("keydown", (event) => {
+      if ($("#memory-view")?.classList.contains("hidden")) return;
+      if (document.querySelector(".modal-backdrop:not(.hidden)")) return;
+      const tag = (document.activeElement?.tagName || "").toUpperCase();
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === "e" && state.queue.length) {
+        event.preventDefault();
+        editItem(state.queue[0]);
+      }
+    });
+    $("#memory-save-schedule-btn")?.addEventListener("click", async () => {
+      const st = $("#memory-schedule-status");
+      try {
+        const cur = (await request("/api/preferences")).preferences || {};
+        await request("/api/preferences", {
+          method: "PUT",
+          body: JSON.stringify({
+            tts_speed: cur.tts_speed || 1.0,
+            theme: cur.theme || "light",
+            text_size: cur.text_size || "normal",
+            ephemeral_audio_replay: cur.ephemeral_audio_replay !== false,
+            placement_target_date: ($("#memory-target-date")?.value || "").trim() || null,
+            daily_review_cap: Number($("#memory-daily-cap")?.value || 30),
+            easy_days: Array.from(document.querySelectorAll('input[name="memory-easy-day"]:checked')).map((el) => el.value),
+            enable_fuzz: Boolean($("#memory-enable-fuzz")?.checked),
+          }),
+        });
+        if (st) st.textContent = "FSRS-6 schedule cap saved locally.";
+        await load();
+      } catch (err) {
+        if (st) st.textContent = err.message;
+      }
     });
   });
 })();

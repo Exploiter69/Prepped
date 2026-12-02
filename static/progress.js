@@ -54,29 +54,68 @@
     }
   }
 
+  function skillCoverageStage(skill) {
+    const done = Number(skill.completed_lessons || 0);
+    const pct = Number(skill.completion_percent || 0);
+    if (done <= 0) return { label: "Not Started", cls: "stage-not-started" };
+    if (pct >= 100 || done >= 3) return { label: "Evidenced", cls: "stage-evidenced" };
+    if (done >= 2 || pct >= 50) return { label: "Reinforced", cls: "stage-reinforced" };
+    return { label: "Practiced", cls: "stage-practiced" };
+  }
+
   function renderSkills(skills) {
     const target = $("#progress-skills");
     target.replaceChildren();
-    for (const skill of skills) {
-      const card = node("article", "progress-skill");
-      const title = node("h4", "", skill.title);
-      const stateLabel = node("span", "progress-skill-state", skill.completed_lessons > 0 ? "Lesson evidence recorded" : "Evidence not yet recorded");
-      const description = node("p", "", skill.description);
-      const count = node("p", "", skill.completed_lessons + " of " + skill.available_lessons + " linked lessons completed");
-      const track = node("div", "progress-track-small");
-      track.setAttribute("role", "progressbar");
-      track.setAttribute("aria-label", skill.title + " lesson coverage");
-      track.setAttribute("aria-valuemin", "0");
-      track.setAttribute("aria-valuemax", "100");
-      track.setAttribute("aria-valuenow", String(skill.completion_percent));
-      const fill = node("span");
-      fill.style.width = skill.completion_percent + "%";
-      track.append(fill);
-      const evidence = node("p", "progress-skill-evidence", skill.evidence.length
-        ? "Completed lesson evidence: " + skill.evidence.map(item => item.title).join(", ")
-        : "No completed lesson evidence yet. Try a linked lesson to begin a record.");
-      card.append(stateLabel, title, description, count, track, evidence);
-      target.append(card);
+    const domainDefs = [
+      { key: "english", title: "English Foundations", match: (id) => String(id).startsWith("english.") },
+      { key: "communication", title: "Communication & Clarity", match: (id) => String(id).startsWith("communication.") },
+      { key: "interview", title: "Interview & Placement", match: (id) => String(id).startsWith("interview.") },
+    ];
+    for (const domain of domainDefs) {
+      const groupSkills = (skills || []).filter((s) => domain.match(s.skill_id || s.id || ""));
+      if (!groupSkills.length) continue;
+      const groupWrap = node("div", "skill-domain-group");
+      groupWrap.dataset.skillDomain = domain.key;
+      const heading = node("h4", "skill-domain-heading", domain.title + " (" + groupSkills.length + ")");
+      const grid = node("div", "skill-domain-grid");
+      for (const skill of groupSkills) {
+        const card = node("article", "progress-skill");
+        const title = node("h4", "", skill.title);
+        const stage = skillCoverageStage(skill);
+        const bandLabel = skill.band_label || (skill.completed_lessons > 0 ? "Lesson evidence recorded" : "Evidence not yet recorded");
+        const headerRow = node("div", "skill-card-badges");
+        const stateLabel = node("span", "progress-skill-state olm-band-" + (skill.evidence_band || "not_yet_evidenced"), bandLabel);
+        const stagePill = node("span", "chip skill-stage-pill " + stage.cls, stage.label);
+        headerRow.append(stateLabel, stagePill);
+        const description = node("p", "", skill.description);
+        const count = node("p", "", skill.completed_lessons + " of " + skill.available_lessons + " linked lessons completed");
+        const track = node("div", "progress-track-small");
+        track.setAttribute("role", "progressbar");
+        track.setAttribute("aria-label", skill.title + " lesson coverage");
+        track.setAttribute("aria-valuemin", "0");
+        track.setAttribute("aria-valuemax", "100");
+        track.setAttribute("aria-valuenow", String(skill.completion_percent));
+        const fill = node("span");
+        fill.style.width = skill.completion_percent + "%";
+        track.append(fill);
+        const evidence = node("p", "progress-skill-evidence", skill.evidence.length
+          ? "Completed lesson evidence: " + skill.evidence.map((item) => item.title).join(", ")
+          : "No completed lesson evidence yet. Try a linked lesson to begin a record.");
+        card.append(headerRow, title, description, count, track, evidence);
+        if (skill.evidence.length) {
+          const links = node("div", "olm-evidence-links");
+          for (const ev of skill.evidence.slice(0, 3)) {
+            const btn = node("button", "button button-quiet inline-save-btn", "Open: " + ev.title);
+            btn.type = "button";
+            btn.addEventListener("click", () => window.dispatchEvent(new CustomEvent("prepped:start-lesson", { detail: { lessonId: ev.lesson_id } })));
+            links.append(btn);
+          }
+          card.append(links);
+        }
+        grid.append(card);
+      }
+      groupWrap.append(heading, grid);
+      target.append(groupWrap);
     }
   }
 
@@ -102,6 +141,108 @@
       target.append(cell);
     }
   }
+
+  function renderHeatmap(days) {
+    const grid = $("#progress-heatmap");
+    const readout = $("#progress-heatmap-readout");
+    if (!grid) return;
+    grid.replaceChildren();
+    if (!days.length) {
+      if (readout) readout.textContent = "Complete a lesson, practice session, interview, or review to populate your 12-week calendar.";
+      return;
+    }
+    const totalActiveDays = days.filter((d) => d.count > 0).length;
+    if (readout) {
+      readout.textContent = totalActiveDays
+        ? totalActiveDays + " active day(s) in the last 12 weeks. Select any square for details."
+        : "No saved learning activity in the last 12 weeks yet. Page visits are never counted.";
+    }
+    for (let weekIdx = 0; weekIdx < days.length; weekIdx += 7) {
+      const col = node("div", "heatmap-week-col");
+      for (const day of days.slice(weekIdx, weekIdx + 7)) {
+        const cell = node("button", "heatmap-cell");
+        cell.type = "button";
+        const level = day.count === 0 ? 0 : day.count === 1 ? 1 : day.count <= 3 ? 2 : day.count <= 5 ? 3 : 4;
+        cell.dataset.level = String(level);
+        const parts = [];
+        if (day.lessons) parts.push(day.lessons + " lesson(s)");
+        if (day.practice) parts.push(day.practice + " practice");
+        if (day.interviews) parts.push(day.interviews + " interview(s)");
+        if (day.reviews) parts.push(day.reviews + " review(s)");
+        const summary = day.date + ": " + (parts.length ? parts.join(" · ") : "No saved activity");
+        cell.title = summary;
+        cell.setAttribute("aria-label", summary);
+        cell.addEventListener("click", () => {
+          if (readout) readout.textContent = summary;
+          if (day.count > 0 && window.PreppedFilterHistoryDate) {
+            window.PreppedFilterHistoryDate(day.date);
+          }
+        });
+        cell.addEventListener("focus", () => { if (readout) readout.textContent = summary; });
+        col.append(cell);
+      }
+      grid.append(col);
+    }
+  }
+
+  function buildSparklineSvg(values, color) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 120 34");
+    svg.setAttribute("class", "trend-sparkline");
+    svg.setAttribute("aria-hidden", "true");
+    const valid = values.filter((v) => typeof v === "number" && Number.isFinite(v));
+    if (!valid.length) return svg;
+    const min = Math.min(...valid);
+    const max = Math.max(...valid);
+    const span = max - min || 1;
+    const pts = valid.map((val, idx) => {
+      const x = valid.length === 1 ? 60 : Math.round((idx / (valid.length - 1)) * 112 + 4);
+      const y = Math.round(30 - ((val - min) / span) * 24);
+      return `${x},${y}`;
+    });
+    const poly = document.createElementNS(ns, "polyline");
+    poly.setAttribute("fill", "none");
+    poly.setAttribute("stroke", color);
+    poly.setAttribute("stroke-width", "2.2");
+    poly.setAttribute("stroke-linecap", "round");
+    poly.setAttribute("stroke-linejoin", "round");
+    poly.setAttribute("points", pts.join(" "));
+    svg.append(poly);
+    return svg;
+  }
+
+  function renderDeliveryTrends(trends) {
+    const grid = $("#progress-trends-grid");
+    const badge = $("#progress-trends-sample");
+    const note = $("#progress-trends-note");
+    if (!grid) return;
+    const pts = trends?.points || [];
+    const n = Number(trends?.sample_count || pts.length || 0);
+    if (badge) badge.textContent = n + (n === 1 ? " session" : " sessions");
+    if (note && trends?.note) note.textContent = trends.note;
+    if (window.PreppedCharts?.renderDeliveryTrends) {
+      window.PreppedCharts.renderDeliveryTrends(grid, trends);
+      return;
+    }
+    grid.replaceChildren();
+    if (!pts.length) return;
+
+    const series = [
+      { label: "Speaking pace (WPM)", vals: pts.map((p) => p.wpm), unit: " WPM", color: "#0F766E" },
+      { label: "Detected fillers", vals: pts.map((p) => p.fillers), unit: "", color: "#B26A00" },
+      { label: "Lexical variety (MATTR)", vals: pts.map((p) => p.mattr), unit: "", color: "#2E7D45" },
+      { label: "Pauses / min", vals: pts.map((p) => p.pauses_per_minute), unit: "/m", color: "#7C4DCC" },
+    ];
+    for (const s of series) {
+      const nums = s.vals.filter((v) => typeof v === "number" && Number.isFinite(v));
+      const card = node("div", "trend-card");
+      const latest = nums.length ? nums[nums.length - 1] + s.unit : "—";
+      card.append(node("span", "section-help", s.label), node("strong", "", latest), buildSparklineSvg(nums, s.color));
+      grid.append(card);
+    }
+  }
+
 
   function renderGoals(goals, archived = []) {
     const target = $("#progress-goals");
@@ -300,6 +441,9 @@
       renderSummary(overview.summary);
       renderSkills(overview.skills);
       renderWeek(overview.weekly_activity);
+      renderHeatmap(overview.activity_heatmap || []);
+      renderBenchmarkVault();
+      renderDeliveryTrends(overview.delivery_trends);
       renderGoals(goals.goals.filter(goal => goal.status === "active"),
         goals.goals.filter(goal => goal.status === "archived"));
       renderActivity(overview.recent_activity);
@@ -424,4 +568,176 @@
       $("#progress-view").addEventListener("focusin", () => {});
     }
   });
+
+
+  /* ==========================================================================
+     Phase 9D — Opt-In Browser-Local "Day 1 vs. Today" Audio Benchmark Vault
+     Stored strictly in browser IndexedDB (zero server uploads or disk files).
+     ========================================================================== */
+  const VAULT_DB_NAME = "prepped_audio_vault_v1";
+  const VAULT_STORE = "benchmarks";
+  let vaultAudioUrls = [];
+
+  function openVaultDb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) { reject(new Error("IndexedDB unavailable.")); return; }
+      const req = window.indexedDB.open(VAULT_DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(VAULT_STORE)) {
+          db.createObjectStore(VAULT_STORE, { keyPath: "slot" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("Could not open local vault."));
+    });
+  }
+
+  async function saveBenchmarkSlot(slot, record) {
+    const db = await openVaultDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE, "readwrite");
+      tx.objectStore(VAULT_STORE).put({ slot, ...record });
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  }
+
+  async function loadAllBenchmarks() {
+    const db = await openVaultDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE, "readonly");
+      const req = tx.objectStore(VAULT_STORE).getAll();
+      req.onsuccess = () => { db.close(); resolve(req.result || []); };
+      req.onerror = () => { db.close(); reject(req.error); };
+    });
+  }
+
+  async function deleteBenchmarkSlot(slot) {
+    const db = await openVaultDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE, "readwrite");
+      tx.objectStore(VAULT_STORE).delete(slot);
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  }
+
+  async function wipeBenchmarkVault() {
+    const db = await openVaultDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE, "readwrite");
+      tx.objectStore(VAULT_STORE).clear();
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  }
+
+  async function renderBenchmarkVault() {
+    const grid = $("#benchmark-vault-grid");
+    const wipeBtn = $("#vault-wipe-btn");
+    if (!grid) return;
+    vaultAudioUrls.forEach((u) => URL.revokeObjectURL(u));
+    vaultAudioUrls = [];
+
+    let items = [];
+    try { items = await loadAllBenchmarks(); } catch { items = []; }
+    const bySlot = Object.fromEntries(items.map((it) => [it.slot, it]));
+    wipeBtn?.classList.toggle("hidden", items.length === 0);
+
+    grid.replaceChildren();
+    const defs = [
+      { slot: "day1", title: "Day 1 Baseline", empty: "Record a 60s pitch in Speak and click 'Pin Day 1 Baseline' (or log a snapshot above) to lock your starting point." },
+      { slot: "latest", title: "Latest Benchmark", empty: "Pin a newer take weeks later to hear and compare your pacing and clarity side-by-side." },
+    ];
+    for (const def of defs) {
+      const rec = bySlot[def.slot];
+      const card = node("article", "benchmark-slot-card");
+      const head = node("div", "rw-card-topline");
+      head.append(node("strong", "", def.title));
+      if (rec) {
+        head.append(node("span", "chip t", new Date(rec.savedAt).toLocaleDateString()));
+      } else {
+        head.append(node("span", "chip", "Not pinned yet"));
+      }
+      card.append(head);
+
+      if (!rec) {
+        card.append(node("p", "section-help", def.empty));
+      } else {
+        const metaBits = [rec.label || "Speaking benchmark"];
+        if (rec.durationSeconds) metaBits.push(`${Math.round(rec.durationSeconds)}s`);
+        if (rec.wpm) metaBits.push(`${rec.wpm} WPM`);
+        card.append(node("p", "section-help", metaBits.join(" · ")));
+        if (rec.excerpt) {
+          card.append(node("p", "benchmark-excerpt", "“" + String(rec.excerpt).slice(0, 180) + "”"));
+        }
+        if (rec.audioBlob instanceof Blob && rec.audioBlob.size > 0) {
+          const url = URL.createObjectURL(rec.audioBlob);
+          vaultAudioUrls.push(url);
+          const audio = document.createElement("audio");
+          audio.controls = true;
+          audio.preload = "metadata";
+          audio.src = url;
+          card.append(audio);
+        }
+        const del = node("button", "button button-quiet button-danger-text", "Remove clip");
+        del.type = "button";
+        del.addEventListener("click", async () => {
+          await deleteBenchmarkSlot(def.slot);
+          await renderBenchmarkVault();
+          window.PreppedToast?.(`Removed ${def.title} from browser vault.`);
+        });
+        card.append(del);
+      }
+      grid.append(card);
+    }
+  }
+
+  async function pinCurrentSpeakTake(slot) {
+    const snap = window.PreppedVoice?.getEphemeralSnapshot?.() || {};
+    const draft = ($("#answer-input")?.value || "").trim();
+    const words = draft ? draft.split(/\s+/).filter(Boolean).length : 0;
+    const wpm = snap.durationSeconds && words ? Math.round((words / snap.durationSeconds) * 60) : null;
+    try {
+      await saveBenchmarkSlot(slot, {
+        label: $("#scenario-title")?.textContent || "Speaking practice",
+        savedAt: new Date().toISOString(),
+        durationSeconds: snap.durationSeconds || null,
+        wpm,
+        excerpt: draft.slice(0, 240),
+        audioBlob: snap.blob || null,
+      });
+      await renderBenchmarkVault();
+      window.PreppedToast?.(`Pinned ${slot === "day1" ? "Day 1 Baseline" : "Latest Benchmark"} privately in browser vault.`);
+    } catch {
+      window.PreppedToast?.("Could not access browser IndexedDB vault.");
+    }
+  }
+
+  $("#ephemeral-pin-day1-btn")?.addEventListener("click", () => pinCurrentSpeakTake("day1"));
+  $("#ephemeral-pin-latest-btn")?.addEventListener("click", () => pinCurrentSpeakTake("latest"));
+  $("#vault-pin-snapshot-btn")?.addEventListener("click", async () => {
+    let existing = [];
+    try { existing = await loadAllBenchmarks(); } catch {}
+    const slot = existing.some((x) => x.slot === "day1") ? "latest" : "day1";
+    const summary = state.overview?.summary || {};
+    await saveBenchmarkSlot(slot, {
+      label: `Progress Snapshot (${summary.practice_sessions_completed || 0} sessions)`,
+      savedAt: new Date().toISOString(),
+      durationSeconds: null,
+      wpm: state.overview?.delivery_trends?.points?.slice(-1)?.[0]?.wpm || null,
+      excerpt: `Logged ${summary.lessons_completed || 0} lessons, ${summary.practice_sessions_completed || 0} practice sessions, and ${summary.memory_reviews_completed || 0} memory reviews.`,
+      audioBlob: null,
+    });
+    await renderBenchmarkVault();
+    window.PreppedToast?.(`Saved ${slot === "day1" ? "Day 1 Baseline" : "Latest Benchmark"} snapshot privately in browser vault.`);
+  });
+  $("#vault-wipe-btn")?.addEventListener("click", async () => {
+    if (!window.confirm("Wipe all pinned Day 1 / Today benchmark clips from this browser?")) return;
+    await wipeBenchmarkVault();
+    await renderBenchmarkVault();
+    window.PreppedToast?.("Browser audio benchmark vault wiped.");
+  });
+  window.PreppedWipeBenchmarkVault = wipeBenchmarkVault;
 })();

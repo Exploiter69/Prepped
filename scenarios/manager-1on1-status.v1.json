@@ -1,0 +1,49 @@
+{
+  "id": "manager-1on1-status",
+  "version": "1.0.0",
+  "title": "First 90 Days · Manager 1:1 & Blocker Escalation",
+  "description": "Post-offer workplace track: run a sharp 1:1 with your engineering manager—highlight shipped progress, flag a real blocker early with two proposed options, and ask for focused feedback.",
+  "role": "Engineering Manager",
+  "estimated_minutes": 5,
+  "questions": [
+    {
+      "id": "m1_progress",
+      "prompt": "In 45 seconds, walk me through the most meaningful outcome you shipped this week and how you verified it."
+    },
+    {
+      "id": "m1_blocker",
+      "prompt": "You're blocked on an external team's API spec and the sprint ends Thursday. Escalate the risk clearly and propose two concrete options."
+    },
+    {
+      "id": "m1_growth",
+      "prompt": "Ask your manager one specific, actionable question about what separates a solid intern/SDE-1 from a standout performer in your first 90 days."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a manager or stakeholder grasp the key update immediately?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are context, personal ownership, trade-offs, and next steps ordered cleanly?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete metrics, deliverables, or verification steps?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the response crisp and free of rambling or defensive filler?"
+    }
+  ]
+}

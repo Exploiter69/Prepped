@@ -10,6 +10,9 @@ import re
 import unicodedata
 from typing import Any
 
+from prepped.speaking_analytics import analyze_transcript, summarize_session_delivery
+from prepped.realworld import build_micro_prescriptions, build_sharper_retake, extract_spoken_habit_proposals
+
 
 # These are deliberately small, inspectable phrase lists, not a language model.
 # A match is only a prompt for learner review, never a quality verdict.
@@ -253,6 +256,8 @@ def build_feedback(session: dict[str, Any], answers: list[dict[str, Any]]) -> di
     questions = scenario.get("questions", [])
     rubric = session.get("rubric") or scenario.get("rubric", [])
     by_question = {answer["question_id"]: answer["answer_text"] for answer in answers}
+    answer_meta = {answer["question_id"]: answer for answer in answers}
+    all_question_analytics: list[dict[str, Any]] = []
     nonempty = [text.strip() for text in by_question.values() if text.strip()]
     combined = "\n".join(nonempty)
     total_words = sum(len(_words(text)) for text in nonempty)
@@ -278,6 +283,14 @@ def build_feedback(session: dict[str, Any], answers: list[dict[str, Any]]) -> di
             else:
                 status = "try_next"
                 message = "The checklist could not find all of the expected signals for this prompt. That does not prove the answer is wrong."
+        meta = answer_meta.get(question_id) or {}
+        speaking_analytics = analyze_transcript(
+            answer,
+            duration_seconds=meta.get("speaking_duration_seconds"),
+            pause_count=meta.get("pause_count"),
+            silence_seconds=meta.get("silence_seconds"),
+        )
+        all_question_analytics.append(speaking_analytics)
         question_feedback.append({
             "question_id": question_id,
             "prompt": question["prompt"],
@@ -286,6 +299,8 @@ def build_feedback(session: dict[str, Any], answers: list[dict[str, Any]]) -> di
             "evidence": _evidence_excerpt(answer),
             "message": message,
             "next_action": next_action,
+            "answer_text": answer,
+            "speaking_analytics": speaking_analytics,
         })
 
     rubric_feedback: list[dict[str, Any]] = []
@@ -436,8 +451,25 @@ def build_feedback(session: dict[str, Any], answers: list[dict[str, Any]]) -> di
         "answered_questions": sum(bool(by_question.get(q["id"], "").strip()) for q in questions),
         "total_questions": len(questions),
         "total_words": total_words,
+        "delivery_summary": (delivery_summary := summarize_session_delivery(all_question_analytics)),
         "question_feedback": question_feedback,
         "rubric_feedback": rubric_feedback,
+        "micro_prescriptions": build_micro_prescriptions(
+            rubric_feedback=rubric_feedback,
+            delivery_summary=delivery_summary,
+            grammar_signals=[
+                sig
+                for qa in all_question_analytics
+                for sig in (qa.get("grammar_signals") or [])
+            ],
+        ),
+        "habit_proposals": extract_spoken_habit_proposals(
+            combined,
+            source_title=str(session.get("scenario", {}).get("title") or session.get("scenario_id") or "Speaking practice"),
+        ),
+        "sharper_retake": build_sharper_retake(
+            next((by_question.get(q["id"], "").strip() for q in questions if by_question.get(q["id"], "").strip()), combined)
+        ),
         "limitations": [
             "This is a transparent text heuristic, not an AI interviewer or validated assessment.",
             "Phrase patterns can miss good answers and can also match weak or inaccurate answers.",

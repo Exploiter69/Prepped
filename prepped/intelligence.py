@@ -299,7 +299,22 @@ def _skill_evidence(conn: sqlite3.Connection, curriculum: dict[str, Any], now: d
             state = "single_closed_response_observed"
         quantity = len(closed)
         coverage = "none" if not records else ("limited" if quantity < 2 else ("some" if quantity < 5 else "broader"))
+        # Lightweight PFA-style priority weight (higher = more beneficial to practise next; never exposed as a grade)
+        recency_penalty = 0.25 if (age_days is not None and age_days > 14) else 0.0
+        pfa_logit = 0.45 * correct - 0.55 * review - recency_penalty
+        priority_score = round(1.0 / (1.0 + (2.718281828 ** pfa_logit)), 3) if (correct or review) else 0.65
+        if not records:
+            olm_band, olm_label = "not_yet_evidenced", "Not yet evidenced"
+        elif repeated or (review > correct) or (quantity < 2 and activity[sid] < 2):
+            olm_band, olm_label = "emerging", "Emerging"
+        elif correct >= 3 and review == 0 and (age_days is None or age_days <= 21):
+            olm_band, olm_label = "consistent", "Consistent"
+        else:
+            olm_band, olm_label = "developing", "Developing"
         output.append({
+            "evidence_band": olm_band,
+            "band_label": olm_label,
+            "pfa_priority": priority_score,
             "skill_id": sid, "title": skill["title"], "description": skill["description"],
             "curriculum_status": skill.get("status", "active"),
             "category": skill.get("category", "general"), "prerequisites": skill.get("prerequisites", []),
@@ -382,10 +397,18 @@ def _recommendations(conn: sqlite3.Connection, curriculum: dict[str, Any], skill
                             "title": lesson["title"], "reason": f"This is a declared prerequisite for {skill['title']}; there is not yet saved practice evidence for it.",
                             "estimated_minutes": lesson.get("estimated_minutes", 8), "source": "declared_prerequisite"})
                         seen.add(key)
-    for item in route["items"]:
+    scored_route = []
+    for idx, item in enumerate(route["items"]):
         lesson = lessons[item["lesson_id"]]
         if lesson["id"] in completed:
             continue
+        linked_prios = [by_skill[s]["pfa_priority"] for s in lesson.get("skill_ids", []) if s in by_skill]
+        prio = max(linked_prios) if linked_prios else 0.5
+        scored_route.append((idx, prio, item, lesson))
+    # Preserve original route order when no practice evidence differentiates priority
+    if any(by_skill[s]["closed_response_count"] > 0 for s in by_skill):
+        scored_route.sort(key=lambda t: (-t[1], t[0]))
+    for _, _, item, lesson in scored_route:
         key = "lesson:" + lesson["id"]
         if key not in seen:
             candidates.append({"kind": "lesson", "target_id": lesson["id"], "title": lesson["title"],

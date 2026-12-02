@@ -1,8 +1,8 @@
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const state = { catalog: null, progress: null, diagnostic: null, attempt: null, busy: false, voiceStatus: null,
-    recorder: null, stream: null, chunks: [], recordTimer: null, discardRecording: false, transcribing: false, listeningAudio: null, audioUrl: null, recordingRequestId: 0, recordingPending: false, transcriptionController: null };
-  const viewIds = ["home-view", "practice-view", "feedback-view", "history-view", "learning-view", "career-view", "progress-view"];
+    recorder: null, stream: null, chunks: [], recordTimer: null, discardRecording: false, transcribing: false, listeningAudio: null, audioUrl: null, recordingRequestId: 0, recordingPending: false, transcriptionController: null, selectedTrackId: null, previewLessonId: null, showAllResume: false, showAllRecommended: false };
+  const viewIds = ["home-view", "practice-view", "feedback-view", "history-view", "learning-view", "memory-view", "career-view", "progress-view", "profile-view"];
 
   async function request(url, options = {}) {
     const response = await fetch(url, {
@@ -38,6 +38,7 @@
   function showHome() {
     stopLearningRecording(true);
     stopListeningAudio();
+    $("#learning-runner")?.classList.add("hidden");
     $("#global-status")?.classList.remove("hidden");
     window.PreppedApp?.showView("home-view");
   }
@@ -56,30 +57,57 @@
   function renderRecommendations(recommendations, progress) {
     const completed = new Set(progress.completed_lesson_ids || []);
     const lessons = new Map((state.catalog?.tracks || []).flatMap((track) => track.lessons.map((lesson) => [lesson.id, lesson])));
+    const humanizeSlugs = (text) => {
+      if (!text) return "";
+      const map = {
+        hr_interviews: "HR interviews",
+        technical_interviews: "technical interviews",
+        project_explanation: "project explanation",
+        speaking_fluency: "speaking fluency",
+        professional_communication: "professional communication",
+        placement_interviews: "placement interviews",
+        english_fluency: "English fluency",
+        project_communication: "project communication",
+      };
+      return String(text).replace(/\b[a-z]+_[a-z_]+\b/g, (slug) => map[slug] || slug.replaceAll("_", " "));
+    };
     $("#learning-route-title").textContent = recommendations.track_title;
-    $("#learning-route-goal").textContent = recommendations.goal.replaceAll("_", " ");
+    $("#learning-route-goal").textContent = humanizeSlugs(recommendations.goal);
     $("#learning-route-description").textContent = recommendations.track_description;
-    $("#learning-route-note").textContent = recommendations.note;
+    $("#learning-route-note").textContent = humanizeSlugs(recommendations.note);
     const container = $("#learning-recommendations");
     container.replaceChildren();
-    for (const item of recommendations.items) {
+    const allItems = recommendations.items || [];
+    const ordered = [
+      ...allItems.filter((item) => !completed.has(item.lesson_id)),
+      ...allItems.filter((item) => completed.has(item.lesson_id)),
+    ];
+    const visibleItems = state.showAllRecommended ? ordered : ordered.slice(0, 2);
+    for (const item of visibleItems) {
       const card = document.createElement("article");
       card.className = "learning-card";
+      const isDone = completed.has(item.lesson_id);
+      const topRow = document.createElement("div");
+      topRow.className = "learning-card-top";
+      const meta = document.createElement("span");
+      meta.className = "meta-label";
+      meta.textContent = "ABOUT " + item.estimated_minutes + " MIN";
+      const badge = document.createElement("span");
+      badge.className = isDone ? "chip g" : "chip t";
+      badge.textContent = isDone ? "Completed" : "Up next";
+      topRow.append(meta, badge);
       const heading = document.createElement("h4");
       heading.textContent = item.title;
       const description = document.createElement("p");
       description.textContent = item.summary;
       const why = document.createElement("p");
       why.className = "learning-why";
-      why.textContent = item.why;
-      const meta = document.createElement("span");
-      meta.className = "meta-label";
-      meta.textContent = "ABOUT " + item.estimated_minutes + " MINUTES";
+      why.textContent = humanizeSlugs(item.why);
       const lesson = lessons.get(item.lesson_id);
       const missing = (lesson?.prerequisites || []).filter((id) => !completed.has(id));
-      const action = makeButton(completed.has(item.lesson_id) ? "Practise again →" : "Start lesson →",
+      const action = makeButton(isDone ? "Practise again →" : "Start lesson →",
         item.lesson_id, "button button-primary");
-      card.append(meta, heading, description, why, action);
+      card.append(topRow, heading, description, why, action);
       if (missing.length) {
         const prerequisite = document.createElement("p");
         prerequisite.className = "learning-prerequisite";
@@ -88,19 +116,63 @@
       }
       container.append(card);
     }
+    const existingToggle = document.getElementById("learning-rec-toggle");
+    if (existingToggle) existingToggle.remove();
+    if (ordered.length > 2) {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.id = "learning-rec-toggle";
+      toggleBtn.type = "button";
+      toggleBtn.className = "button button-quiet learning-rec-toggle";
+      toggleBtn.textContent = state.showAllRecommended
+        ? "Show fewer recommendations"
+        : "Show all recommended (" + ordered.length + ")";
+      toggleBtn.addEventListener("click", () => {
+        state.showAllRecommended = !state.showAllRecommended;
+        renderRecommendations(recommendations, progress);
+      });
+      container.after(toggleBtn);
+    }
   }
 
   function renderTracks(tracks, progress) {
     tracks = tracks.filter((track) => track.id !== "starting-point-check");
     const container = $("#learning-track-list");
+    const tabsContainer = $("#learning-track-tabs");
     const completed = new Set(progress.completed_lesson_ids || []);
     const titles = Object.fromEntries(tracks.flatMap((track) => track.lessons.map((lesson) => [lesson.id, lesson.title])));
     const units = new Map((state.catalog?.units || []).map((unit) => [unit.id, unit]));
     const levels = new Map((state.catalog?.levels || []).map((level) => [level.id, level]));
+    if (!state.selectedTrackId || !tracks.some((t) => t.id === state.selectedTrackId)) {
+      const recId = state.catalog?.recommendations?.track_id;
+      state.selectedTrackId = tracks.some((t) => t.id === recId) ? recId : (tracks[0]?.id || null);
+    }
+
+    if (tabsContainer) {
+      tabsContainer.replaceChildren();
+      for (const track of tracks) {
+        const done = track.lessons.filter((lesson) => completed.has(lesson.id)).length;
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.role = "tab";
+        tab.dataset.trackId = track.id;
+        const isActive = track.id === state.selectedTrackId;
+        tab.className = "seg-tab" + (isActive ? " is-active" : "");
+        tab.setAttribute("aria-selected", String(isActive));
+        tab.textContent = track.title + " (" + done + "/" + track.lessons.length + ")";
+        tab.addEventListener("click", () => {
+          state.selectedTrackId = track.id;
+          renderTracks(tracks, progress);
+        });
+        tabsContainer.append(tab);
+      }
+    }
+
     container.replaceChildren();
     for (const track of tracks) {
+      const isSelected = track.id === state.selectedTrackId;
       const section = document.createElement("section");
-      section.className = "learning-track";
+      section.className = "learning-track" + (isSelected ? "" : " hidden");
+      section.dataset.trackId = track.id;
       const heading = document.createElement("h4");
       heading.textContent = track.title;
       const level = document.createElement("span");
@@ -127,15 +199,67 @@
       trackProgress.append(trackProgressLabel, trackProgressBar);
       const list = document.createElement("div");
       list.className = "learning-track-units";
-      for (const unitId of track.unit_ids || []) {
+
+      const validUnitIds = (track.unit_ids || []).filter((uid) => {
+        const u = units.get(uid);
+        return u && track.lessons.some((l) => l.unit_id === uid);
+      });
+      const firstUnfinishedUnitId = validUnitIds.find((uid) =>
+        track.lessons.some((l) => l.unit_id === uid && !completed.has(l.id))
+      ) || validUnitIds[0];
+
+      validUnitIds.forEach((unitId, unitIndex) => {
         const unit = units.get(unitId);
-        if (!unit) continue;
-        const lessons = track.lessons.filter((lesson) => lesson.unit_id === unitId);
-        if (!lessons.length) continue;
-        const unitSection = document.createElement("section");
-        unitSection.className = "learning-unit";
+        const activeFilter = state.lessonFilter || "all";
+        const allUnitLessons = track.lessons.filter((lesson) => lesson.unit_id === unitId);
+        const activeSkill = state.skillFilter || "all";
+        const lessons = allUnitLessons.filter((lesson) => {
+          if (activeSkill !== "all" && !(lesson.skill_ids || []).includes(activeSkill)) return false;
+          if (activeFilter === "unfinished") return !completed.has(lesson.id);
+          if (activeFilter === "quick") return (lesson.estimated_minutes || 8) <= 5;
+          return true;
+        });
+        if (!lessons.length) return;
+        const unitDone = lessons.filter((l) => completed.has(l.id)).length;
+        const unitComplete = lessons.length > 0 && unitDone === lessons.length;
+        const unitPercent = lessons.length ? Math.round((unitDone / lessons.length) * 100) : 0;
+        const unitSection = document.createElement("details");
+        unitSection.className = "learning-unit" + (unitComplete ? " is-complete" : "");
+        unitSection.dataset.unitId = unitId;
+        if (unitId === firstUnfinishedUnitId) unitSection.open = true;
+
+        const summaryEl = document.createElement("summary");
+        summaryEl.className = "learning-unit-summary";
+        const leftGroup = document.createElement("div");
+        leftGroup.className = "unit-summary-left";
+        const stepCircle = document.createElement("span");
+        stepCircle.className = "unit-step-badge" + (unitComplete ? " is-complete" : unitDone > 0 ? " is-active" : "");
+        stepCircle.setAttribute("aria-hidden", "true");
+        stepCircle.textContent = unitComplete ? "✓" : String(unitIndex + 1).padStart(2, "0");
         const unitHeading = document.createElement("h5");
         unitHeading.textContent = unit.title;
+        const stageMap = { foundation: "Stage 1 · Foundation", developing: "Stage 2 · Developing", interview_ready: "Stage 3 · Placement-Ready" };
+        const stageChip = document.createElement("span");
+        stageChip.className = "chip unit-stage-chip";
+        stageChip.textContent = stageMap[unit.level_id] || levels.get(unit.level_id)?.title || "Stage";
+        leftGroup.append(stepCircle, unitHeading, stageChip);
+
+        const rightGroup = document.createElement("div");
+        rightGroup.className = "unit-summary-right";
+        const miniBar = document.createElement("span");
+        miniBar.className = "unit-mini-bar";
+        miniBar.setAttribute("aria-hidden", "true");
+        const miniFill = document.createElement("i");
+        miniFill.style.width = unitPercent + "%";
+        miniBar.append(miniFill);
+        const unitBadge = document.createElement("span");
+        unitBadge.className = "chip" + (unitComplete ? " g" : unitDone > 0 ? " t" : "");
+        unitBadge.textContent = unitDone + " / " + lessons.length + " done";
+        rightGroup.append(miniBar, unitBadge);
+        summaryEl.append(leftGroup, rightGroup);
+
+        const unitBody = document.createElement("div");
+        unitBody.className = "learning-unit-body";
         const unitDescription = document.createElement("p");
         unitDescription.className = "learning-unit-description";
         unitDescription.textContent = unit.description;
@@ -166,19 +290,139 @@
           prerequisite.textContent = missing.length
             ? "Suggested first: " + missing.map((id) => titles[id] || id.replaceAll("-", " ")).join(", ") + ". This lesson is still open."
             : (completed.has(lesson.id) ? "You can repeat this lesson at any time." : "Ready to start.");
-          card.append(meta, title, summary, prerequisite,
-            makeButton(completed.has(lesson.id) ? "Practise again" : "Open lesson", lesson.id, "button button-secondary"));
+          const cardActions = document.createElement("div");
+          cardActions.className = "learning-card-actions";
+          const openBtn = makeButton(
+            completed.has(lesson.id) ? "Practise again" : "Open lesson",
+            lesson.id,
+            completed.has(lesson.id) ? "button button-secondary" : "button button-primary"
+          );
+          const previewBtn = document.createElement("button");
+          previewBtn.type = "button";
+          previewBtn.className = "button button-quiet learn-preview-trigger";
+          previewBtn.textContent = "Preview";
+          previewBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            state.previewLessonId = lesson.id;
+            renderLessonPreview(lesson, completed);
+            for (const c of container.querySelectorAll(".learning-card.is-previewed")) {
+              c.classList.remove("is-previewed");
+            }
+            card.classList.add("is-previewed");
+          });
+          cardActions.append(openBtn, previewBtn);
+          if (state.previewLessonId === lesson.id) card.classList.add("is-previewed");
+          card.append(meta, title, summary, prerequisite, cardActions);
           cards.append(card);
         }
-        unitSection.append(unitHeading, unitDescription, outcomes, cards);
+        unitBody.append(unitDescription, outcomes, cards);
+        unitSection.append(summaryEl, unitBody);
         list.append(unitSection);
-      }
+      });
       section.append(heading, level, description, trackProgress, list);
       container.append(section);
     }
+
+    const activeTrack = tracks.find((t) => t.id === state.selectedTrackId) || tracks[0];
+    if (activeTrack && activeTrack.lessons.length) {
+      const chosen =
+        activeTrack.lessons.find((l) => l.id === state.previewLessonId) ||
+        activeTrack.lessons.find((l) => !completed.has(l.id)) ||
+        activeTrack.lessons[0];
+      state.previewLessonId = chosen.id;
+      renderLessonPreview(chosen, completed);
+    }
+  }
+
+  function renderLessonPreview(lesson, completed) {
+    const titleEl = $("#learn-preview-title");
+    const metaEl = $("#learn-preview-meta");
+    const bodyEl = $("#learn-preview-body");
+    const startBtn = $("#learn-preview-start-btn");
+    if (!titleEl || !metaEl || !bodyEl || !startBtn || !lesson) return;
+
+    const isDone = completed.has(lesson.id);
+    titleEl.textContent = lesson.title;
+    metaEl.textContent =
+      (lesson.estimated_minutes || 6) + " min · " +
+      (lesson.exercise_count || (lesson.exercises || []).length) + " exercises · " +
+      (isDone ? "Completed" : "Ready to practise");
+
+    bodyEl.replaceChildren();
+    const firstEx = Array.isArray(lesson.exercises) && lesson.exercises.length ? lesson.exercises[0] : null;
+    if (firstEx && firstEx.prompt) {
+      const promptP = document.createElement("p");
+      promptP.className = "learn-preview-prompt";
+      promptP.textContent = firstEx.prompt;
+      bodyEl.append(promptP);
+    } else if (lesson.summary) {
+      const sumP = document.createElement("p");
+      sumP.className = "learn-preview-prompt";
+      sumP.textContent = lesson.summary;
+      bodyEl.append(sumP);
+    }
+
+    const opts = Array.isArray(firstEx?.options) ? firstEx.options : [];
+    if (opts.length) {
+      const cap = document.createElement("span");
+      cap.className = "meta-label learn-preview-subcap";
+      cap.textContent = "SAMPLE EXERCISE PREVIEW · CLICK ANY OPTION TO LAUNCH";
+      bodyEl.append(cap);
+      const list = document.createElement("div");
+      list.className = "learn-preview-choices";
+      opts.slice(0, 4).forEach((opt, idx) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "learn-preview-choice-pill is-launchable";
+        const keycap = document.createElement("span");
+        keycap.className = "learn-preview-keycap";
+        keycap.textContent = String(idx + 1);
+        const text = document.createElement("span");
+        text.textContent = typeof opt === "string" ? opt : (opt.label || opt.text || "");
+        row.append(keycap, text);
+        row.addEventListener("click", () => startLesson(lesson.id));
+        list.append(row);
+      });
+      bodyEl.append(list);
+    } else if (Array.isArray(lesson.learning_outcomes) && lesson.learning_outcomes.length) {
+      const list = document.createElement("div");
+      list.className = "learn-preview-choices";
+      lesson.learning_outcomes.slice(0, 4).forEach((outText, idx) => {
+        const row = document.createElement("div");
+        row.className = "learn-preview-choice-pill";
+        const keycap = document.createElement("span");
+        keycap.className = "learn-preview-keycap";
+        keycap.textContent = String(idx + 1);
+        const text = document.createElement("span");
+        text.textContent = outText;
+        row.append(keycap, text);
+        list.append(row);
+      });
+      bodyEl.append(list);
+    }
+
+    startBtn.disabled = false;
+    startBtn.dataset.previewLessonId = lesson.id;
+    startBtn.textContent = isDone ? "Practise Lesson Again →" : "Continue Lesson →";
   }
 
   function renderSkills(skills) {
+    const skillSelect = $("#learning-skill-filter");
+    if (skillSelect && Array.isArray(skills)) {
+      const currentVal = state.skillFilter || "all";
+      skillSelect.replaceChildren();
+      const allOpt = document.createElement("option");
+      allOpt.value = "all";
+      allOpt.textContent = "All " + skills.length + " skills";
+      skillSelect.append(allOpt);
+      for (const sk of skills) {
+        const opt = document.createElement("option");
+        opt.value = sk.id;
+        opt.textContent = sk.title;
+        if (sk.id === currentVal) opt.selected = true;
+        skillSelect.append(opt);
+      }
+    }
     const container = $("#learning-skill-list");
     container.replaceChildren();
     for (const skill of skills) {
@@ -265,12 +509,19 @@
     $("#learning-progress-note").textContent = progress.note;
     const resume = $("#learning-resume-list");
     resume.replaceChildren();
-    const active = progress.active_attempts || progress.recent_attempts.filter((item) => item.status === "in_progress");
+    const rawActive = progress.active_attempts || progress.recent_attempts.filter((item) => item.status === "in_progress");
+    const seenLessons = new Set();
+    const active = rawActive.filter((item) => {
+      if (seenLessons.has(item.lesson_id)) return false;
+      seenLessons.add(item.lesson_id);
+      return true;
+    });
     if (active.length) {
       const heading = document.createElement("h4");
-      heading.textContent = "Continue an unfinished lesson";
+      heading.textContent = "Continue learning";
       resume.append(heading);
-      for (const item of active) {
+      const visible = state.showAllResume ? active : active.slice(0, 2);
+      for (const item of visible) {
         const lesson = progress.lesson_titles?.[item.lesson_id] || item.lesson_id.replaceAll("-", " ");
         const button = document.createElement("button");
         button.type = "button";
@@ -279,6 +530,17 @@
         button.textContent = "Resume: " + lesson;
         button.addEventListener("click", () => resumeAttempt(item.id));
         resume.append(button);
+      }
+      if (active.length > 2) {
+        const more = document.createElement("button");
+        more.type = "button";
+        more.className = "button button-quiet";
+        more.textContent = state.showAllResume ? "Show fewer" : "Show all (" + active.length + ")";
+        more.addEventListener("click", () => {
+          state.showAllResume = !state.showAllResume;
+          renderProgress(progress);
+        });
+        resume.append(more);
       }
     }
   }
@@ -306,6 +568,7 @@
       progress.lesson_titles = titles;
       renderProgress(progress);
       $("#learning-status").textContent = catalog.skills.length + " skills · " + catalog.tracks.length + " paths";
+      loadTechClarityDeck();
     } catch (error) {
       $("#learning-status").textContent = "Could not load curriculum";
       $("#learning-route-note").textContent = error.message;
@@ -340,8 +603,8 @@
       context.textContent = exercise.context;
       $("#learning-exercise").append(context);
     }
-    if (["listening", "pronunciation"].includes(exercise.type)) {
-      const pronunciation = exercise.type === "pronunciation";
+    if (["listening", "pronunciation", "shadowing"].includes(exercise.type)) {
+      const pronunciation = exercise.type === "pronunciation" || exercise.type === "shadowing";
       const controls = document.createElement("div");
       controls.className = "learning-listening-controls";
       const play = document.createElement("button");
@@ -374,7 +637,31 @@
       status.textContent = pronunciation
         ? "Listen-and-repeat practice uses the configured local text-to-speech engine when available. The phrase text is always available; no pronunciation score is calculated."
         : "Audio uses the configured local text-to-speech engine when available. The text alternative is always available.";
-      controls.append(play, stop, reveal, transcript, status);
+      const speedGroup = document.createElement("div");
+      speedGroup.className = "speed-pill-group";
+      speedGroup.setAttribute("role", "group");
+      speedGroup.setAttribute("aria-label", "Listening playback speed");
+      const currentRate = Number(window.PreppedPrefs?.ttsSpeed || 1.0);
+      for (const rate of [0.75, 1.0, 1.25]) {
+        const spBtn = document.createElement("button");
+        spBtn.type = "button";
+        const isCurrent = Math.abs(currentRate - rate) < 0.05;
+        spBtn.className = "speed-pill" + (isCurrent ? " is-active" : "");
+        spBtn.textContent = rate + "×";
+        spBtn.setAttribute("aria-pressed", String(isCurrent));
+        spBtn.addEventListener("click", () => {
+          if (window.PreppedPrefs) window.PreppedPrefs.ttsSpeed = rate;
+          if (state.audio) state.audio.playbackRate = rate;
+          for (const b of speedGroup.querySelectorAll(".speed-pill")) {
+            const on = b === spBtn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", String(on));
+          }
+        });
+        speedGroup.append(spBtn);
+      }
+      play.dataset.learnPlayAudio = "true";
+      controls.append(play, stop, speedGroup, reveal, transcript, status);
       $("#learning-exercise").append(controls);
     }
 
@@ -390,7 +677,11 @@
         input.type = "radio";
         input.name = "learning-choice";
         input.value = option.id;
-        label.append(input, document.createTextNode(option.label));
+        const keycap = document.createElement("kbd");
+        keycap.className = "kbd choice-keycap";
+        keycap.setAttribute("aria-hidden", "true");
+        keycap.textContent = String(group.querySelectorAll("label").length + 1);
+        label.append(input, keycap, document.createTextNode(option.label));
         group.append(label);
       }
       $("#learning-exercise").append(group);
@@ -417,9 +708,62 @@
           option.textContent = token.label;
           select.append(option);
         }
-        label.append(select);
+        const rowWrap = document.createElement("div");
+        rowWrap.className = "ordering-row-controls";
+        rowWrap.append(select);
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "button button-quiet ordering-swap-btn";
+        upBtn.textContent = "↑";
+        upBtn.setAttribute("aria-label", "Swap position " + (i + 1) + " up");
+        upBtn.disabled = i === 0;
+        upBtn.addEventListener("click", () => {
+          const allSelects = Array.from(group.querySelectorAll(".learning-order-select"));
+          if (i > 0 && allSelects[i - 1]) {
+            const tmp = allSelects[i - 1].value;
+            allSelects[i - 1].value = allSelects[i].value;
+            allSelects[i].value = tmp;
+            allSelects[i - 1].focus();
+          }
+        });
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "button button-quiet ordering-swap-btn";
+        downBtn.textContent = "↓";
+        downBtn.setAttribute("aria-label", "Swap position " + (i + 1) + " down");
+        downBtn.disabled = i === exercise.tokens.length - 1;
+        downBtn.addEventListener("click", () => {
+          const allSelects = Array.from(group.querySelectorAll(".learning-order-select"));
+          if (i + 1 < allSelects.length && allSelects[i + 1]) {
+            const tmp = allSelects[i + 1].value;
+            allSelects[i + 1].value = allSelects[i].value;
+            allSelects[i].value = tmp;
+            allSelects[i + 1].focus();
+          }
+        });
+        rowWrap.append(upBtn, downBtn);
+        label.append(rowWrap);
         group.append(label);
       }
+      $("#learning-exercise").append(group);
+    } else if (exercise.type === "cloze_completion") {
+      const group = document.createElement("div");
+      group.className = "learning-cloze-box";
+      const parts = String(exercise.template || "").split("___");
+      const p = document.createElement("p");
+      p.className = "learning-cloze-line";
+      parts.forEach((chunk, idx) => {
+        p.append(document.createTextNode(chunk));
+        if (idx < parts.length - 1) {
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.className = "learning-cloze-input";
+          inp.placeholder = "Blank " + (idx + 1);
+          inp.setAttribute("aria-label", "Blank " + (idx + 1));
+          p.append(inp);
+        }
+      });
+      group.append(p);
       $("#learning-exercise").append(group);
     } else {
       const label = document.createElement("label");
@@ -547,6 +891,47 @@
     $("#learning-runner").classList.remove("hidden");
     $("#learning-runner-title").textContent = attempt.lesson.title;
     $("#learning-runner-intro").textContent = attempt.lesson.introduction;
+    const methodBox = $("#learning-method-box");
+    if (methodBox) {
+      methodBox.replaceChildren();
+      if (attempt.lesson.method_tag && attempt.lesson.method_note) {
+        const badge = document.createElement("strong");
+        badge.textContent = "Learning method · " + attempt.lesson.method_tag + ":";
+        const detail = document.createElement("span");
+        detail.textContent = " " + attempt.lesson.method_note;
+        methodBox.append(badge, detail);
+        methodBox.classList.remove("hidden");
+      } else {
+        methodBox.classList.add("hidden");
+      }
+    }
+    const hindiWrap = $("#learning-hindi-wrap");
+    const hindiBtn = $("#learning-hindi-toggle");
+    const hindiText = $("#learning-hindi-hint");
+    if (hindiWrap && hindiBtn && hindiText) {
+      const isFoundation = attempt.lesson.level_id === "foundation";
+      if (isFoundation) {
+        const lid = String(attempt.lesson.id || "");
+        const titleLower = String(attempt.lesson.title || "").toLowerCase();
+        let hiHint = "अंग्रेज़ी में स्पष्ट बोलने के लिए पहले मुख्य बात (Subject + Verb + Object) छोटे वाक्य में कहें, फिर कारण या उदाहरण जोड़ें।";
+        if (lid.includes("grammar") || titleLower.includes("tense") || titleLower.includes("verb")) {
+          hiHint = "हिंदी में हम अक्सर 'मेरे पास है' के लिए 'I am having' बोल देते हैं, लेकिन मानक अंग्रेज़ी में अनुभव या कौशल के लिए 'I have...' और 'did/didn\'t' के बाद हमेशा क्रिया का पहला रूप (base verb) प्रयोग होता है।";
+        } else if (lid.includes("intro") || titleLower.includes("introduce")) {
+          hiHint = "औपचारिक इंटरव्यू में 'Myself [Name]' के बजाय सीधे 'I am [Name]' या 'My name is [Name]' से शुरुआत करें और एक ठोस प्रोजेक्ट उदाहरण जोड़ें।";
+        } else if (lid.includes("pronunciation") || lid.includes("fluency") || titleLower.includes("pause")) {
+          hiHint = "तेज़ बोलने से ज़्यादा ज़रूरी स्पष्ट उच्चारण और वाक्यांशों के बीच आधा सेकंड का शांत विराम (pause) है। 'um/basically' की जगह छोटा विराम लें।";
+        } else if (lid.includes("article") || lid.includes("sentence")) {
+          hiHint = "हिंदी में 'a/an/the' अलग से नहीं होते, इसलिए अंग्रेज़ी में किसी एकल पद या भूमिका से पहले 'a/an' लगाना याद रखें (जैसे: 'I am a B.Tech student')।";
+        }
+        hindiText.textContent = hiHint;
+        hindiText.classList.add("hidden");
+        hindiBtn.setAttribute("aria-expanded", "false");
+        hindiBtn.textContent = "Show Hindi concept hint (हिंदी सहायता)";
+        hindiWrap.classList.remove("hidden");
+      } else {
+        hindiWrap.classList.add("hidden");
+      }
+    }
     const stepProgress = $("#learning-step-progress");
     const stepFill = $("#learning-step-progress-fill");
     const completedExercises = attempt.status === "completed" ? attempt.exercise_count : attempt.response_count;
@@ -586,7 +971,8 @@
     } else {
       renderExercise(attempt.current_exercise, attempt.response_count, attempt.exercise_count);
     }
-    $("#learning-runner").scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   }
 
   async function playListeningAudio(text) {
@@ -597,7 +983,7 @@
       status.textContent = "Preparing spoken message…";
       const response = await fetch("/api/voice/tts", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text, speed: Number(window.PreppedPrefs?.ttsSpeed || 1.0) }),
       });
       if (!response.ok) {
         const payload = await response.json().catch(() => ({}));
@@ -799,10 +1185,16 @@
         $("#learning-exercise-error").textContent = "Choose every item once, without duplicates.";
         return;
       }
+    } else if (exercise.type === "cloze_completion") {
+      answer = Array.from(document.querySelectorAll(".learning-cloze-input")).map((inp) => inp.value.trim());
+      if (answer.some((v) => !v)) {
+        $("#learning-exercise-error").textContent = "Fill in every blank before continuing.";
+        return;
+      }
     } else {
       answer = $("#learning-reflection")?.value || "";
     }
-    if ((!answer || (typeof answer === "string" && !answer.trim())) && exercise.type !== "pronunciation") {
+    if ((!answer || (typeof answer === "string" && !answer.trim())) && !["pronunciation", "shadowing"].includes(exercise.type)) {
       $("#learning-exercise-error").textContent = "Add your answer before continuing.";
       return;
     }
@@ -839,12 +1231,198 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     $("#learning-toggle")?.addEventListener("click", showLearning);
-    $("#learning-home")?.addEventListener("click", showHome);
+    $("#learning-lesson-filters")?.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-lesson-filter]");
+      if (!btn) return;
+      state.lessonFilter = btn.dataset.lessonFilter || "all";
+      for (const tab of document.querySelectorAll("#learning-lesson-filters [data-lesson-filter]")) {
+        const on = tab.dataset.lessonFilter === state.lessonFilter;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", String(on));
+      }
+      if (state.catalog && state.progress) renderTracks(state.catalog.tracks, state.progress);
+    });
+    $("#learn-preview-start-btn")?.addEventListener("click", (event) => {
+      const id = event.currentTarget?.dataset?.previewLessonId;
+      if (id) startLesson(id);
+    });
+    $("#learn-preview-speed-bar")?.addEventListener("click", (event) => {
+      const pill = event.target.closest("[data-learn-speed]");
+      if (!pill) return;
+      const rate = Number(pill.dataset.learnSpeed || 1.0);
+      for (const b of document.querySelectorAll("#learn-preview-speed-bar [data-learn-speed]")) {
+        const on = b === pill;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", String(on));
+      }
+      try {
+        localStorage.setItem("prepped_tts_speed", String(rate));
+      } catch {}
+      window.PreppedVoice?.setPlaybackRate?.(rate);
+      const speedInput = document.getElementById("pref-tts-speed");
+      if (speedInput) speedInput.value = String(rate);
+    });
+        $("#learning-home")?.addEventListener("click", showHome);
     $("#learning-exit")?.addEventListener("click", exitLesson);
+    $("#learning-hindi-toggle")?.addEventListener("click", () => {
+      const hint = $("#learning-hindi-hint");
+      const btn = $("#learning-hindi-toggle");
+      if (!hint || !btn) return;
+      const open = hint.classList.toggle("hidden") === false;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Hide Hindi concept hint (हिंदी सहायता)" : "Show Hindi concept hint (हिंदी सहायता)";
+    });
+    $("#learning-skill-filter")?.addEventListener("change", (event) => {
+      state.skillFilter = event.target.value || "all";
+      if (state.catalog && state.progress) renderTracks(state.catalog.tracks, state.progress);
+    });
+    document.addEventListener("keydown", (event) => {
+      const runner = $("#learning-runner");
+      if (!runner || runner.classList.contains("hidden") || $("#learning-view")?.classList.contains("hidden")) return;
+      if (document.querySelector(".modal-backdrop:not(.hidden)")) return;
+      const tag = (document.activeElement?.tagName || "").toUpperCase();
+      if (tag === "TEXTAREA" || tag === "SELECT" || (tag === "INPUT" && document.activeElement?.type !== "radio")) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (["1", "2", "3", "4"].includes(event.key)) {
+        const radios = Array.from(document.querySelectorAll('#learning-exercise input[name="learning-choice"]'));
+        const idx = Number(event.key) - 1;
+        if (radios[idx]) {
+          event.preventDefault();
+          radios[idx].checked = true;
+          radios[idx].focus();
+        }
+      } else if (event.key.toLowerCase() === "r") {
+        const playBtn = document.querySelector('#learning-exercise [data-learn-play-audio="true"]');
+        if (playBtn) {
+          event.preventDefault();
+          playBtn.click();
+        }
+      }
+    });
     $("#learning-submit")?.addEventListener("click", submitCurrent);
     window.addEventListener("beforeunload", () => {
       stopLearningRecording(true);
       stopListeningAudio();
     });
+  });
+
+  let techClarityTerms = [];
+  let techClarityCategory = "All";
+
+  async function speakClarityTerm(text, speed, btn) {
+    const orig = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "…"; }
+    try {
+      const res = await fetch("/api/voice/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, speed }),
+      });
+      if (!res.ok) throw new Error("Local TTS unavailable.");
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      audio.onended = () => URL.revokeObjectURL(url);
+      await audio.play();
+    } catch {
+      window.PreppedToast?.("Local TTS unavailable — practice the stressed syllables aloud.");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = orig; }
+    }
+  }
+
+  function renderTechClarityDeck() {
+    const grid = $("#tech-clarity-grid");
+    if (!grid) return;
+    grid.replaceChildren();
+    const visible = techClarityTerms.filter((t) => techClarityCategory === "All" || t.category === techClarityCategory);
+    for (const item of visible) {
+      const card = document.createElement("article");
+      card.className = "tech-clarity-card";
+      const top = document.createElement("div");
+      top.className = "rw-card-topline";
+      const term = document.createElement("strong");
+      term.className = "tech-clarity-term";
+      term.textContent = item.term;
+      const cat = document.createElement("span");
+      cat.className = "chip";
+      cat.textContent = item.category;
+      top.append(term, cat);
+
+      const stress = document.createElement("div");
+      stress.className = "tech-clarity-stress";
+      stress.textContent = `${item.stress} · ${item.ipa}`;
+      const slip = document.createElement("p");
+      slip.className = "section-help";
+      slip.textContent = item.common_slip;
+      const ex = document.createElement("p");
+      ex.className = "tech-clarity-example";
+      ex.textContent = "“" + item.example + "”";
+
+      const actions = document.createElement("div");
+      actions.className = "rw-card-actions";
+      const playNormal = document.createElement("button");
+      playNormal.type = "button";
+      playNormal.className = "button button-secondary";
+      playNormal.textContent = "▶ 1.0×";
+      playNormal.addEventListener("click", () => speakClarityTerm(item.term + ". " + item.example, 1.0, playNormal));
+      const playSlow = document.createElement("button");
+      playSlow.type = "button";
+      playSlow.className = "button button-quiet";
+      playSlow.textContent = "0.75×";
+      playSlow.addEventListener("click", () => speakClarityTerm(item.term, 0.75, playSlow));
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "button button-quiet";
+      saveBtn.textContent = "+ Memory";
+      saveBtn.addEventListener("click", async () => {
+        saveBtn.disabled = true;
+        try {
+          await request("/api/memory/items", {
+            method: "POST",
+            body: JSON.stringify({
+              item_type: "word",
+              front: `Pronounce clearly: ${item.term}`,
+              back: `${item.stress} (${item.ipa}). ${item.common_slip} Example: ${item.example}`,
+              source_type: "learning",
+              source_title: "Tech-Term Clarity Coach",
+              source_excerpt: item.example,
+            }),
+          });
+          saveBtn.textContent = "Saved ✓";
+          window.PreppedToast?.(`Saved '${item.term}' to FSRS-6 Memory.`);
+        } catch (err) {
+          saveBtn.textContent = String(err.message || "").toLowerCase().includes("already exists") ? "In Memory ✓" : "+ Memory";
+          if (saveBtn.textContent === "+ Memory") saveBtn.disabled = false;
+        }
+      });
+      actions.append(playNormal, playSlow, saveBtn);
+      card.append(top, stress, slip, ex, actions);
+      grid.append(card);
+    }
+  }
+
+  async function loadTechClarityDeck() {
+    if (techClarityTerms.length) {
+      renderTechClarityDeck();
+      return;
+    }
+    try {
+      const data = await request("/api/realworld/tech-clarity-deck");
+      techClarityTerms = Array.isArray(data.terms) ? data.terms : [];
+      renderTechClarityDeck();
+    } catch {}
+  }
+
+  $("#tech-clarity-filters")?.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-clarity-cat]");
+    if (!btn) return;
+    techClarityCategory = btn.dataset.clarityCat || "All";
+    for (const tab of document.querySelectorAll("#tech-clarity-filters [data-clarity-cat]")) {
+      const on = tab === btn;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", String(on));
+    }
+    renderTechClarityDeck();
   });
 })();

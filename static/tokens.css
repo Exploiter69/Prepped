@@ -1,0 +1,383 @@
+/* ==========================================================================
+   Prepped Atelier — Design System Tokens (Direction D)
+   Themes: Atelier Paper (Light default) & Obsidian Spruce (Dark)
+   Standards: WCAG 2.2 AA verified (>=4.5:1 text, >=3.0:1 borders/focus/charts),
+   4px/8px spatial grid, single-drawn borders, sub-300ms motion, zero external CDN.
+   ========================================================================== */
+
+/* Self-hosted SIL OFL Variable Fonts (run: bash scripts/fetch_fonts.sh) */
+@font-face {
+  font-family: "Inter";
+  src: url("/static/assets/fonts/InterVariable.woff2") format("woff2-variations"),
+       url("/static/assets/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("/static/assets/fonts/CrimsonPro-Variable.woff2") format("woff2-variations"),
+       url("/static/assets/fonts/CrimsonPro-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/static/assets/fonts/JetBrainsMono-Variable.woff2") format("woff2-variations"),
+       url("/static/assets/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   1. Atelier Paper (Default Light Theme)
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Surface Ladder */
+  --bg-canvas: #F8F6F2;
+  --bg-sidebar: #F1EEE8;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F3F0EA;
+  --bg-elevated: #FFFFFF;
+  --bg-studio-floor: #F3F0EA;
+  --bg-glass: rgba(248, 246, 242, 0.88);
+
+  /* Text Ink Hierarchy */
+  --text-primary: #141C1B;
+  --text-secondary: #465452;
+  --text-muted: #5C6B68;
+
+  /* Single-Drawn Borders */
+  --border-subtle: #E5E1D8;
+  --border-default: #D4CFC4;
+  --border-strong: #828F8C;
+
+  /* Brand & Instructive Actions */
+  --primary: #0D6A62;
+  --primary-hover: #09544E;
+  --on-primary: #FFFFFF;
+  --primary-text: #0B5D56;
+  --primary-soft: #E6F4F1;
+  --secondary: #1F3A37;
+
+  /* Accent & Semantic Status (Strictly Reserved for Meaning) */
+  --accent-warm: #9A4307;
+  --accent-soft: #FEF3C7;
+  --success: #157347;
+  --success-soft: #E8F6EE;
+  --warning: #924D00;
+  --warning-soft: #FEF5E0;
+  --error: #C81E1E;
+  --error-soft: #FDECEC;
+  --on-error: #FFFFFF;
+  --record-hover: #9B1C1C;
+  --info: #1D5BA6;
+  --info-soft: #EBF3FC;
+
+  /* Focus Ring */
+  --focus-ring: #0D6A62;
+
+  /* Accessible 5-Series Data Visualization Palette (>=5.0:1 on surface) */
+  --chart-1: #0D6A62;
+  --chart-2: #B45309;
+  --chart-3: #2563EB;
+  --chart-4: #7E3AF2;
+  --chart-5: #465452;
+
+  /* Sequential 4-Step Teal Heatmap Scale */
+  --heat-0: #F3F0EA;
+  --heat-1: #CBE8E0;
+  --heat-2: #65BFB0;
+  --heat-3: #0D6A62;
+  --heat-4: #1F3A37;
+
+  /* Typography Families & Fluid Type Scale */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Crimson Pro", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --type-display: clamp(1.75rem, 2.4vw, 2.25rem);
+  --type-h1: clamp(1.375rem, 1.8vw, 1.625rem);
+  --type-h2: 1.25rem;
+  --type-prompt: clamp(1.25rem, 1.6vw, 1.5rem);
+  --type-h3: 1.0625rem;
+  --type-body-lg: 1.0625rem;
+  --type-body: 0.9375rem;
+  --type-ui: 0.875rem;
+  --type-small: 0.8125rem;
+  --type-label: 0.75rem;
+  --type-metric: clamp(1.5rem, 2vw, 1.875rem);
+  --type-mono: 0.8125rem;
+
+  /* 4px / 8px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Layout Dimensions */
+  --sidebar-width: 224px;
+  --sidebar-rail-width: 68px;
+  --topbar-height: 52px;
+
+  /* Border Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  --radius-pill: var(--radius-full);
+
+  /* Translucent Material Shadows (Light Mode) */
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px rgba(20, 28, 27, 0.05);
+  --shadow-2: 0 4px 12px -2px rgba(20, 28, 27, 0.08), 0 1px 3px rgba(20, 28, 27, 0.04);
+  --shadow-3: 0 16px 36px -8px rgba(20, 28, 27, 0.16), 0 4px 12px -4px rgba(20, 28, 27, 0.06);
+
+  /* Opacity Tokens */
+  --opacity-disabled: 0.48;
+  --opacity-scrim-light: 0.40;
+  --opacity-scrim-dark: 0.62;
+  --opacity-glass-surface: 0.88;
+  --opacity-ambient-light: 0.05;
+  --opacity-ambient-dark: 0.10;
+  --scrim: rgba(20, 28, 27, 0.40);
+  --ambient-wash: radial-gradient(circle at 88% 18%, rgba(13, 106, 98, 0.05) 0%, transparent 58%);
+
+  /* Motion Timing (Sub-300ms Everyday Ceiling) */
+  --dur-instant: 80ms;
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-medium: 220ms;
+  --dur-slow: 280ms;
+  --dur-seal: 360ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.1, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-Index Layers */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-sidebar: 200;
+  --z-dropdown: 300;
+  --z-drawer: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+  --z-tooltip: 700;
+
+  /* Graceful Compatibility Aliases for Existing Modules */
+  --bg: var(--bg-canvas);
+  --bg-sand: var(--bg-canvas);
+  --surface: var(--bg-surface);
+  --surface-2: var(--bg-surface-subtle);
+  --panel: var(--bg-surface);
+  --raised: var(--bg-surface-subtle);
+  --line: var(--border-subtle);
+  --line-strong: var(--border-default);
+  --ink: var(--text-primary);
+  --ink-2: var(--text-secondary);
+  --text: var(--text-primary);
+  --muted: var(--text-muted);
+  --teal-900: var(--secondary);
+  --teal-700: var(--primary);
+  --teal-500: var(--primary);
+  --teal-100: var(--primary-soft);
+  --teal-soft: var(--primary-soft);
+  --teal-ink: var(--primary-text);
+  --accent: var(--primary);
+  --accent-strong: var(--secondary);
+  --sun: #F5B942;
+  --sun-ink: #241A04;
+  --success-bg: var(--success-soft);
+  --success-ink: var(--success);
+  --success-mark: var(--success);
+  --attention-bg: var(--warning-soft);
+  --attention-ink: var(--warning);
+  --attention-mark: var(--warning);
+  --error-bg: var(--error-soft);
+  --error-ink: var(--error);
+  --error-mark: var(--error);
+  --danger: var(--error);
+  --brand-forest: var(--secondary);
+  --brand-mint: var(--primary-soft);
+  --brand-amber: var(--accent-soft);
+  --brand-coral: var(--error-soft);
+  --brand-blue: var(--info-soft);
+  --shadow-soft: var(--shadow-1);
+  --shadow-overlay: var(--shadow-3);
+}
+
+/* --------------------------------------------------------------------------
+   2. Obsidian Spruce (First-Class Dark Theme)
+   -------------------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 5-Step Stepped Surface Ladder */
+  --bg-canvas: #0B100F;
+  --bg-sidebar: #101716;
+  --bg-surface: #151E1D;
+  --bg-surface-subtle: #1B2624;
+  --bg-elevated: #202D2B;
+  --bg-studio-floor: #080C0B;
+  --bg-glass: rgba(16, 23, 22, 0.88);
+
+  /* Text Ink Hierarchy */
+  --text-primary: #F2F5F4;
+  --text-secondary: #B4C2BF;
+  --text-muted: #8B9B98;
+
+  /* Single-Drawn Dark Borders (Upgraded #66807B clears >=3.36:1 on elevated) */
+  --border-subtle: #23312F;
+  --border-default: #2F413E;
+  --border-strong: #66807B;
+
+  /* Brand & Instructive Actions (Knockout Ink Guaranteed) */
+  --primary: #2DD4BF;
+  --primary-hover: #5EEAD4;
+  --on-primary: #071715;
+  --primary-text: #3FE0CB;
+  --primary-soft: #102E2B;
+  --secondary: #94B3AE;
+
+  /* Accent & Semantic Status */
+  --accent-warm: #FBBF24;
+  --accent-soft: #2F240D;
+  --success: #4ADE80;
+  --success-soft: #102C1E;
+  --warning: #FBBF24;
+  --warning-soft: #2E230B;
+  --error: #F87171;
+  --error-soft: #341517;
+  --on-error: #1A0606;
+  --record-hover: #FCA5A5;
+  --info: #60A5FA;
+  --info-soft: #13243B;
+
+  /* Focus Ring */
+  --focus-ring: #3FE0CB;
+
+  /* Accessible 5-Series Data Visualization Palette (>=6.25:1 on surface) */
+  --chart-1: #2DD4BF;
+  --chart-2: #FBBF24;
+  --chart-3: #60A5FA;
+  --chart-4: #A78BFA;
+  --chart-5: #B4C2BF;
+
+  /* Sequential 4-Step Teal Heatmap Scale */
+  --heat-0: #1B2624;
+  --heat-1: #133935;
+  --heat-2: #19645C;
+  --heat-3: #229F90;
+  --heat-4: #2DD4BF;
+
+  /* Dark Elevation Relies Primarily on Stepped Luminance */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-2: 0 6px 18px -4px rgba(0, 0, 0, 0.48);
+  --shadow-3: 0 20px 44px -10px rgba(0, 0, 0, 0.68);
+  --scrim: rgba(4, 8, 7, 0.62);
+  --ambient-wash: radial-gradient(circle at 88% 18%, rgba(45, 212, 191, 0.10) 0%, transparent 58%);
+
+  /* Legacy Aliases */
+  --bg: var(--bg-canvas);
+  --bg-sand: var(--bg-canvas);
+  --surface: var(--bg-surface);
+  --surface-2: var(--bg-surface-subtle);
+  --panel: var(--bg-surface);
+  --raised: var(--bg-surface-subtle);
+  --line: var(--border-subtle);
+  --line-strong: var(--border-default);
+  --ink: var(--text-primary);
+  --ink-2: var(--text-secondary);
+  --text: var(--text-primary);
+  --muted: var(--text-muted);
+  --teal-900: #0E2220;
+  --teal-700: var(--primary);
+  --teal-500: var(--primary);
+  --teal-100: var(--primary-soft);
+  --teal-soft: var(--primary-soft);
+  --teal-ink: var(--primary-text);
+  --accent: var(--primary);
+  --accent-strong: #102E2B;
+  --success-bg: var(--success-soft);
+  --success-ink: var(--success);
+  --success-mark: var(--success);
+  --attention-bg: var(--warning-soft);
+  --attention-ink: var(--warning);
+  --attention-mark: var(--warning);
+  --error-bg: var(--error-soft);
+  --error-ink: var(--error);
+  --error-mark: var(--error);
+  --danger: var(--error);
+  --brand-forest: var(--text-primary);
+  --brand-mint: var(--primary-soft);
+  --brand-amber: var(--accent-soft);
+  --brand-coral: var(--error-soft);
+  --brand-blue: var(--info-soft);
+  --shadow-soft: var(--shadow-1);
+  --shadow-overlay: var(--shadow-3);
+}
+
+/* --------------------------------------------------------------------------
+   3. Accessibility & Comfort Modifiers
+   -------------------------------------------------------------------------- */
+:root[data-high-contrast="true"] {
+  --border-subtle: var(--border-default);
+  --border-default: var(--border-strong);
+}
+:root[data-theme="dark"][data-high-contrast="true"] {
+  --border-subtle: #3B524E;
+  --border-default: #66807B;
+  --border-strong: #94B3AE;
+}
+
+:root[data-reading-comfort="true"] body {
+  line-height: 1.72;
+  letter-spacing: 0.012em;
+  word-spacing: 0.06em;
+}
+:root[data-reading-comfort="true"] textarea,
+:root[data-reading-comfort="true"] .question-prompt,
+:root[data-reading-comfort="true"] .career-prompt,
+:root[data-reading-comfort="true"] .transcript-evidence-text {
+  line-height: 1.8;
+  letter-spacing: 0.014em;
+}
+
+/* Reduced-Transparency Guardrail (Apple HIG 2026) */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --bg-glass: var(--bg-surface);
+  }
+  :root[data-theme="dark"] {
+    --bg-glass: var(--bg-sidebar);
+  }
+  .mobile-bottom-nav,
+  .modal-backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Global WCAG 2.2 SC 2.4.11 & 2.4.13 Focus Appearance & Unobscured Focus */
+:where(a, button, input, select, textarea, summary, [tabindex]) {
+  scroll-margin-top: 72px;
+  scroll-margin-bottom: 84px;
+}
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}

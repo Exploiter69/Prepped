@@ -14,6 +14,38 @@
     $("#career-status").textContent = message;
     $("#career-status").classList.toggle("error", error);
   }
+  function setCareerStage(stage) {
+    const view = $("#career-view");
+    if (view) {
+      view.dataset.careerStage = stage;
+      if (stage !== "mock" && stage !== "warmup") view.classList.remove("career-mock-active");
+    }
+    $("#career-catalog-stage")?.classList.toggle("hidden", stage !== "studios");
+    $("#career-setup")?.classList.toggle("hidden", stage !== "setup");
+    $("#career-active")?.classList.toggle("hidden", stage !== "session");
+    $("#career-review")?.classList.toggle("hidden", stage !== "review");
+    $("#career-projects-stage")?.classList.toggle("hidden", stage !== "projects");
+    $("#career-resume-stage")?.classList.toggle("hidden", stage !== "resume");
+    $("#career-mock-stage")?.classList.toggle("hidden", stage !== "mock" && stage !== "warmup");
+    $("#career-sprint-stage")?.classList.toggle("hidden", stage !== "sprint");
+    $("#career-autopsy-stage")?.classList.toggle("hidden", stage !== "autopsy");
+    $("#career-peer-stage")?.classList.toggle("hidden", stage !== "peer");
+    $("#career-packs-stage")?.classList.toggle("hidden", stage !== "packs");
+    $("#career-campus-stage")?.classList.toggle("hidden", stage !== "campus");
+    $("#career-history-stage")?.classList.toggle("hidden", stage !== "history");
+    const stageTabs = $("#career-stage-tabs");
+    if (stageTabs) {
+      stageTabs.classList.toggle("hidden", stage === "session");
+      const activeNav = ["history", "projects", "resume", "mock", "warmup"].includes(stage) ? stage : "studios";
+      for (const tab of stageTabs.querySelectorAll("[data-career-nav]")) {
+        const on = tab.dataset.careerNav === activeNav;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", String(on));
+      }
+    }
+    window.dispatchEvent(new CustomEvent("prepped:career-stage", { detail: { stage } }));
+  }
+  window.PreppedCareerStage = setCareerStage;
   function showCareer() {
     stopRecording(true);
     stopPrompt(false);
@@ -34,10 +66,14 @@
   }
   async function loadWorkspace() {
     try {
-      const [catalog, history] = await Promise.all([api("/api/career/studios"), api("/api/career/sessions")]);
+      const [catalog, history, mocksData] = await Promise.all([
+        api("/api/career/studios"),
+        api("/api/career/sessions"),
+        api("/api/career/mocks").catch(() => ({ mocks: [] })),
+      ]);
       state.studios = catalog.studios;
       renderStudios();
-      renderHistory(history.sessions);
+      renderHistory(history.sessions, mocksData.mocks || []);
       status("Three interview studios · local practice");
     } catch (error) { status(error.message, true); }
   }
@@ -46,8 +82,16 @@
     list.replaceChildren();
     for (const studio of state.studios) {
       const category = String(studio.category || "career").toLowerCase();
+      const studioId = String(studio.id || "").toLowerCase();
+      const filterGroup = studioId.includes("technical") || category.includes("computer science") || category.includes("technical")
+        ? "technical"
+        : studioId.includes("hr") || studioId.includes("behaviour") || category.includes("behaviour") || category.includes("hr")
+          ? "hr"
+          : "project";
       const card = make("article", null, "career-studio-card");
+      card.dataset.studioId = studioId;
       card.dataset.studioCategory = category.replace(/[^a-z0-9_-]/g, "-");
+      card.dataset.filterGroup = filterGroup;
       const icon = make("span", category.includes("technical") ? "⌘" : category.includes("hr") || category.includes("behaviour") ? "✦" : "↗", "career-studio-icon");
       icon.setAttribute("aria-hidden", "true");
       card.append(icon);
@@ -59,8 +103,16 @@
       meta.append(make("span", "·"));
       meta.append(make("span", studio.question_count + " main questions + follow-ups"));
       card.append(meta);
+      const diffRow = make("div", null, "career-studio-modes");
+      diffRow.setAttribute("aria-hidden", "true");
+      diffRow.append(
+        make("span", "Guided", "chip"),
+        make("span", "Standard", "chip t"),
+        make("span", "Challenging", "chip")
+      );
+      card.append(diffRow);
       card.append(make("p", studio.skills.join(" · "), "career-studio-skills"));
-      const button = make("button", "Choose studio →", "button button-secondary");
+      const button = make("button", "Start Studio →", "button button-primary career-studio-cta");
       button.type = "button";
       button.setAttribute("aria-label", "Choose " + studio.title);
       button.addEventListener("click", () => selectStudio(studio));
@@ -72,18 +124,14 @@
     state.selected = studio;
     $("#career-selected-title").textContent = studio.title;
     $("#career-selected-description").textContent = studio.description;
-    $("#career-setup").classList.remove("hidden");
-    $("#career-active").classList.add("hidden");
-    $("#career-review").classList.add("hidden");
-    $("#career-setup").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    setCareerStage("setup");
+    $("#career-setup")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   async function startInterview() {
     if (!state.selected) return;
     try {
       state.session = await api("/api/career/sessions", { method: "POST", body: JSON.stringify({ studio_id: state.selected.id, difficulty: $("#career-difficulty").value }) });
-      $("#career-setup").classList.add("hidden");
-      $("#career-review").classList.add("hidden");
-      $("#career-active").classList.remove("hidden");
+      setCareerStage("session");
       renderPrompt();
       status("Interview in progress");
     } catch (error) { status(error.message, true); }
@@ -124,7 +172,86 @@
     $("#career-answer").value = "";
     $("#career-answer-error").textContent = "";
     $("#career-voice-status").textContent = "Speak or type. Review and edit any transcript before submitting.";
+    renderTurnStepper(total, current, followup);
+    renderStudioScaffolding(state.session.studio_id, state.session.difficulty);
     $("#career-answer").focus();
+  }
+
+  function renderTurnStepper(total, currentPrimary, isFollowup) {
+    const stepper = $("#career-turn-stepper");
+    if (!stepper) return;
+    stepper.replaceChildren();
+    for (let i = 1; i <= total; i += 1) {
+      const done = i < currentPrimary;
+      const active = i === currentPrimary;
+      const pill = make(
+        "span",
+        "Q" + i + (active ? (isFollowup ? " · Follow-up" : " · Primary") : done ? " ✓" : ""),
+        "turn-step-pill" + (active ? " is-active" : done ? " is-done" : "")
+      );
+      if (active) pill.setAttribute("aria-current", "step");
+      stepper.append(pill);
+    }
+  }
+
+  function renderStudioScaffolding(studioId, difficulty) {
+    const cuesEl = $("#career-star-cues");
+    const summaryEl = $("#career-star-summary");
+    const beatsEl = $("#career-star-beats");
+    const pinEl = $("#career-project-pin");
+    const pinNotes = $("#career-pin-notes");
+
+    if (cuesEl && beatsEl) {
+      const mode = String(difficulty || "standard");
+      if (mode === "challenging") {
+        cuesEl.classList.add("hidden");
+      } else {
+        cuesEl.classList.remove("hidden");
+        cuesEl.open = mode === "guided";
+        if (summaryEl) {
+          summaryEl.textContent = mode === "guided"
+            ? "Structure cues (Guided · open by default)"
+            : "Structure cues (Standard · expand if needed)";
+        }
+        beatsEl.replaceChildren();
+        const cueSets = {
+          "hr-behavioural": [
+            ["Situation", "Set the team context and constraint in 1–2 sentences."],
+            ["Task", "State the specific responsibility or conflict you owned."],
+            ["Action", "Use 'I' statements for what you personally decided and executed."],
+            ["Result", "Share a truthful outcome and one lesson you kept."],
+          ],
+          "technical-fundamentals": [
+            ["Concept", "Define the core mechanism in plain language first."],
+            ["Example", "Walk through one concrete operation or trace step by step."],
+            ["Trade-Off", "Contrast memory, latency, or failure-mode downsides."],
+          ],
+          "project-explanation": [
+            ["Problem & User", "Who faced the problem and what changed for them?"],
+            ["Personal Ownership", "Separate what you built from the rest of the team."],
+            ["Decision & Trade-Off", "Name one rejected alternative and the constraint behind it."],
+            ["Verification", "Point to a real test, log, or metric — and one honest limit."],
+          ],
+        };
+        for (const [heading, detail] of cueSets[studioId] || cueSets["project-explanation"]) {
+          const line = make("span");
+          line.append(make("strong", heading + " — "), document.createTextNode(detail));
+          beatsEl.append(line);
+        }
+      }
+    }
+
+    if (pinEl) {
+      const showPin = studioId === "project-explanation";
+      pinEl.classList.toggle("hidden", !showPin);
+      if (showPin && pinNotes && !pinNotes.dataset.bound) {
+        pinNotes.dataset.bound = "1";
+        try { pinNotes.value = localStorage.getItem("prepped:career_project_pin") || ""; } catch {}
+        pinNotes.addEventListener("input", () => {
+          try { localStorage.setItem("prepped:career_project_pin", pinNotes.value); } catch {}
+        });
+      }
+    }
   }
   function toggleSimplerPrompt() {
     if (!state.currentPrompt?.simpler_prompt) return;
@@ -158,8 +285,7 @@
       if (state.session.status === "completed") {
         const feedback = await api("/api/career/sessions/" + state.session.id + "/feedback");
         renderReview(feedback);
-        $("#career-active").classList.add("hidden");
-        $("#career-review").classList.remove("hidden");
+        setCareerStage("review");
         await loadHistory();
       } else renderPrompt();
     } catch (error) { $("#career-answer-error").textContent = error.message; }
@@ -306,33 +432,89 @@
   }
 
   async function loadHistory() {
-    const result = await api("/api/career/sessions");
-    renderHistory(result.sessions);
+    const [result, mocksData] = await Promise.all([
+      api("/api/career/sessions"),
+      api("/api/career/mocks").catch(() => ({ mocks: [] })),
+    ]);
+    renderHistory(result.sessions || [], mocksData.mocks || []);
   }
-  function renderHistory(sessions) {
+  function renderHistory(sessions, mocks = []) {
+    const resumeBanner = $("#career-resume-banner");
+    const resumeCopy = $("#career-resume-copy");
+    const resumeBtn = $("#career-resume-btn");
+    const unfinished = (sessions || []).find((s) => s.status === "in_progress");
+    if (resumeBanner && resumeCopy && resumeBtn) {
+      if (unfinished) {
+        resumeBanner.classList.remove("hidden");
+        resumeCopy.replaceChildren();
+        resumeCopy.append(
+          make("strong", "Unfinished interview: " + unfinished.studio_title + " "),
+          document.createTextNode("(" + unfinished.answered_primary_count + " of " + unfinished.primary_question_count + " main questions answered · " + unfinished.difficulty + " pace)")
+        );
+        resumeBtn.onclick = () => openSession(unfinished.id);
+      } else {
+        resumeBanner.classList.add("hidden");
+      }
+    }
     const list = $("#career-history-list");
     list.replaceChildren();
-    if (!sessions.length) { list.append(make("p", "No interview sessions yet. Start with any studio above.", "section-help")); return; }
-    for (const session of sessions.slice(0, 12)) {
+    const unified = [
+      ...(sessions || []).map((s) => ({ kind: "studio", created_at: s.created_at || "", data: s })),
+      ...(mocks || []).map((m) => ({ kind: "mock", created_at: m.created_at || "", data: m })),
+    ].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+    if (!unified.length) {
+      list.append(make("p", "No interview sessions or timed mocks yet. Start with any studio or drill above.", "section-help"));
+      return;
+    }
+    const maxVisible = state.showAllCareerHistory ? unified.length : 6;
+    for (const entry of unified.slice(0, maxVisible)) {
       const row = make("div", null, "career-history-row");
-      const info = make("div");
-      info.append(make("strong", session.studio_title));
-      info.append(make("p", new Date(session.created_at).toLocaleString() + " · " + session.status.replace("_", " ") + " · attempt " + session.attempt_number, "section-help"));
-      row.append(info);
-      const open = make("button", "Open", "button button-quiet");
-      open.type = "button";
-      open.dataset.sessionId = session.id;
-      open.addEventListener("click", () => openSession(session.id));
-      row.append(open);
-      const remove = make("button", "Delete", "button button-quiet");
-      remove.type = "button";
-      remove.addEventListener("click", async () => {
-        if (!window.confirm("Delete this interview and its answers from this device?")) return;
-        try { await api("/api/career/sessions/" + session.id, { method: "DELETE" }); await loadHistory(); }
-        catch (error) { status(error.message, true); }
-      });
-      row.append(remove);
+      const info = make("div", null, "career-history-info");
+      const actions = make("div", null, "career-history-actions");
+      if (entry.kind === "studio") {
+        const session = entry.data;
+        info.append(make("strong", session.studio_title));
+        info.append(make("p", "Studio · " + new Date(session.created_at).toLocaleString() + " · " + session.status.replace("_", " ") + " · attempt " + session.attempt_number, "section-help"));
+        const open = make("button", "Open", "button button-secondary");
+        open.type = "button";
+        open.dataset.sessionId = session.id;
+        open.addEventListener("click", () => openSession(session.id));
+        const remove = make("button", "Delete", "button button-quiet button-danger-text");
+        remove.type = "button";
+        remove.addEventListener("click", async () => {
+          if (!window.confirm("Delete this interview and its answers from this device?")) return;
+          try { await api("/api/career/sessions/" + session.id, { method: "DELETE" }); await loadHistory(); }
+          catch (error) { status(error.message, true); }
+        });
+        actions.append(open, remove);
+      } else {
+        const mock = entry.data;
+        info.append(make("strong", mock.title + " (" + mock.answered_count + "/" + mock.question_count + " answered)"));
+        info.append(make("p", "Timed Mock / Drill · " + new Date(mock.created_at).toLocaleString() + " · " + mock.status.replace("_", " "), "section-help"));
+        const openMock = make("button", mock.status === "completed" ? "View debrief" : "Resume mock", "button button-secondary");
+        openMock.type = "button";
+        openMock.dataset.mockId = mock.id;
+        openMock.addEventListener("click", () => window.PreppedOpenMockById?.(mock.id));
+        const removeMock = make("button", "Delete", "button button-quiet button-danger-text");
+        removeMock.type = "button";
+        removeMock.addEventListener("click", async () => {
+          if (!window.confirm("Delete this mock round from this device?")) return;
+          try { await api("/api/career/mocks/" + encodeURIComponent(mock.id), { method: "DELETE" }); await loadHistory(); }
+          catch (error) { status(error.message, true); }
+        });
+        actions.append(openMock, removeMock);
+      }
+      row.append(info, actions);
       list.append(row);
+    }
+    if (unified.length > 6) {
+      const toggleBtn = make("button", state.showAllCareerHistory ? "Show fewer rounds" : "Show all rounds (" + unified.length + ")", "button button-quiet career-history-toggle");
+      toggleBtn.type = "button";
+      toggleBtn.addEventListener("click", () => {
+        state.showAllCareerHistory = !state.showAllCareerHistory;
+        renderHistory(sessions, mocks);
+      });
+      list.append(toggleBtn);
     }
   }
   async function openSession(id) {
@@ -340,15 +522,12 @@
       const session = await api("/api/career/sessions/" + id);
       state.session = session;
       state.selected = state.studios.find(item => item.id === session.studio_id) || null;
-      $("#career-setup").classList.add("hidden");
       if (session.status === "completed") {
         renderReview(await api("/api/career/sessions/" + id + "/feedback"));
-        $("#career-review").classList.remove("hidden");
-        $("#career-active").classList.add("hidden");
+        setCareerStage("review");
         $("#career-retry").classList.remove("hidden");
       } else if (session.status === "in_progress") {
-        $("#career-active").classList.remove("hidden");
-        $("#career-review").classList.add("hidden");
+        setCareerStage("session");
         renderPrompt();
       } else status("This interview was cancelled.");
       $("#career-active").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -358,8 +537,7 @@
     if (!state.session) return;
     try {
       state.session = await api("/api/career/sessions/" + state.session.id + "/retry", { method: "POST" });
-      $("#career-review").classList.add("hidden");
-      $("#career-active").classList.remove("hidden");
+      setCareerStage("session");
       renderPrompt();
       await loadHistory();
     } catch (error) { status(error.message, true); }
@@ -395,7 +573,7 @@
       const response = await fetch("/api/voice/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text, speed: Number(window.PreppedPrefs?.ttsSpeed || 1.0) }),
         signal: controller.signal,
       });
       if (!response.ok) {
@@ -638,14 +816,49 @@
     $("#career-add-plan").addEventListener("click", addNextPracticeToPlan);
     $("#career-record").addEventListener("click", startRecording);
     $("#career-stop-record").addEventListener("click", () => stopRecording(false));
+    $("#career-setup-back")?.addEventListener("click", () => setCareerStage("studios"));
+    $("#career-specialized-strip")?.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-special-studio]");
+      if (!btn) return;
+      const targetKey = btn.dataset.specialStudio;
+      const map = {
+        dsa: "#dsa-think-aloud-btn",
+        sd: "#system-design-btn",
+        gd: "#gd-studio-start-btn",
+        viva: "#btech-viva-btn",
+      };
+      setCareerStage("mock");
+      const trigger = map[targetKey] ? $(map[targetKey]) : null;
+      if (trigger) trigger.click();
+    });
+        $("#career-stage-tabs")?.addEventListener("click", (event) => {
+      const tab = event.target.closest("[data-career-nav]");
+      if (!tab) return;
+      const target = tab.dataset.careerNav || "studios";
+      setCareerStage(target);
+      if (target === "history" || target === "studios") loadHistory();
+    });
     $("#career-exit").addEventListener("click", async () => {
       if (state.session?.status === "in_progress" && window.confirm("Leave this interview? Your saved answers remain in history and you can resume later.")) {
-        stopRecording(true); $("#career-active").classList.add("hidden"); status("Interview saved. Resume it from Recent interview practice.");
+        stopRecording(true);
+        setCareerStage("history");
+        status("Interview saved. Resume it from History.");
         await loadHistory();
       }
     });
+    const leaveActiveRoundTo = async (targetStage) => {
+      stopRecording(true);
+      stopPrompt(false);
+      setCareerStage(targetStage);
+      status("Round saved locally. You can resume it anytime from Studios or History.");
+      if (targetStage === "history" || targetStage === "studios") await loadHistory();
+    };
+    $("#career-active-exit-top")?.addEventListener("click", () => leaveActiveRoundTo("history"));
+    $("#career-active-switch-mock")?.addEventListener("click", () => leaveActiveRoundTo("mock"));
+    $("#career-active-switch-studios")?.addEventListener("click", () => leaveActiveRoundTo("studios"));
     $("#career-back").addEventListener("click", () => {
-      $("#career-review").classList.add("hidden"); $("#career-setup").classList.remove("hidden"); $("#career-studio-list").scrollIntoView({ behavior: "smooth" });
+      setCareerStage("studios");
+      $("#career-studio-list")?.scrollIntoView({ behavior: "smooth" });
     });
     $("#career-retry").addEventListener("click", retryInterview);
     $("#career-refresh").addEventListener("click", loadHistory);

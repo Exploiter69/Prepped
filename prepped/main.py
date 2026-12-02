@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import os
 import sqlite3
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -11,7 +12,7 @@ from typing import Any
 from urllib.parse import urlsplit
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -26,14 +27,20 @@ from prepped.memory import create_memory_router
 from prepped.progress import create_progress_router, initialize_progress_database
 from prepped.intelligence import create_intelligence_router, initialize_intelligence_database
 from prepped.portability import create_portability_router
-from prepped.scenarios import DEFAULT_SCENARIO_PATH, ScenarioValidationError, load_scenario
+from prepped.preferences import create_preferences_router, initialize_preferences_database
+from prepped.career_prep import create_career_prep_router, initialize_career_prep_database
+from prepped.ai_provider import create_ai_router, initialize_ai_database
+from prepped.realworld import create_realworld_router, initialize_realworld_database
+from prepped.speaking_analytics import compare_attempts
+from prepped.scenarios import DEFAULT_SCENARIO_PATH, ScenarioValidationError, list_scenarios, load_scenario, load_scenario_by_id
 from prepped.security import RequestSizeLimitMiddleware
 from prepped.voice import VoiceService, build_voice_service
+from prepped.runtime import bundle_root, default_db_path
 from prepped.voice.routes import create_voice_router
 
 
-ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DB_PATH = ROOT / "data" / "prepped.sqlite3"
+ROOT = bundle_root()
+DEFAULT_DB_PATH = default_db_path()
 INDEX_PATH = ROOT / "static" / "index.html"
 SCENARIO_ID = "project-explanation"
 
@@ -42,9 +49,16 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+class SessionStartRequest(BaseModel):
+    scenario_id: str | None = Field(default=None, max_length=120)
+
+
 class AnswerSubmission(BaseModel):
     question_id: str = Field(min_length=1, max_length=120)
     answer_text: str = Field(max_length=6000)
+    speaking_duration_seconds: float | None = Field(default=None, ge=0, le=3600)
+    pause_count: int | None = Field(default=None, ge=0, le=500)
+    silence_seconds: float | None = Field(default=None, ge=0, le=3600)
 
 
 def _session_from_row(row: sqlite3.Row) -> dict[str, Any]:
@@ -66,7 +80,8 @@ def _get_session(connection: sqlite3.Connection, session_id: str) -> dict[str, A
 
 def _get_answers(connection: sqlite3.Connection, session_id: str) -> list[dict[str, Any]]:
     rows = connection.execute(
-        "SELECT id, session_id, question_id, answer_text, position, created_at "
+        "SELECT id, session_id, question_id, answer_text, position, created_at, "
+        "speaking_duration_seconds, pause_count, silence_seconds "
         "FROM answers WHERE session_id = ? ORDER BY position",
         (session_id,),
     ).fetchall()
@@ -108,6 +123,12 @@ def create_app(
         initialize_career_database(Path(db_path))
         initialize_progress_database(Path(db_path))
         initialize_intelligence_database(Path(db_path))
+        initialize_preferences_database(Path(db_path))
+        initialize_career_prep_database(Path(db_path))
+        initialize_ai_database(Path(db_path))
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as ver_conn:
+            ver_conn.execute("PRAGMA user_version = 7")
         validate_content_bundle(Path(curriculum_path))
         yield
 
@@ -145,14 +166,41 @@ def create_app(
             and request.client.host == "testclient"
         )
         loopback_peer = False
+        private_lan_peer = False
         if request.client is not None:
             try:
-                loopback_peer = ipaddress.ip_address(request.client.host).is_loopback
+                peer_ip = ipaddress.ip_address(request.client.host)
+                loopback_peer = peer_ip.is_loopback
+                private_lan_peer = peer_ip.is_private and not peer_ip.is_global
             except ValueError:
                 loopback_peer = False
+                private_lan_peer = False
+
+        allow_lan = os.environ.get("PREPPED_ALLOW_LAN", "").strip().lower() in {"1", "true", "yes"}
+        lan_allowed = False
+        if allow_lan and valid_host_authority and (loopback_peer or private_lan_peer) and hostname:
+            extra_hosts = {
+                h.strip().lower()
+                for h in os.environ.get("PREPPED_ALLOWED_HOSTS", "").split(",")
+                if h.strip()
+            }
+            host_is_private_ip = False
+            try:
+                hip = ipaddress.ip_address(hostname)
+                host_is_private_ip = hip.is_loopback or (hip.is_private and not hip.is_global)
+            except ValueError:
+                host_is_private_ip = False
+            lan_allowed = (
+                loopback_host
+                or host_is_private_ip
+                or hostname.lower().endswith(".local")
+                or hostname.lower() in extra_hosts
+            )
+
         # A spoofed loopback Host is not enough if Uvicorn is accidentally
-        # exposed on a wildcard/LAN interface: require a loopback TCP peer.
-        if not (loopback_host and loopback_peer) and not in_process_test:
+        # exposed on a wildcard/LAN interface: require a loopback TCP peer
+        # unless PREPPED_ALLOW_LAN=1 is explicitly set for a college lab LAN.
+        if not (loopback_host and loopback_peer) and not in_process_test and not lan_allowed:
             return PlainTextResponse("Prepped accepts local connections only.", status_code=400)
 
         if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
@@ -180,7 +228,7 @@ def create_app(
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "DENY")
         response.headers.setdefault("Referrer-Policy", "no-referrer")
-        response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(self), geolocation=()")
+        response.headers.setdefault("Permissions-Policy", "camera=(self), microphone=(self), geolocation=()")
         response.headers.setdefault("Cross-Origin-Resource-Policy", "same-origin")
         response.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin")
         response.headers.setdefault("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
@@ -203,10 +251,30 @@ def create_app(
     application.include_router(create_intelligence_router(Path(db_path), Path(curriculum_path)))
     application.include_router(create_portability_router(Path(db_path)))
     application.include_router(create_career_router(Path(db_path)))
+    application.include_router(create_preferences_router(Path(db_path)))
+    application.include_router(create_career_prep_router(Path(db_path)))
+    application.include_router(create_ai_router(Path(db_path)))
+    application.include_router(create_realworld_router(Path(db_path)))
 
     @application.get("/", include_in_schema=False)
     def home() -> FileResponse:
         return FileResponse(INDEX_PATH)
+
+    @application.get("/manifest.webmanifest", include_in_schema=False)
+    def web_manifest() -> FileResponse:
+        return FileResponse(
+            ROOT / "static" / "manifest.webmanifest",
+            media_type="application/manifest+json",
+            headers={"Cache-Control": "no-cache"},
+        )
+
+    @application.get("/sw.js", include_in_schema=False)
+    def service_worker() -> FileResponse:
+        return FileResponse(
+            ROOT / "static" / "sw.js",
+            media_type="application/javascript",
+            headers={"Cache-Control": "no-cache", "Service-Worker-Allowed": "/"},
+        )
 
     @application.get("/api/health")
     def health() -> dict[str, str]:
@@ -219,7 +287,7 @@ def create_app(
                 integrity = connection.execute("PRAGMA quick_check").fetchone()[0]
                 required = {"sessions", "answers", "learner_profile", "learning_attempts",
                             "learning_events", "learning_memory", "learning_memory_reviews",
-                            "career_sessions", "career_turns", "learner_goals", "recommendation_dismissals", "adaptive_plans", "adaptive_plan_items"}
+                            "career_sessions", "career_turns", "learner_goals", "recommendation_dismissals", "adaptive_plans", "adaptive_plan_items", "learner_preferences", "learner_projects", "mock_interviews", "ai_settings"}
                 existing = {row["name"] for row in connection.execute(
                     "SELECT name FROM sqlite_master WHERE type='table'"
                 )}
@@ -230,6 +298,25 @@ def create_app(
             raise HTTPException(status_code=503, detail="Local data or curriculum is not ready. Check the local application files.") from exc
         return {"status": "ready", "application": "Prepped", "database": "ok", "curriculum": "ok"}
 
+    @application.get("/api/scenarios")
+    def all_scenarios() -> dict[str, Any]:
+        items = list_scenarios(default_path=Path(scenario_path))
+        return {
+            "scenarios": [
+                {
+                    "id": item["id"],
+                    "version": item["version"],
+                    "title": item["title"],
+                    "description": item["description"],
+                    "role": item["role"],
+                    "estimated_minutes": item.get("estimated_minutes", 6),
+                    "question_count": len(item.get("questions", [])),
+                }
+                for item in items
+            ],
+            "count": len(items),
+        }
+
     @application.get("/api/scenarios/project-explanation")
     def project_explanation_scenario() -> dict[str, Any]:
         try:
@@ -237,12 +324,24 @@ def create_app(
         except ScenarioValidationError as exc:
             raise HTTPException(status_code=500, detail=f"Scenario configuration error: {exc}") from exc
 
-    @application.post("/api/sessions", status_code=201)
-    def start_session() -> dict[str, Any]:
+    @application.get("/api/scenarios/{scenario_id}")
+    def get_scenario_by_id(scenario_id: str) -> dict[str, Any]:
         try:
-            scenario = load_scenario(Path(scenario_path))
+            return load_scenario_by_id(scenario_id, default_path=Path(scenario_path))
         except ScenarioValidationError as exc:
-            raise HTTPException(status_code=500, detail=f"Scenario configuration error: {exc}") from exc
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @application.post("/api/sessions", status_code=201)
+    def start_session(payload: SessionStartRequest | None = Body(default=None)) -> dict[str, Any]:
+        requested_id = payload.scenario_id if payload else None
+        try:
+            if requested_id:
+                scenario = load_scenario_by_id(requested_id, default_path=Path(scenario_path))
+            else:
+                scenario = load_scenario(Path(scenario_path))
+        except ScenarioValidationError as exc:
+            status_code = 404 if requested_id else 500
+            raise HTTPException(status_code=status_code, detail=f"Scenario configuration error: {exc}") from exc
 
         session_id = str(uuid4())
         created_at = _now()
@@ -304,12 +403,15 @@ def create_app(
 
             connection.execute(
                 """
-                INSERT INTO answers (id, session_id, question_id, answer_text, position, created_at)
-                VALUES (?, ?, ?, ?, ?, ?)
+                INSERT INTO answers
+                    (id, session_id, question_id, answer_text, position, created_at,
+                     speaking_duration_seconds, pause_count, silence_seconds)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     str(uuid4()), session_id, submission.question_id,
                     submission.answer_text.strip(), len(answers), _now(),
+                    submission.speaking_duration_seconds, submission.pause_count, submission.silence_seconds,
                 ),
             )
             updated_answers = _get_answers(connection, session_id)
@@ -343,6 +445,29 @@ def create_app(
                 raise HTTPException(status_code=409, detail="Finish all questions before viewing feedback.")
             answers = _get_answers(connection, session_id)
             return build_feedback(session, answers)
+
+    @application.get("/api/sessions/{session_id}/comparison")
+    def session_comparison(session_id: str) -> dict[str, Any]:
+        with connect_database(Path(db_path)) as connection:
+            current_session = _get_session(connection, session_id)
+            if current_session["status"] != "completed":
+                raise HTTPException(status_code=409, detail="Finish all questions before comparing attempts.")
+            current_answers = _get_answers(connection, session_id)
+            current_fb = build_feedback(current_session, current_answers)
+            prev_row = connection.execute(
+                """
+                SELECT * FROM sessions
+                WHERE attempt_group_id = ? AND status = 'completed' AND attempt_number < ?
+                ORDER BY attempt_number DESC LIMIT 1
+                """,
+                (current_session["attempt_group_id"], current_session["attempt_number"]),
+            ).fetchone()
+            if prev_row is None:
+                return {"has_previous": False, "comparison": None}
+            prev_session = _session_from_row(prev_row)
+            prev_answers = _get_answers(connection, prev_session["id"])
+            prev_fb = build_feedback(prev_session, prev_answers)
+            return {"has_previous": True, "comparison": compare_attempts(prev_fb, current_fb)}
 
     @application.post("/api/sessions/{session_id}/retry", status_code=201)
     def retry_session(session_id: str) -> dict[str, Any]:

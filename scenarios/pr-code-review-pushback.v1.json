@@ -1,0 +1,49 @@
+{
+  "id": "pr-code-review-pushback",
+  "version": "1.0.0",
+  "title": "PR Code-Review Pushback & Trade-Offs",
+  "description": "Respond calmly when a senior engineer questions your pull request: defend sound trade-offs with evidence, accept valid feedback cleanly, and scope follow-ups.",
+  "role": "Staff Engineer Reviewer",
+  "estimated_minutes": 6,
+  "questions": [
+    {
+      "id": "pr_defend_design",
+      "prompt": "A reviewer comments: 'Why did you use a simple SQLite table / local helper instead of a full microservice or ORM here?' Defend your trade-off calmly."
+    },
+    {
+      "id": "pr_accept_nit",
+      "prompt": "The reviewer spots a real edge case in your error handling that you missed. Acknowledge it cleanly without getting defensive and state the exact fix."
+    },
+    {
+      "id": "pr_scope_followup",
+      "prompt": "The reviewer suggests a big refactor that doubles the PR size before a deadline. Propose shipping the safe fix now and tracking the refactor cleanly."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a listener immediately grasp the main point without decoding jargon?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are the context, personal action, trade-off, and next step presented in logical order?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete files, metrics, blockers, or verification steps?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the response crisp and free of unnecessary rambling or repetition?"
+    }
+  ]
+}

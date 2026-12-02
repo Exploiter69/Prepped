@@ -180,7 +180,11 @@ def initialize_database(db_path: Path) -> None:
                 lapses INTEGER NOT NULL DEFAULT 0 CHECK (lapses >= 0),
                 last_reviewed_at TEXT,
                 dismissed_at TEXT,
-                last_rating TEXT CHECK (last_rating IS NULL OR last_rating IN ('again', 'hard', 'good', 'easy'))
+                last_rating TEXT CHECK (last_rating IS NULL OR last_rating IN ('again', 'hard', 'good', 'easy')),
+                fsrs_stability REAL NOT NULL DEFAULT 0.0,
+                fsrs_difficulty REAL NOT NULL DEFAULT 5.0,
+                fsrs_state TEXT NOT NULL DEFAULT 'new' CHECK (fsrs_state IN ('new', 'learning', 'review', 'relearning')),
+                fsrs_desired_retention REAL NOT NULL DEFAULT 0.9
             );
             CREATE INDEX IF NOT EXISTS idx_learning_memory_due ON learning_memory(status, due_at);
             CREATE INDEX IF NOT EXISTS idx_learning_memory_normalised ON learning_memory(item_type, normalised_front);
@@ -202,8 +206,28 @@ def initialize_database(db_path: Path) -> None:
         memory_columns = {
             row["name"] for row in connection.execute("PRAGMA table_info(learning_memory)")
         }
-        if "dismissed_at" not in memory_columns:
-            connection.execute("ALTER TABLE learning_memory ADD COLUMN dismissed_at TEXT")
+        memory_migrations = {
+            "dismissed_at": "TEXT",
+            "fsrs_stability": "REAL NOT NULL DEFAULT 0.0",
+            "fsrs_difficulty": "REAL NOT NULL DEFAULT 5.0",
+            "fsrs_state": "TEXT NOT NULL DEFAULT 'new'",
+            "fsrs_desired_retention": "REAL NOT NULL DEFAULT 0.9",
+        }
+        for name, definition in memory_migrations.items():
+            if name not in memory_columns:
+                connection.execute(f"ALTER TABLE learning_memory ADD COLUMN {name} {definition}")
+
+        answer_columns = {
+            row["name"] for row in connection.execute("PRAGMA table_info(answers)")
+        }
+        answer_migrations = {
+            "speaking_duration_seconds": "REAL",
+            "pause_count": "INTEGER",
+            "silence_seconds": "REAL",
+        }
+        for name, definition in answer_migrations.items():
+            if name not in answer_columns:
+                connection.execute(f"ALTER TABLE answers ADD COLUMN {name} {definition}")
 
 
 def row_to_dict(row: sqlite3.Row | None) -> dict[str, Any] | None:

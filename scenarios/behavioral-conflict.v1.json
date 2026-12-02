@@ -1,0 +1,49 @@
+{
+  "id": "behavioral-conflict",
+  "version": "1.0.0",
+  "title": "Behavioural Conflict & Teamwork Resolution",
+  "description": "Practise constructive disagreement, ownership of mistakes, and shared criteria using STAR structure.",
+  "role": "Engineering Manager",
+  "estimated_minutes": 6,
+  "questions": [
+    {
+      "id": "behav_disagree",
+      "prompt": "Tell me about a time you disagreed with a teammate on a technical or project decision. How did you resolve it?"
+    },
+    {
+      "id": "behav_mistake",
+      "prompt": "Share a mistake or missed edge case you owned on a project and what process habit you changed afterward."
+    },
+    {
+      "id": "behav_feedback",
+      "prompt": "Describe a piece of direct feedback you received from a mentor or peer and how you acted on it."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a listener understand the project's purpose?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are the problem, approach, contribution, and result explained in a logical order?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete details rather than unsupported claims?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the answer relevant without unnecessary repetition or missing key context?"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "promotion-demo-scope",
+  "version": "1.0.0",
+  "title": "First 90 Days · Stakeholder Demo & Scope Negotiation",
+  "description": "Post-offer workplace track: present a live feature demo to product/business leads and push back politely on last-minute scope creep with clear trade-offs.",
+  "role": "Product & Engineering Stakeholder Panel",
+  "estimated_minutes": 5,
+  "questions": [
+    {
+      "id": "demo_hook",
+      "prompt": "Open your sprint demo in 30 seconds for non-technical stakeholders: what user problem does this release solve today?"
+    },
+    {
+      "id": "demo_scope_pushback",
+      "prompt": "A stakeholder asks during the demo: 'Can we also squeeze in PDF export and role permissions before Friday's launch?' Push back calmly with a phased option."
+    },
+    {
+      "id": "demo_next_steps",
+      "prompt": "Close the demo cleanly by stating rollout risks, monitoring checks, and the exact decision or sign-off you need from the room."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a manager or stakeholder grasp the key update immediately?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are context, personal ownership, trade-offs, and next steps ordered cleanly?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete metrics, deliverables, or verification steps?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the response crisp and free of rambling or defensive filler?"
+    }
+  ]
+}
