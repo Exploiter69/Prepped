@@ -7,33 +7,34 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p10d">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p10d">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p10e">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p10e">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p10d">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p10d">
-    <script src="/static/audio-visualizer.js?v=atelier-p10d" defer></script>
-    <script src="/static/voice.js?v=atelier-p10d" defer></script>
-    <script src="/static/app.js?v=atelier-p10d" defer></script>
-    <script src="/static/learning.js?v=atelier-p10d" defer></script>
-    <script src="/static/memory.js?v=atelier-p10d" defer></script>
-    <script src="/static/career.js?v=atelier-p10d" defer></script>
-    <script src="/static/charts.js?v=atelier-p10d" defer></script>
-    <script src="/static/progress.js?v=atelier-p10d" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p10d" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p10d" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p10d" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p10d" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p10d" defer></script>
-    <script src="/static/motion.js?v=atelier-p10d" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p10d" defer></script>
-    <script src="/static/presence-commute.js?v=atelier-p10d" defer></script>
-    <script src="/static/packs-peer.js?v=atelier-p10d" defer></script>
-    <script src="/static/trust-benchmarks.js?v=atelier-p10d" defer></script>
-    <script src="/static/code-canvas.js?v=atelier-p10d" defer></script>
-    <script src="/static/learning-domains.js?v=atelier-p10d" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p10e">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p10e">
+    <script src="/static/audio-visualizer.js?v=atelier-p10e" defer></script>
+    <script src="/static/voice.js?v=atelier-p10e" defer></script>
+    <script src="/static/app.js?v=atelier-p10e" defer></script>
+    <script src="/static/learning.js?v=atelier-p10e" defer></script>
+    <script src="/static/memory.js?v=atelier-p10e" defer></script>
+    <script src="/static/career.js?v=atelier-p10e" defer></script>
+    <script src="/static/charts.js?v=atelier-p10e" defer></script>
+    <script src="/static/progress.js?v=atelier-p10e" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p10e" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p10e" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p10e" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p10e" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p10e" defer></script>
+    <script src="/static/motion.js?v=atelier-p10e" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p10e" defer></script>
+    <script src="/static/presence-commute.js?v=atelier-p10e" defer></script>
+    <script src="/static/packs-peer.js?v=atelier-p10e" defer></script>
+    <script src="/static/trust-benchmarks.js?v=atelier-p10e" defer></script>
+    <script src="/static/code-canvas.js?v=atelier-p10e" defer></script>
+    <script src="/static/learning-domains.js?v=atelier-p10e" defer></script>
+    <script src="/static/campus-dossier.js?v=atelier-p10e" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -758,6 +759,7 @@
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="autopsy">Autopsy</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="peer">Peer Mock</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="packs">Packs</button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="campus">Campus / TPO</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="warmup">Warm-up</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="history">History</button>
           </div>
@@ -1430,8 +1432,16 @@
             </div>
 
             <div class="career-form-card">
-              <div class="lab">SAVED HUMAN DEBRIEFS</div>
-              <h3>Recent peer mock sessions</h3>
+              <div class="rw-card-topline">
+                <div>
+                  <div class="lab">SAVED HUMAN DEBRIEFS &amp; FACULTY VIVA RUBRIC</div>
+                  <h3>Recent peer mock / viva sessions</h3>
+                </div>
+                <div class="rw-card-actions">
+                  <a id="peer-viva-csv-link" class="button button-secondary" href="/api/realworld/viva-rubric/csv" download>Export NAAC Viva CSV</a>
+                  <button id="peer-viva-print-pdf-btn" class="button button-quiet" type="button">Print Rubric PDF</button>
+                </div>
+              </div>
               <div id="peer-debrief-history" class="progress-list">
                 <p class="section-help">No 2-person peer debriefs saved yet.</p>
               </div>
@@ -1526,6 +1536,76 @@
           </div>
         </section>
 
+        <section id="career-campus-stage" class="career-stage-panel hidden" aria-labelledby="career-campus-title">
+          <div class="career-pack-grid">
+            <form id="campus-cohort-form" class="career-form-card">
+              <div class="lab">B2B CAMPUS &amp; TPO READINESS SUITE</div>
+              <h3 id="career-campus-title">Create a college placement cohort</h3>
+              <p class="section-help">Track batch-wide readiness funnels, assign weekly signed <code>.prepped-pack.json</code> drives, and export NAAC / NBA / AICTE placement reports — 100% offline or on campus LAN.</p>
+              <div class="profile-fields">
+                <div><label for="campus-college-name">College / Institution</label><input id="campus-college-name" maxlength="120" required placeholder="e.g. Vivekananda Global University"></div>
+                <div><label for="campus-cohort-name">Batch / Cohort name</label><input id="campus-cohort-name" maxlength="120" required placeholder="e.g. B.Tech 2027 Placement Batch"></div>
+              </div>
+              <div class="profile-fields">
+                <div><label for="campus-invite-code">Invite code (optional)</label><input id="campus-invite-code" maxlength="40" placeholder="e.g. VGU-CSE-2027"></div>
+                <div><label for="campus-department">Primary department</label><input id="campus-department" maxlength="60" value="CSE" placeholder="e.g. CSE / ECE / MBA"></div>
+              </div>
+              <div class="profile-fields">
+                <div><label for="campus-assigned-pack">Assigned weekly pack slug (optional)</label><input id="campus-assigned-pack" maxlength="80" placeholder="e.g. campus-placement-sp-pack"></div>
+                <div><label for="campus-assigned-due">Assignment due date (optional)</label><input id="campus-assigned-due" type="date"></div>
+              </div>
+              <p id="campus-create-status" class="status" role="status" aria-live="polite"></p>
+              <div class="form-actions">
+                <button id="campus-create-btn" class="button button-primary" type="submit">Create TPO Cohort →</button>
+              </div>
+              <div class="divider"></div>
+              <div class="rw-card-topline">
+                <div>
+                  <span class="meta-label">FACULTY EXTERNAL VIVA &amp; TDP GRADER</span>
+                  <p class="section-help">Export all logged Peer-Mock / Viva rubric evaluations as NAAC/AICTE CSV or print-ready PDF.</p>
+                </div>
+                <div class="rw-card-actions">
+                  <a id="campus-viva-csv-link" class="button button-secondary" href="/api/realworld/viva-rubric/csv" download>Viva Rubric CSV</a>
+                  <button id="campus-viva-print-pdf-btn" class="button button-quiet" type="button">Print PDF</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="career-form-card">
+              <div class="lab">ACTIVE CAMPUS COHORTS</div>
+              <h3>Placement batches</h3>
+              <div id="campus-cohorts-list" class="progress-list">
+                <p class="section-help">No campus cohorts created yet.</p>
+              </div>
+            </div>
+          </div>
+
+          <section id="campus-cohort-detail" class="career-form-card campus-detail-panel hidden" aria-labelledby="campus-detail-heading">
+            <div class="rw-card-topline">
+              <div>
+                <span class="meta-label">TPO BATCH READINESS FUNNEL</span>
+                <h3 id="campus-detail-heading">Selected Cohort</h3>
+                <p id="campus-detail-sub" class="section-help"></p>
+              </div>
+              <div class="career-project-actions">
+                <button id="campus-enroll-self-btn" class="button button-primary" type="button">Add My Device Snapshot</button>
+                <button id="campus-demo-batch-btn" class="button button-secondary" type="button">Load 4-Student Pilot Sample</button>
+                <a id="campus-detail-csv-link" class="button button-secondary" href="#" download>Export NAAC CSV</a>
+              </div>
+            </div>
+
+            <div id="campus-funnel-grid" class="dossier-stats-grid"></div>
+            <div id="campus-dept-chips" class="rw-habit-meta"></div>
+
+            <div class="campus-import-bar">
+              <label for="campus-snapshot-file-input">Import Student Readiness Dossier (.json) or Batch Export</label>
+              <input id="campus-snapshot-file-input" type="file" accept=".json,application/json">
+            </div>
+
+            <div id="campus-members-list" class="campus-members-list"></div>
+          </section>
+        </section>
+
         <section id="career-history-stage" class="career-history hidden" aria-labelledby="career-history-title">
           <div class="career-history-heading"><div><span class="meta-label">SAVED ROUNDS</span><h3 id="career-history-title">Recent interview practice</h3><p class="section-help">Resume an unfinished round, revisit feedback, or remove a session from this device.</p></div><button id="career-refresh" class="button button-quiet" type="button">Refresh</button></div>
           <div id="career-history-list" class="career-history-list"></div>
@@ -1591,6 +1671,24 @@
               </div>
             </section>
           </div>
+
+          <section id="progress-dossier-card" class="progress-section benchmark-vault-section" aria-labelledby="progress-dossier-title">
+            <div class="rw-card-topline">
+              <div>
+                <span class="meta-label">SHAREABLE HIRING &amp; TPO PROOF · SHA-256 FINGERPRINTED</span>
+                <h3 id="progress-dossier-title">Verifiable Readiness Dossier</h3>
+              </div>
+              <div class="career-project-actions">
+                <span id="dossier-tier-badge" class="chip t">Calculating…</span>
+                <a id="dossier-export-html-btn" class="button button-primary" href="/api/realworld/dossier/export?format=html" download>Download HTML Proof (.html)</a>
+                <a id="dossier-export-json-btn" class="button button-secondary" href="/api/realworld/dossier/export?format=json" download>Export Cohort Snapshot (.json)</a>
+                <button id="dossier-refresh-btn" class="button button-quiet" type="button">Refresh</button>
+              </div>
+            </div>
+            <p class="section-help">Turn your verified practice consistency, defended projects, and peer-mock badges into a portable, privacy-safe hiring proof page or TPO cohort snapshot (zero raw audio included).</p>
+            <div id="progress-dossier-summary" class="dossier-stats-grid"></div>
+            <p id="dossier-fingerprint-note" class="section-help"></p>
+          </section>
 
           <section id="progress-benchmark-vault" class="progress-section benchmark-vault-section" aria-labelledby="benchmark-vault-title">
             <div class="rw-card-topline">

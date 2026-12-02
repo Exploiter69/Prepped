@@ -31,6 +31,7 @@
     $("#career-autopsy-stage")?.classList.toggle("hidden", stage !== "autopsy");
     $("#career-peer-stage")?.classList.toggle("hidden", stage !== "peer");
     $("#career-packs-stage")?.classList.toggle("hidden", stage !== "packs");
+    $("#career-campus-stage")?.classList.toggle("hidden", stage !== "campus");
     $("#career-history-stage")?.classList.toggle("hidden", stage !== "history");
     const stageTabs = $("#career-stage-tabs");
     if (stageTabs) {

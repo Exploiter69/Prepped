@@ -9,7 +9,10 @@ Design principles:
 from __future__ import annotations
 
 import ast
+import csv
 import hashlib
+import html as html_lib
+import io
 import hmac
 import json
 import re
@@ -1312,6 +1315,39 @@ CREATE TABLE IF NOT EXISTS local_funnel_events (
     event_name TEXT NOT NULL,
     surface TEXT NOT NULL DEFAULT 'app',
     recorded_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS campus_cohorts (
+    id TEXT PRIMARY KEY,
+    invite_code TEXT NOT NULL UNIQUE,
+    college_name TEXT NOT NULL,
+    cohort_name TEXT NOT NULL,
+    department TEXT NOT NULL DEFAULT 'CSE',
+    tpo_label TEXT NOT NULL DEFAULT 'Training & Placement Cell',
+    assigned_pack_slug TEXT NOT NULL DEFAULT '',
+    assigned_due_date TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS campus_cohort_members (
+    id TEXT PRIMARY KEY,
+    cohort_id TEXT NOT NULL,
+    student_ref TEXT NOT NULL,
+    display_name TEXT NOT NULL,
+    department TEXT NOT NULL DEFAULT 'CSE',
+    lessons_completed INTEGER NOT NULL DEFAULT 0,
+    sessions_completed INTEGER NOT NULL DEFAULT 0,
+    mocks_completed INTEGER NOT NULL DEFAULT 0,
+    peer_mocks_completed INTEGER NOT NULL DEFAULT 0,
+    resume_defended INTEGER NOT NULL DEFAULT 0 CHECK (resume_defended IN (0, 1)),
+    avg_filler_rate REAL,
+    latest_wpm REAL,
+    streak_days INTEGER NOT NULL DEFAULT 0,
+    dossier_fingerprint TEXT NOT NULL DEFAULT '',
+    imported_at TEXT NOT NULL,
+    UNIQUE(cohort_id, student_ref),
+    FOREIGN KEY (cohort_id) REFERENCES campus_cohorts(id) ON DELETE CASCADE
 );
 """
 
@@ -3592,6 +3628,400 @@ def get_l1_transfer_pack(lang_code: str = "hi") -> dict[str, Any]:
     }
 
 
+
+
+# ============================================================================
+# Phase 10E — B2B Campus / TPO Batch Readiness Dashboard,
+# Faculty External Viva Grader CSV & Verifiable Readiness Dossier
+# ============================================================================
+
+def _safe_csv_cell(val: Any) -> str:
+    """Neutralize spreadsheet formula injection (=, +, -, @, tab, CR) on CSV export."""
+    s = str("" if val is None else val).replace("\r", " ").replace("\n", " ").strip()
+    if s and s[0] in ("=", "+", "-", "@", "\t"):
+        return "'" + s
+    return s
+
+
+def _compute_readiness_tier(
+    *,
+    sessions_completed: int,
+    mocks_completed: int,
+    resume_defended: bool,
+    avg_filler_rate: float | None,
+) -> str:
+    if sessions_completed >= 2 and mocks_completed >= 1 and resume_defended and (avg_filler_rate is None or avg_filler_rate <= 6.0):
+        return "Interview-Ready"
+    if sessions_completed >= 1 or mocks_completed >= 1 or resume_defended:
+        return "In Progress"
+    return "Needs Activation"
+
+
+def build_local_readiness_dossier(
+    conn: sqlite3.Connection,
+    *,
+    college_name: str = "",
+) -> dict[str, Any]:
+    """Assemble a SHA-256-fingerprinted, privacy-safe Verifiable Readiness Dossier from local SQLite."""
+    prof_row = conn.execute("SELECT display_name, branch, study_year, target_role, primary_goal FROM learner_profile WHERE id = 1").fetchone()
+    profile = dict(prof_row) if prof_row else {}
+    learner_name = str(profile.get("display_name") or "Prepped Learner").strip()
+    branch = str(profile.get("branch") or "Engineering").strip()
+    target_role = str(profile.get("target_role") or "Software / Engineering Role").strip()
+
+    lessons_completed = int(
+        conn.execute("SELECT COUNT(DISTINCT lesson_id) AS n FROM learning_events WHERE event_type = 'lesson_completed'").fetchone()["n"]
+    )
+    sessions_completed = int(
+        conn.execute("SELECT COUNT(*) AS n FROM sessions WHERE status = 'completed'").fetchone()["n"]
+    )
+    career_completed = int(
+        conn.execute("SELECT COUNT(*) AS n FROM career_sessions WHERE status = 'completed'").fetchone()["n"]
+    )
+    try:
+        mocks_completed = int(
+            conn.execute("SELECT COUNT(*) AS n FROM mock_interviews WHERE status = 'completed'").fetchone()["n"]
+        )
+    except sqlite3.OperationalError:
+        mocks_completed = 0
+    try:
+        peer_mocks_rows = conn.execute(
+            "SELECT id, title, interviewer_name, summary_json, created_at FROM peer_mock_sessions ORDER BY created_at DESC LIMIT 20"
+        ).fetchall()
+    except sqlite3.OperationalError:
+        peer_mocks_rows = []
+    try:
+        projects_rows = conn.execute(
+            "SELECT title, tech_stack, personal_role FROM learner_projects ORDER BY updated_at DESC LIMIT 8"
+        ).fetchall()
+    except sqlite3.OperationalError:
+        projects_rows = []
+    memory_reviews = int(conn.execute("SELECT COUNT(*) AS n FROM learning_memory_reviews").fetchone()["n"])
+
+    # Compute distinct active dates for verifiable consistency
+    active_dates: set[str] = set()
+    for sql in (
+        "SELECT substr(occurred_at, 1, 10) AS d FROM learning_events",
+        "SELECT substr(COALESCE(completed_at, created_at), 1, 10) AS d FROM sessions",
+        "SELECT substr(reviewed_at, 1, 10) AS d FROM learning_memory_reviews",
+        "SELECT substr(COALESCE(completed_at, created_at), 1, 10) AS d FROM mock_interviews",
+    ):
+        try:
+            for r in conn.execute(sql).fetchall():
+                if r["d"]:
+                    active_dates.add(str(r["d"]))
+        except sqlite3.OperationalError:
+            pass
+
+    # Delivery metrics from recent answers (latest WPM & filler rate per 100 words)
+    ans_rows = conn.execute(
+        "SELECT answer_text, speaking_duration_seconds FROM answers ORDER BY rowid DESC LIMIT 25"
+    ).fetchall()
+    wpm_samples: list[float] = []
+    total_words = 0
+    total_fillers = 0
+    for r in ans_rows:
+        txt = str(r["answer_text"] or "").strip()
+        words = [m.group(0) for m in _word_tokens(txt)]
+        wc = len(words)
+        total_words += wc
+        total_fillers += sum(len(pat.findall(txt)) for _, pat in FILLER_PATTERNS)
+        dur = r["speaking_duration_seconds"]
+        if dur and float(dur) >= 4.0 and wc >= 6:
+            wpm_samples.append(round((wc / float(dur)) * 60.0, 1))
+
+    avg_filler_rate = round((total_fillers / total_words) * 100.0, 2) if total_words >= 10 else None
+    latest_wpm = wpm_samples[0] if wpm_samples else None
+
+    # Peer-validated strength badges
+    peer_badge_counts: Counter[str] = Counter()
+    for pm in peer_mocks_rows:
+        try:
+            sm = json.loads(pm["summary_json"] or "{}")
+            for s in sm.get("strengths") or []:
+                lbl = str(s.get("label") or "").strip()
+                if lbl:
+                    peer_badge_counts[lbl] += int(s.get("count") or 1)
+        except (TypeError, json.JSONDecodeError):
+            pass
+    peer_badges = [{"label": lbl, "count": cnt} for lbl, cnt in peer_badge_counts.most_common(6)]
+
+    total_mocks = career_completed + mocks_completed
+    resume_defended = len(projects_rows) > 0 or total_mocks > 0
+    tier = _compute_readiness_tier(
+        sessions_completed=sessions_completed,
+        mocks_completed=total_mocks,
+        resume_defended=resume_defended,
+        avg_filler_rate=avg_filler_rate,
+    )
+
+    body = {
+        "dossier_format": "prepped-verifiable-readiness-dossier",
+        "version": 1,
+        "issued_at": _rw_now(),
+        "institution": college_name.strip()[:120] or "Independent / Campus Learner",
+        "learner": {
+            "display_name": learner_name,
+            "branch": branch,
+            "study_year": profile.get("study_year"),
+            "target_role": target_role,
+        },
+        "readiness_tier": tier,
+        "metrics": {
+            "active_practice_days": len(active_dates),
+            "lessons_completed": lessons_completed,
+            "spoken_sessions_completed": sessions_completed,
+            "mock_interviews_completed": total_mocks,
+            "peer_mocks_completed": len(peer_mocks_rows),
+            "memory_reviews_completed": memory_reviews,
+            "resume_or_project_defended": resume_defended,
+            "latest_wpm": latest_wpm,
+            "avg_filler_per_100_words": avg_filler_rate,
+        },
+        "defended_projects": [
+            {"title": str(p["title"]), "tech_stack": str(p["tech_stack"] or ""), "personal_role": str(p["personal_role"] or "")}
+            for p in projects_rows
+        ],
+        "peer_validated_badges": peer_badges,
+        "privacy_attestation": {
+            "local_first": True,
+            "raw_audio_retained_on_server": False,
+            "dpdp_policy_version": DPDP_POLICY_VERSION,
+        },
+    }
+    fingerprint = hashlib.sha256(
+        json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    return {**body, "sha256_fingerprint": fingerprint}
+
+
+def render_dossier_html(dossier: dict[str, Any]) -> str:
+    """Render a self-contained, XSS-escaped static HTML Readiness Dossier suitable for recruiters or TPOs."""
+    e = html_lib.escape
+    learner = dossier.get("learner") or {}
+    m = dossier.get("metrics") or {}
+    projects_html = "".join(
+        f"<li><strong>{e(p['title'])}</strong> ({e(p['tech_stack'])}) — {e(p['personal_role'])}</li>"
+        for p in (dossier.get("defended_projects") or [])
+    ) or "<li>No saved project briefs yet.</li>"
+    badges_html = "".join(
+        f"<span class='badge'>{e(b['label'])} ({int(b['count'])}×)</span>"
+        for b in (dossier.get("peer_validated_badges") or [])
+    ) or "<span class='muted'>Complete a 2-Person Peer Mock to earn human-verified badges.</span>"
+    wpm_str = f"{m['latest_wpm']} WPM" if m.get("latest_wpm") is not None else "Not yet measured"
+    filler_str = f"{m['avg_filler_per_100_words']} / 100 words" if m.get("avg_filler_per_100_words") is not None else "Not yet measured"
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prepped Readiness Dossier — {e(str(learner.get('display_name', 'Learner')))}</title>
+<style>
+  body {{ font-family: system-ui, -apple-system, sans-serif; background: #f6f4ef; color: #16211e; margin: 0; padding: 28px 16px; }}
+  .sheet {{ max-width: 820px; margin: 0 auto; background: #fff; border: 1px solid #d9d6cc; border-radius: 16px; padding: 28px; box-shadow: 0 6px 24px rgba(15,30,25,.06); }}
+  .kicker {{ font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: #176953; font-weight: 700; }}
+  h1 {{ margin: 6px 0 4px; font-size: 1.8rem; }}
+  .sub {{ color: #52615c; margin: 0 0 18px; }}
+  .tier {{ display: inline-block; padding: 5px 12px; border-radius: 999px; background: #e6f4ef; color: #0f5642; font-weight: 700; font-size: 13px; }}
+  .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 18px 0; }}
+  .stat {{ background: #faf9f6; border: 1px solid #e7e4dc; border-radius: 10px; padding: 12px 14px; }}
+  .stat strong {{ display: block; font-size: 1.35rem; color: #0f5642; }}
+  .stat span {{ font-size: 12px; color: #52615c; }}
+  .badge {{ display: inline-block; margin: 4px 6px 4px 0; padding: 5px 10px; border-radius: 999px; background: #eef6f3; border: 1px solid #b8ded2; color: #0f5642; font-size: 12.5px; font-weight: 600; }}
+  .muted {{ color: #667570; font-size: 13px; }}
+  .fp {{ margin-top: 22px; padding: 12px 14px; border-radius: 10px; background: #f3f5f4; font-family: ui-monospace, monospace; font-size: 11.5px; word-break: break-all; color: #364540; }}
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="kicker">PREPPED VERIFIABLE READINESS DOSSIER · {e(str(dossier.get('institution', '')))}</div>
+    <h1>{e(str(learner.get('display_name', 'Prepped Learner')))}</h1>
+    <p class="sub">{e(str(learner.get('branch', '')))} · Target: {e(str(learner.get('target_role', '')))} · Issued {e(str(dossier.get('issued_at', '')))}</p>
+    <span class="tier">Readiness Stage: {e(str(dossier.get('readiness_tier', '')))}</span>
+
+    <section class="grid" aria-label="Verified practice metrics">
+      <div class="stat"><strong>{int(m.get('active_practice_days', 0))}</strong><span>Active Practice Days</span></div>
+      <div class="stat"><strong>{int(m.get('spoken_sessions_completed', 0))}</strong><span>Spoken Sessions</span></div>
+      <div class="stat"><strong>{int(m.get('mock_interviews_completed', 0))}</strong><span>Mock Interviews</span></div>
+      <div class="stat"><strong>{int(m.get('lessons_completed', 0))}</strong><span>Curriculum Lessons</span></div>
+      <div class="stat"><strong>{e(wpm_str)}</strong><span>Latest Delivery Pace</span></div>
+      <div class="stat"><strong>{e(filler_str)}</strong><span>Avg Filler Rate</span></div>
+    </section>
+
+    <h2>Defended Projects</h2>
+    <ul>{projects_html}</ul>
+
+    <h2>Peer &amp; Faculty Verified Signals</h2>
+    <div>{badges_html}</div>
+
+    <div class="fp">
+      <strong>DPDP Privacy Attestation:</strong> Local-first SQLite proof · Zero raw audio retained on server · Policy {e(DPDP_POLICY_VERSION)}<br>
+      <strong>SHA-256 Integrity Fingerprint:</strong> {e(str(dossier.get('sha256_fingerprint', '')))}
+    </div>
+  </main>
+</body>
+</html>
+"""
+
+
+def _cohort_summary_from_db(conn: sqlite3.Connection, row: sqlite3.Row) -> dict[str, Any]:
+    cohort = dict(row)
+    members_rows = conn.execute(
+        "SELECT * FROM campus_cohort_members WHERE cohort_id = ? ORDER BY mocks_completed DESC, sessions_completed DESC, display_name ASC",
+        (cohort["id"],),
+    ).fetchall()
+    members: list[dict[str, Any]] = []
+    dept_stats: dict[str, dict[str, Any]] = {}
+    ready_count = 0
+    in_progress_count = 0
+    needs_act_count = 0
+    resume_defended_count = 0
+    filler_vals: list[float] = []
+    wpm_vals: list[float] = []
+
+    for mr in members_rows:
+        md = dict(mr)
+        md["resume_defended"] = bool(md["resume_defended"])
+        tier = _compute_readiness_tier(
+            sessions_completed=int(md["sessions_completed"]),
+            mocks_completed=int(md["mocks_completed"]),
+            resume_defended=md["resume_defended"],
+            avg_filler_rate=md["avg_filler_rate"],
+        )
+        md["readiness_tier"] = tier
+        members.append(md)
+
+        if tier == "Interview-Ready":
+            ready_count += 1
+        elif tier == "In Progress":
+            in_progress_count += 1
+        else:
+            needs_act_count += 1
+        if md["resume_defended"]:
+            resume_defended_count += 1
+        if md["avg_filler_rate"] is not None:
+            filler_vals.append(float(md["avg_filler_rate"]))
+        if md["latest_wpm"] is not None:
+            wpm_vals.append(float(md["latest_wpm"]))
+
+        dept = str(md.get("department") or cohort["department"] or "General").strip() or "General"
+        ds = dept_stats.setdefault(dept, {"department": dept, "students": 0, "interview_ready": 0, "resume_defended": 0})
+        ds["students"] += 1
+        if tier == "Interview-Ready":
+            ds["interview_ready"] += 1
+        if md["resume_defended"]:
+            ds["resume_defended"] += 1
+
+    total = len(members)
+    return {
+        **cohort,
+        "member_count": total,
+        "funnel": {
+            "interview_ready": ready_count,
+            "in_progress": in_progress_count,
+            "needs_activation": needs_act_count,
+            "resume_defended_pct": round((resume_defended_count / total) * 100.0, 1) if total else 0.0,
+            "avg_filler_rate": round(sum(filler_vals) / len(filler_vals), 2) if filler_vals else None,
+            "avg_wpm": round(sum(wpm_vals) / len(wpm_vals), 1) if wpm_vals else None,
+        },
+        "departments": sorted(dept_stats.values(), key=lambda x: (-x["students"], x["department"])),
+        "members": members,
+    }
+
+
+def generate_cohort_naac_csv(cohort_summary: dict[str, Any]) -> str:
+    """Export a NAAC / NBA / AICTE-ready CSV cohort readiness report with formula injection protection."""
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow([
+        "College", "Cohort", "Invite Code", "Student Ref", "Student Name", "Department",
+        "Readiness Stage", "Lessons Completed", "Spoken Sessions", "Mock Interviews",
+        "Peer Debriefs", "Resume/Project Defended", "Avg Fillers / 100w", "Latest WPM",
+        "Active Practice Days", "Dossier SHA-256",
+    ])
+    for m in cohort_summary.get("members") or []:
+        writer.writerow([
+            _safe_csv_cell(cohort_summary.get("college_name")),
+            _safe_csv_cell(cohort_summary.get("cohort_name")),
+            _safe_csv_cell(cohort_summary.get("invite_code")),
+            _safe_csv_cell(m.get("student_ref")),
+            _safe_csv_cell(m.get("display_name")),
+            _safe_csv_cell(m.get("department")),
+            _safe_csv_cell(m.get("readiness_tier")),
+            int(m.get("lessons_completed") or 0),
+            int(m.get("sessions_completed") or 0),
+            int(m.get("mocks_completed") or 0),
+            int(m.get("peer_mocks_completed") or 0),
+            "Yes" if m.get("resume_defended") else "No",
+            "" if m.get("avg_filler_rate") is None else m["avg_filler_rate"],
+            "" if m.get("latest_wpm") is None else m["latest_wpm"],
+            int(m.get("streak_days") or 0),
+            _safe_csv_cell(m.get("dossier_fingerprint")),
+        ])
+    return buf.getvalue()
+
+
+def generate_faculty_viva_csv(peer_mocks: list[dict[str, Any]], *, college_name: str = "") -> str:
+    """Export Peer-Mock / External Viva debriefs into a NAAC / AICTE faculty assessment rubric CSV."""
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow([
+        "Institution", "Session Date", "Viva / Mock Title", "Candidate Name", "Examiner / Peer",
+        "Prompts Assessed", "Total Speaking Time (s)", "Verified Strengths", "Flagged Improvement Areas",
+        "Examiner Summary Notes",
+    ])
+    for pm in peer_mocks:
+        sm = pm.get("summary") or {}
+        strengths = "; ".join(f"{s['label']} ({s['count']}x)" for s in (sm.get("strengths") or []))
+        gaps = "; ".join(f"{g['label']} ({g['count']}x)" for g in (sm.get("gaps") or []))
+        notes_joined = " | ".join(
+            str(t.get("notes") or "").strip() for t in (pm.get("turns") or []) if str(t.get("notes") or "").strip()
+        )
+        writer.writerow([
+            _safe_csv_cell(college_name or "Prepped Campus Viva"),
+            _safe_csv_cell(str(pm.get("created_at") or "")[:10]),
+            _safe_csv_cell(pm.get("title")),
+            _safe_csv_cell(pm.get("candidate_name")),
+            _safe_csv_cell(pm.get("interviewer_name")),
+            int(sm.get("turn_count") or len(pm.get("turns") or [])),
+            int(sm.get("total_duration_seconds") or 0),
+            _safe_csv_cell(strengths or "None logged"),
+            _safe_csv_cell(gaps or "None flagged"),
+            _safe_csv_cell(notes_joined or sm.get("verdict_note", "")),
+        ])
+    return buf.getvalue()
+
+
+class CohortCreateRequest(BaseModel):
+    college_name: str = Field(min_length=2, max_length=120)
+    cohort_name: str = Field(min_length=2, max_length=120)
+    invite_code: str = Field(default="", max_length=40)
+    department: str = Field(default="CSE", max_length=60)
+    tpo_label: str = Field(default="Training & Placement Cell", max_length=100)
+    assigned_pack_slug: str = Field(default="", max_length=80)
+    assigned_due_date: str = Field(default="", max_length=20)
+
+
+class CohortMemberSnapshot(BaseModel):
+    student_ref: str = Field(min_length=1, max_length=80)
+    display_name: str = Field(min_length=1, max_length=100)
+    department: str = Field(default="CSE", max_length=60)
+    lessons_completed: int = Field(default=0, ge=0, le=500)
+    sessions_completed: int = Field(default=0, ge=0, le=2000)
+    mocks_completed: int = Field(default=0, ge=0, le=2000)
+    peer_mocks_completed: int = Field(default=0, ge=0, le=2000)
+    resume_defended: bool = False
+    avg_filler_rate: float | None = Field(default=None, ge=0.0, le=100.0)
+    latest_wpm: float | None = Field(default=None, ge=20.0, le=350.0)
+    streak_days: int = Field(default=0, ge=0, le=3650)
+    dossier_fingerprint: str = Field(default="", max_length=80)
+
+
+class CohortSnapshotImportRequest(BaseModel):
+    snapshots: list[CohortMemberSnapshot] = Field(min_length=1, max_length=500)
+
+
 class DsaCodeProbeRequest(BaseModel):
     code: str = Field(max_length=12000)
     language: str = Field(default="python", max_length=32)
@@ -4351,5 +4781,229 @@ def create_realworld_router(db_path: Path) -> APIRouter:
     @router.get("/l1-transfer-pack")
     def api_get_l1_transfer_pack(lang: str = "hi") -> dict[str, Any]:
         return get_l1_transfer_pack(lang)
+
+    @router.get("/dossier")
+    def api_get_readiness_dossier(college_name: str = "") -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            dossier = build_local_readiness_dossier(conn, college_name=college_name)
+        return {"dossier": dossier}
+
+    @router.get("/dossier/export")
+    def api_export_readiness_dossier(format: str = "html", college_name: str = "") -> Response:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            dossier = build_local_readiness_dossier(conn, college_name=college_name)
+        slug = re.sub(r"[^a-z0-9-]+", "-", str(dossier["learner"]["display_name"]).lower()).strip("-") or "learner"
+        if format.lower() == "json":
+            return Response(
+                content=json.dumps(dossier, indent=2, ensure_ascii=False) + "\n",
+                media_type="application/json",
+                headers={
+                    "Content-Disposition": f'attachment; filename="prepped-dossier-{slug}.json"',
+                    "Cache-Control": "no-store",
+                },
+            )
+        html_out = render_dossier_html(dossier)
+        return Response(
+            content=html_out,
+            media_type="text/html; charset=utf-8",
+            headers={
+                "Content-Disposition": f'attachment; filename="prepped-dossier-{slug}.html"',
+                "Cache-Control": "no-store",
+            },
+        )
+
+    @router.get("/viva-rubric/csv")
+    def api_export_viva_rubric_csv(college_name: str = "") -> Response:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            rows = conn.execute("SELECT * FROM peer_mock_sessions ORDER BY created_at DESC LIMIT 200").fetchall()
+        peer_mocks = [_peer_mock_from_row(r) for r in rows]
+        csv_text = generate_faculty_viva_csv(peer_mocks, college_name=college_name)
+        return Response(
+            content=csv_text,
+            media_type="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition": 'attachment; filename="prepped-faculty-viva-rubric-naac.csv"',
+                "Cache-Control": "no-store",
+            },
+        )
+
+    @router.get("/campus/cohorts")
+    def api_list_campus_cohorts() -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            rows = conn.execute("SELECT * FROM campus_cohorts ORDER BY created_at DESC LIMIT 30").fetchall()
+            cohorts = [_cohort_summary_from_db(conn, r) for r in rows]
+        return {"cohorts": cohorts}
+
+    @router.post("/campus/cohorts", status_code=201)
+    def api_create_campus_cohort(payload: CohortCreateRequest) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        cid = str(uuid4())
+        now = _rw_now()
+        raw_code = payload.invite_code.strip().upper()
+        if not raw_code:
+            prefix = re.sub(r"[^A-Z0-9]+", "", payload.college_name.upper())[:4] or "CAMP"
+            dept_part = re.sub(r"[^A-Z0-9]+", "", payload.department.upper())[:4] or "GEN"
+            raw_code = f"{prefix}-{dept_part}-{cid[:4].upper()}"
+        clean_code = re.sub(r"[^A-Z0-9-]+", "-", raw_code).strip("-")[:40]
+        if len(clean_code) < 3:
+            raise HTTPException(status_code=400, detail="Invite code must be at least 3 characters.")
+        with connect_database(Path(db_path)) as conn:
+            exists = conn.execute("SELECT id FROM campus_cohorts WHERE invite_code = ?", (clean_code,)).fetchone()
+            if exists:
+                raise HTTPException(status_code=409, detail=f"Invite code '{clean_code}' already exists.")
+            conn.execute(
+                """
+                INSERT INTO campus_cohorts
+                    (id, invite_code, college_name, cohort_name, department, tpo_label,
+                     assigned_pack_slug, assigned_due_date, created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    cid,
+                    clean_code,
+                    payload.college_name.strip()[:120],
+                    payload.cohort_name.strip()[:120],
+                    payload.department.strip()[:60] or "CSE",
+                    payload.tpo_label.strip()[:100] or "Training & Placement Cell",
+                    payload.assigned_pack_slug.strip()[:80],
+                    payload.assigned_due_date.strip()[:20],
+                    now,
+                    now,
+                ),
+            )
+            row = conn.execute("SELECT * FROM campus_cohorts WHERE id = ?", (cid,)).fetchone()
+            summary = _cohort_summary_from_db(conn, row)
+        return {
+            "cohort": summary,
+            "note": f"Created TPO cohort '{summary['cohort_name']}' with invite code {summary['invite_code']}.",
+        }
+
+    @router.post("/campus/cohorts/{cohort_id}/import-snapshots")
+    def api_import_cohort_snapshots(cohort_id: str, payload: CohortSnapshotImportRequest) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        now = _rw_now()
+        with connect_database(Path(db_path)) as conn:
+            cohort_row = conn.execute(
+                "SELECT * FROM campus_cohorts WHERE id = ? OR invite_code = ?",
+                (cohort_id, cohort_id.upper()),
+            ).fetchone()
+            if cohort_row is None:
+                raise HTTPException(status_code=404, detail="Campus cohort not found.")
+            real_cid = cohort_row["id"]
+            imported = 0
+            for snap in payload.snapshots:
+                conn.execute(
+                    """
+                    INSERT INTO campus_cohort_members
+                        (id, cohort_id, student_ref, display_name, department,
+                         lessons_completed, sessions_completed, mocks_completed, peer_mocks_completed,
+                         resume_defended, avg_filler_rate, latest_wpm, streak_days, dossier_fingerprint, imported_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(cohort_id, student_ref) DO UPDATE SET
+                        display_name = excluded.display_name,
+                        department = excluded.department,
+                        lessons_completed = excluded.lessons_completed,
+                        sessions_completed = excluded.sessions_completed,
+                        mocks_completed = excluded.mocks_completed,
+                        peer_mocks_completed = excluded.peer_mocks_completed,
+                        resume_defended = excluded.resume_defended,
+                        avg_filler_rate = excluded.avg_filler_rate,
+                        latest_wpm = excluded.latest_wpm,
+                        streak_days = excluded.streak_days,
+                        dossier_fingerprint = excluded.dossier_fingerprint,
+                        imported_at = excluded.imported_at
+                    """,
+                    (
+                        str(uuid4()),
+                        real_cid,
+                        snap.student_ref.strip()[:80],
+                        snap.display_name.strip()[:100],
+                        snap.department.strip()[:60] or cohort_row["department"],
+                        int(snap.lessons_completed),
+                        int(snap.sessions_completed),
+                        int(snap.mocks_completed),
+                        int(snap.peer_mocks_completed),
+                        1 if snap.resume_defended else 0,
+                        snap.avg_filler_rate,
+                        snap.latest_wpm,
+                        int(snap.streak_days),
+                        snap.dossier_fingerprint.strip()[:80],
+                        now,
+                    ),
+                )
+                imported += 1
+            conn.execute("UPDATE campus_cohorts SET updated_at = ? WHERE id = ?", (now, real_cid))
+            refreshed = conn.execute("SELECT * FROM campus_cohorts WHERE id = ?", (real_cid,)).fetchone()
+            summary = _cohort_summary_from_db(conn, refreshed)
+        return {
+            "imported_count": imported,
+            "cohort": summary,
+            "note": f"Synced {imported} student readiness snapshot(s) into {summary['invite_code']}.",
+        }
+
+    @router.post("/campus/cohorts/{cohort_id}/enroll-self")
+    def api_enroll_self_into_cohort(cohort_id: str) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            cohort_row = conn.execute(
+                "SELECT * FROM campus_cohorts WHERE id = ? OR invite_code = ?",
+                (cohort_id, cohort_id.upper()),
+            ).fetchone()
+            if cohort_row is None:
+                raise HTTPException(status_code=404, detail="Campus cohort not found.")
+            dossier = build_local_readiness_dossier(conn, college_name=cohort_row["college_name"])
+        m = dossier["metrics"]
+        learner = dossier["learner"]
+        ref_id = re.sub(r"[^a-z0-9-]+", "-", str(learner["display_name"]).lower()).strip("-") or "local-student"
+        snap = CohortMemberSnapshot(
+            student_ref=f"local-{ref_id[:30]}",
+            display_name=str(learner["display_name"]),
+            department=str(learner["branch"] or cohort_row["department"]),
+            lessons_completed=int(m["lessons_completed"]),
+            sessions_completed=int(m["spoken_sessions_completed"]),
+            mocks_completed=int(m["mock_interviews_completed"]),
+            peer_mocks_completed=int(m["peer_mocks_completed"]),
+            resume_defended=bool(m["resume_or_project_defended"]),
+            avg_filler_rate=m["avg_filler_per_100_words"],
+            latest_wpm=m["latest_wpm"],
+            streak_days=int(m["active_practice_days"]),
+            dossier_fingerprint=str(dossier["sha256_fingerprint"])[:16],
+        )
+        return api_import_cohort_snapshots(cohort_row["id"], CohortSnapshotImportRequest(snapshots=[snap]))
+
+    @router.get("/campus/cohorts/{cohort_id}/report.csv")
+    def api_export_cohort_naac_csv(cohort_id: str) -> Response:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            row = conn.execute(
+                "SELECT * FROM campus_cohorts WHERE id = ? OR invite_code = ?",
+                (cohort_id, cohort_id.upper()),
+            ).fetchone()
+            if row is None:
+                raise HTTPException(status_code=404, detail="Campus cohort not found.")
+            summary = _cohort_summary_from_db(conn, row)
+        csv_text = generate_cohort_naac_csv(summary)
+        slug = re.sub(r"[^a-z0-9-]+", "-", str(summary["invite_code"]).lower()).strip("-") or "cohort"
+        return Response(
+            content=csv_text,
+            media_type="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition": f'attachment; filename="prepped-naac-cohort-{slug}.csv"',
+                "Cache-Control": "no-store",
+            },
+        )
+
+    @router.delete("/campus/cohorts/{cohort_id}", status_code=204)
+    def api_delete_campus_cohort(cohort_id: str) -> None:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            cur = conn.execute("DELETE FROM campus_cohorts WHERE id = ? OR invite_code = ?", (cohort_id, cohort_id.upper()))
+            if cur.rowcount == 0:
+                raise HTTPException(status_code=404, detail="Campus cohort not found.")
+        return None
 
     return router

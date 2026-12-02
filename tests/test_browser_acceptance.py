@@ -2473,3 +2473,29 @@ def test_phase10d_regional_l1_coach_non_cs_packs_and_podcast_revision(
     page.locator("#career-toggle").click()
     page.locator('#career-stage-tabs button[data-career-nav="packs"]').click()
     page.locator('button[data-install-builtin="mba-cat-gdpi-pack"]').wait_for(state="visible")
+
+
+def test_phase10e_campus_tpo_dashboard_and_verifiable_readiness_dossier(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Progress: Verifiable Readiness Dossier card renders SHA-256 fingerprint & export links.
+    page.locator("#progress-toggle").click()
+    page.locator("#progress-dossier-card").wait_for(state="visible")
+    page.wait_for_function("() => document.querySelector('#dossier-fingerprint-note').textContent.includes('SHA-256')")
+
+    # 2. Career -> Campus / TPO: Create a college cohort, load 4-student pilot sample, verify funnel renders.
+    page.locator("#career-toggle").click()
+    page.locator('#career-stage-tabs button[data-career-nav="campus"]').click()
+    page.locator("#campus-college-name").fill("VGU Jaipur")
+    page.locator("#campus-cohort-name").fill("CSE 2027 Placement Batch")
+    page.locator("#campus-invite-code").fill("VGU-CSE-2027")
+    page.locator("#campus-create-btn").click()
+    page.locator("#campus-cohort-detail").wait_for(state="visible")
+
+    page.locator("#campus-demo-batch-btn").click()
+    page.wait_for_function("() => document.querySelectorAll('#campus-members-list .campus-member-row').length === 4")
+    assert "Aarav Sharma" in page.locator("#campus-members-list").inner_text()
