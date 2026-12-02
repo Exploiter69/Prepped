@@ -56,6 +56,8 @@ def test_export_and_restore_round_trip_all_local_user_tables(tmp_path: Path) -> 
             "learning_memory", "learning_memory_reviews", "career_sessions", "career_turns", "learner_goals", "recommendation_dismissals",
             "adaptive_plans", "adaptive_plan_items",
             "learner_preferences", "learner_projects", "mock_interviews", "ai_settings",
+            "interview_sprints", "interview_autopsies", "community_packs", "peer_mock_sessions",
+            "dpdp_consent_ledger", "local_funnel_events",
         }
         assert backup["tables"]["sessions"]
         assert backup["tables"]["answers"]
@@ -86,7 +88,7 @@ def test_export_and_restore_round_trip_all_local_user_tables(tmp_path: Path) -> 
         assert status["counts"]["recommendation_dismissals"] == 1
         assert status["counts"]["adaptive_plans"] == 1
         assert status["counts"]["adaptive_plan_items"] >= 1
-        assert status["database_schema_version"] == 6
+        assert status["database_schema_version"] == 7
     finally:
         source.__exit__(None, None, None)
         target.__exit__(None, None, None)
@@ -98,13 +100,13 @@ def test_version_three_backup_restores_with_empty_adaptive_plan_tables(tmp_path:
         client.put("/api/profile", json={"display_name": "Legacy learner"})
         backup = client.get("/api/data/export").json()
         backup["database_schema_version"] = 3
-        for table_name in ("adaptive_plans", "adaptive_plan_items", "learner_preferences", "learner_projects", "mock_interviews", "ai_settings"):
+        for table_name in ("adaptive_plans", "adaptive_plan_items", "learner_preferences", "learner_projects", "mock_interviews", "ai_settings", "interview_sprints", "interview_autopsies", "community_packs", "peer_mock_sessions", "dpdp_consent_ledger", "local_funnel_events"):
             backup["tables"].pop(table_name, None)
         restored = client.post("/api/data/restore", json={**backup, "confirm_replace": True})
         assert restored.status_code == 200, restored.text
         assert client.get("/api/profile").json()["profile"]["display_name"] == "Legacy learner"
         status = client.get("/api/data/status").json()
-        assert status["database_schema_version"] == 6
+        assert status["database_schema_version"] == 7
         assert status["counts"]["adaptive_plans"] == 0
         assert status["counts"]["adaptive_plan_items"] == 0
     finally:
@@ -408,6 +410,8 @@ def test_backup_export_excludes_environment_secrets_and_uses_private_response_he
             "learning_memory", "learning_memory_reviews", "career_sessions", "career_turns",
             "learner_goals", "recommendation_dismissals", "adaptive_plans", "adaptive_plan_items",
             "learner_preferences", "learner_projects", "mock_interviews", "ai_settings",
+            "interview_sprints", "interview_autopsies", "community_packs", "peer_mock_sessions",
+            "dpdp_consent_ledger", "local_funnel_events",
         }
         assert all(
             "audio" not in column.lower() and "secret" not in column.lower()

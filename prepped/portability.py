@@ -19,16 +19,26 @@ from prepped.intelligence import initialize_intelligence_database
 from prepped.preferences import initialize_preferences_database
 from prepped.career_prep import initialize_career_prep_database
 from prepped.ai_provider import initialize_ai_database
+from prepped.realworld import initialize_realworld_database
 
 BACKUP_FORMAT = "prepped-local-backup"
 BACKUP_FORMAT_VERSION = 1
-DATABASE_SCHEMA_VERSION = 6
+DATABASE_SCHEMA_VERSION = 7
+V6_SCHEMA_VERSION = 6
 V5_SCHEMA_VERSION = 5
 V4_SCHEMA_VERSION = 4
 LEGACY_SCHEMA_VERSION = 3
 MAX_BACKUP_BYTES = 25 * 1024 * 1024
 MAX_BACKUP_ROWS = 200_000
 V5_EXTRA_TABLES = {"learner_preferences", "learner_projects", "mock_interviews", "ai_settings"}
+V7_EXTRA_TABLES = {
+    "interview_sprints",
+    "interview_autopsies",
+    "community_packs",
+    "peer_mock_sessions",
+    "dpdp_consent_ledger",
+    "local_funnel_events",
+}
 TABLES = (
     "learner_profile",
     "sessions",
@@ -47,6 +57,12 @@ TABLES = (
     "learner_projects",
     "mock_interviews",
     "ai_settings",
+    "interview_sprints",
+    "interview_autopsies",
+    "community_packs",
+    "peer_mock_sessions",
+    "dpdp_consent_ledger",
+    "local_funnel_events",
 )
 INSERT_ORDER = (
     "learner_profile",
@@ -66,6 +82,12 @@ INSERT_ORDER = (
     "learning_memory_reviews",
     "adaptive_plans",
     "adaptive_plan_items",
+    "interview_sprints",
+    "interview_autopsies",
+    "community_packs",
+    "peer_mock_sessions",
+    "dpdp_consent_ledger",
+    "local_funnel_events",
 )
 
 def _stamp() -> str:
@@ -147,17 +169,19 @@ def create_portability_router(db_path: Path) -> APIRouter:
         backup_schema = payload.get("database_schema_version")
         if (type(payload.get("format_version")) is not int or type(backup_schema) is not int
                 or payload.get("format_version") != BACKUP_FORMAT_VERSION
-                or backup_schema not in {LEGACY_SCHEMA_VERSION, V4_SCHEMA_VERSION, V5_SCHEMA_VERSION, DATABASE_SCHEMA_VERSION}):
+                or backup_schema not in {LEGACY_SCHEMA_VERSION, V4_SCHEMA_VERSION, V5_SCHEMA_VERSION, V6_SCHEMA_VERSION, DATABASE_SCHEMA_VERSION}):
             raise HTTPException(status_code=409, detail="This backup format or database version is not supported by this Prepped build.")
         if payload.get("confirm_replace") is not True:
             raise HTTPException(status_code=400, detail="Explicit confirmation is required because restore replaces all current local learning data.")
         tables = payload.get("tables")
-        if backup_schema in {V5_SCHEMA_VERSION, DATABASE_SCHEMA_VERSION}:
+        if backup_schema == DATABASE_SCHEMA_VERSION:
             expected_tables = set(TABLES)
+        elif backup_schema in {V5_SCHEMA_VERSION, V6_SCHEMA_VERSION}:
+            expected_tables = set(TABLES) - V7_EXTRA_TABLES
         elif backup_schema == V4_SCHEMA_VERSION:
-            expected_tables = set(TABLES) - V5_EXTRA_TABLES
+            expected_tables = set(TABLES) - V5_EXTRA_TABLES - V7_EXTRA_TABLES
         else:
-            expected_tables = set(TABLES) - V5_EXTRA_TABLES - {"adaptive_plans", "adaptive_plan_items"}
+            expected_tables = set(TABLES) - V5_EXTRA_TABLES - V7_EXTRA_TABLES - {"adaptive_plans", "adaptive_plan_items"}
         if not isinstance(tables, dict) or set(tables) != expected_tables:
             raise HTTPException(status_code=400, detail="Backup is missing required data tables or contains unsupported tables.")
         tables = {**tables}
@@ -166,6 +190,9 @@ def create_portability_router(db_path: Path) -> APIRouter:
             tables.setdefault("adaptive_plan_items", [])
         if backup_schema in {LEGACY_SCHEMA_VERSION, V4_SCHEMA_VERSION}:
             for extra in V5_EXTRA_TABLES:
+                tables.setdefault(extra, [])
+        if backup_schema in {LEGACY_SCHEMA_VERSION, V4_SCHEMA_VERSION, V5_SCHEMA_VERSION, V6_SCHEMA_VERSION}:
+            for extra in V7_EXTRA_TABLES:
                 tables.setdefault(extra, [])
             upgraded_answers = []
             for ans in tables.get("answers", []):
@@ -231,8 +258,9 @@ def create_portability_router(db_path: Path) -> APIRouter:
                 initialize_preferences_database(staged_path)
                 initialize_career_prep_database(staged_path)
                 initialize_ai_database(staged_path)
+                initialize_realworld_database(staged_path)
                 with connect_database(staged_path) as ver_conn:
-                    ver_conn.execute("PRAGMA user_version = 6")
+                    ver_conn.execute("PRAGMA user_version = 7")
                 with connect_database(staged_path) as staged:
                     column_map = {table: _columns(staged, table) for table in TABLES}
                     for table in TABLES:

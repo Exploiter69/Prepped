@@ -8,6 +8,8 @@ Design principles:
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
 import re
 import sqlite3
@@ -244,7 +246,7 @@ def generate_claim_followups(
 
     if not found:
         first_sentence = _extract_sentence_for_match(cleaned, 0, min(len(cleaned), 40))
-        has_number = bool(re.search(r"\b\d+(?:\.\d+)?\s*(?:%|ms|s|sec|seconds|x|mb|gb|kb|users|requests|qps|tests)\b", cleaned, re.I))
+        has_number = bool(re.search(r"\b\d+(?:\.\d+)?\s*(?:%|(?:ms|s|sec|seconds|x|mb|gb|kb|users|requests|qps|tests|students)\b)", cleaned, re.I))
         if not has_number:
             found.append({
                 "id": "unquantified_impact",
@@ -859,7 +861,7 @@ VAGUE_VERB_RE = re.compile(
     re.I,
 )
 METRIC_RE = re.compile(
-    r"\b\d+(?:\.\d+)?\s*(?:%|(?:ms|s|sec|seconds|min|minutes|x|kb|mb|gb|users?|requests?|qps|rps|(?:automated\s+)?tests?|endpoints?|tables?|files?|rows?|days?|weeks?|months?)\b)",
+    r"\b\d+(?:\.\d+)?\s*(?:%|(?:[a-z0-9_.-]+\s+)?(?:ms|s|sec|seconds|min|minutes|x|kb|mb|gb|users?|requests?|qps|rps|tests?|cases?|endpoints?|tables?|files?|rows?|days?|weeks?|months?|students?)\b)",
     re.I,
 )
 PASSIVE_TEAM_RE = re.compile(r"\b(?:we|our\s+team|team\s+of|collaborated\s+on)\b", re.I)
@@ -952,7 +954,7 @@ def defend_resume_bullet(*, bullet: str, defense_text: str) -> dict[str, Any]:
 
     has_i_verb = bool(
         re.search(
-            r"\bI\s+(?:built|designed|implemented|wrote|tested|created|engineered|debugged|fixed|migrated|refactored|configured|owned|led|verified|reduced|optimized|optimised)\b",
+            r"\bI\s+(?:added|built|designed|implemented|wrote|tested|created|engineered|debugged|deployed|fixed|migrated|profiled|refactored|configured|owned|led|scaled|verified|reduced|optimized|optimised)\b",
             defense,
             re.I,
         )
@@ -1127,6 +1129,8 @@ CREATE TABLE IF NOT EXISTS community_packs (
     tags_json TEXT NOT NULL DEFAULT '[]',
     studio_json TEXT NOT NULL DEFAULT '{}',
     memory_cards_json TEXT NOT NULL DEFAULT '[]',
+    signature_json TEXT NOT NULL DEFAULT '{}',
+    verified_publisher TEXT NOT NULL DEFAULT '',
     installed_at TEXT NOT NULL
 );
 
@@ -1141,6 +1145,22 @@ CREATE TABLE IF NOT EXISTS peer_mock_sessions (
     memory_cards_queued INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS dpdp_consent_ledger (
+    id TEXT PRIMARY KEY,
+    scope TEXT NOT NULL,
+    granted INTEGER NOT NULL CHECK (granted IN (0, 1)),
+    policy_version TEXT NOT NULL DEFAULT 'dpdp-2026.1',
+    note TEXT NOT NULL DEFAULT '',
+    recorded_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS local_funnel_events (
+    id TEXT PRIMARY KEY,
+    event_name TEXT NOT NULL,
+    surface TEXT NOT NULL DEFAULT 'app',
+    recorded_at TEXT NOT NULL
+);
 """
 
 
@@ -1153,9 +1173,14 @@ def _rw_norm_front(text: str) -> str:
 
 
 def initialize_realworld_database(db_path: Path) -> None:
-    """Create Phase 9C real-world sprint and autopsy tables idempotently."""
+    """Create Phase 9/10A real-world, DPDP ledger, and telemetry tables idempotently."""
     with connect_database(Path(db_path)) as conn:
         conn.executescript(REALWORLD_TABLES_SQL)
+        cols = {row["name"] for row in conn.execute("PRAGMA table_info(community_packs)")}
+        if "signature_json" not in cols:
+            conn.execute("ALTER TABLE community_packs ADD COLUMN signature_json TEXT NOT NULL DEFAULT '{}'")
+        if "verified_publisher" not in cols:
+            conn.execute("ALTER TABLE community_packs ADD COLUMN verified_publisher TEXT NOT NULL DEFAULT ''")
 
 
 def _extract_sprint_skills(jd_text: str, resume_summary: str) -> list[str]:
@@ -1799,7 +1824,7 @@ FORBIDDEN_EXEC_RE = re.compile(
 
 ALLOWED_PACK_ROOT_KEYS: frozenset[str] = frozenset({
     "format", "format_version", "id", "title", "author", "version",
-    "description", "tags", "studio", "memory_cards",
+    "description", "tags", "studio", "memory_cards", "signature",
 })
 
 BUILTIN_COMMUNITY_PACKS: tuple[dict[str, Any], ...] = (
@@ -2110,7 +2135,33 @@ def validate_community_pack(raw: Any) -> dict[str, Any]:
         back = _assert_safe_text(c.get("back"), "memory_cards.back", max_len=2000, required=True)
         memory_cards.append({"item_type": itype, "front": front, "back": back})
 
-    return {
+    sig_out: dict[str, str] | None = None
+    sig_raw = raw.get("signature")
+    if sig_raw is not None:
+        if not isinstance(sig_raw, dict):
+            raise ValueError("Pack 'signature' must be an object when present.")
+        allowed_sig_keys = {"alg", "publisher_id", "publisher_name", "key_id", "sig"}
+        unknown_sig = set(sig_raw.keys()) - allowed_sig_keys
+        if unknown_sig:
+            raise ValueError(f"Disallowed signature field(s): {', '.join(sorted(unknown_sig))}.")
+        alg = _assert_safe_text(sig_raw.get("alg"), "signature.alg", max_len=32, required=True)
+        if alg != "hmac-sha256":
+            raise ValueError("Unsupported signature algorithm. Only 'hmac-sha256' is supported.")
+        pub_id = _assert_safe_text(sig_raw.get("publisher_id"), "signature.publisher_id", max_len=80, required=True)
+        pub_name = _assert_safe_text(sig_raw.get("publisher_name") or pub_id, "signature.publisher_name", max_len=100)
+        key_id = _assert_safe_text(sig_raw.get("key_id") or "v1", "signature.key_id", max_len=40, required=True)
+        sig_hex = _assert_safe_text(sig_raw.get("sig"), "signature.sig", max_len=128, required=True)
+        if not re.fullmatch(r"[0-9a-f]{64}", sig_hex.lower()):
+            raise ValueError("signature.sig must be a 64-character SHA-256 hex digest.")
+        sig_out = {
+            "alg": "hmac-sha256",
+            "publisher_id": pub_id,
+            "publisher_name": pub_name,
+            "key_id": key_id,
+            "sig": sig_hex.lower(),
+        }
+
+    result: dict[str, Any] = {
         "format": PACK_FORMAT_NAME,
         "format_version": PACK_FORMAT_VERSION,
         "id": slug,
@@ -2126,6 +2177,9 @@ def validate_community_pack(raw: Any) -> dict[str, Any]:
         },
         "memory_cards": memory_cards,
     }
+    if sig_out is not None:
+        result["signature"] = sig_out
+    return result
 
 
 def _pack_from_row(row: sqlite3.Row) -> dict[str, Any]:
@@ -2133,7 +2187,9 @@ def _pack_from_row(row: sqlite3.Row) -> dict[str, Any]:
     studio = json.loads(d.pop("studio_json") or "{}")
     cards = json.loads(d.pop("memory_cards_json") or "[]")
     tags = json.loads(d.pop("tags_json") or "[]")
-    return {
+    sig_raw = json.loads(d.pop("signature_json", "{}") or "{}")
+    verified_pub = str(d.get("verified_publisher") or "")
+    out = {
         "id": d["id"],
         "pack_slug": d["pack_slug"],
         "format": PACK_FORMAT_NAME,
@@ -2147,8 +2203,13 @@ def _pack_from_row(row: sqlite3.Row) -> dict[str, Any]:
         "memory_cards": cards,
         "question_count": len(studio.get("questions") or []),
         "card_count": len(cards),
+        "verified_publisher": verified_pub,
+        "is_verified": bool(verified_pub),
         "installed_at": d["installed_at"],
     }
+    if sig_raw:
+        out["signature"] = sig_raw
+    return out
 
 
 def _persist_validated_pack(
@@ -2156,8 +2217,14 @@ def _persist_validated_pack(
     validated: dict[str, Any],
     *,
     install_memory_cards: bool = True,
+    verified_publisher: str = "",
 ) -> tuple[dict[str, Any], int]:
     now = _rw_now()
+    sig_obj = validated.get("signature") or {}
+    if not verified_publisher and sig_obj:
+        ver = verify_community_pack_signature(validated)
+        if ver.get("valid"):
+            verified_publisher = ver.get("publisher_name") or ""
     existing = conn.execute(
         "SELECT id FROM community_packs WHERE pack_slug = ?",
         (validated["id"],),
@@ -2168,7 +2235,8 @@ def _persist_validated_pack(
             """
             UPDATE community_packs
             SET title = ?, author = ?, version = ?, description = ?,
-                tags_json = ?, studio_json = ?, memory_cards_json = ?, installed_at = ?
+                tags_json = ?, studio_json = ?, memory_cards_json = ?,
+                signature_json = ?, verified_publisher = ?, installed_at = ?
             WHERE id = ?
             """,
             (
@@ -2179,6 +2247,8 @@ def _persist_validated_pack(
                 json.dumps(validated["tags"], ensure_ascii=False),
                 json.dumps(validated["studio"], ensure_ascii=False),
                 json.dumps(validated["memory_cards"], ensure_ascii=False),
+                json.dumps(sig_obj, ensure_ascii=False),
+                verified_publisher[:100],
                 now,
                 pid,
             ),
@@ -2188,8 +2258,8 @@ def _persist_validated_pack(
             """
             INSERT INTO community_packs
                 (id, pack_slug, title, author, version, description,
-                 tags_json, studio_json, memory_cards_json, installed_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 tags_json, studio_json, memory_cards_json, signature_json, verified_publisher, installed_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 pid,
@@ -2201,6 +2271,8 @@ def _persist_validated_pack(
                 json.dumps(validated["tags"], ensure_ascii=False),
                 json.dumps(validated["studio"], ensure_ascii=False),
                 json.dumps(validated["memory_cards"], ensure_ascii=False),
+                json.dumps(sig_obj, ensure_ascii=False),
+                verified_publisher[:100],
                 now,
             ),
         )
@@ -2270,9 +2342,210 @@ def _peer_mock_from_row(row: sqlite3.Row) -> dict[str, Any]:
     }
 
 
+
+
+# ============================================================================
+# Phase 10A — Signed Community Packs, DPDP Readiness Ledger & Receipts,
+# and Privacy-Safe Opt-In Local Funnel Metrics
+# ============================================================================
+
+OFFICIAL_PACK_PUBLISHER_ID = "prepped-official"
+OFFICIAL_PACK_PUBLISHER_NAME = "Prepped Official"
+OFFICIAL_PACK_KEY_ID = "prepped-curated-v1"
+_OFFICIAL_PACK_VERIFICATION_TAG = "prepped-local-curated-integrity-v1"
+
+DPDP_POLICY_VERSION = "dpdp-2026.1"
+DPDP_CONSENT_SCOPES: tuple[dict[str, Any], ...] = (
+    {
+        "scope": "local_storage",
+        "title": "Local SQLite Study Record",
+        "description": "Store practice transcripts, FSRS-6 memory cards, sprints, and autopsies locally on 127.0.0.1 with 0600 permissions.",
+        "default_granted": True,
+    },
+    {
+        "scope": "voice_mic",
+        "title": "Local Microphone & Speech-to-Text",
+        "description": "Process microphone audio in memory for transcription and fluency metrics. Raw audio is never saved to disk.",
+        "default_granted": False,
+    },
+    {
+        "scope": "webcam_ram_only",
+        "title": "RAM-Only Webcam Presence Mirror",
+        "description": "Optional camera preview and temporary 60-second RAM replay. Zero disk files and zero uploads.",
+        "default_granted": False,
+    },
+    {
+        "scope": "cloud_ai",
+        "title": "Optional BYOK Cloud AI Coaching",
+        "description": "Send PII-redacted text to your chosen provider only when you explicitly confirm each request.",
+        "default_granted": False,
+    },
+    {
+        "scope": "local_funnel_telemetry",
+        "title": "Opt-In Local Pilot Funnel Metrics",
+        "description": "Count anonymous local milestone events (e.g. session_completed, mock_completed) for pilot evaluation. Never logs transcript text or PII.",
+        "default_granted": False,
+    },
+)
+
+ALLOWED_FUNNEL_EVENTS: frozenset[str] = frozenset({
+    "session_started",
+    "session_completed",
+    "mock_completed",
+    "sprint_created",
+    "autopsy_logged",
+    "pack_installed",
+    "peer_mock_saved",
+    "memory_reviewed",
+    "commute_turn_completed",
+})
+
+
+def _canonical_pack_bytes(pack: dict[str, Any]) -> bytes:
+    unsigned = {k: v for k, v in pack.items() if k != "signature"}
+    return json.dumps(unsigned, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
+def sign_community_pack(
+    pack: dict[str, Any],
+    *,
+    publisher_id: str,
+    publisher_name: str = "",
+    passphrase: str,
+    key_id: str = "v1",
+) -> dict[str, Any]:
+    """Attach a deterministic HMAC-SHA256 integrity signature to a validated community pack."""
+    validated = validate_community_pack(pack)
+    pub_id = _assert_safe_text(publisher_id, "publisher_id", max_len=80, required=True)
+    pub_name = _assert_safe_text(publisher_name or pub_id, "publisher_name", max_len=100, required=True)
+    kid = _assert_safe_text(key_id or "v1", "key_id", max_len=40, required=True)
+    key_material = str(passphrase or "").strip()
+    if len(key_material) < 8:
+        raise ValueError("Publisher signing passphrase must be at least 8 characters.")
+    digest = hmac.new(
+        key_material.encode("utf-8"),
+        _canonical_pack_bytes(validated),
+        hashlib.sha256,
+    ).hexdigest()
+    return {
+        **validated,
+        "signature": {
+            "alg": "hmac-sha256",
+            "publisher_id": pub_id,
+            "publisher_name": pub_name,
+            "key_id": kid,
+            "sig": digest,
+        },
+    }
+
+
+def verify_community_pack_signature(
+    pack: dict[str, Any],
+    *,
+    passphrase: str | None = None,
+) -> dict[str, Any]:
+    """Verify a signed .prepped-pack.json against a supplied publisher passphrase or built-in curated key."""
+    validated = validate_community_pack(pack)
+    sig = validated.get("signature")
+    if not sig:
+        return {
+            "signed": False,
+            "valid": False,
+            "publisher_id": "",
+            "publisher_name": "",
+            "note": "Pack is unsigned (schema-valid community JSON, no publisher signature attached).",
+        }
+    key_material = (passphrase or "").strip()
+    if not key_material and sig.get("publisher_id") == OFFICIAL_PACK_PUBLISHER_ID:
+        key_material = _OFFICIAL_PACK_VERIFICATION_TAG
+    if not key_material:
+        return {
+            "signed": True,
+            "valid": False,
+            "publisher_id": sig.get("publisher_id", ""),
+            "publisher_name": sig.get("publisher_name", ""),
+            "note": "Pack carries a publisher signature — enter the publisher's verification passphrase to verify integrity.",
+        }
+    expected = hmac.new(
+        key_material.encode("utf-8"),
+        _canonical_pack_bytes(validated),
+        hashlib.sha256,
+    ).hexdigest()
+    ok = hmac.compare_digest(expected, str(sig.get("sig") or "").lower())
+    return {
+        "signed": True,
+        "valid": ok,
+        "publisher_id": sig.get("publisher_id", ""),
+        "publisher_name": sig.get("publisher_name", ""),
+        "key_id": sig.get("key_id", ""),
+        "note": (
+            f"Verified cryptographic signature from {sig.get('publisher_name') or sig.get('publisher_id')}."
+            if ok
+            else "Signature mismatch — pack content was modified or the passphrase does not match."
+        ),
+    }
+
+
+def _current_dpdp_consents(conn: sqlite3.Connection) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    rows = conn.execute(
+        "SELECT id, scope, granted, policy_version, note, recorded_at FROM dpdp_consent_ledger ORDER BY recorded_at DESC, rowid DESC LIMIT 100"
+    ).fetchall()
+    history = [dict(r) for r in rows]
+    latest_by_scope: dict[str, dict[str, Any]] = {}
+    for entry in history:
+        if entry["scope"] not in latest_by_scope:
+            latest_by_scope[entry["scope"]] = entry
+
+    effective: list[dict[str, Any]] = []
+    for meta in DPDP_CONSENT_SCOPES:
+        sc = meta["scope"]
+        latest = latest_by_scope.get(sc)
+        effective.append({
+            "scope": sc,
+            "title": meta["title"],
+            "description": meta["description"],
+            "granted": bool(latest["granted"]) if latest is not None else bool(meta["default_granted"]),
+            "recorded_at": latest["recorded_at"] if latest is not None else None,
+            "policy_version": latest["policy_version"] if latest is not None else DPDP_POLICY_VERSION,
+        })
+    return effective, history[:30]
+
+
+def _is_funnel_telemetry_enabled(conn: sqlite3.Connection) -> bool:
+    row = conn.execute(
+        "SELECT granted FROM dpdp_consent_ledger WHERE scope = 'local_funnel_telemetry' ORDER BY recorded_at DESC, rowid DESC LIMIT 1"
+    ).fetchone()
+    return bool(row["granted"]) if row is not None else False
+
+
+class PackSignRequest(BaseModel):
+    pack: dict[str, Any]
+    publisher_id: str = Field(min_length=2, max_length=80)
+    publisher_name: str = Field(default="", max_length=100)
+    passphrase: str = Field(min_length=8, max_length=200)
+    key_id: str = Field(default="v1", max_length=40)
+
+
+class PackVerifyRequest(BaseModel):
+    pack: dict[str, Any]
+    passphrase: str = Field(default="", max_length=200)
+
+
+class DpdpConsentRequest(BaseModel):
+    scope: str = Field(min_length=2, max_length=60)
+    granted: bool
+    note: str = Field(default="", max_length=240)
+
+
+class FunnelEventRequest(BaseModel):
+    event_name: str = Field(min_length=2, max_length=60)
+    surface: str = Field(default="app", max_length=40)
+
+
 class PackImportRequest(BaseModel):
     pack: dict[str, Any]
     install_memory_cards: bool = True
+    verify_passphrase: str = Field(default="", max_length=200)
 
 
 class PeerTurnPayload(BaseModel):
@@ -2606,16 +2879,27 @@ def create_realworld_router(db_path: Path) -> APIRouter:
             validated = validate_community_pack(payload.pack)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+        ver_pub = ""
+        if validated.get("signature"):
+            ver = verify_community_pack_signature(validated, passphrase=payload.verify_passphrase or None)
+            if payload.verify_passphrase and not ver["valid"]:
+                raise HTTPException(status_code=400, detail=ver["note"])
+            if ver["valid"]:
+                ver_pub = ver["publisher_name"] or ver["publisher_id"]
         with connect_database(Path(db_path)) as conn:
             pack_obj, queued = _persist_validated_pack(
                 conn,
                 validated,
                 install_memory_cards=payload.install_memory_cards,
+                verified_publisher=ver_pub,
             )
         return {
             "pack": pack_obj,
             "memory_cards_queued": queued,
-            "note": f"Installed '{pack_obj['title']}' ({pack_obj['question_count']} questions)" + (f" and added {queued} Memory card(s)." if queued else "."),
+            "verified_publisher": pack_obj.get("verified_publisher", ""),
+            "note": f"Installed '{pack_obj['title']}' ({pack_obj['question_count']} questions)"
+            + (f" · Verified: {ver_pub}" if ver_pub else "")
+            + (f" and added {queued} Memory card(s)." if queued else "."),
         }
 
     @router.post("/packs/install-builtin/{pack_slug}", status_code=201)
@@ -2624,9 +2908,20 @@ def create_realworld_router(db_path: Path) -> APIRouter:
         match = next((bp for bp in BUILTIN_COMMUNITY_PACKS if bp["id"] == pack_slug), None)
         if match is None:
             raise HTTPException(status_code=404, detail="Built-in community pack not found.")
-        validated = validate_community_pack(match)
+        signed = sign_community_pack(
+            match,
+            publisher_id=OFFICIAL_PACK_PUBLISHER_ID,
+            publisher_name=OFFICIAL_PACK_PUBLISHER_NAME,
+            passphrase=_OFFICIAL_PACK_VERIFICATION_TAG,
+            key_id=OFFICIAL_PACK_KEY_ID,
+        )
         with connect_database(Path(db_path)) as conn:
-            pack_obj, queued = _persist_validated_pack(conn, validated, install_memory_cards=True)
+            pack_obj, queued = _persist_validated_pack(
+                conn,
+                signed,
+                install_memory_cards=True,
+                verified_publisher=OFFICIAL_PACK_PUBLISHER_NAME,
+            )
         return {
             "pack": pack_obj,
             "memory_cards_queued": queued,
@@ -2656,10 +2951,18 @@ def create_realworld_router(db_path: Path) -> APIRouter:
                     "studio": p["studio"],
                     "memory_cards": p["memory_cards"],
                 }
+                if p.get("signature"):
+                    exported["signature"] = p["signature"]
         if exported is None:
             match = next((bp for bp in BUILTIN_COMMUNITY_PACKS if bp["id"] == pack_id), None)
             if match is not None:
-                exported = dict(match)
+                exported = sign_community_pack(
+                    match,
+                    publisher_id=OFFICIAL_PACK_PUBLISHER_ID,
+                    publisher_name=OFFICIAL_PACK_PUBLISHER_NAME,
+                    passphrase=_OFFICIAL_PACK_VERIFICATION_TAG,
+                    key_id=OFFICIAL_PACK_KEY_ID,
+                )
         if exported is None:
             raise HTTPException(status_code=404, detail="Community pack not found.")
         slug = re.sub(r"[^a-z0-9-]+", "-", str(exported["id"]).lower()).strip("-") or "prepped-pack"
@@ -2747,6 +3050,155 @@ def create_realworld_router(db_path: Path) -> APIRouter:
             cur = conn.execute("DELETE FROM peer_mock_sessions WHERE id = ?", (peer_mock_id,))
             if cur.rowcount == 0:
                 raise HTTPException(status_code=404, detail="Peer mock debrief not found.")
+        return None
+
+    @router.post("/packs/sign")
+    def post_sign_pack(payload: PackSignRequest) -> dict[str, Any]:
+        try:
+            signed = sign_community_pack(
+                payload.pack,
+                publisher_id=payload.publisher_id,
+                publisher_name=payload.publisher_name,
+                passphrase=payload.passphrase,
+                key_id=payload.key_id,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {
+            "pack": signed,
+            "signature": signed["signature"],
+            "note": f"Signed pack cryptographically for publisher '{signed['signature']['publisher_name']}' (HMAC-SHA256).",
+        }
+
+    @router.post("/packs/verify-signature")
+    def post_verify_pack_signature(payload: PackVerifyRequest) -> dict[str, Any]:
+        try:
+            return verify_community_pack_signature(payload.pack, passphrase=payload.passphrase or None)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @router.get("/dpdp/status")
+    def get_dpdp_status() -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            consents, history = _current_dpdp_consents(conn)
+        return {
+            "policy_version": DPDP_POLICY_VERSION,
+            "guarantees": [
+                "100% local loopback storage (127.0.0.1) with private 0600/0700 filesystem permissions.",
+                "Zero raw voice or video retention on disk or server (ephemeral RAM-only processing).",
+                "Explicit per-scope consent ledger with instant withdrawal, JSON export, and full purge.",
+            ],
+            "consents": consents,
+            "ledger_history": history,
+        }
+
+    @router.post("/dpdp/consent", status_code=201)
+    def post_dpdp_consent(payload: DpdpConsentRequest) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        valid_scopes = {s["scope"] for s in DPDP_CONSENT_SCOPES}
+        if payload.scope not in valid_scopes:
+            raise HTTPException(status_code=400, detail=f"Unsupported DPDP consent scope: {payload.scope}")
+        now = _rw_now()
+        cid = str(uuid4())
+        with connect_database(Path(db_path)) as conn:
+            conn.execute(
+                """
+                INSERT INTO dpdp_consent_ledger (id, scope, granted, policy_version, note, recorded_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (cid, payload.scope, 1 if payload.granted else 0, DPDP_POLICY_VERSION, payload.note.strip()[:240], now),
+            )
+            consents, history = _current_dpdp_consents(conn)
+        return {
+            "entry_id": cid,
+            "scope": payload.scope,
+            "granted": payload.granted,
+            "consents": consents,
+            "ledger_history": history,
+            "note": f"Recorded DPDP consent ({'granted' if payload.granted else 'withdrawn'}) for '{payload.scope}'.",
+        }
+
+    @router.get("/dpdp/receipt")
+    def get_dpdp_receipt() -> Response:
+        initialize_realworld_database(Path(db_path))
+        now = _rw_now()
+        with connect_database(Path(db_path)) as conn:
+            consents, history = _current_dpdp_consents(conn)
+            inventory: dict[str, int] = {}
+            for tbl in (
+                "sessions", "answers", "learning_attempts", "learning_memory",
+                "career_sessions", "mock_interviews", "interview_sprints",
+                "interview_autopsies", "community_packs", "peer_mock_sessions",
+                "dpdp_consent_ledger", "local_funnel_events",
+            ):
+                try:
+                    inventory[tbl] = int(conn.execute(f'SELECT COUNT(*) AS n FROM "{tbl}"').fetchone()["n"])
+                except sqlite3.OperationalError:
+                    inventory[tbl] = 0
+        receipt_body = {
+            "receipt_type": "prepped-dpdp-compliance-receipt",
+            "policy_version": DPDP_POLICY_VERSION,
+            "issued_at": now,
+            "data_residency": "Local device only (127.0.0.1 loopback SQLite)",
+            "biometric_audio_stored": False,
+            "biometric_video_stored": False,
+            "consents": consents,
+            "record_inventory": inventory,
+            "recent_ledger_entries": history[:20],
+        }
+        fingerprint = hashlib.sha256(
+            json.dumps(receipt_body, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        receipt = {**receipt_body, "sha256_fingerprint": fingerprint}
+        filename = "prepped-dpdp-receipt-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + ".json"
+        return Response(
+            content=json.dumps(receipt, indent=2, ensure_ascii=False) + "\n",
+            media_type="application/json",
+            headers={
+                "Content-Disposition": f'attachment; filename="{filename}"',
+                "Cache-Control": "no-store",
+                "X-Content-Type-Options": "nosniff",
+            },
+        )
+
+    @router.post("/telemetry/event")
+    def post_telemetry_event(payload: FunnelEventRequest) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        if payload.event_name not in ALLOWED_FUNNEL_EVENTS:
+            raise HTTPException(status_code=400, detail="Unsupported telemetry event name.")
+        with connect_database(Path(db_path)) as conn:
+            if not _is_funnel_telemetry_enabled(conn):
+                return {"recorded": False, "reason": "Opt-in local funnel metrics are disabled in DPDP Privacy settings."}
+            eid = str(uuid4())
+            conn.execute(
+                "INSERT INTO local_funnel_events (id, event_name, surface, recorded_at) VALUES (?, ?, ?, ?)",
+                (eid, payload.event_name, payload.surface.strip()[:40] or "app", _rw_now()),
+            )
+        return {"recorded": True, "id": eid, "event_name": payload.event_name}
+
+    @router.get("/telemetry/summary")
+    def get_telemetry_summary() -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            enabled = _is_funnel_telemetry_enabled(conn)
+            rows = conn.execute(
+                "SELECT event_name, COUNT(*) AS cnt FROM local_funnel_events GROUP BY event_name ORDER BY cnt DESC"
+            ).fetchall()
+            total = sum(int(r["cnt"]) for r in rows)
+        counts = {r["event_name"]: int(r["cnt"]) for r in rows}
+        return {
+            "enabled": enabled,
+            "total_events": total,
+            "counts": counts,
+            "privacy_note": "Strictly local anonymous event counters only — zero transcript text, names, or audio ever recorded.",
+        }
+
+    @router.delete("/telemetry", status_code=204)
+    def delete_telemetry() -> None:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            conn.execute("DELETE FROM local_funnel_events")
         return None
 
     return router

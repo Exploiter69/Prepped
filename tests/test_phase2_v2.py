@@ -66,11 +66,13 @@ def test_phase2_fsrs6_target_date_cap_starter_decks_and_schema_v6_upgrade(tmp_pa
         assert set(card["interval_previews"]) == {"again", "hard", "good", "easy"}
         assert card["interval_previews"]["easy"] <= 3
 
-        # Verify v5 backup upgrades cleanly to Schema v6 on restore
-        v6_backup = client.get("/api/data/export").json()
-        assert v6_backup["database_schema_version"] == 6
-        v5_backup = json.loads(json.dumps(v6_backup))
+        # Verify v5 backup upgrades cleanly to Schema v7 on restore
+        v7_backup = client.get("/api/data/export").json()
+        assert v7_backup["database_schema_version"] == 7
+        v5_backup = json.loads(json.dumps(v7_backup))
         v5_backup["database_schema_version"] = 5
+        for tbl in ("interview_sprints", "interview_autopsies", "community_packs", "peer_mock_sessions", "dpdp_consent_ledger", "local_funnel_events"):
+            v5_backup["tables"].pop(tbl, None)
         for c in v5_backup["tables"]["learning_memory"]:
             for col in ("fsrs_stability", "fsrs_difficulty", "fsrs_state", "fsrs_desired_retention"):
                 c.pop(col, None)
@@ -79,7 +81,7 @@ def test_phase2_fsrs6_target_date_cap_starter_decks_and_schema_v6_upgrade(tmp_pa
                 p.pop(col, None)
         restored = client.post("/api/data/restore", json={**v5_backup, "confirm_replace": True})
         assert restored.status_code == 200, restored.text
-        assert client.get("/api/data/status").json()["database_schema_version"] == 6
+        assert client.get("/api/data/status").json()["database_schema_version"] == 7
 
 
 def test_phase2_in_memory_vad_acoustic_fluency_and_local_stt_adapters(tmp_path: Path) -> None:

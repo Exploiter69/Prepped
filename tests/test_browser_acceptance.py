@@ -2335,3 +2335,26 @@ def test_phase9f_community_packs_and_peer_mock_facilitator(
         page.locator("#peer-next-turn-btn").click()
 
     page.wait_for_function("() => document.querySelector('#peer-debrief-history').textContent.includes('Backend & Systems Defense')")
+
+
+def test_phase10a_dpdp_ledger_and_verified_signed_pack(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Settings -> Privacy: DPDP Act Consent Ledger renders & toggles opt-in local pilot counters.
+    page.locator("#profile-nav-toggle").click()
+    page.locator("#dpdp-ledger-box").wait_for(state="visible")
+    tel_chk = page.locator('input[data-dpdp-scope="local_funnel_telemetry"]')
+    tel_chk.wait_for(state="visible")
+    assert not tel_chk.is_checked()
+    tel_chk.click()
+    page.wait_for_function("() => document.querySelector('#dpdp-telemetry-summary').textContent.includes('active')")
+
+    # 2. Career -> Packs: Installing built-in pack shows Verified Publisher badge.
+    page.locator("#career-toggle").click()
+    page.locator('#career-stage-tabs button[data-career-nav="packs"]').click()
+    page.locator('button[data-install-builtin="cybersecurity-intern-pack"]').click()
+    page.wait_for_function("() => document.querySelector('#packs-installed-list').textContent.includes('Verified: Prepped Official')")

@@ -7,30 +7,31 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p9f">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p9f">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p10a">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p10a">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p9f">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p9f">
-    <script src="/static/audio-visualizer.js?v=atelier-p9f" defer></script>
-    <script src="/static/voice.js?v=atelier-p9f" defer></script>
-    <script src="/static/app.js?v=atelier-p9f" defer></script>
-    <script src="/static/learning.js?v=atelier-p9f" defer></script>
-    <script src="/static/memory.js?v=atelier-p9f" defer></script>
-    <script src="/static/career.js?v=atelier-p9f" defer></script>
-    <script src="/static/charts.js?v=atelier-p9f" defer></script>
-    <script src="/static/progress.js?v=atelier-p9f" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p9f" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p9f" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p9f" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p9f" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p9f" defer></script>
-    <script src="/static/motion.js?v=atelier-p9f" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p9f" defer></script>
-    <script src="/static/presence-commute.js?v=atelier-p9f" defer></script>
-    <script src="/static/packs-peer.js?v=atelier-p9f" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p10a">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p10a">
+    <script src="/static/audio-visualizer.js?v=atelier-p10a" defer></script>
+    <script src="/static/voice.js?v=atelier-p10a" defer></script>
+    <script src="/static/app.js?v=atelier-p10a" defer></script>
+    <script src="/static/learning.js?v=atelier-p10a" defer></script>
+    <script src="/static/memory.js?v=atelier-p10a" defer></script>
+    <script src="/static/career.js?v=atelier-p10a" defer></script>
+    <script src="/static/charts.js?v=atelier-p10a" defer></script>
+    <script src="/static/progress.js?v=atelier-p10a" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p10a" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p10a" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p10a" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p10a" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p10a" defer></script>
+    <script src="/static/motion.js?v=atelier-p10a" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p10a" defer></script>
+    <script src="/static/presence-commute.js?v=atelier-p10a" defer></script>
+    <script src="/static/packs-peer.js?v=atelier-p10a" defer></script>
+    <script src="/static/trust-benchmarks.js?v=atelier-p10a" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -385,6 +386,18 @@
           <p class="section-help">Export your full learning record as unencrypted JSON or perform a validated full-replacement restore inside Progress → Backup &amp; Data.</p>
           <div class="career-project-actions">
             <button id="settings-open-backup-btn" class="button button-secondary" type="button">Open Backup &amp; Restore →</button>
+            <a id="dpdp-download-receipt-btn" class="button button-secondary" href="/api/realworld/dpdp/receipt" download>Download DPDP Compliance Receipt (.json)</a>
+            <button id="dpdp-refresh-btn" class="button button-quiet" type="button">Refresh ledger</button>
+          </div>
+          <div id="dpdp-ledger-box" class="dpdp-ledger-box" aria-labelledby="dpdp-ledger-title">
+            <div class="rw-card-topline">
+              <strong id="dpdp-ledger-title">India DPDP Act Consent Ledger (Granular Local Control)</strong>
+              <span class="chip g">Zero Voice/Video Retention</span>
+            </div>
+            <div id="dpdp-consents-list" class="dpdp-consents-list"></div>
+            <p id="dpdp-status-note" class="section-help" role="status" aria-live="polite"></p>
+            <div id="dpdp-telemetry-summary" class="dpdp-telemetry-summary"></div>
+            <button id="dpdp-telemetry-clear-btn" class="button button-quiet button-danger-text hidden" type="button">Clear local pilot counters</button>
           </div>
           <div id="settings-purge-zone" class="settings-purge-zone">
             <div>
@@ -1329,9 +1342,20 @@
                 <input id="packs-import-memory" type="checkbox" checked>
               </label>
               <p id="packs-import-status" class="status" role="status" aria-live="polite"></p>
+              <label for="packs-verify-passphrase">Publisher verification passphrase (optional, for signed club/TPO packs)</label>
+              <input id="packs-verify-passphrase" type="password" autocomplete="off" maxlength="200" placeholder="Leave blank for unsigned or Prepped Official packs">
               <div class="form-actions">
                 <button id="packs-import-btn" class="button button-primary" type="button">Validate &amp; Install Pack →</button>
               </div>
+              <details class="pack-sign-drawer">
+                <summary>TPO / Club Publisher: Sign Pack JSON (HMAC-SHA256)</summary>
+                <div class="profile-fields">
+                  <div><label for="pack-sign-pub-id">Publisher ID / College</label><input id="pack-sign-pub-id" maxlength="80" placeholder="e.g. VGU-TPO-Cell"></div>
+                  <div><label for="pack-sign-passphrase">Signing passphrase (8+ chars)</label><input id="pack-sign-passphrase" type="password" autocomplete="off" maxlength="200" placeholder="Shared with your batch"></div>
+                </div>
+                <p id="packs-sign-status" class="section-help" role="status" aria-live="polite"></p>
+                <button id="packs-sign-btn" class="button button-secondary" type="button">Sign JSON in box above</button>
+              </details>
               <div class="divider"></div>
               <form id="packs-author-form" class="packs-author-form">
                 <span class="meta-label">QUICK PACK BUILDER (FOR COLLEGE GROUPS / TELEGRAM)</span>

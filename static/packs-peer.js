@@ -168,10 +168,19 @@
       head.className = "rw-card-topline";
       const title = document.createElement("strong");
       title.textContent = pack.title;
+      const badges = document.createElement("div");
+      badges.className = "rw-habit-meta";
+      if (pack.is_verified && pack.verified_publisher) {
+        const verChip = document.createElement("span");
+        verChip.className = "chip g";
+        verChip.textContent = `Verified: ${pack.verified_publisher} ✓`;
+        badges.append(verChip);
+      }
       const meta = document.createElement("span");
       meta.className = "chip";
       meta.textContent = `v${pack.version} · ${pack.author} · ${pack.question_count} Qs`;
-      head.append(title, meta);
+      badges.append(meta);
+      head.append(title, badges);
 
       const desc = document.createElement("p");
       desc.className = "section-help";
@@ -228,6 +237,7 @@
         body: JSON.stringify({
           pack: parsed,
           install_memory_cards: Boolean($("#packs-import-memory")?.checked ?? true),
+          verify_passphrase: ($("#packs-verify-passphrase")?.value || "").trim(),
         }),
       });
       if (status) { status.textContent = res.note; status.classList.remove("error"); }
@@ -561,6 +571,33 @@
       peerState.active = false;
       $("#peer-live-stage")?.classList.add("hidden");
       $("#peer-setup-grid")?.classList.remove("hidden");
+    });
+
+    $("#packs-sign-btn")?.addEventListener("click", async () => {
+      const raw = ($("#packs-json-input")?.value || "").trim();
+      const pubId = ($("#pack-sign-pub-id")?.value || "").trim();
+      const passphrase = ($("#pack-sign-passphrase")?.value || "").trim();
+      const status = $("#packs-sign-status");
+      if (!raw || !pubId || passphrase.length < 8) {
+        if (status) { status.textContent = "Paste pack JSON above, enter a publisher ID, and use an 8+ character passphrase."; status.classList.add("error"); }
+        return;
+      }
+      let parsed = null;
+      try { parsed = JSON.parse(raw); } catch {
+        if (status) { status.textContent = "Invalid JSON in pack box above."; status.classList.add("error"); }
+        return;
+      }
+      try {
+        const res = await api("/api/realworld/packs/sign", {
+          method: "POST",
+          body: JSON.stringify({ pack: parsed, publisher_id: pubId, publisher_name: pubId, passphrase }),
+        });
+        if ($("#packs-json-input")) $("#packs-json-input").value = JSON.stringify(res.pack, null, 2);
+        if (status) { status.textContent = res.note; status.classList.remove("error"); }
+        window.PreppedToast?.("Pack cryptographically signed (HMAC-SHA256).");
+      } catch (err) {
+        if (status) { status.textContent = err.message; status.classList.add("error"); }
+      }
     });
   });
 })();

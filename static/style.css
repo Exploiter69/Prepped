@@ -6751,3 +6751,62 @@ input[type="file"]::file-selector-button:hover {
   flex-direction: column;
   gap: 10px;
 }
+
+
+/* ==========================================================================
+   Phase 10A — DPDP Consent Ledger & Signed Community Packs
+   ========================================================================== */
+.dpdp-ledger-box {
+  margin: 14px 0;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dpdp-consents-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dpdp-consent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+.dpdp-consent-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.dpdp-consent-copy strong {
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+.dpdp-telemetry-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pack-sign-drawer {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+.pack-sign-drawer > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+}

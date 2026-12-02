@@ -126,7 +126,7 @@ def create_app(
         initialize_ai_database(Path(db_path))
         initialize_realworld_database(Path(db_path))
         with connect_database(Path(db_path)) as ver_conn:
-            ver_conn.execute("PRAGMA user_version = 6")
+            ver_conn.execute("PRAGMA user_version = 7")
         validate_content_bundle(Path(curriculum_path))
         yield
 
