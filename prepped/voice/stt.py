@@ -113,7 +113,7 @@ class VoskSTT(SpeechToTextEngine):
 
 
 class GroqWhisperSTT(SpeechToTextEngine):
-    """Groq-hosted Whisper transcription adapter (opt-in via GROQ_API_KEY).
+    """Groq-hosted fast Whisper transcription adapter (opt-in via GROQ_API_KEY).
 
     PCM is wrapped as an in-memory WAV and sent directly to Groq. No audio
     file is written to disk. The API key is read only by the server process.
@@ -122,7 +122,7 @@ class GroqWhisperSTT(SpeechToTextEngine):
     name = "groq-whisper"
     remote = True
     endpoint = "https://api.groq.com/openai/v1/audio/transcriptions"
-    model_name = "whisper-large-v3"
+    model_name = "whisper-large-v3-turbo"
 
     def __init__(self, api_key: str, *, timeout_seconds: float = 45.0) -> None:
         self.api_key = api_key.strip()
@@ -178,7 +178,7 @@ class GroqWhisperSTT(SpeechToTextEngine):
                 response = client.post(
                     self.endpoint,
                     headers={"Authorization": f"Bearer {self.api_key}"},
-                    data={"model": self.model_name, "response_format": "json", "prompt": prompt},
+                    data={"model": self.model_name, "response_format": "json", "language": "en", "prompt": prompt},
                     files={"file": ("answer.wav", wav_bytes, "audio/wav")},
                 )
                 response.raise_for_status()
@@ -207,3 +207,160 @@ class GroqWhisperSTT(SpeechToTextEngine):
         if not isinstance(text, str) or not text.strip():
             raise NoSpeechDetected("Groq did not detect speech. Try recording again or type your answer.")
         return text.strip()
+
+
+
+class WhisperCppSTT(SpeechToTextEngine):
+    """Optional quantized local Whisper adapter (whisper.cpp CLI or faster-whisper).
+
+    Improves Indian-English offline accuracy over Vosk while fitting within an
+    8 GB RAM laptop envelope (tiny.en / base.en / small.en GGML q4_0 or int8).
+    Processes WAV strictly via in-memory pipes or ephemeral /dev/shm where available.
+    """
+
+    name = "whisper-local"
+
+    def __init__(self, model_path: Path, *, binary: str | None = None, timeout_seconds: float = 45.0) -> None:
+        self.model_path = Path(model_path)
+        self.binary = binary
+        self.timeout_seconds = timeout_seconds
+        self._recognise_lock = threading.Lock()
+
+    def _find_cli(self) -> str | None:
+        import shutil
+
+        for candidate in ([self.binary] if self.binary else []) + ["whisper-cli", "whisper-cpp", "main"]:
+            if candidate:
+                found = shutil.which(candidate)
+                if found:
+                    return found
+        return None
+
+    def status(self) -> EngineStatus:
+        cli = self._find_cli()
+        has_faster = importlib.util.find_spec("faster_whisper") is not None
+        if not self.model_path.exists() and not has_faster:
+            return EngineStatus(
+                kind="stt",
+                engine=self.name,
+                available=False,
+                model=self.model_path.name,
+                detail="Quantized Whisper model not found. Place a GGML model (e.g. ggml-base.en-q4_0.bin) in models/ or install faster-whisper.",
+            )
+        if cli is None and not has_faster:
+            return EngineStatus(
+                kind="stt",
+                engine=self.name,
+                available=False,
+                model=self.model_path.name,
+                detail="Neither whisper-cli (whisper.cpp) nor faster-whisper is installed. Falling back to Vosk or text input.",
+            )
+        backend = "whisper.cpp" if (cli and self.model_path.is_file()) else "faster-whisper"
+        return EngineStatus(
+            kind="stt",
+            engine=self.name,
+            available=True,
+            model=self.model_path.name,
+            detail=f"Local quantized Whisper ({backend}) is ready on-device.",
+        )
+
+    def transcribe(self, pcm: bytes) -> str:
+        import io
+        import subprocess
+        import tempfile
+        import wave
+
+        if not pcm:
+            raise NoSpeechDetected("No audio was received. Try recording again or type your answer.")
+
+        from prepped.voice.vad import trim_silence_pcm
+
+        trimmed = trim_silence_pcm(pcm)
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as wav:
+            wav.setnchannels(1)
+            wav.setsampwidth(2)
+            wav.setframerate(16_000)
+            wav.writeframes(trimmed)
+        wav_bytes = buf.getvalue()
+
+        cli = self._find_cli()
+        if cli and self.model_path.is_file():
+            shm_root = "/dev/shm" if Path("/dev/shm").is_dir() else None
+            with self._recognise_lock:
+                with tempfile.NamedTemporaryFile(suffix=".wav", dir=shm_root, delete=True) as tmp:
+                    tmp.write(wav_bytes)
+                    tmp.flush()
+                    try:
+                        proc = subprocess.run(
+                            [cli, "-m", str(self.model_path), "-f", tmp.name, "-l", "en", "--no-timestamps"],
+                            capture_output=True,
+                            text=True,
+                            timeout=self.timeout_seconds,
+                            check=False,
+                        )
+                    except subprocess.TimeoutExpired as exc:
+                        raise SpeechEngineError("Local Whisper transcription timed out. Try a shorter clip or type your answer.") from exc
+                    if proc.returncode != 0:
+                        raise SpeechEngineError("Local whisper.cpp failed to transcribe the recording.")
+                    text = " ".join(proc.stdout.split())
+                    if not text:
+                        raise NoSpeechDetected("No clear speech was recognised. Try again or type your answer.")
+                    return text
+
+        if importlib.util.find_spec("faster_whisper") is not None:
+            from faster_whisper import WhisperModel  # type: ignore
+
+            model_ref = str(self.model_path) if self.model_path.exists() else "base.en"
+            with self._recognise_lock:
+                model = WhisperModel(model_ref, device="cpu", compute_type="int8")
+                segments, _ = model.transcribe(io.BytesIO(wav_bytes), language="en", vad_filter=False)
+                text = " ".join(seg.text.strip() for seg in segments if seg.text.strip()).strip()
+            if not text:
+                raise NoSpeechDetected("No clear speech was recognised. Try again or type your answer.")
+            return text
+
+        raise VoiceUnavailable("No local Whisper runtime is installed.")
+
+
+class MoonshineSTT(SpeechToTextEngine):
+    """Optional variable-length local Moonshine ONNX adapter (zero 30s padding overhead)."""
+
+    name = "moonshine-onnx"
+
+    def __init__(self, model_name: str = "moonshine/base") -> None:
+        self.model_name = model_name
+        self._recognise_lock = threading.Lock()
+
+    def status(self) -> EngineStatus:
+        if importlib.util.find_spec("moonshine_onnx") is None:
+            return EngineStatus(
+                kind="stt",
+                engine=self.name,
+                available=False,
+                model=self.model_name,
+                detail="moonshine-onnx is not installed. Install moonshine-onnx or use Whisper/Vosk.",
+            )
+        return EngineStatus(
+            kind="stt",
+            engine=self.name,
+            available=True,
+            model=self.model_name,
+            detail="Local Moonshine ONNX variable-length STT is ready.",
+        )
+
+    def transcribe(self, pcm: bytes) -> str:
+        if not pcm:
+            raise NoSpeechDetected("No audio was received. Try recording again or type your answer.")
+        if importlib.util.find_spec("moonshine_onnx") is None:
+            raise VoiceUnavailable("moonshine-onnx is not installed.")
+        import numpy as np  # type: ignore
+        import moonshine_onnx  # type: ignore
+
+        samples = np.frombuffer(pcm[: len(pcm) - (len(pcm) % 2)], dtype=np.int16).astype(np.float32) / 32768.0
+        with self._recognise_lock:
+            result = moonshine_onnx.transcribe(samples, self.model_name)
+        text = " ".join(result).strip() if isinstance(result, list) else str(result).strip()
+        if not text:
+            raise NoSpeechDetected("No clear speech was recognised. Try again or type your answer.")
+        return text

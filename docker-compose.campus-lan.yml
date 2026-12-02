@@ -1,0 +1,36 @@
+# Prepped — College Lab On-Premises LAN Deployment (Up to 120 lab PCs, Zero Internet Burn)
+# Usage:
+#   docker compose -f docker-compose.campus-lan.yml up -d
+# Optional shared lab GPU Ollama server:
+#   docker compose -f docker-compose.campus-lan.yml --profile lab-ollama up -d
+
+services:
+  prepped-campus:
+    build: .
+    container_name: prepped-campus-lan
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      PREPPED_ALLOW_LAN: "1"
+      PREPPED_ALLOWED_HOSTS: "prepped.college.local"
+      PREPPED_DATA_DIR: "/data"
+      PREPPED_OLLAMA_URL: "http://lab-ollama:11434"
+    volumes:
+      - prepped_campus_data:/data
+      - prepped_campus_models:/app/models
+
+  lab-ollama:
+    image: ollama/ollama:latest
+    container_name: prepped-lab-ollama
+    profiles: ["lab-ollama"]
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - prepped_ollama_models:/root/.ollama
+
+volumes:
+  prepped_campus_data:
+  prepped_campus_models:
+  prepped_ollama_models:

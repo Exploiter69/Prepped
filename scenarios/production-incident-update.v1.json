@@ -1,0 +1,49 @@
+{
+  "id": "production-incident-update",
+  "version": "1.0.0",
+  "title": "Production Bug & Incident Stakeholder Update",
+  "description": "Give a calm, factual incident update to product and engineering leads: user impact first, containment status, root-cause timeline, and preventive tests.",
+  "role": "Incident Commander / Product Lead",
+  "estimated_minutes": 6,
+  "questions": [
+    {
+      "id": "inc_impact",
+      "prompt": "In 20 seconds, summarize what broke in production, who is affected, and whether the issue is currently contained."
+    },
+    {
+      "id": "inc_containment",
+      "prompt": "What immediate rollback or mitigation step did you take, and how did you confirm service health recovered?"
+    },
+    {
+      "id": "inc_prevention",
+      "prompt": "What exact root cause triggered this incident, and what automated test or alert will prevent a repeat?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a listener immediately grasp the main point without decoding jargon?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are the context, personal action, trade-off, and next step presented in logical order?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete files, metrics, blockers, or verification steps?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the response crisp and free of unnecessary rambling or repetition?"
+    }
+  ]
+}

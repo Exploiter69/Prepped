@@ -1,0 +1,49 @@
+{
+  "id": "perf-review-self-advocacy",
+  "version": "1.0.0",
+  "title": "First 90 Days · Performance Review & Impact Advocacy",
+  "description": "Post-offer workplace track: articulate your probation or mid-year impact without sounding boastful or underselling your engineering ownership.",
+  "role": "Senior Engineering Manager",
+  "estimated_minutes": 6,
+  "questions": [
+    {
+      "id": "pr_impact",
+      "prompt": "Summarize two concrete engineering deliverables from your first 90 days that saved team time, cut bugs, or improved reliability."
+    },
+    {
+      "id": "pr_mistake",
+      "prompt": "Walk through one mistake or missed edge case you hit during onboarding, how you owned it, and what safeguard you put in place."
+    },
+    {
+      "id": "pr_next_quarter",
+      "prompt": "What scope or ownership area do you want to take on next quarter, and how will we measure success?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a manager or stakeholder grasp the key update immediately?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are context, personal ownership, trade-offs, and next steps ordered cleanly?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete metrics, deliverables, or verification steps?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the response crisp and free of rambling or defensive filler?"
+    }
+  ]
+}

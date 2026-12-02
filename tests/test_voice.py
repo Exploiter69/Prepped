@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from prepped.main import create_app
 from prepped.voice.base import EngineStatus
 from prepped.voice.errors import InvalidAudio, TextToSpeechError
-from prepped.voice.service import VoiceService, VoiceSettings
+from prepped.voice.service import VoiceService, VoiceSettings, build_voice_service
 from prepped.voice.stt import VoskSTT
 from prepped.voice.tts import EspeakTTS, PiperTTS
 
@@ -281,6 +281,11 @@ def test_frontend_serves_voice_controls_and_script(tmp_path: Path) -> None:
         assert "permissionPending" in script.text
         assert "requestGeneration !== state.generation" in script.text
         assert "const requestGeneration = state.generation" in script.text
+        assert "state.transcriptionController?.abort()" in script.text
+        assert "state.ttsController?.abort()" in script.text
+        assert "signal: controller.signal" in script.text
+        assert "promptAudioCache" in script.text
+        assert "groq-orpheus" in script.text
     finally:
         client.__exit__(None, None, None)
 
@@ -339,7 +344,8 @@ def test_groq_adapter_wraps_pcm_as_wav_and_returns_transcript(monkeypatch: pytes
     assert transcript == "I built a placement preparation application."
     assert captured["url"] == GroqWhisperSTT.endpoint
     assert captured["headers"] == {"Authorization": "Bearer test-key"}
-    assert captured["data"]["model"] == "whisper-large-v3"  # type: ignore[index]
+    assert captured["data"]["model"] == "whisper-large-v3-turbo"  # type: ignore[index]
+    assert captured["data"]["language"] == "en"  # type: ignore[index]
     upload = captured["files"]["file"]  # type: ignore[index]
     assert upload[0] == "answer.wav"
     assert upload[2] == "audio/wav"
@@ -379,3 +385,175 @@ def test_remote_stt_status_discloses_remote_audio_processing() -> None:
 
     service = VoiceService(GroqWhisperSTT("test-key"), FakeTTS())
     assert "sent to Groq" in service.status()["privacy"]
+
+
+def test_decoder_failure_does_not_echo_user_controlled_diagnostics(monkeypatch: pytest.MonkeyPatch) -> None:
+    from types import SimpleNamespace
+    from prepped.voice.audio import decode_audio_to_pcm
+
+    monkeypatch.setattr("prepped.voice.audio.shutil.which", lambda _: "/usr/bin/ffmpeg")
+    monkeypatch.setattr(
+        "prepped.voice.audio.subprocess.run",
+        lambda *args, **kwargs: SimpleNamespace(
+            returncode=1,
+            stdout=b"",
+            stderr=b"PRIVATE_CONTAINER_METADATA",
+        ),
+    )
+    with pytest.raises(InvalidAudio) as raised:
+        decode_audio_to_pcm(b"browser-recording")
+    assert "PRIVATE_CONTAINER_METADATA" not in str(raised.value)
+
+
+def test_remote_stt_status_never_exposes_configured_api_key() -> None:
+    from prepped.voice.stt import GroqWhisperSTT
+
+    secret = "prepped-test-secret-do-not-disclose"
+    service = VoiceService(GroqWhisperSTT(secret), FakeTTS())
+    assert secret not in repr(service.status())
+
+
+def test_groq_timeout_is_mapped_without_leaking_provider_details(monkeypatch: pytest.MonkeyPatch) -> None:
+    import httpx
+    from prepped.voice.errors import SpeechEngineError
+    from prepped.voice.stt import GroqWhisperSTT
+
+    class FakeClient:
+        def __init__(self, **kwargs: object) -> None:
+            pass
+
+        def __enter__(self) -> "FakeClient":
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def post(self, *args: object, **kwargs: object) -> object:
+            request = httpx.Request("POST", GroqWhisperSTT.endpoint)
+            raise httpx.ReadTimeout("PRIVATE_PROVIDER_RESPONSE", request=request)
+
+    monkeypatch.setattr(httpx, "Client", FakeClient)
+    with pytest.raises(SpeechEngineError) as raised:
+        GroqWhisperSTT("test-key").transcribe(b"\\x00\\x00" * 16_000)
+    assert "timed out" in str(raised.value).lower()
+    assert "PRIVATE_PROVIDER_RESPONSE" not in str(raised.value)
+
+
+def test_unexpected_voice_failures_do_not_log_private_exception_text(tmp_path: Path, caplog: pytest.LogCaptureFixture) -> None:
+    import logging
+
+    class PrivateFailureSTT(FakeSTT):
+        def transcribe(self, pcm: bytes) -> str:
+            raise RuntimeError("PRIVATE_ANSWER_AND_SECRET")
+
+    caplog.set_level(logging.ERROR, logger="prepped.voice.routes")
+    client, _ = make_client(tmp_path / "stt", stt=PrivateFailureSTT())
+    try:
+        response = client.post("/api/voice/transcribe", content=b"browser-recording")
+        assert response.status_code == 500
+        assert "PRIVATE_ANSWER_AND_SECRET" not in caplog.text
+        assert "RuntimeError" in caplog.text
+    finally:
+        client.__exit__(None, None, None)
+
+    caplog.clear()
+    tts_client, _ = make_client(
+        tmp_path / "tts",
+        tts=FakeTTS(error=RuntimeError("PRIVATE_TTS_SECRET")),
+    )
+    try:
+        response = tts_client.post("/api/voice/tts", json={"text": "Read this prompt."})
+        assert response.status_code == 500
+        assert "PRIVATE_TTS_SECRET" not in caplog.text
+        assert "RuntimeError" in caplog.text
+    finally:
+        tts_client.__exit__(None, None, None)
+
+
+def test_voice_service_caches_identical_tts_and_returns_copy(tmp_path: Path) -> None:
+    tts = FakeTTS()
+    client, service = make_client(tmp_path, tts=tts)
+    try:
+        first = client.post("/api/voice/tts", json={"text": "Cached prompt"})
+        second = client.post("/api/voice/tts", json={"text": "  Cached   prompt "})
+        assert first.status_code == second.status_code == 200
+        assert first.content == second.content
+        assert tts.calls == ["Cached prompt"]
+        assert len(service._tts_cache) == 1
+    finally:
+        client.__exit__(None, None, None)
+
+
+def test_groq_orpheus_tts_uses_documented_endpoint_and_wav(monkeypatch: pytest.MonkeyPatch) -> None:
+    import httpx
+    from prepped.voice.tts import GroqOrpheusTTS
+
+    captured: dict[str, object] = {}
+    wav = b"RIFF" + b"\x00" * 4 + b"WAVEfmt " + b"audio"
+    class FakeResponse:
+        status_code = 200
+        content = wav
+        def raise_for_status(self) -> None: pass
+    class FakeClient:
+        def __init__(self, **kwargs: object) -> None: captured["timeout"] = kwargs["timeout"]
+        def __enter__(self): return self
+        def __exit__(self, *args: object): pass
+        def post(self, url: str, **kwargs: object):
+            captured["url"] = url
+            captured.update(kwargs)
+            return FakeResponse()
+    monkeypatch.setattr(httpx, "Client", FakeClient)
+    audio = GroqOrpheusTTS("server-secret").synthesize("Say hello.")
+    assert audio == wav
+    assert captured["url"] == GroqOrpheusTTS.endpoint
+    assert captured["headers"]["Authorization"] == "Bearer server-secret"  # type: ignore[index]
+    payload = captured["json"]
+    assert payload["model"] == "canopylabs/orpheus-v1-english"  # type: ignore[index]
+    assert payload["voice"] == "troy"  # type: ignore[index]
+    assert payload["response_format"] == "wav"  # type: ignore[index]
+
+
+def test_groq_orpheus_rejects_over_model_limit_without_network(monkeypatch: pytest.MonkeyPatch) -> None:
+    from prepped.voice.errors import TextToSpeechError
+    from prepped.voice.tts import GroqOrpheusTTS
+    with pytest.raises(TextToSpeechError, match="200-character"):
+        GroqOrpheusTTS("test-key").synthesize("x" * 201)
+
+
+def test_remote_tts_failure_falls_back_to_local_and_caches(tmp_path: Path) -> None:
+    class RemoteFailingTTS(FakeTTS):
+        name = "groq-orpheus"
+        remote = True
+        def synthesize(self, text: str) -> bytes:
+            self.calls.append(text)
+            raise TextToSpeechError("Groq temporarily unavailable.")
+    remote = RemoteFailingTTS()
+    local = FakeTTS()
+    client, service = make_client(tmp_path, tts=remote)
+    service.local_tts_fallback = local
+    try:
+        first = client.post("/api/voice/tts", json={"text": "Use local fallback"})
+        second = client.post("/api/voice/tts", json={"text": "Use local fallback"})
+        assert first.status_code == second.status_code == 200
+        assert remote.calls == ["Use local fallback"]
+        assert local.calls == ["Use local fallback"]
+    finally:
+        client.__exit__(None, None, None)
+
+
+def test_build_voice_service_selects_groq_for_both_when_configured(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setenv("GROQ_API_KEY", "test-server-key")
+    service = build_voice_service(tmp_path)
+    status = service.status()
+    assert status["stt"]["engine"] == "groq-whisper"
+    assert status["tts"]["engine"] == "groq-orpheus"
+    assert "microphone recordings are sent" in status["privacy"].lower()
+    assert "prompt text is sent" in status["privacy"].lower()
+    assert service.local_tts_fallback is not None
+
+
+def test_build_voice_service_uses_local_without_groq_key(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    service = build_voice_service(tmp_path)
+    assert service.status()["stt"]["engine"] == "vosk"
+    assert service.status()["tts"]["engine"] in {"piper", "espeak-ng"}

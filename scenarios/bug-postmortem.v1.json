@@ -1,0 +1,53 @@
+{
+  "id": "bug-postmortem",
+  "version": "1.0.0",
+  "title": "Technical Bug Post-Mortem",
+  "description": "Walk an interviewer calmly through Symptom -> Diagnosis -> Root Cause -> Fix -> Regression Verification.",
+  "role": "Senior Backend Interviewer",
+  "estimated_minutes": 7,
+  "questions": [
+    {
+      "id": "bug_symptom",
+      "prompt": "Describe a tricky bug you encountered in code or a lab project. What was the visible symptom and impact?"
+    },
+    {
+      "id": "bug_diagnosis",
+      "prompt": "How did you isolate the root cause? Walk through the exact clues, logs, or hypotheses you tested."
+    },
+    {
+      "id": "bug_fix",
+      "prompt": "What fix did you implement, and what trade-off or edge case did you have to watch out for?"
+    },
+    {
+      "id": "bug_prevention",
+      "prompt": "How did you verify the bug would not come back (tests, validation, or tooling changes)?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a listener understand the project's purpose?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are the problem, approach, contribution, and result explained in a logical order?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete details rather than unsupported claims?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the answer relevant without unnecessary repetition or missing key context?"
+    }
+  ]
+}

@@ -70,3 +70,43 @@ def load_scenario(path: Path = DEFAULT_SCENARIO_PATH) -> dict[str, Any]:
             raise ScenarioValidationError(f"Criterion '{criterion_id}' needs a label.")
 
     return data
+
+
+
+SCENARIOS_DIR = ROOT / "scenarios"
+
+
+def list_scenarios(scenarios_dir: Path = SCENARIOS_DIR, *, default_path: Path = DEFAULT_SCENARIO_PATH) -> list[dict[str, Any]]:
+    """Return all valid versioned scenarios sorted with project-explanation first."""
+    found: dict[str, dict[str, Any]] = {}
+    if Path(default_path).is_file():
+        primary = load_scenario(Path(default_path))
+        found[primary["id"]] = primary
+    if Path(scenarios_dir).is_dir():
+        for path in sorted(Path(scenarios_dir).glob("*.json")):
+            try:
+                loaded = load_scenario(path)
+            except ScenarioValidationError:
+                continue
+            found.setdefault(loaded["id"], loaded)
+    ordered = sorted(
+        found.values(),
+        key=lambda item: (0 if item["id"] == "project-explanation" else 1, item["title"]),
+    )
+    return ordered
+
+
+def load_scenario_by_id(
+    scenario_id: str,
+    *,
+    scenarios_dir: Path = SCENARIOS_DIR,
+    default_path: Path = DEFAULT_SCENARIO_PATH,
+) -> dict[str, Any]:
+    """Load a specific scenario by id, raising ScenarioValidationError if missing."""
+    clean_id = (scenario_id or "").strip()
+    if not clean_id or clean_id == "project-explanation":
+        return load_scenario(Path(default_path))
+    for item in list_scenarios(scenarios_dir=scenarios_dir, default_path=default_path):
+        if item["id"] == clean_id:
+            return item
+    raise ScenarioValidationError(f"Scenario '{clean_id}' was not found.")

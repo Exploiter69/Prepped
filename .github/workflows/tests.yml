@@ -2,29 +2,68 @@ name: tests
 
 on:
   push:
-    branches: [main, "step-4/**", "step-5/**"]
+    branches:
+      - main
+      - "step-4/**"
+      - "step-5/**"
+      - "feature/**"
+      - "feature/learner-profile"
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - "feature/learner-profile"
+
+concurrency:
+  group: prepped-tests-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
   pytest:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
           cache: pip
+      - name: Check Python compilation
+        run: python -m compileall -q prepped
+      - name: Check shell script syntax
+        run: bash -n scripts/prepped.sh scripts/setup_voice.sh
       - name: Check browser JavaScript syntax
         run: |
-          node --check static/app.js
-          node --check static/voice.js
+          for file in static/*.js web-demo/*.js; do
+            node --check "$file"
+          done
       - name: Install project and test dependencies
-        run: python -m pip install -e ".[dev]"
+        run: python -m pip install -e ".[dev,browser-test,voice,voice-piper,voice-cloud]"
+      - name: Validate versioned curriculum and Career Studio content
+        run: python -m prepped.content_lint
+      - name: Check dependency consistency
+        run: python -m pip check
+      - name: Install dependency audit tools
+        run: python -m pip install --upgrade "setuptools>=84.1.0" pip-audit pip-licenses
+      - name: Audit installed Python dependencies
+        run: |
+          pip-audit --skip-editable --format=json --output=pip-audit.json || audit_status=$?
+          pip-licenses --format=json --with-urls --output-file=dependency-licenses.json
+          exit "${audit_status:-0}"
+      - name: Install Chromium for browser acceptance tests
+        run: python -m playwright install --with-deps chromium
       - name: Run tests
-        run: python -m pytest
+        run: python -m pytest -q
+      - name: Publish dependency audit evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: phase-k-dependency-audit
+          path: |
+            pip-audit.json
+            dependency-licenses.json
+          if-no-files-found: warn
+          retention-days: 30

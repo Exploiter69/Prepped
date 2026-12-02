@@ -1,8 +1,8 @@
 # Prepped — Complete Product and System Blueprint
 
 **Version:** 2.1 — voice-first direction<br>
-**Status:** Active direction. The text loop is implemented and frozen except material bugs; the first record/stop voice slice and optional Groq STT adapter are implemented, with live acceptance outstanding.<br>
-**Last updated:** 2026-11-04<br>
+**Status:** Product destination and system constraints. Phases A–F are implemented; Phase G engineering hardening is implemented. Phase G.1 recording lifecycle fixes and Phase H adaptive learning implementation are added to `feature/learner-profile`; automated CI is green for Phase G.1 and Phase H; target-device and learner acceptance remain open.<br>
+**Last updated:** 2026-11-20<br>
 **Repository:** Exploiter69/Prepped<br>
 **Companion documents:** [Current State](CURRENT_STATE.md) · [Complete Roadmap](COMPLETE_ROADMAP.md) · [Voice Setup](VOICE.md) · [ADR-002](ADR-002-LOCAL-VOICE-SLICE.md) · [Research Decision Matrix](RESEARCH_DECISION_MATRIX.md)
 
@@ -361,7 +361,7 @@ Candidate review items may include project explanation structure, missing eviden
 
 ## 13. Complete project phases
 
-The detailed gates, tasks, semester map, testing plan, and deliverables live in the [Complete Roadmap](COMPLETE_ROADMAP.md). The overall order is:
+The detailed gates, tasks, semester map, testing plan, and deliverables live in the [Complete Roadmap](COMPLETE_ROADMAP.md). The list below preserves the original research-planning taxonomy; the active implementation sequence is Phases A–F, with Phase G reserved for release hardening and acceptance. See [Current State](CURRENT_STATE.md) for the latest status. The original conceptual order is:
 
 1. **Foundation:** repository truth, scenario, rubric, local app skeleton.
 2. **Text vertical slice:** scenario, answers, feedback, retry, comparison, deletion. Implemented and frozen except material bugs.
@@ -422,3 +422,54 @@ Do not use AI-generated research as proof of implementation. Do not present the 
 **Keep the implemented text loop as a stable fallback. Build the voice-first product on the same simple app: record/stop microphone input, opt-in Groq Whisper or offline Vosk STT with an editable transcript, local TTS prompt playback, and submission through the existing session backend. Harden the browser/device experience next; user validation is valuable but is not an engineering blocker.**
 
 Speech accuracy, latency, and learning outcomes are not validated. No LLM feedback, adaptive intelligence, pronunciation scoring, or overall score is added in this phase. Everything beyond the first voice slice remains a conditional expansion, not a prerequisite.
+
+---
+
+## 15. Product completion status and implementation plan (2026-11-19)
+
+The blueprint describes the destination, not the current feature set. The current application is a local practice foundation with one project-explanation scenario, a bounded voice record/stop slice, formative heuristic feedback, history, and a learner profile. It is not yet a complete or market-ready learning platform.
+
+The learner profile stores preferences and now selects transparent starter routes through the reusable Learning Engine and English curriculum. It does not infer ability or adapt lesson difficulty. At the time of this blueprint, remaining work included learner-controlled revision memory, spaced review, HR and technical interview studios, richer evidence-based progress, local export/restore, and release hardening. Those capabilities have since been implemented across Phases D–H; current remaining work is tracked in COMPLETE_ROADMAP.md, including curriculum quality, security/privacy, and release-candidate acceptance.
+
+Use [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md) for the product-level phases, and [COMPLETE_ROADMAP.md](COMPLETE_ROADMAP.md) for milestone tasks, exit criteria, and release readiness. [CURRENT_STATE.md](CURRENT_STATE.md) records what is actually implemented and verified.
+
+### Active build order
+
+1. Stabilise and manually accept the existing profile, practice, and voice flows.
+2. Build the Learning Engine: skill taxonomy, versioned local JSON curriculum, reusable lesson runner, deterministic exercise types, progress events, and transparent profile-driven starter paths.
+3. Deliver the first coherent English and communication curriculum: grammar in context, sentence construction, vocabulary, speaking fluency, listening comprehension, and listen/repeat pronunciation practice.
+4. Add learner-approved learning memory and revision cards, then a simple transparent local review scheduler.
+5. Add project, HR/behavioural, and technical interview studios on shared scenario infrastructure.
+6. Add evidence-based progress, goals, explainable recommendations, and local export/backup/restore.
+7. Complete accessibility, privacy/security, responsive UX, fresh-install, target-device, and release acceptance checks.
+
+## 17. Phase C — English and communication curriculum (2026-11-19)
+
+The first English and communication path is authored in the local versioned curriculum and runs through the existing Learning Engine:
+
+- Sentence construction and clarity: build complete sentences, expand, combine, shorten, and clarify.
+- Grammar: past/future tense in context, articles, prepositions, and question formation.
+- Vocabulary: precise words, collocations, phrase meanings, contextual use, and learner-created examples.
+- Speaking: structured descriptions, process and feature explanations, retelling, opinions, reasons, and follow-up prompts.
+- Listening: authored spoken updates and short conversations, comprehension questions, replay, and text alternatives.
+- Pronunciation: local TTS model phrases, listen-and-repeat, optional recorded response/transcription, and private self-review. There is no pronunciation or accent scoring.
+- Confidence and professional communication: repeatable low-pressure practice and useful clarification/follow-up language, without emotion inference or confidence scoring.
+
+The expanded manifest contains 14 skills, one foundation stage, nine units, four tracks, 13 authored lessons plus the separate baseline diagnostic. Every unit and lesson has explicit learning outcomes, displayed before exercises. The English track has 11 lessons. Profile focus areas select and explain matching lessons; they do not establish proficiency or adapt difficulty.
+
+The implementation reuses the current FastAPI + SQLite + plain JavaScript architecture, existing voice services, and text-first fallback. Automated API and Chromium acceptance is being added; successful CI and target-device manual acceptance are still required before the phase is marked accepted.
+
+Each phase must preserve the existing FastAPI + plain HTML/CSS/JavaScript + SQLite modular monolith, additive database migrations, versioned JSON content, zero mandatory operating cost, and usable text fallback. A feature is complete only after its end-to-end flow, tests, failure states, documentation, and manual acceptance are evidenced. Do not claim certified proficiency, accurate pronunciation grading, placement probability, or measured learning gains without separate validation.
+
+## 16. Learning Engine — implemented slice and boundaries (2026-11-19)
+
+The first Phase B implementation adds a reusable local lesson engine on the existing stack:
+
+- A versioned JSON curriculum with 14 skills, one foundation level, nine units, four tracks, 13 authored lessons plus one diagnostic check, prerequisites, outcomes, examples, and seven exercise formats including pronunciation self-review.
+- A validator that rejects duplicate identifiers, broken references, unsupported exercise types, and malformed answer/token definitions.
+- APIs for catalogue/recommendations, attempt creation and retrieval, ordered response submission, and progress.
+- Additive SQLite learning-attempt and learning-event persistence, including restart-safe resume.
+- Profile goal/focus-based recommendations with an explanation for each lesson.
+- A browser learning workspace with route, catalogue, exercise runner, feedback, progress, and resume UI.
+
+This slice does not automatically grade open responses, infer learner proficiency, or claim learning gains. A short low-stakes baseline check is implemented; it stores observable responses without assigning a level or score. Phase C adds the initial English curriculum; Phase D adds learner-controlled revision memory; Phase E adds project, HR/behavioural, and technical interview studios; Phase F adds cross-module progress, learner goals, local export/restore, and release hardening. Advanced diagnostic interpretation remains future work. Target-device acceptance is tracked separately in CURRENT_STATE.md and ACCEPTANCE_CHECKLIST.md.

@@ -1,0 +1,49 @@
+{
+  "id": "daily-standup-45s",
+  "version": "1.0.0",
+  "title": "45-Second Engineering Daily Standup",
+  "description": "Deliver a crisp engineering standup in under 45 seconds: what shipped yesterday, your concrete deliverable today, and any blocker with a specific ask.",
+  "role": "Engineering Team Lead",
+  "estimated_minutes": 4,
+  "questions": [
+    {
+      "id": "standup_yesterday",
+      "prompt": "What concrete task or PR did you finish or move forward yesterday, and how was it verified?"
+    },
+    {
+      "id": "standup_today",
+      "prompt": "What is your single main deliverable today, and what does 'done' look like by end of day?"
+    },
+    {
+      "id": "standup_blocker",
+      "prompt": "Do you have any blocker or dependency right now? State who you need help from and what you already tried."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "question": "Can a listener immediately grasp the main point without decoding jargon?"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "question": "Are the context, personal action, trade-off, and next step presented in logical order?"
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Does the answer include concrete files, metrics, blockers, or verification steps?"
+    },
+    {
+      "id": "question_coverage",
+      "label": "Question coverage",
+      "question": "Has each prompt received a non-empty response?"
+    },
+    {
+      "id": "conciseness",
+      "label": "Conciseness",
+      "question": "Is the response crisp and free of unnecessary rambling or repetition?"
+    }
+  ]
+}
