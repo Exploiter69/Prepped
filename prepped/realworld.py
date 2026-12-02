@@ -8,10 +8,12 @@ Design principles:
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import hmac
 import json
 import re
+import subprocess
 import sqlite3
 import unicodedata
 from collections import Counter
@@ -678,10 +680,114 @@ def _extract_readme_summary(readme_text: str) -> tuple[str, str]:
     return title, summary
 
 
+
+JS_SYMBOL_RE = re.compile(
+    r"(?:export\s+)?(?:async\s+)?(?:function\s+([A-Za-z_][A-Za-z0-9_]{2,})|class\s+([A-Za-z_][A-Za-z0-9_]{2,}))"
+)
+JS_ROUTE_RE = re.compile(r"\b(?:app|router)\.(get|post|put|delete|patch)\(\s*['\"]([^'\"]{1,80})['\"]", re.I)
+
+
+def _extract_ast_symbols(rel: str, content: str) -> list[dict[str, str]]:
+    """Extract real functions, classes, and API routes via Python AST or lightweight JS regex."""
+    symbols: list[dict[str, str]] = []
+    low = rel.lower()
+    if low.endswith(".py"):
+        try:
+            tree = ast.parse(content)
+        except SyntaxError:
+            return symbols
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                if node.name.startswith("_"):
+                    continue
+                route_detail = ""
+                for dec in node.decorator_list:
+                    if isinstance(dec, ast.Call) and isinstance(dec.func, ast.Attribute):
+                        if dec.func.attr in {"get", "post", "put", "delete", "patch", "route"}:
+                            arg0 = dec.args[0] if dec.args else None
+                            path_s = arg0.value if isinstance(arg0, ast.Constant) and isinstance(arg0.value, str) else ""
+                            route_detail = f"{dec.func.attr.upper()} {path_s}".strip()
+                symbols.append({
+                    "file": rel,
+                    "name": node.name,
+                    "kind": "route" if route_detail else ("async_fn" if isinstance(node, ast.AsyncFunctionDef) else "function"),
+                    "detail": route_detail or f"{len(node.args.args)} arg(s)",
+                })
+            elif isinstance(node, ast.ClassDef):
+                if node.name.startswith("_"):
+                    continue
+                symbols.append({
+                    "file": rel,
+                    "name": node.name,
+                    "kind": "class",
+                    "detail": "class definition",
+                })
+            if len(symbols) >= 6:
+                break
+    elif low.endswith((".js", ".ts", ".tsx")):
+        for m in JS_ROUTE_RE.finditer(content):
+            symbols.append({
+                "file": rel,
+                "name": f"{m.group(1).upper()} {m.group(2)}",
+                "kind": "route",
+                "detail": "HTTP route",
+            })
+            if len(symbols) >= 4:
+                break
+        for m in JS_SYMBOL_RE.finditer(content):
+            sym_name = m.group(1) or m.group(2)
+            if sym_name and not sym_name.startswith("_"):
+                symbols.append({
+                    "file": rel,
+                    "name": sym_name,
+                    "kind": "class" if m.group(2) else "function",
+                    "detail": "JS/TS symbol",
+                })
+            if len(symbols) >= 6:
+                break
+    return symbols
+
+
+def _inspect_git_history(root: Path) -> dict[str, Any]:
+    """Safely inspect read-only git log metadata if `root` is a local git repository."""
+    if not (root / ".git").exists():
+        return {"available": False, "commit_count": 0, "authors": [], "recent_subjects": []}
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "log", "-n", "25", "--format=%an|||%s"],
+            capture_output=True,
+            text=True,
+            timeout=3,
+            check=False,
+        )
+    except Exception:
+        return {"available": False, "commit_count": 0, "authors": [], "recent_subjects": []}
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return {"available": False, "commit_count": 0, "authors": [], "recent_subjects": []}
+    author_counts: Counter[str] = Counter()
+    subjects: list[str] = []
+    lines = [ln.strip() for ln in proc.stdout.splitlines() if "|||" in ln]
+    for ln in lines:
+        author, subj = ln.split("|||", 1)
+        author = author.strip()
+        subj = subj.strip()
+        if author:
+            author_counts[author] += 1
+        if subj and len(subjects) < 5:
+            subjects.append(subj[:120])
+    return {
+        "available": True,
+        "commit_count": len(lines),
+        "authors": [{"name": a, "commits": c} for a, c in author_counts.most_common(4)],
+        "recent_subjects": subjects,
+    }
+
+
 def ingest_repo_bundle(
     *,
     project_name: str = "",
     files: list[dict[str, str]],
+    git_summary: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Deterministically inspect repo manifests, README, and SQL schemas to pre-fill Project Studio
     and generate stack-specific adversarial defense questions."""
@@ -711,6 +817,8 @@ def ingest_repo_bundle(
             "learning": "",
             "detected_files": [],
             "skipped_secret_files": skipped_secrets,
+            "ast_symbols": [],
+            "git_summary": git_summary or {"available": False, "commit_count": 0, "authors": [], "recent_subjects": []},
             "adversarial_questions": [],
             "note": "No readable text manifests or README files were found. Select a project folder or paste your README.",
         }
@@ -718,6 +826,7 @@ def ingest_repo_bundle(
     readme_title = ""
     readme_summary = ""
     sql_tables: list[str] = []
+    ast_symbols: list[dict[str, str]] = []
     combined_corpus_parts: list[str] = []
     detected_names: list[str] = []
 
@@ -732,6 +841,8 @@ def ingest_repo_bundle(
                 tbl = m.group(1)
                 if tbl not in sql_tables:
                     sql_tables.append(tbl)
+        if len(ast_symbols) < 12 and low.endswith((".py", ".js", ".ts", ".tsx")):
+            ast_symbols.extend(_extract_ast_symbols(rel, content)[:4])
 
     corpus = "\n".join(combined_corpus_parts)
     detected_stack: list[str] = []
@@ -756,6 +867,39 @@ def ingest_repo_bundle(
                 "topic": "Schema & Data Model",
                 "prompt": f"I see tables like {table_sample} in your schema. Why did you model the relationships this way, and which query slows down first at 100k rows?",
                 "tip": "Explain normalization vs. denormalization, primary/foreign keys, and which index covers your hottest read path.",
+            },
+        )
+
+    if ast_symbols:
+        top_sym = ast_symbols[0]
+        sym_kind = "route handler" if top_sym["kind"] == "route" else top_sym["kind"]
+        adversarial_questions.insert(
+            0,
+            {
+                "id": "repo_ast_symbol",
+                "topic": f"Code-Level AST Probe · {top_sym['file']}",
+                "prompt": f"Looking directly at {top_sym['file']}, walk me through `{top_sym['name']}` ({sym_kind}): what untrusted input or edge case breaks it first, and how did you verify it?",
+                "tip": f"Reference actual lines, validation checks, and error handling inside {top_sym['file']} rather than giving a high-level summary.",
+            },
+        )
+
+    git_meta = git_summary or {"available": False, "commit_count": 0, "authors": [], "recent_subjects": []}
+    if git_meta.get("available") and git_meta.get("commit_count", 0) > 0:
+        authors = git_meta.get("authors") or []
+        recent = (git_meta.get("recent_subjects") or [""])[0]
+        if len(authors) > 1:
+            names = ", ".join(f"{a['name']} ({a['commits']})" for a in authors[:3])
+            git_q = f"Git log shows multiple contributors ({names}) with recent commit “{recent}”. Which exact files and architectural decisions were 100% yours?"
+        else:
+            lead = authors[0]["name"] if authors else "you"
+            git_q = f"I see {git_meta['commit_count']} recent commit(s) by {lead}, including “{recent}”. Walk through the hardest bug or refactor in that commit history."
+        adversarial_questions.insert(
+            1 if ast_symbols else 0,
+            {
+                "id": "repo_git_ownership",
+                "topic": "Git History & Ownership",
+                "prompt": git_q,
+                "tip": "Own the exact commits you authored, explain why you made that change, and note what test confirmed it.",
             },
         )
 
@@ -802,8 +946,15 @@ def ingest_repo_bundle(
         "learning": learning_draft[:2000],
         "detected_files": detected_names[:20],
         "skipped_secret_files": skipped_secrets,
+        "ast_symbols": ast_symbols[:12],
+        "git_summary": git_meta,
         "adversarial_questions": adversarial_questions[:6],
-        "note": f"Scanned {len(safe_files)} safe project file(s) locally (skipped {len(skipped_secrets)} sensitive file(s)). Review and edit every field so it reflects your true personal work.",
+        "note": (
+            f"Scanned {len(safe_files)} safe file(s) locally (skipped {len(skipped_secrets)} secret(s)"
+            + (f", parsed {len(ast_symbols[:12])} AST symbol(s)" if ast_symbols else "")
+            + (f", inspected {git_meta['commit_count']} git commit(s)" if git_meta.get("available") else "")
+            + "). Review and edit every field so it reflects your true personal work."
+        ),
     }
 
 
@@ -853,7 +1004,8 @@ def ingest_local_repo_path(raw_path: str) -> dict[str, Any]:
             collected.append({"path": rel, "content": text})
 
     _walk(root, 0)
-    return ingest_repo_bundle(project_name=root.name, files=collected)
+    git_meta = _inspect_git_history(root)
+    return ingest_repo_bundle(project_name=root.name, files=collected, git_summary=git_meta)
 
 
 VAGUE_VERB_RE = re.compile(
@@ -2711,6 +2863,302 @@ def evaluate_ramble_interruption(
     }
 
 
+
+
+# ============================================================================
+# Phase 10C — DSA Code Complexity Probe, System Design Canvas Probe &
+# Resume Bullet Diff Exporter (Markdown / LaTeX / Print-HTML)
+# ============================================================================
+
+def analyze_dsa_code_probe(
+    code: str,
+    *,
+    language: str = "python",
+    problem_title: str = "",
+) -> dict[str, Any]:
+    """Deterministically inspect live DSA code for complexity traps, data structures, and edge-case gaps."""
+    raw = str(code or "").strip()
+    if len(raw) < 12:
+        return {
+            "detected_patterns": [],
+            "estimated_complexity_hint": "Add code or pseudocode first",
+            "probes": [],
+            "note": "Write at least a few lines of code/pseudocode to generate targeted complexity and edge-case cross-questions.",
+        }
+
+    patterns: list[str] = []
+    probes: list[dict[str, str]] = []
+
+    # 1. Detect nested loops via Python AST or brace/indent scan
+    has_nested_loop = False
+    has_recursion = False
+    if language.lower() == "python":
+        try:
+            tree = ast.parse(raw)
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.For, ast.While)):
+                    for child in ast.walk(node):
+                        if child is not node and isinstance(child, (ast.For, ast.While)):
+                            has_nested_loop = True
+                            break
+                if isinstance(node, ast.FunctionDef):
+                    fn_name = node.name
+                    for child in ast.walk(node):
+                        if isinstance(child, ast.Call) and isinstance(child.func, ast.Name) and child.func.id == fn_name:
+                            has_recursion = True
+        except SyntaxError:
+            pass
+
+    if not has_nested_loop:
+        loop_lines = [
+            (len(ln) - len(ln.lstrip()), ln.strip())
+            for ln in raw.splitlines()
+            if re.match(r"^(?:for|while)\b", ln.strip())
+        ]
+        if len(loop_lines) >= 2:
+            for a, b in zip(loop_lines, loop_lines[1:]):
+                if b[0] > a[0]:
+                    has_nested_loop = True
+                    break
+
+    if has_nested_loop:
+        patterns.append("Nested loop (possible O(n²))")
+        probes.append({
+            "id": "dsa_nested_loop",
+            "title": "Nested Loop Bottleneck",
+            "question": "I see a nested loop here, which suggests O(n²) worst-case time. What exact redundant work is the inner loop repeating, and can a hash map, two pointers, or prefix sum cut it to O(n)?",
+            "angle": "Time complexity optimization",
+        })
+
+    if has_recursion:
+        patterns.append("Recursive call")
+        probes.append({
+            "id": "dsa_recursion",
+            "title": "Recursion & Call Stack",
+            "question": "You used recursion—what is your exact base case, what is the maximum call-stack depth on skewed input, and how would you prevent stack overflow or repeated subproblems?",
+            "angle": "Space & stack safety",
+        })
+
+    if re.search(r"\b(?:dict|set|defaultdict|Counter|unordered_map|unordered_set|HashMap|HashSet|new\s+Map|new\s+Set)\b|\{\s*\}", raw):
+        patterns.append("Hash table / Set")
+        probes.append({
+            "id": "dsa_hash_tradeoff",
+            "title": "Hash Table Space Trade-Off",
+            "question": "You traded extra O(n) hash-table memory for faster lookup. What happens if memory is tightly bounded, or if hash collisions degrade average O(1) lookups?",
+            "angle": "Time vs. Space trade-off",
+        })
+
+    if re.search(r"\b(?:sorted\s*\(|\.sort\s*\(|std::sort|Arrays\.sort)\b", raw):
+        patterns.append("Sorting (O(n log n))")
+        probes.append({
+            "id": "dsa_sorting",
+            "title": "Sorting Overhead & Mutability",
+            "question": "Sorting adds O(n log n) time—does your sort mutate the caller's input array in place, and can this be solved in linear O(n) time without sorting?",
+            "angle": "Mutation & lower bound",
+        })
+
+    has_guard = bool(re.search(r"\b(?:if\s+not\s+|len\s*\([^)]+\)\s*(?:==\s*0|<\s*[12])|\.length\s*(?:===?\s*0|<\s*[12])|empty\(\)|nullptr|null|None)\b", raw))
+    if not has_guard:
+        patterns.append("No explicit empty-input guard")
+        probes.append({
+            "id": "dsa_edge_cases",
+            "title": "Missing Edge-Case Guard",
+            "question": "Walk me through what your code returns on an empty input, a single-element input, duplicate values, or negative numbers—I don't see an explicit guard yet.",
+            "angle": "Boundary verification",
+        })
+
+    if not probes:
+        probes.append({
+            "id": "dsa_invariant",
+            "title": "Loop Invariant & Dry Run",
+            "question": f"Dry-run your {language} solution on a tricky 4-element input aloud and state the exact invariant that guarantees correctness.",
+            "angle": "Correctness proof",
+        })
+
+    if has_nested_loop:
+        hint = "Likely O(n²) time — check if inner scan can drop to O(1) lookup"
+    elif "Sorting (O(n log n))" in patterns:
+        hint = "Likely O(n log n) time (sorting bound)"
+    elif "Hash table / Set" in patterns:
+        hint = "Likely O(n) time · O(n) auxiliary space"
+    else:
+        hint = "State exact Time O(·) & Space O(·) including recursion/output buffers"
+
+    return {
+        "detected_patterns": patterns,
+        "estimated_complexity_hint": hint,
+        "probes": probes[:3],
+        "note": f"Inspected {len(raw.splitlines())} line(s) of {language} code locally (heuristic complexity & edge-case prompts, not a compiler).",
+    }
+
+
+SD_CANVAS_NODES: dict[str, dict[str, str]] = {
+    "client": {"label": "Client (Web/Mobile)", "layer": "Edge"},
+    "cdn": {"label": "CDN", "layer": "Edge"},
+    "load_balancer": {"label": "Load Balancer", "layer": "Ingress"},
+    "api_gateway": {"label": "API Gateway", "layer": "Ingress"},
+    "auth_service": {"label": "Auth Service", "layer": "Compute"},
+    "app_server": {"label": "App / API Server", "layer": "Compute"},
+    "redis_cache": {"label": "Redis Cache", "layer": "Cache"},
+    "message_queue": {"label": "Message Queue", "layer": "Async"},
+    "primary_db": {"label": "Primary DB", "layer": "Storage"},
+    "read_replica": {"label": "Read Replica", "layer": "Storage"},
+    "object_storage": {"label": "Object Storage", "layer": "Storage"},
+}
+
+
+def analyze_sd_canvas(nodes: list[str], *, notes: str = "") -> dict[str, Any]:
+    """Generate component-grounded system design cross-questions from canvas nodes."""
+    clean_nodes = [n.strip().lower() for n in (nodes or []) if n.strip().lower() in SD_CANVAS_NODES]
+    unique_set = set(clean_nodes)
+    if not clean_nodes:
+        return {
+            "node_count": 0,
+            "detected_gaps": ["Canvas is empty"],
+            "probes": [],
+            "note": "Add at least 2 architecture components (e.g., Client → API Server → Primary DB) to generate design probes.",
+        }
+
+    gaps: list[str] = []
+    probes: list[dict[str, str]] = []
+
+    if "primary_db" in unique_set and "read_replica" not in unique_set:
+        gaps.append("Single Primary DB (SPOF & read scaling)")
+        probes.append({
+            "id": "sd_db_spof",
+            "component": "Primary DB",
+            "question": "Your diagram has a single Primary DB with no Read Replica or failover node. What happens during a primary crash or a 10x read spike?",
+            "tip": "Discuss synchronous vs. asynchronous replication lag, failover RTO/RPO, and read-replica routing.",
+        })
+
+    if "app_server" in unique_set and "primary_db" in unique_set and "redis_cache" not in unique_set:
+        gaps.append("No caching layer between API & DB")
+        probes.append({
+            "id": "sd_missing_cache",
+            "component": "API Server → Primary DB",
+            "question": "Every request hits your Primary DB directly without a cache. Which hot read path will saturate DB connections first, and would you use cache-aside or write-through?",
+            "tip": "Quantify read:write ratio, TTL choices, and connection pooling.",
+        })
+
+    if "redis_cache" in unique_set:
+        probes.append({
+            "id": "sd_cache_invalidation",
+            "component": "Redis Cache",
+            "question": "You placed Redis Cache in the path. How do you handle cache invalidation on writes, and what prevents a thundering herd on a cold cache?",
+            "tip": "Cover cache-aside invalidation, jittered TTLs, request coalescing/locking, and graceful DB fallback.",
+        })
+
+    if "message_queue" in unique_set:
+        probes.append({
+            "id": "sd_queue_dlq",
+            "component": "Message Queue",
+            "question": "With a Message Queue in your design, how do consumers stay idempotent on redelivered messages, and where do poison-pill jobs go after retries fail?",
+            "tip": "Mention idempotency keys, at-least-once delivery semantics, exponential backoff, and Dead-Letter Queues (DLQ).",
+        })
+
+    if "load_balancer" in unique_set or "api_gateway" in unique_set:
+        probes.append({
+            "id": "sd_ingress_limits",
+            "component": "Load Balancer / Gateway",
+            "question": "At your ingress layer, how do you enforce per-user rate limiting, health checks, and stateless horizontal scaling across API servers?",
+            "tip": "Cover token-bucket rate limits, stateless JWT/external sessions, and rolling deploy drain checks.",
+        })
+
+    if "object_storage" in unique_set or "cdn" in unique_set:
+        probes.append({
+            "id": "sd_static_edge",
+            "component": "CDN / Object Storage",
+            "question": "How do clients upload large assets without bottlenecking your API servers, and how do you invalidate stale files on the CDN?",
+            "tip": "Discuss presigned upload URLs, content-hashed filenames, and cache-control headers.",
+        })
+
+    if "app_server" in unique_set and "load_balancer" not in unique_set and "api_gateway" not in unique_set:
+        gaps.append("No Load Balancer / API Gateway")
+
+    if not probes:
+        probes.append({
+            "id": "sd_bottleneck_general",
+            "component": "End-to-End Flow",
+            "question": "Walk through one write request end-to-end across your diagram and identify the exact single point of failure.",
+            "tip": "Name latency budget, failure detection, and graceful degradation.",
+        })
+
+    return {
+        "node_count": len(clean_nodes),
+        "detected_gaps": gaps,
+        "probes": probes[:4],
+        "note": f"Analyzed {len(clean_nodes)} architecture node(s) locally ({len(gaps)} structural gap(s) flagged).",
+    }
+
+
+def _escape_latex(text: str) -> str:
+    replacements = [
+        ("\\", r"\textbackslash{}"),
+        ("&", r"\&"),
+        ("%", r"\%"),
+        ("$", r"\$"),
+        ("#", r"\#"),
+        ("_", r"\_"),
+        ("{", r"\{"),
+        ("}", r"\}"),
+    ]
+    out = str(text or "")
+    for old, new in replacements:
+        out = out.replace(old, new)
+    return out
+
+
+def export_resume_bullet_diffs(items: list[dict[str, str]], *, title: str = "Upgraded Resume Bullets") -> dict[str, Any]:
+    """Export honest, defense-verified resume bullet upgrades in Markdown and LaTeX (zero fabricated claims)."""
+    clean_items = [
+        {
+            "original": str(it.get("original") or "").strip(),
+            "improved": str(it.get("improved") or "").strip().lstrip("•-* "),
+        }
+        for it in (items or [])
+        if str(it.get("improved") or "").strip()
+    ]
+    md_lines = [f"# {title}", "", "> Generated locally by Prepped from your own spoken/written bullet defenses (zero invented metrics).", ""]
+    tex_lines = [
+        f"% {title} — Generated locally by Prepped",
+        r"\begin{itemize}",
+    ]
+    for idx, it in enumerate(clean_items, start=1):
+        md_lines.append(f"## Bullet {idx}")
+        if it["original"]:
+            md_lines.append(f"- **Before:** {it['original']}")
+        md_lines.append(f"- **After (Honest & Evidence-Backed):** {it['improved']}")
+        md_lines.append("")
+        tex_lines.append(f"  \\item {_escape_latex(it['improved'])}")
+    tex_lines.append(r"\end{itemize}")
+    return {
+        "count": len(clean_items),
+        "markdown": "\n".join(md_lines).strip() + "\n",
+        "latex": "\n".join(tex_lines).strip() + "\n",
+    }
+
+
+class DsaCodeProbeRequest(BaseModel):
+    code: str = Field(max_length=12000)
+    language: str = Field(default="python", max_length=32)
+    problem_title: str = Field(default="", max_length=160)
+
+
+class SdCanvasProbeRequest(BaseModel):
+    nodes: list[str] = Field(default_factory=list, max_length=24)
+    notes: str = Field(default="", max_length=4000)
+
+
+class BulletDiffItem(BaseModel):
+    original: str = Field(default="", max_length=400)
+    improved: str = Field(min_length=5, max_length=500)
+
+
+class BulletDiffExportRequest(BaseModel):
+    title: str = Field(default="Upgraded Resume Bullets", max_length=140)
+    items: list[BulletDiffItem] = Field(min_length=1, max_length=20)
+
+
 class StatefulTurnItem(BaseModel):
     prompt: str = Field(default="", max_length=600)
     answer_text: str = Field(default="", max_length=6000)
@@ -3425,6 +3873,25 @@ def create_realworld_router(db_path: Path) -> APIRouter:
             draft_text=payload.draft_text,
             elapsed_seconds=payload.elapsed_seconds,
             persona=payload.persona,
+        )
+
+    @router.post("/dsa-code-probe")
+    def post_dsa_code_probe(payload: DsaCodeProbeRequest) -> dict[str, Any]:
+        return analyze_dsa_code_probe(
+            payload.code,
+            language=payload.language,
+            problem_title=payload.problem_title,
+        )
+
+    @router.post("/sd-canvas-probe")
+    def post_sd_canvas_probe(payload: SdCanvasProbeRequest) -> dict[str, Any]:
+        return analyze_sd_canvas(payload.nodes, notes=payload.notes)
+
+    @router.post("/resume-bullets/export")
+    def post_export_resume_bullet_diffs(payload: BulletDiffExportRequest) -> dict[str, Any]:
+        return export_resume_bullet_diffs(
+            [{"original": i.original, "improved": i.improved} for i in payload.items],
+            title=payload.title,
         )
 
     return router

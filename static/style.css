@@ -6829,3 +6829,147 @@ input[type="file"]::file-selector-button:hover {
   margin: 0;
   font-weight: 500;
 }
+
+
+/* ==========================================================================
+   Phase 10C — DSA Code Pad, System Design Canvas & Resume Diff Exporter
+   ========================================================================== */
+.dsa-code-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.dsa-lang-select {
+  width: auto !important;
+  min-width: 112px;
+}
+.code-probe-panel {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-left: 3px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.code-probe-item strong {
+  display: block;
+  font-size: 13px;
+  color: var(--primary-text);
+}
+.code-probe-item p {
+  margin: 3px 0;
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+.sd-canvas-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sd-node-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sd-palette-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sd-palette-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+.sd-canvas-stage {
+  min-height: 68px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-default);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sd-canvas-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary);
+  color: var(--primary-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+.sd-node-rm {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  padding: 0 2px;
+}
+.sd-canvas-arrow {
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.resume-diff-export-box {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.resume-diff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.resume-diff-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-subtle);
+}
+.resume-diff-before {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.resume-diff-after {
+  color: var(--primary-text);
+  font-size: 13.5px;
+}
+.code-export-preview {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}

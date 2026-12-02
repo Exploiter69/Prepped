@@ -7,31 +7,32 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p10b">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p10b">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p10c">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p10c">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p10b">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p10b">
-    <script src="/static/audio-visualizer.js?v=atelier-p10b" defer></script>
-    <script src="/static/voice.js?v=atelier-p10b" defer></script>
-    <script src="/static/app.js?v=atelier-p10b" defer></script>
-    <script src="/static/learning.js?v=atelier-p10b" defer></script>
-    <script src="/static/memory.js?v=atelier-p10b" defer></script>
-    <script src="/static/career.js?v=atelier-p10b" defer></script>
-    <script src="/static/charts.js?v=atelier-p10b" defer></script>
-    <script src="/static/progress.js?v=atelier-p10b" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p10b" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p10b" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p10b" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p10b" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p10b" defer></script>
-    <script src="/static/motion.js?v=atelier-p10b" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p10b" defer></script>
-    <script src="/static/presence-commute.js?v=atelier-p10b" defer></script>
-    <script src="/static/packs-peer.js?v=atelier-p10b" defer></script>
-    <script src="/static/trust-benchmarks.js?v=atelier-p10b" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p10c">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p10c">
+    <script src="/static/audio-visualizer.js?v=atelier-p10c" defer></script>
+    <script src="/static/voice.js?v=atelier-p10c" defer></script>
+    <script src="/static/app.js?v=atelier-p10c" defer></script>
+    <script src="/static/learning.js?v=atelier-p10c" defer></script>
+    <script src="/static/memory.js?v=atelier-p10c" defer></script>
+    <script src="/static/career.js?v=atelier-p10c" defer></script>
+    <script src="/static/charts.js?v=atelier-p10c" defer></script>
+    <script src="/static/progress.js?v=atelier-p10c" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p10c" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p10c" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p10c" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p10c" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p10c" defer></script>
+    <script src="/static/motion.js?v=atelier-p10c" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p10c" defer></script>
+    <script src="/static/presence-commute.js?v=atelier-p10c" defer></script>
+    <script src="/static/packs-peer.js?v=atelier-p10c" defer></script>
+    <script src="/static/trust-benchmarks.js?v=atelier-p10c" defer></script>
+    <script src="/static/code-canvas.js?v=atelier-p10c" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -835,6 +836,7 @@
                     <span class="meta-label">STACK-SPECIFIC ADVERSARIAL QUESTIONS</span>
                     <button id="repo-start-defense-btn" class="button button-primary" type="button">Start Adversarial Defense Mock →</button>
                   </div>
+                  <div id="repo-ast-git-meta" class="rw-habit-meta hidden"></div>
                   <div id="repo-adversarial-list" class="progress-list"></div>
                 </div>
               </div>
@@ -930,6 +932,19 @@
                     <p id="resume-bullet-improved-out" class="rw-target-phrasing"></p>
                     <p id="resume-bullet-defense-status" class="section-help" role="status" aria-live="polite"></p>
                   </div>
+                </div>
+                <div id="resume-diff-export-box" class="resume-diff-export-box hidden" role="region" aria-label="Export upgraded resume bullets">
+                  <div class="rw-card-topline">
+                    <span class="meta-label">UPGRADED BULLETS DIFF LEDGER</span>
+                    <span id="resume-diff-count" class="chip g">0 upgraded</span>
+                  </div>
+                  <div id="resume-diff-preview-list" class="resume-diff-list"></div>
+                  <div class="rw-card-actions">
+                    <button id="resume-export-md-btn" class="button button-secondary" type="button">Download Markdown (.md)</button>
+                    <button id="resume-copy-latex-btn" class="button button-secondary" type="button">Copy LaTeX (\item)</button>
+                    <button id="resume-print-diff-btn" class="button button-quiet" type="button">Print / Save PDF</button>
+                  </div>
+                  <pre id="resume-export-output" class="code-export-preview hidden"></pre>
                 </div>
               </div>
             </div>
@@ -1139,8 +1154,23 @@
                   <span class="chip">4. Optimal idea</span>
                   <span class="chip">5. Time &amp; Space O(·)</span>
                 </div>
-                <label for="dsa-scratchpad-input" class="sr-only">Monospace pseudocode and complexity scratchpad</label>
-                <textarea id="dsa-scratchpad-input" class="dsa-mono-textarea" rows="5" maxlength="3000" placeholder="// Pseudocode, invariants, edge cases, Time O(...) / Space O(...)&#10;// Stays local while you think aloud."></textarea>
+                <div class="dsa-code-toolbar">
+                  <label for="dsa-lang-select" class="sr-only">Code language</label>
+                  <select id="dsa-lang-select" class="dsa-lang-select">
+                    <option value="python" selected>Python</option>
+                    <option value="cpp">C++</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="java">Java</option>
+                  </select>
+                  <button id="dsa-insert-template-btn" class="button button-quiet" type="button">Insert starter</button>
+                  <button id="dsa-probe-code-btn" class="button button-secondary" type="button">Probe complexity &amp; edge cases →</button>
+                  <button id="dsa-watchdog-test-btn" class="button button-quiet" type="button" title="Preview the 20s silent-coding nudge">Test watchdog</button>
+                  <span id="dsa-watchdog-pill" class="chip g">Watchdog: Active (20s)</span>
+                </div>
+                <p id="dsa-silent-alert" class="al al-attention hidden" role="status" aria-live="polite"></p>
+                <label for="dsa-scratchpad-input" class="sr-only">Live monospace code pad and complexity scratchpad</label>
+                <textarea id="dsa-scratchpad-input" class="dsa-mono-textarea" rows="7" maxlength="8000" spellcheck="false" placeholder="// Write code or pseudocode here while narrating your invariant aloud (Tab indents)…"></textarea>
+                <div id="dsa-code-probe-out" class="code-probe-panel hidden" role="status" aria-live="polite"></div>
               </div>
             </details>
             <details id="mock-sd-notes" class="studio-domain-pane hidden" open>
@@ -1150,6 +1180,30 @@
                 <div><label for="sd-note-api">2. API &amp; data model</label><textarea id="sd-note-api" rows="2" maxlength="800" placeholder="Endpoints, tables, indexes, caching…"></textarea></div>
                 <div><label for="sd-note-flow">3. Core architecture flow</label><textarea id="sd-note-flow" rows="2" maxlength="800" placeholder="Client → Gateway → Service → DB/Queue…"></textarea></div>
                 <div><label for="sd-note-tradeoff">4. Bottlenecks &amp; trade-offs</label><textarea id="sd-note-tradeoff" rows="2" maxlength="800" placeholder="Single points of failure, rejected alternatives…"></textarea></div>
+              </div>
+              <div class="sd-canvas-section">
+                <div class="rw-card-topline">
+                  <span class="meta-label">INTERACTIVE ARCHITECTURE CANVAS (CLICK TO DROP NODES)</span>
+                  <div class="rw-card-actions">
+                    <button id="sd-probe-canvas-btn" class="button button-secondary" type="button">Probe My Architecture →</button>
+                    <button id="sd-clear-canvas-btn" class="button button-quiet" type="button">Clear</button>
+                  </div>
+                </div>
+                <div id="sd-node-palette" class="sd-node-palette" role="group" aria-label="Architecture components palette">
+                  <button class="sd-palette-btn" type="button" data-sd-add="client">+ Client</button>
+                  <button class="sd-palette-btn" type="button" data-sd-add="cdn">+ CDN</button>
+                  <button class="sd-palette-btn" type="button" data-sd-add="load_balancer">+ Load Balancer</button>
+                  <button class="sd-palette-btn" type="button" data-sd-add="api_gateway">+ API Gateway</button>
+                  <button class="sd-palette-btn" type="button" data-sd-add="auth_service">+ Auth Service</button>
+                  <button class="sd-palette-btn" type="button" data-sd-add="app_server">+ App Server</button>
+                  <button class="sd-palette-btn" type="button" data-sd-add="redis_cache">+ Redis Cache</button>
+                  <button class="sd-palette-btn" type="button" data-sd-add="message_queue">+ Message Queue</button>
+                  <button class="sd-palette-btn" type="button" data-sd-add="primary_db">+ Primary DB</button>
+                  <button class="sd-palette-btn" type="button" data-sd-add="read_replica">+ Read Replica</button>
+                  <button class="sd-palette-btn" type="button" data-sd-add="object_storage">+ Object Storage</button>
+                </div>
+                <div id="sd-canvas-stage" class="sd-canvas-stage" aria-label="Architecture flow diagram"></div>
+                <div id="sd-canvas-probe-out" class="code-probe-panel hidden" role="status" aria-live="polite"></div>
               </div>
             </details>
             <div class="rw-card-topline">

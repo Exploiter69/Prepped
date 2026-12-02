@@ -210,6 +210,7 @@
   /* 3. Pack D: Optional Cloud AI Settings & Consent Modal */
   let aiConfig = null;
   let pendingAiTask = null;
+  let aiFormDirty = false;
 
   function syncAiEndpointVisibility(provider) {
     const showBase = provider === "ollama" || provider === "openai_compatible";
@@ -217,16 +218,18 @@
     $("#ai-discover-ollama-btn")?.classList.toggle("hidden", provider !== "ollama");
   }
 
-  async function loadAiConfig() {
+  async function loadAiConfig(force = false) {
     try {
       const data = await api("/api/ai/config");
       aiConfig = data.ai;
-      if ($("#ai-enabled-toggle")) $("#ai-enabled-toggle").checked = Boolean(aiConfig.enabled);
-      if ($("#ai-provider-select")) $("#ai-provider-select").value = aiConfig.provider || "none";
-      if ($("#ai-model-input")) $("#ai-model-input").value = aiConfig.model || "";
-      if ($("#ai-base-url-input")) $("#ai-base-url-input").value = aiConfig.base_url || "";
-      if ($("#ai-daily-limit")) $("#ai-daily-limit").value = String(aiConfig.daily_request_limit || 25);
-      syncAiEndpointVisibility(aiConfig.provider || "none");
+      if (!aiFormDirty || force) {
+        if ($("#ai-enabled-toggle")) $("#ai-enabled-toggle").checked = Boolean(aiConfig.enabled);
+        if ($("#ai-provider-select")) $("#ai-provider-select").value = aiConfig.provider || "none";
+        if ($("#ai-model-input")) $("#ai-model-input").value = aiConfig.model || "";
+        if ($("#ai-base-url-input")) $("#ai-base-url-input").value = aiConfig.base_url || "";
+        if ($("#ai-daily-limit")) $("#ai-daily-limit").value = String(aiConfig.daily_request_limit || 25);
+        syncAiEndpointVisibility(aiConfig.provider || "none");
+      }
       if ($("#ai-key-status")) {
         const p = aiConfig.provider;
         if (p === "none") $("#ai-key-status").textContent = "Offline mode active. Select Gemini, Groq, Ollama, or OpenAI-Compatible.";
@@ -243,7 +246,11 @@
     } catch {}
   }
 
+  $("#ai-enabled-toggle")?.addEventListener("change", () => { aiFormDirty = true; });
+  $("#ai-model-input")?.addEventListener("input", () => { aiFormDirty = true; });
+  $("#ai-base-url-input")?.addEventListener("input", () => { aiFormDirty = true; });
   $("#ai-provider-select")?.addEventListener("change", () => {
+    aiFormDirty = true;
     const provider = $("#ai-provider-select").value;
     syncAiEndpointVisibility(provider);
     const provInfo = aiConfig?.providers?.[provider] || {};
@@ -283,7 +290,8 @@
         daily_request_limit: Number($("#ai-daily-limit")?.value || 25),
       };
       await api("/api/ai/config", { method: "PUT", body: JSON.stringify(payload) });
-      await loadAiConfig();
+      aiFormDirty = false;
+      await loadAiConfig(true);
       window.PreppedToast?.("AI provider settings saved locally.");
     } catch (err) {
       if (status) { status.textContent = err.message; status.classList.add("error"); }
@@ -1611,6 +1619,26 @@
       statusEl.textContent = data.note || "Repository scanned locally.";
       statusEl.classList.remove("error");
     }
+    const astGitMeta = $("#repo-ast-git-meta");
+    if (astGitMeta) {
+      astGitMeta.replaceChildren();
+      const syms = Array.isArray(data.ast_symbols) ? data.ast_symbols : [];
+      const gitSum = data.git_summary || {};
+      if (gitSum.available && gitSum.commit_count) {
+        const gc = document.createElement("span");
+        gc.className = "chip g";
+        gc.textContent = `Git: ${gitSum.commit_count} commit(s)`;
+        astGitMeta.append(gc);
+      }
+      for (const s of syms.slice(0, 5)) {
+        const sc = document.createElement("span");
+        sc.className = "chip t";
+        sc.textContent = `${s.kind === "route" ? "Route" : "AST"}: ${s.name}`;
+        astGitMeta.append(sc);
+      }
+      astGitMeta.classList.toggle("hidden", astGitMeta.childElementCount === 0);
+    }
+
     lastIngestedRepoQuestions = Array.isArray(data.adversarial_questions) ? data.adversarial_questions : [];
     const box = $("#repo-adversarial-box");
     const list = $("#repo-adversarial-list");
@@ -1822,6 +1850,9 @@
       });
       $("#resume-bullet-improved-box")?.classList.remove("hidden");
       if ($("#resume-bullet-improved-out")) $("#resume-bullet-improved-out").textContent = "• " + res.improved_bullet;
+      window.dispatchEvent(new CustomEvent("prepped:bullet-upgraded", {
+        detail: { original: activeDefenseBullet.text, improved: res.improved_bullet, passed: Boolean(res.passed) },
+      }));
       if ($("#resume-bullet-defense-status")) {
         const missing = (res.missing_signals || []).length ? " Missing: " + res.missing_signals.join(" · ") : "";
         $("#resume-bullet-defense-status").textContent = res.note + missing;

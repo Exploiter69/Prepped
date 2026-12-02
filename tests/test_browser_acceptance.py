@@ -2395,3 +2395,51 @@ def test_phase10b_ollama_config_stateful_probe_and_interruption_cue(
     page.locator("#mock-simulate-interrupt-btn").click()
     page.locator("#mock-interruption-banner").wait_for(state="visible")
     assert "Hold on" in page.locator("#mock-interruption-text").inner_text()
+
+
+def test_phase10c_dsa_code_pad_sd_canvas_and_resume_diff_export(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Career -> Timed Mock -> DSA Think-Aloud: Insert starter, probe complexity, trigger silent-coding watchdog.
+    page.locator("#career-toggle").click()
+    page.locator('#career-stage-tabs button[data-career-nav="mock"]').click()
+    page.locator("#dsa-think-aloud-btn").click()
+    page.locator("#mock-dsa-scratchpad").wait_for(state="visible")
+    page.locator("#dsa-insert-template-btn").click()
+    page.locator("#dsa-probe-code-btn").click()
+    page.locator("#dsa-code-probe-out").wait_for(state="visible")
+    assert "Hash" in page.locator("#dsa-code-probe-out").inner_text()
+    page.locator("#dsa-watchdog-test-btn").click()
+    page.locator("#dsa-silent-alert").wait_for(state="visible")
+
+    # 2. Career -> Timed Mock -> System Design: Drop architecture nodes on canvas & probe SPOF/Cache.
+    page.locator("#mock-active-exit-top").click()
+    page.locator("#system-design-btn").click()
+    page.locator("#mock-sd-notes").wait_for(state="visible")
+    page.locator('#sd-node-palette button[data-sd-add="client"]').click()
+    page.locator('#sd-node-palette button[data-sd-add="app_server"]').click()
+    page.locator('#sd-node-palette button[data-sd-add="redis_cache"]').click()
+    page.locator('#sd-node-palette button[data-sd-add="primary_db"]').click()
+    assert page.locator("#sd-canvas-stage .sd-canvas-node").count() == 4
+    page.locator("#sd-probe-canvas-btn").click()
+    page.locator("#sd-canvas-probe-out").wait_for(state="visible")
+    assert "Redis Cache" in page.locator("#sd-canvas-probe-out").inner_text()
+
+    # 3. Career -> Resume Prep: Defend a bullet & verify Upgraded Bullets Diff Ledger + LaTeX export.
+    page.locator("#mock-active-exit-top").click()
+    page.locator('#career-stage-tabs button[data-career-nav="resume"]').click()
+    page.locator("#resume-text-input").fill("- Worked on backend APIs for student portal.")
+    page.locator("#resume-stress-bullets-btn").click()
+    page.locator("#resume-bullets-list button").first.click()
+    page.locator("#resume-bullet-defense-input").fill(
+        "I designed 4 FastAPI endpoints cutting latency by 35% and verified them with 30 pytest tests."
+    )
+    page.locator("#resume-bullet-synthesize-btn").click()
+    page.locator("#resume-diff-export-box").wait_for(state="visible")
+    page.locator("#resume-copy-latex-btn").click()
+    page.locator("#resume-export-output").wait_for(state="visible")
+    assert r"\item" in page.locator("#resume-export-output").inner_text()
