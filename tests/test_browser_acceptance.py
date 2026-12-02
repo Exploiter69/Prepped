@@ -2443,3 +2443,33 @@ def test_phase10c_dsa_code_pad_sd_canvas_and_resume_diff_export(
     page.locator("#resume-copy-latex-btn").click()
     page.locator("#resume-export-output").wait_for(state="visible")
     assert r"\item" in page.locator("#resume-export-output").inner_text()
+
+
+def test_phase10d_regional_l1_coach_non_cs_packs_and_podcast_revision(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Learn: Switch Regional L1-Transfer Coach from Hindi to Tamil & save 1 card to Memory.
+    page.locator("#learning-toggle").click()
+    page.locator("#l1-transfer-coach-card").wait_for(state="visible")
+    page.locator('#l1-lang-tabs button[data-l1-lang="ta"]').click()
+    page.wait_for_function("() => document.querySelector('#l1-transfer-intro').textContent.includes('Tamil')")
+    assert page.locator("#l1-transfer-grid .l1-hint-card").count() >= 5
+    page.locator("#l1-transfer-grid .l1-hint-card button").filter(has_text="+ Memory").first.click()
+    page.wait_for_function("() => document.querySelector('#l1-transfer-grid').textContent.includes('Saved')")
+
+    # 2. Memory: Start Audio-Only Podcast Revision Playlist on the saved card & stop cleanly.
+    page.locator("#memory-toggle").click()
+    page.locator("#memory-podcast-card").wait_for(state="visible")
+    page.locator("#memory-podcast-play-btn").click()
+    page.locator("#memory-podcast-now-playing").wait_for(state="visible")
+    assert "Card 1 of" in page.locator("#memory-podcast-status").inner_text()
+    page.locator("#memory-podcast-stop-btn").click()
+
+    # 3. Career -> Packs: Confirm Non-CS Pan-Campus packs (Core Engineering, MBA/CAT, Tech Support) render cleanly.
+    page.locator("#career-toggle").click()
+    page.locator('#career-stage-tabs button[data-career-nav="packs"]').click()
+    page.locator('button[data-install-builtin="mba-cat-gdpi-pack"]').wait_for(state="visible")

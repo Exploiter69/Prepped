@@ -6973,3 +6973,69 @@ input[type="file"]::file-selector-button:hover {
   white-space: pre-wrap;
   overflow-x: auto;
 }
+
+
+/* ==========================================================================
+   Phase 10D — Regional L1-Transfer Coach & Podcast Revision Playlist
+   ========================================================================== */
+.l1-transfer-section {
+  margin-top: 18px;
+}
+.l1-hint-card {
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.l1-native-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.l1-slip-line {
+  margin: 0;
+  font-size: 13px;
+  color: var(--warning);
+  text-decoration: line-through;
+}
+.l1-better-line {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--primary-text);
+}
+.memory-podcast-card {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-left: 4px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.memory-podcast-card h4 {
+  margin: 2px 0 0;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+.memory-podcast-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.memory-podcast-now {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

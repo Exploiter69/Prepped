@@ -2163,6 +2163,171 @@ BUILTIN_COMMUNITY_PACKS: tuple[dict[str, Any], ...] = (
             },
         ],
     },
+    {
+        "format": PACK_FORMAT_NAME,
+        "format_version": PACK_FORMAT_VERSION,
+        "id": "core-engineering-ece-mech-pack",
+        "title": "Core Engineering (ECE / EEE / Mechanical) Panel Pack",
+        "author": "Prepped Community",
+        "version": "1.0.0",
+        "description": "Designed for non-CS B.Tech branches (ECE, EEE, Mechanical, Civil): embedded hardware debugging, power/thermal trade-offs, plant safety, and lab-to-industry communication.",
+        "tags": ["core-engineering", "ece", "eee", "mechanical"],
+        "studio": {
+            "role": "Core Engineering Technical Panel",
+            "rubric_focus": ["First-principles physics", "Safety & tolerance bounds", "Hands-on lab proof"],
+            "questions": [
+                {
+                    "id": "core_1",
+                    "topic": "Hardware / Lab Prototype Defense",
+                    "prompt": "Walk through a physical circuit, microcontroller, or mechanical assembly you built in lab. What failed during testing and how did you diagnose it?",
+                    "tip": "Cite real test equipment or measurements (multimeter, oscilloscope, thermal margin, tolerance check) rather than textbook theory alone.",
+                    "followups": [
+                        "What safety margin or worst-case load condition would break your current prototype?",
+                    ],
+                },
+                {
+                    "id": "core_2",
+                    "topic": "Cost vs. Reliability Trade-Off",
+                    "prompt": "In your branch (ECE/EEE/Mechanical), describe one material, sensor, or component choice where you balanced cost, efficiency, and durability.",
+                    "tip": "Contrast two concrete options (e.g., brushed vs. BLDC motor, SPI vs. I2C, mild steel vs. aluminum alloy) with one rejected alternative.",
+                    "followups": [
+                        "If ambient temperature or voltage swings by 20%, how does your design stay within spec?",
+                    ],
+                },
+                {
+                    "id": "core_3",
+                    "topic": "Cross-Disciplinary Communication",
+                    "prompt": "Explain a technical failure from your core domain to a plant manager or software teammate in 45 seconds without burying them in equations.",
+                    "tip": "Lead with operational impact, root cause in plain English, and exact corrective action.",
+                    "followups": [
+                        "What preventive checklist would stop technicians from repeating that fault?",
+                    ],
+                },
+            ],
+        },
+        "memory_cards": [
+            {
+                "item_type": "phrase",
+                "front": "Core engineering trade-off phrasing",
+                "back": "We selected Component X over Y because it held thermal and voltage margins under peak load while cutting unit BOM cost.",
+            },
+            {
+                "item_type": "phrase",
+                "front": "Lab verification close",
+                "back": "I verified stability on the bench using repeated load tests and logged the measured deviation against datasheet tolerances.",
+            },
+        ],
+    },
+    {
+        "format": PACK_FORMAT_NAME,
+        "format_version": PACK_FORMAT_VERSION,
+        "id": "mba-cat-gdpi-pack",
+        "title": "MBA / CAT GD-PI & Consulting Case Defense Pack",
+        "author": "Prepped Community",
+        "version": "1.0.0",
+        "description": "Structured spoken practice for IIM / B-School Personal Interviews, Why-MBA storytelling, structured guesstimates, and polite Group Discussion entries.",
+        "tags": ["mba", "cat", "gd-pi", "consulting"],
+        "studio": {
+            "role": "B-School Admissions & Case Panel",
+            "rubric_focus": ["Structured MECE framing", "Authentic motivation", "Calm cross-questioning"],
+            "questions": [
+                {
+                    "id": "mba_1",
+                    "topic": "Why MBA · Why Now",
+                    "prompt": "You already have a technical or undergraduate degree. Why pursue an MBA right now instead of working for two more years?",
+                    "tip": "Connect one real gap you noticed in projects/internships to specific business skills and a realistic 3-year post-MBA goal.",
+                    "followups": [
+                        "What will you do if you do not get into your target specialization?",
+                    ],
+                },
+                {
+                    "id": "mba_2",
+                    "topic": "Structured Guesstimate Aloud",
+                    "prompt": "Estimate the daily number of UPI transactions across college canteens and hostels in Jaipur. Narrate your assumptions clearly before calculating.",
+                    "tip": "State top-down population segmentation first, round cleanly, and sanity-check the final order of magnitude.",
+                    "followups": [
+                        "Which single assumption in your model carries the largest error bar?",
+                    ],
+                },
+                {
+                    "id": "mba_3",
+                    "topic": "Ethical & Policy Perspective",
+                    "prompt": "Take a balanced 60-second stand on whether AI automation creates more high-value roles or displaces entry-level Indian graduates.",
+                    "tip": "Avoid extreme buzzwords—acknowledge both short-term disruption and long-term upskilling with one concrete Indian sector example.",
+                    "followups": [
+                        "Argue the opposite viewpoint concisely for 30 seconds.",
+                    ],
+                },
+            ],
+        },
+        "memory_cards": [
+            {
+                "item_type": "phrase",
+                "front": "MECE guesstimate opener (MBA / Consulting)",
+                "back": "I will break this into three clear buckets—target student base, active daily spenders, and average transactions per day—before sanity-checking the total.",
+            },
+            {
+                "item_type": "phrase",
+                "front": "Balanced GD-PI counter-perspective",
+                "back": "While I agree with the efficiency point, we also have to account for the transition cost for first-time graduates.",
+            },
+        ],
+    },
+    {
+        "format": PACK_FORMAT_NAME,
+        "format_version": PACK_FORMAT_VERSION,
+        "id": "tech-support-solutions-pack",
+        "title": "Customer-Facing Tech Support & Solutions Engineer Pack",
+        "author": "Prepped Community",
+        "version": "1.0.0",
+        "description": "High-clarity communication drills for Technical Support, Solutions Engineering, SaaS Onboarding, and international client calls: de-escalation, triage, and crisp recaps.",
+        "tags": ["tech-support", "solutions-engineer", "client-calls", "saas"],
+        "studio": {
+            "role": "Customer Engineering Hiring Manager",
+            "rubric_focus": ["Calm empathy", "Diagnostic clarity", "Actionable next step"],
+            "questions": [
+                {
+                    "id": "sup_1",
+                    "topic": "De-Escalating an Angry Client",
+                    "prompt": "An enterprise client joins the call frustrated because checkout webhooks have been failing for 30 minutes. Respond in 45 seconds without getting defensive.",
+                    "tip": "Acknowledge the business impact first, state what you already checked, and give a clear next-update timestamp.",
+                    "followups": [
+                        "What if the client demands an exact fix time that engineering hasn't confirmed yet?",
+                    ],
+                },
+                {
+                    "id": "sup_2",
+                    "topic": "Non-Jargon Troubleshooting",
+                    "prompt": "Explain why a client's browser cache or DNS propagation delay caused them to see an old page—using zero intimidating jargon.",
+                    "tip": "Use a crisp one-sentence analogy, then give two exact verification steps they can try right now.",
+                    "followups": [
+                        "How would you confirm whether the issue is local to their machine vs. an outage on our servers?",
+                    ],
+                },
+                {
+                    "id": "sup_3",
+                    "topic": "Call Closing & Ownership Recap",
+                    "prompt": "Wrap up a 15-minute troubleshooting call cleanly so the customer knows exactly what is fixed, what is pending, and when they will hear from you next.",
+                    "tip": "Recap 1) resolved item, 2) owner + ticket reference, 3) next check-in time.",
+                    "followups": [
+                        "What detail must you log in the internal handoff note so the next engineer doesn't ask the customer to repeat everything?",
+                    ],
+                },
+            ],
+        },
+        "memory_cards": [
+            {
+                "item_type": "phrase",
+                "front": "Calm client de-escalation opener",
+                "back": "I understand this outage is directly blocking your live checkouts; I have escalated the logs to backend engineering and will update you in 15 minutes.",
+            },
+            {
+                "item_type": "phrase",
+                "front": "Crisp support call closing",
+                "back": "To recap: we isolated the issue to webhook retries, I'm tracking it under Ticket #402, and I will email you a confirmation update by 4 PM IST.",
+            },
+        ],
+    },
 )
 
 PEER_CHECKLIST_SIGNALS: tuple[dict[str, str], ...] = (
@@ -3138,6 +3303,295 @@ def export_resume_bullet_diffs(items: list[dict[str, str]], *, title: str = "Upg
     }
 
 
+
+
+# ============================================================================
+# Phase 10D — 6 Regional Indian L1-Transfer Hint Packs (Hindi, Tamil, Telugu,
+# Bengali, Marathi, Kannada) & Post-Offer / Pan-Campus Domain Metadata
+# ============================================================================
+
+REGIONAL_L1_TRANSFER_PACKS: dict[str, dict[str, Any]] = {
+    "hi": {
+        "code": "hi",
+        "name": "Hindi",
+        "native_name": "हिन्दी",
+        "region": "North & Central India",
+        "intro": "Direct Hindi-to-English spoken transfer checks focused on crisp international clarity (never fake accents).",
+        "hints": [
+            {
+                "id": "hi_stative",
+                "pattern": "Avoid progressive stative verbs ('I am having / knowing')",
+                "native_note": "हिन्दी में 'मेरे पास है / मैं जानता हूँ' को 'am having / am knowing' मत बोलें — सीधे simple present इस्तेमाल करें।",
+                "common_slip": "I am having two years of Python experience.",
+                "better_english": "I have two years of Python experience.",
+            },
+            {
+                "id": "hi_intro",
+                "pattern": "Direct self-introduction (skip 'Myself...')",
+                "native_note": "इंटरव्यू की शुरुआत 'Myself Alok' से नहीं, सीधे 'I am Alok' या 'Hi, I'm Alok' से करें।",
+                "common_slip": "Myself Alok from third year CSE.",
+                "better_english": "I am Alok, a third-year Computer Science student.",
+            },
+            {
+                "id": "hi_redundant_prep",
+                "pattern": "Drop redundant prepositions ('discuss about / revert back')",
+                "native_note": "'के बारे में चर्चा' का सीधा अनुवाद 'discuss about' या 'वापस जवाब' का 'revert back' न करें।",
+                "common_slip": "Let us discuss about the caching trade-off and revert back.",
+                "better_english": "Let us discuss the caching trade-off and follow up with test results.",
+            },
+            {
+                "id": "hi_did_base",
+                "pattern": "Use base verb after 'did / didn't'",
+                "native_note": "'didn't' खुद past tense दिखाता है — उसके बाद हमेशा verb की first form लगाएं।",
+                "common_slip": "We didn't tested the failure path initially.",
+                "better_english": "We didn't test the failure path initially, so I added regression tests.",
+            },
+            {
+                "id": "hi_graduated",
+                "pattern": "Use 'graduated from' instead of 'passed out from'",
+                "native_note": "अंतर्राष्ट्रीय पैनल में 'passed out' का मतलब बेहोश होना होता है — कॉलेज के लिए 'graduated from' बोलें।",
+                "common_slip": "I will pass out from college in 2027.",
+                "better_english": "I will graduate in 2027.",
+            },
+        ],
+    },
+    "ta": {
+        "code": "ta",
+        "name": "Tamil",
+        "native_name": "தமிழ்",
+        "region": "Tamil Nadu & Puducherry",
+        "intro": "Tamil-to-English spoken phrasing checks covering tense markers, articles, and direct question order.",
+        "hints": [
+            {
+                "id": "ta_stative",
+                "pattern": "Simple present for possession & understanding",
+                "native_note": "தமிழில் 'என்னிடம் உள்ளது / புரிகிறது' என்பதை 'I am having / understanding' என்று சொல்லாமல் நேரடியாக 'I have / I understand' என்று சொல்லுங்கள்.",
+                "common_slip": "I am having strong experience in embedded C.",
+                "better_english": "I have strong experience in embedded C.",
+            },
+            {
+                "id": "ta_articles",
+                "pattern": "Include 'a / an / the' before singular countable nouns",
+                "native_note": "தமிழில் articles இல்லாததால், English-இல் singular noun-க்கு முன் 'a / an / the' சேர்க்க மறக்காதீர்கள்.",
+                "common_slip": "I built REST API using local database.",
+                "better_english": "I built a REST API backed by a local database.",
+            },
+            {
+                "id": "ta_question_order",
+                "pattern": "Invert auxiliary verbs in polite questions",
+                "native_note": "கேள்வி கேட்கும்போது 'You are expecting...?' என்று இல்லாமல் 'Are you expecting...?' / 'Should I clarify...?' எனத் தொடங்குங்கள்.",
+                "common_slip": "You want me to optimize for memory or latency?",
+                "better_english": "Would you like me to optimize for memory or latency?",
+            },
+            {
+                "id": "ta_did_base",
+                "pattern": "Base verb after 'didn't'",
+                "native_note": "'didn't' வந்தால் அடுத்த verb எப்போதும் base form-இல் இருக்க வேண்டும் (didn't use, didn't deploy).",
+                "common_slip": "The script didn't worked under heavy load.",
+                "better_english": "The script didn't work under heavy load until I added batching.",
+            },
+            {
+                "id": "ta_only_emphasis",
+                "pattern": "Avoid trailing 'only' for emphasis",
+                "native_note": "தமிழின் '-தான்' அழுத்தத்திற்காக வாக்கிய முடிவில் 'only' சேர்க்காமல், தெளிவான stress அல்லது 'specifically' பயன்படுத்துங்கள்.",
+                "common_slip": "Yesterday only I fixed that race condition.",
+                "better_english": "I fixed that race condition just yesterday.",
+            },
+        ],
+    },
+    "te": {
+        "code": "te",
+        "name": "Telugu",
+        "native_name": "తెలుగు",
+        "region": "Telangana & Andhra Pradesh",
+        "intro": "Telugu-to-English interview clarity checks covering direct ownership, clean tense control, and avoiding literal verb-object loops.",
+        "hints": [
+            {
+                "id": "te_intro",
+                "pattern": "Clean opening without 'Myself' or 'Actually'",
+                "native_note": "ఇంటర్వ్యూలో 'Myself...' బదులు నేరుగా 'Hi, I am [Name]' అని స్పష్టంగా మొదలుపెట్టండి.",
+                "common_slip": "Myself Kiran, actually I am studying final year CSE.",
+                "better_english": "Hi, I am Kiran, a final-year Computer Science student.",
+            },
+            {
+                "id": "te_articles",
+                "pattern": "Keep 'a / the' before project nouns",
+                "native_note": "తెలుగులో articles లేవు, కానీ English లో 'a service', 'the bottleneck' లాగా singular nouns ముందు article తప్పనిసరి.",
+                "common_slip": "We deployed microservice on Linux server.",
+                "better_english": "I deployed a microservice on a Linux server.",
+            },
+            {
+                "id": "te_tense_past",
+                "pattern": "Stay in past tense for completed project stories",
+                "native_note": "పూర్తయిన ప్రాజెక్ట్ గురించి చెప్పేటప్పుడు present మరియు past కలపకుండా ఒకే past tense వాడండి.",
+                "common_slip": "Last semester I build a tracker and it reduces manual entry.",
+                "better_english": "Last semester I built a tracker that reduced manual entry by 40%.",
+            },
+            {
+                "id": "te_question_tag",
+                "pattern": "Replace universal 'isn't it?' with natural check-ins",
+                "native_note": "ప్రతి వాక్యం చివర 'isn't it?' అనకుండా 'Does that align with what you expected?' లాంటి స్పష్టమైన ప్రశ్న వాడండి.",
+                "common_slip": "This index speeds up lookups, isn't it?",
+                "better_english": "This index speeds up lookups—would you like me to check write overhead too?",
+            },
+            {
+                "id": "te_redundant",
+                "pattern": "Trim 'return back / repeat again / discuss about'",
+                "native_note": "'return back', 'discuss about' లో రెండో పదం అవసరం లేదు — నేరుగా 'return', 'discuss' వాడండి.",
+                "common_slip": "Let me explain about the API response and return back the status.",
+                "better_english": "Let me explain the API response and return the status code cleanly.",
+            },
+        ],
+    },
+    "bn": {
+        "code": "bn",
+        "name": "Bengali",
+        "native_name": "বাংলা",
+        "region": "West Bengal, Tripura & East India",
+        "intro": "Bengali-to-English clarity hints covering subject-verb agreement, crisp consonant endings, and concise technical clauses.",
+        "hints": [
+            {
+                "id": "bn_sva",
+                "pattern": "Match singular third-person verbs ('it handles / runs')",
+                "native_note": "বাংলায় verb subject-এর number অনুযায়ী বদলায় না, কিন্তু ইংরেজিতে singular subject (the server / this query)-এর সাথে '-s' যোগ করুন।",
+                "common_slip": "The worker process read from the queue and write logs.",
+                "better_english": "The worker process reads from the queue and writes logs.",
+            },
+            {
+                "id": "bn_stative",
+                "pattern": "Use simple present for states ('I know / I prefer')",
+                "native_note": "'জানা' বা 'পছন্দ করা'-এর জন্য 'am knowing / am preferring' না বলে সরাসরি 'I know / I prefer' বলুন।",
+                "common_slip": "I am preferring SQLite for local prototypes.",
+                "better_english": "I prefer SQLite for local prototypes.",
+            },
+            {
+                "id": "bn_concise",
+                "pattern": "Split long nested clauses into 2 crisp sentences",
+                "native_note": "একটা লম্বা বাক্যে সব যুক্ত না করে প্রথমে মূল সিদ্ধান্ত বলুন, তারপর দ্বিতীয় বাক্যে trade-off ব্যাখ্যা করুন।",
+                "common_slip": "So basically what happened was that when the load increased then the database became slow so we added cache.",
+                "better_english": "Database latency spiked under load. I added a Redis cache and verified a 60% drop in read time.",
+            },
+            {
+                "id": "bn_prepositions",
+                "pattern": "Use exact engineering prepositions ('focus on / depend on')",
+                "native_note": "'discuss about' বা 'stress on' না বলে সরাসরি 'discuss the trade-off' এবং 'emphasize reliability' ব্যবহার করুন।",
+                "common_slip": "In this sprint we focused about error handling.",
+                "better_english": "In this sprint I focused on error handling.",
+            },
+            {
+                "id": "bn_ownership",
+                "pattern": "Separate personal 'I' work from team 'we' context",
+                "native_note": "দলের কাজ ('we') এক লাইনে বলেই নিজের নির্দিষ্ট অবদান ('I designed / I debugged') স্পষ্ট করে বলুন।",
+                "common_slip": "We made the analytics module together.",
+                "better_english": "Our team built the portal; specifically, I designed and tested the analytics API.",
+            },
+        ],
+    },
+    "mr": {
+        "code": "mr",
+        "name": "Marathi",
+        "native_name": "मराठी",
+        "region": "Maharashtra & Goa",
+        "intro": "Marathi-to-English interview fluency checks covering clean tense endings, direct phrasing, and trimming filler loops.",
+        "hints": [
+            {
+                "id": "mr_intro",
+                "pattern": "Lead directly with 'I am [Name]' + role focus",
+                "native_note": "'Myself...' ऐवजी थेट 'I am [Name]' ने आत्मविश्वासाने सुरुवात करा.",
+                "common_slip": "Myself Aditya, I am pursuing B.Tech in Pune.",
+                "better_english": "I am Aditya, a B.Tech Computer Science student focusing on backend systems.",
+            },
+            {
+                "id": "mr_prep",
+                "pattern": "Avoid literal 'regarding / about' clutter",
+                "native_note": "'याबद्दल चर्चा' चे थेट भाषांतर 'discuss about' किंवा 'order for' करू नका — थेट 'discuss the schema' म्हणा.",
+                "common_slip": "Let us discuss about how the queue handles retries.",
+                "better_english": "Let us discuss how the queue handles retries.",
+            },
+            {
+                "id": "mr_did_base",
+                "pattern": "Keep base verb after 'didn't'",
+                "native_note": "'didn't' नंतर नेहमी क्रियापदाचे मूळ रूप (first form) वापरा.",
+                "common_slip": "I didn't knew about WAL checkpoints earlier.",
+                "better_english": "I didn't know about WAL checkpoints earlier, so I benchmarked them locally.",
+            },
+            {
+                "id": "mr_only_shift",
+                "pattern": "Replace 'that only / here only' with crisp emphasis",
+                "native_note": "मराठीतील '-च' साठी वाक्याच्या शेवटी 'only' लावण्याऐवजी 'right here' किंवा 'specifically' वापरा.",
+                "common_slip": "I implemented the rate limiter in FastAPI only.",
+                "better_english": "I implemented the rate limiter directly inside FastAPI.",
+            },
+            {
+                "id": "mr_graduated",
+                "pattern": "Say 'graduated' instead of 'passed out'",
+                "native_note": "ग्लोबल इंटरव्ह्यूमध्ये 'passed out' ऐवजी नेहमी 'graduated from' वापरा.",
+                "common_slip": "My mentor passed out in 2024.",
+                "better_english": "My mentor graduated in 2024.",
+            },
+        ],
+    },
+    "kn": {
+        "code": "kn",
+        "name": "Kannada",
+        "native_name": "ಕನ್ನಡ",
+        "region": "Karnataka",
+        "intro": "Kannada-to-English clarity hints tailored for Bengaluru product interviews: crisp articles, direct questions, and measurable ownership.",
+        "hints": [
+            {
+                "id": "kn_articles",
+                "pattern": "Use 'a / an / the' before technical nouns",
+                "native_note": "ಕನ್ನಡದಲ್ಲಿ articles ಇಲ್ಲದ ಕಾರಣ, English ನಲ್ಲಿ 'a cache', 'an index', 'the database' ಎಂದು ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳಿ.",
+                "common_slip": "I added index to speed up query.",
+                "better_english": "I added a composite index to speed up the query.",
+            },
+            {
+                "id": "kn_stative",
+                "pattern": "Use 'I have / I know' instead of continuous '-ing'",
+                "native_note": "'ನನಗೆ ಗೊತ್ತಿದೆ / ಅನುಭವ ಇದೆ' ಎಂಬುದನ್ನು 'am knowing / am having' ಬದಲಿಗೆ ನೇರವಾಗಿ 'I know / I have' ಎಂದು ಹೇಳಿ.",
+                "common_slip": "I am having hands-on experience in Docker.",
+                "better_english": "I have hands-on experience with Docker.",
+            },
+            {
+                "id": "kn_question",
+                "pattern": "Lead clarifying questions with 'Should I / Could you'",
+                "native_note": "ಪ್ರಶ್ನೆ ಕೇಳುವಾಗ 'I should handle duplicates?' ಬದಲಿಗೆ 'Should I handle duplicate inputs?' ಎಂದು ಕೇಳಿ.",
+                "common_slip": "I should assume the input array is sorted?",
+                "better_english": "Should I assume the input array is already sorted?",
+            },
+            {
+                "id": "kn_only",
+                "pattern": "Avoid trailing 'only' for emphasis",
+                "native_note": "ಕನ್ನಡದ '-ಏ' ಒತ್ತಿಗಾಗಿ ಕೊನೆಯಲ್ಲಿ 'only' ಸೇರಿಸದೆ ನೇರವಾಗಿ 'specifically' ಅಥವಾ 'directly' ಬಳಸಿ.",
+                "common_slip": "In Python only we wrote the parser.",
+                "better_english": "I wrote the parser directly in Python.",
+            },
+            {
+                "id": "kn_revert",
+                "pattern": "Use 'follow up / reply' instead of 'revert back'",
+                "native_note": "'revert back' ಬದಲಿಗೆ ವೃತ್ತಿಪರವಾಗಿ 'follow up' ಅಥವಾ 'get back to you' ಎಂದು ಬಳಸಿ.",
+                "common_slip": "I will check the benchmark and revert back tomorrow.",
+                "better_english": "I will run the benchmark and follow up tomorrow.",
+            },
+        ],
+    },
+}
+
+
+def get_l1_transfer_pack(lang_code: str = "hi") -> dict[str, Any]:
+    clean = str(lang_code or "hi").strip().lower()[:4]
+    pack = REGIONAL_L1_TRANSFER_PACKS.get(clean) or REGIONAL_L1_TRANSFER_PACKS["hi"]
+    languages = [
+        {"code": code, "name": item["name"], "native_name": item["native_name"], "region": item["region"]}
+        for code, item in REGIONAL_L1_TRANSFER_PACKS.items()
+    ]
+    return {
+        "selected": pack["code"],
+        "pack": pack,
+        "languages": languages,
+    }
+
+
 class DsaCodeProbeRequest(BaseModel):
     code: str = Field(max_length=12000)
     language: str = Field(default="python", max_length=32)
@@ -3893,5 +4347,9 @@ def create_realworld_router(db_path: Path) -> APIRouter:
             [{"original": i.original, "improved": i.improved} for i in payload.items],
             title=payload.title,
         )
+
+    @router.get("/l1-transfer-pack")
+    def api_get_l1_transfer_pack(lang: str = "hi") -> dict[str, Any]:
+        return get_l1_transfer_pack(lang)
 
     return router

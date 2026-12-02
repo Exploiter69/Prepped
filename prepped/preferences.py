@@ -12,6 +12,7 @@ from prepped.database import connect_database
 
 ThemeChoice = Literal["light", "dark", "system"]
 TextSizeChoice = Literal["normal", "large"]
+L1LanguageChoice = Literal["hi", "ta", "te", "bn", "mr", "kn", "en"]
 
 PREFERENCES_TABLE = """
 CREATE TABLE IF NOT EXISTS learner_preferences (
@@ -24,6 +25,7 @@ CREATE TABLE IF NOT EXISTS learner_preferences (
     daily_review_cap INTEGER NOT NULL DEFAULT 30 CHECK (daily_review_cap BETWEEN 5 AND 200),
     easy_days TEXT NOT NULL DEFAULT '',
     enable_fuzz INTEGER NOT NULL DEFAULT 1 CHECK (enable_fuzz IN (0, 1)),
+    l1_language TEXT NOT NULL DEFAULT 'hi' CHECK (l1_language IN ('hi', 'ta', 'te', 'bn', 'mr', 'kn', 'en')),
     updated_at TEXT NOT NULL
 );
 """
@@ -37,6 +39,7 @@ DEFAULT_PREFERENCES: dict[str, Any] = {
     "daily_review_cap": 30,
     "easy_days": [],
     "enable_fuzz": True,
+    "l1_language": "hi",
 }
 
 
@@ -56,6 +59,8 @@ def initialize_preferences_database(db_path: Path) -> None:
             conn.execute("ALTER TABLE learner_preferences ADD COLUMN easy_days TEXT NOT NULL DEFAULT ''")
         if "enable_fuzz" not in cols:
             conn.execute("ALTER TABLE learner_preferences ADD COLUMN enable_fuzz INTEGER NOT NULL DEFAULT 1")
+        if "l1_language" not in cols:
+            conn.execute("ALTER TABLE learner_preferences ADD COLUMN l1_language TEXT NOT NULL DEFAULT 'hi'")
 
 
 class PreferencesUpdate(BaseModel):
@@ -67,6 +72,7 @@ class PreferencesUpdate(BaseModel):
     daily_review_cap: int = Field(default=30, ge=5, le=200)
     easy_days: list[str] = Field(default_factory=list, max_length=7)
     enable_fuzz: bool = True
+    l1_language: L1LanguageChoice = "hi"
 
     @field_validator("easy_days")
     @classmethod
@@ -104,6 +110,7 @@ def load_preferences(db_path: Path) -> dict[str, Any]:
         "daily_review_cap": int(row["daily_review_cap"]) if "daily_review_cap" in row_keys and row["daily_review_cap"] is not None else 30,
         "easy_days": [d for d in str(row["easy_days"] if "easy_days" in row_keys and row["easy_days"] else "").split(",") if d],
         "enable_fuzz": bool(row["enable_fuzz"]) if "enable_fuzz" in row_keys and row["enable_fuzz"] is not None else True,
+        "l1_language": str(row["l1_language"]) if "l1_language" in row_keys and row["l1_language"] else "hi",
         "updated_at": row["updated_at"],
     }
 
@@ -124,8 +131,8 @@ def create_preferences_router(db_path: Path) -> APIRouter:
                 """
                 INSERT INTO learner_preferences
                     (id, tts_speed, theme, text_size, ephemeral_audio_replay,
-                     placement_target_date, daily_review_cap, easy_days, enable_fuzz, updated_at)
-                VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                     placement_target_date, daily_review_cap, easy_days, enable_fuzz, l1_language, updated_at)
+                VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(id) DO UPDATE SET
                     tts_speed = excluded.tts_speed,
                     theme = excluded.theme,
@@ -135,6 +142,7 @@ def create_preferences_router(db_path: Path) -> APIRouter:
                     daily_review_cap = excluded.daily_review_cap,
                     easy_days = excluded.easy_days,
                     enable_fuzz = excluded.enable_fuzz,
+                    l1_language = excluded.l1_language,
                     updated_at = excluded.updated_at
                 """,
                 (
@@ -146,6 +154,7 @@ def create_preferences_router(db_path: Path) -> APIRouter:
                     int(payload.daily_review_cap),
                     ",".join(payload.easy_days),
                     int(payload.enable_fuzz),
+                    payload.l1_language,
                     now,
                 ),
             )

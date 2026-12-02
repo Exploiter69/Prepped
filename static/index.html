@@ -7,32 +7,33 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p10c">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p10c">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p10d">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p10d">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p10c">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p10c">
-    <script src="/static/audio-visualizer.js?v=atelier-p10c" defer></script>
-    <script src="/static/voice.js?v=atelier-p10c" defer></script>
-    <script src="/static/app.js?v=atelier-p10c" defer></script>
-    <script src="/static/learning.js?v=atelier-p10c" defer></script>
-    <script src="/static/memory.js?v=atelier-p10c" defer></script>
-    <script src="/static/career.js?v=atelier-p10c" defer></script>
-    <script src="/static/charts.js?v=atelier-p10c" defer></script>
-    <script src="/static/progress.js?v=atelier-p10c" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p10c" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p10c" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p10c" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p10c" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p10c" defer></script>
-    <script src="/static/motion.js?v=atelier-p10c" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p10c" defer></script>
-    <script src="/static/presence-commute.js?v=atelier-p10c" defer></script>
-    <script src="/static/packs-peer.js?v=atelier-p10c" defer></script>
-    <script src="/static/trust-benchmarks.js?v=atelier-p10c" defer></script>
-    <script src="/static/code-canvas.js?v=atelier-p10c" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p10d">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p10d">
+    <script src="/static/audio-visualizer.js?v=atelier-p10d" defer></script>
+    <script src="/static/voice.js?v=atelier-p10d" defer></script>
+    <script src="/static/app.js?v=atelier-p10d" defer></script>
+    <script src="/static/learning.js?v=atelier-p10d" defer></script>
+    <script src="/static/memory.js?v=atelier-p10d" defer></script>
+    <script src="/static/career.js?v=atelier-p10d" defer></script>
+    <script src="/static/charts.js?v=atelier-p10d" defer></script>
+    <script src="/static/progress.js?v=atelier-p10d" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p10d" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p10d" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p10d" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p10d" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p10d" defer></script>
+    <script src="/static/motion.js?v=atelier-p10d" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p10d" defer></script>
+    <script src="/static/presence-commute.js?v=atelier-p10d" defer></script>
+    <script src="/static/packs-peer.js?v=atelier-p10d" defer></script>
+    <script src="/static/trust-benchmarks.js?v=atelier-p10d" defer></script>
+    <script src="/static/code-canvas.js?v=atelier-p10d" defer></script>
+    <script src="/static/learning-domains.js?v=atelier-p10d" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -299,6 +300,18 @@
                 <option value="large">Large</option>
               </select>
             </div>
+            <div class="settings-row">
+              <label for="pref-l1-language">Regional L1-transfer coaching hints</label>
+              <select id="pref-l1-language">
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+                <option value="te">Telugu (తెలుగు)</option>
+                <option value="bn">Bengali (বাংলা)</option>
+                <option value="mr">Marathi (मराठी)</option>
+                <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                <option value="en">English only</option>
+              </select>
+            </div>
             <label class="settings-inline-row">
               <span>Allow temporary in-memory audio replay before submitting</span>
               <input id="pref-ephemeral-replay" type="checkbox" checked>
@@ -544,6 +557,25 @@
           <div id="tech-clarity-grid" class="tech-clarity-grid"></div>
         </section>
 
+        <section id="l1-transfer-coach-card" class="learning-diagnostic l1-transfer-section" aria-labelledby="l1-transfer-title">
+          <div class="learning-section-heading">
+            <div>
+              <span class="meta-label">PAN-INDIA L1-TRANSFER HINTS · 6 REGIONAL PACKS</span>
+              <h3 id="l1-transfer-title">Regional Indian English clarity coach</h3>
+            </div>
+            <div id="l1-lang-tabs" class="seg-tabs" role="tablist" aria-label="Choose regional Indian language">
+              <button class="seg-tab is-active" type="button" role="tab" aria-selected="true" data-l1-lang="hi">हिन्दी</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-l1-lang="ta">தமிழ்</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-l1-lang="te">తెలుగు</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-l1-lang="bn">বাংলা</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-l1-lang="mr">मराठी</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-l1-lang="kn">ಕನ್ನಡ</button>
+            </div>
+          </div>
+          <p id="l1-transfer-intro" class="section-help">Practical L1-to-English interview phrasing upgrades in your preferred Indian language — save any slip to FSRS-6 Memory.</p>
+          <div id="l1-transfer-grid" class="tech-clarity-grid"></div>
+        </section>
+
         <details class="learn-secondary-disclosure">
           <summary>Skill map &amp; recorded curriculum activity</summary>
           <div class="learn-secondary-body">
@@ -623,6 +655,30 @@
                 <span id="memory-queue-cap-pill" class="chip hidden"></span>
               </div>
             </div>
+            <section id="memory-podcast-card" class="memory-podcast-card" aria-labelledby="memory-podcast-title">
+              <div class="rw-card-topline">
+                <div>
+                  <span class="meta-label">HANDS-FREE AUDIO PLAYLIST · ZERO CLOUD COST</span>
+                  <h4 id="memory-podcast-title">Podcast Revision (Prompt → Recall Gap → Ideal Phrasing)</h4>
+                </div>
+                <div class="memory-podcast-controls">
+                  <label for="memory-podcast-gap" class="sr-only">Silent recall pause duration</label>
+                  <select id="memory-podcast-gap" class="dsa-lang-select">
+                    <option value="3">3s recall gap</option>
+                    <option value="4" selected>4s recall gap</option>
+                    <option value="6">6s recall gap</option>
+                  </select>
+                  <button id="memory-podcast-play-btn" class="button button-primary" type="button">▶ Play Podcast Revision</button>
+                  <button id="memory-podcast-next-btn" class="button button-secondary" type="button" disabled>Skip →</button>
+                  <button id="memory-podcast-stop-btn" class="button button-quiet" type="button" disabled>Stop</button>
+                </div>
+              </div>
+              <div id="memory-podcast-now-playing" class="memory-podcast-now hidden" role="status" aria-live="polite">
+                <span id="memory-podcast-status" class="chip t">Ready</span>
+                <strong id="memory-podcast-prompt"></strong>
+                <p id="memory-podcast-answer" class="l1-better-line hidden"></p>
+              </div>
+            </section>
             <div id="memory-backlog-banner" class="al al-attention memory-backlog-banner hidden" role="status">
               <div id="memory-backlog-text"></div>
               <div class="memory-backlog-actions">

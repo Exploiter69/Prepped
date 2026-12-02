@@ -234,7 +234,7 @@ def create_portability_router(db_path: Path) -> APIRouter:
                     upgraded_prefs.append(pref)
             tables["learner_preferences"] = upgraded_prefs
         tables["learner_preferences"] = [
-            {"placement_target_date": None, "daily_review_cap": 30, "easy_days": "", "enable_fuzz": 1, **pref}
+            {"placement_target_date": None, "daily_review_cap": 30, "easy_days": "", "enable_fuzz": 1, "l1_language": "hi", **pref}
             if isinstance(pref, dict) else pref
             for pref in tables.get("learner_preferences", [])
         ]

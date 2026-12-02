@@ -19,7 +19,7 @@
   }
 
   /* 1. Pack B3 & B5: Local Preferences */
-  const prefs = { ttsSpeed: 1.0, theme: "light", textSize: "normal", ephemeralAudioReplay: true };
+  const prefs = { ttsSpeed: 1.0, theme: "light", textSize: "normal", ephemeralAudioReplay: true, l1Language: "hi" };
   window.PreppedPrefs = prefs;
 
   function applyPreferencesToDocument() {
@@ -54,6 +54,7 @@
     if ($("#pref-theme")) $("#pref-theme").value = prefs.theme;
     if ($("#pref-text-size")) $("#pref-text-size").value = prefs.textSize;
     if ($("#pref-ephemeral-replay")) $("#pref-ephemeral-replay").checked = prefs.ephemeralAudioReplay;
+    if ($("#pref-l1-language")) $("#pref-l1-language").value = prefs.l1Language || "hi";
   }
 
   async function cycleThemePreference() {
@@ -71,6 +72,7 @@
           theme: prefs.theme,
           text_size: prefs.textSize,
           ephemeral_audio_replay: prefs.ephemeralAudioReplay,
+          l1_language: prefs.l1Language || "hi",
         }),
       });
     } catch {}
@@ -105,7 +107,9 @@
       prefs.theme = p.theme || "light";
       prefs.textSize = p.text_size || "normal";
       prefs.ephemeralAudioReplay = p.ephemeral_audio_replay !== false;
+      prefs.l1Language = p.l1_language || "hi";
       applyPreferencesToDocument();
+      window.dispatchEvent(new CustomEvent("prepped:l1-changed", { detail: { l1Language: prefs.l1Language } }));
     } catch {
       applyPreferencesToDocument();
     }
@@ -123,6 +127,7 @@
       theme: $("#pref-theme")?.value || "light",
       text_size: $("#pref-text-size")?.value || "normal",
       ephemeral_audio_replay: Boolean($("#pref-ephemeral-replay")?.checked),
+      l1_language: $("#pref-l1-language")?.value || "hi",
     };
     try {
       const data = await api("/api/preferences", { method: "PUT", body: JSON.stringify(payload) });
@@ -131,7 +136,9 @@
       prefs.theme = p.theme;
       prefs.textSize = p.text_size;
       prefs.ephemeralAudioReplay = p.ephemeral_audio_replay;
+      prefs.l1Language = p.l1_language || "hi";
       applyPreferencesToDocument();
+      window.dispatchEvent(new CustomEvent("prepped:l1-changed", { detail: { l1Language: prefs.l1Language } }));
       if (!prefs.ephemeralAudioReplay) window.PreppedVoice?.clearEphemeralReplay?.();
       if (status) { status.textContent = "Preferences saved locally"; status.classList.remove("error"); }
       window.PreppedToast?.("Preferences saved on this device.");
