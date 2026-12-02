@@ -2518,6 +2518,216 @@ def _is_funnel_telemetry_enabled(conn: sqlite3.Connection) -> bool:
     return bool(row["granted"]) if row is not None else False
 
 
+
+
+# ============================================================================
+# Phase 10B — Multi-Turn Stateful Interview Memory & Ramble Interruption Cue
+# ============================================================================
+
+STATEFUL_TRAIT_DETECTORS: tuple[tuple[str, str, re.Pattern[str]], ...] = (
+    ("sqlite_local", "SQLite / embedded storage", re.compile(r"\b(?:sqlite(?:3)?|embedded\s+db|local[- ]first)\b", re.I)),
+    ("distributed_heavy", "Kafka / Kubernetes / microservices", re.compile(r"\b(?:kafka|kubernetes|k8s|microservices?|distributed\s+cluster|cassandra|sharding)\b", re.I)),
+    ("team_only", "team-level ('we') framing", re.compile(r"\bwe\s+(?:built|designed|implemented|developed|worked\s+on)\b", re.I)),
+    ("solo_ownership", "solo ('I built') ownership", re.compile(r"\b(?:i\s+alone|solo|by\s+myself|entirely\s+on\s+my\s+own|i\s+built\s+the\s+entire)\b", re.I)),
+    ("no_tests", "skipped / manual-only testing", re.compile(r"\b(?:didn't\s+write\s+tests|no\s+unit\s+tests|manual\s+testing\s+only|skipped\s+tests)\b", re.I)),
+    ("high_reliability", "production-grade reliability", re.compile(r"\b(?:100%\s+reliable|zero\s+bugs|production[- ]ready|never\s+fails|fault[- ]tolerant)\b", re.I)),
+    ("sync_simple", "simple synchronous design", re.compile(r"\b(?:synchronous|blocking|single[- ]threaded|simple\s+rest)\b", re.I)),
+    ("async_complex", "async queues / workers", re.compile(r"\b(?:celery|rabbitmq|message\s+queue|event[- ]driven|async\s+workers?)\b", re.I)),
+)
+
+CONTRADICTION_PAIRS: tuple[tuple[str, str, str], ...] = (
+    (
+        "sqlite_local",
+        "distributed_heavy",
+        "Earlier in Turn {turn} you emphasized {prior_label}, yet now you're introducing {curr_label}. What specific measured bottleneck justifies that jump in operational complexity?",
+    ),
+    (
+        "team_only",
+        "solo_ownership",
+        "In Turn {turn} you described what 'we' built, and now you're framing it as solo work. Clarify cleanly which exact components were yours vs. your teammates'.",
+    ),
+    (
+        "no_tests",
+        "high_reliability",
+        "Earlier in Turn {turn} you noted limited or manual-only testing, but now you're claiming production-grade reliability. How can a panel trust that claim without automated regression checks?",
+    ),
+    (
+        "sync_simple",
+        "async_complex",
+        "In Turn {turn} you argued for a simple synchronous flow, yet here you're adding {curr_label}. Where exactly did synchronous latency break down?",
+    ),
+)
+
+
+def analyze_stateful_turn_memory(
+    *,
+    previous_turns: list[dict[str, Any]],
+    current_transcript: str,
+    current_prompt: str = "",
+) -> dict[str, Any]:
+    """Carry claims across turns in an interview session to detect contradictions or continuity callbacks."""
+    curr = str(current_transcript or "").strip()
+    if len(curr) < 12:
+        return {
+            "mode": "insufficient_input",
+            "contradiction_detected": False,
+            "referenced_turn": None,
+            "referenced_claim": None,
+            "question": "Speak or type at least one complete sentence so Prepped can connect it to your earlier turns.",
+            "tracked_claims": [],
+        }
+
+    # Extract traits & claim probes from all prior turns
+    prior_traits: dict[str, tuple[int, str, str]] = {}  # trait_id -> (turn_num, label, excerpt)
+    tracked_claims: list[dict[str, Any]] = []
+
+    for idx, turn in enumerate(previous_turns or [], start=1):
+        ans = str(turn.get("answer_text") or turn.get("answer") or "").strip()
+        if len(ans) < 10:
+            continue
+        for tid, label, pat in STATEFUL_TRAIT_DETECTORS:
+            m = pat.search(ans)
+            if m and tid not in prior_traits:
+                excerpt = _extract_sentence_for_match(ans, m.start(), m.end())
+                prior_traits[tid] = (idx, label, excerpt)
+        # Track concrete tech claims from prior turns
+        for probe_id, label, pat, _, _ in CLAIM_PROBES:
+            if probe_id == "passive_team_claim":
+                continue
+            m = pat.search(ans)
+            if m:
+                tracked_claims.append({
+                    "turn": idx,
+                    "claim_id": probe_id,
+                    "label": label,
+                    "excerpt": _extract_sentence_for_match(ans, m.start(), m.end()),
+                })
+
+    # Detect current turn traits
+    curr_traits: dict[str, tuple[str, str]] = {}
+    for tid, label, pat in STATEFUL_TRAIT_DETECTORS:
+        m = pat.search(curr)
+        if m:
+            curr_traits[tid] = (label, _extract_sentence_for_match(curr, m.start(), m.end()))
+
+    # 1. Check cross-turn contradictions (in either direction)
+    for t_a, t_b, template in CONTRADICTION_PAIRS:
+        if t_a in prior_traits and t_b in curr_traits:
+            p_turn, p_label, p_excerpt = prior_traits[t_a]
+            c_label, _ = curr_traits[t_b]
+            return {
+                "mode": "cross_turn_contradiction",
+                "contradiction_detected": True,
+                "referenced_turn": p_turn,
+                "referenced_claim": p_excerpt,
+                "question": template.format(turn=p_turn, prior_label=p_label, curr_label=c_label),
+                "tracked_claims": tracked_claims[:6],
+            }
+        if t_b in prior_traits and t_a in curr_traits:
+            p_turn, p_label, p_excerpt = prior_traits[t_b]
+            c_label, _ = curr_traits[t_a]
+            return {
+                "mode": "cross_turn_contradiction",
+                "contradiction_detected": True,
+                "referenced_turn": p_turn,
+                "referenced_claim": p_excerpt,
+                "question": (
+                    f"Earlier in Turn {p_turn} you described {p_label}, while here you're leaning on {c_label}. "
+                    "Walk me through how those two decisions fit cleanly in the same architecture."
+                ),
+                "tracked_claims": tracked_claims[:6],
+            }
+
+    # 2. Cross-turn continuity callback referencing an earlier technical claim
+    if tracked_claims:
+        ref = tracked_claims[-1]
+        return {
+            "mode": "cross_turn_continuity",
+            "contradiction_detected": False,
+            "referenced_turn": ref["turn"],
+            "referenced_claim": ref["excerpt"],
+            "question": (
+                f"Connecting back to Turn {ref['turn']}, where you mentioned {ref['label']}: "
+                "how does that earlier design choice constrain or support what you just explained?"
+            ),
+            "tracked_claims": tracked_claims[:6],
+        }
+
+    # 3. Fallback to standard single-turn claim probe
+    single = generate_claim_followups(curr, question_prompt=current_prompt, max_items=1)
+    first = (single.get("followups") or [None])[0]
+    return {
+        "mode": "single_turn_probe",
+        "contradiction_detected": False,
+        "referenced_turn": None,
+        "referenced_claim": first["matched_claim"] if first else None,
+        "question": first["question"] if first else "What concrete verification check proved that approach worked?",
+        "tracked_claims": [],
+    }
+
+
+def evaluate_ramble_interruption(
+    *,
+    draft_text: str,
+    elapsed_seconds: int,
+    persona: str = "impatient_panelist",
+) -> dict[str, Any]:
+    """Decide whether an impatient/skeptical interviewer should interrupt a rambling turn."""
+    text = str(draft_text or "").strip()
+    words = text.split()
+    has_concrete_verb = bool(
+        re.search(
+            r"\bI\s+(?:added|built|designed|implemented|wrote|tested|debugged|fixed|migrated|profiled|reduced|verified)\b",
+            text,
+            re.I,
+        )
+    )
+    has_outcome = bool(
+        re.search(
+            r"\b(?:result|outcome|fixed|resolved|verified|reduced|cut|prevented|passed|because|trade-?off)\b",
+            text,
+            re.I,
+        )
+    )
+    threshold = 45 if persona == "impatient_panelist" else 60
+    should_interrupt = elapsed_seconds >= threshold and (not has_concrete_verb or not has_outcome or len(words) > 130)
+
+    if persona == "impatient_panelist":
+        cue = "Hold on — skip the background setup. In one sentence, what did YOU build and what was the measurable outcome?"
+    elif persona == "skeptical_senior":
+        cue = "Let me pause you right there — you've spent 45+ seconds on overview. What actually broke, and what trade-off did you make?"
+    else:
+        cue = "Quick time check — bridge directly to your concrete action and verification step."
+
+    return {
+        "should_interrupt": should_interrupt,
+        "threshold_seconds": threshold,
+        "interruption_cue": cue,
+        "reason": (
+            "Missing concrete personal action verb or outcome after threshold."
+            if should_interrupt
+            else "Turn is focused and grounded — no interruption needed."
+        ),
+    }
+
+
+class StatefulTurnItem(BaseModel):
+    prompt: str = Field(default="", max_length=600)
+    answer_text: str = Field(default="", max_length=6000)
+
+
+class StatefulProbeRequest(BaseModel):
+    previous_turns: list[StatefulTurnItem] = Field(default_factory=list, max_length=12)
+    current_transcript: str = Field(max_length=6000)
+    current_prompt: str = Field(default="", max_length=1000)
+
+
+class InterruptionCheckRequest(BaseModel):
+    draft_text: str = Field(default="", max_length=6000)
+    elapsed_seconds: int = Field(default=0, ge=0, le=3600)
+    persona: str = Field(default="impatient_panelist", max_length=40)
+
+
 class PackSignRequest(BaseModel):
     pack: dict[str, Any]
     publisher_id: str = Field(min_length=2, max_length=80)
@@ -3200,5 +3410,21 @@ def create_realworld_router(db_path: Path) -> APIRouter:
         with connect_database(Path(db_path)) as conn:
             conn.execute("DELETE FROM local_funnel_events")
         return None
+
+    @router.post("/stateful-probe")
+    def post_stateful_probe(payload: StatefulProbeRequest) -> dict[str, Any]:
+        return analyze_stateful_turn_memory(
+            previous_turns=[{"prompt": t.prompt, "answer_text": t.answer_text} for t in payload.previous_turns],
+            current_transcript=payload.current_transcript,
+            current_prompt=payload.current_prompt,
+        )
+
+    @router.post("/interruption-check")
+    def post_interruption_check(payload: InterruptionCheckRequest) -> dict[str, Any]:
+        return evaluate_ramble_interruption(
+            draft_text=payload.draft_text,
+            elapsed_seconds=payload.elapsed_seconds,
+            persona=payload.persona,
+        )
 
     return router

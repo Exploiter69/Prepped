@@ -238,6 +238,10 @@ def create_portability_router(db_path: Path) -> APIRouter:
             if isinstance(pref, dict) else pref
             for pref in tables.get("learner_preferences", [])
         ]
+        tables["ai_settings"] = [
+            {"base_url": "", **row} if isinstance(row, dict) else row
+            for row in tables.get("ai_settings", [])
+        ]
         total_rows = 0
         for table in TABLES:
             if not isinstance(tables[table], list):

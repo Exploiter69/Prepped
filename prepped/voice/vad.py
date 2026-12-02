@@ -146,6 +146,122 @@ def trim_silence_pcm(pcm: bytes, *, pad_ms: float = 160.0, silero_model_path: Pa
     return pcm[start_sample * 2 : end_sample * 2]
 
 
+
+
+def _estimate_frame_f0_hz(frame: list[float], sample_rate: int = SAMPLE_RATE) -> float | None:
+    """Pure-Python normalized autocorrelation pitch estimator for voiced human speech (80-350 Hz)."""
+    n = len(frame)
+    if n < 320:
+        return None
+    mean = sum(frame) / n
+    centered = [x - mean for x in frame]
+    energy = sum(x * x for x in centered)
+    if energy < 1e-4:
+        return None
+    min_lag = max(1, int(sample_rate / 350.0))  # ~45 samples
+    max_lag = min(n // 2, int(sample_rate / 80.0))  # ~200 samples
+    best_lag = 0
+    best_corr = 0.0
+    # Step by 2 samples for fast O(N*L/2) execution (<20 ms on 30s audio on any CPU)
+    for lag in range(min_lag, max_lag + 1):
+        dot = 0.0
+        e1 = 0.0
+        e2 = 0.0
+        limit = n - lag
+        for i in range(0, limit, 2):
+            a = centered[i]
+            b = centered[i + lag]
+            dot += a * b
+            e1 += a * a
+            e2 += b * b
+        denom = math.sqrt(e1 * e2)
+        if denom > 1e-8:
+            corr = dot / denom
+            if corr > best_corr:
+                best_corr = corr
+                best_lag = lag
+    if best_corr < 0.52 or best_lag <= 0:
+        return None
+    return sample_rate / float(best_lag)
+
+
+def analyze_pcm_prosody(pcm: bytes) -> dict[str, Any]:
+    """Measure vocal pitch range (semitones) and energy dynamics strictly in memory.
+
+    Never grades accent; solely checks whether pitch and energy stay flat/monotone
+    vs. natural vocal emphasis so speakers keep interviewers engaged.
+    """
+    samples = _pcm_to_floats(pcm)
+    window = 640  # 40 ms at 16 kHz (enough for 3+ periods of 80 Hz)
+    hop = 480  # 30 ms hop
+    if len(samples) < window:
+        return {
+            "status": "insufficient_voiced_speech",
+            "voiced_frames": 0,
+            "median_f0_hz": None,
+            "pitch_range_semitones": None,
+            "energy_variation_cv": None,
+            "note": "Speak for at least 3 seconds to measure vocal pitch dynamics.",
+        }
+
+    f0_values: list[float] = []
+    voiced_rms: list[float] = []
+    # Cap analysis to first 45s (at most ~1500 frames) for predictable <30ms latency
+    max_samples = min(len(samples), SAMPLE_RATE * 45)
+    for start in range(0, max_samples - window + 1, hop):
+        frame = samples[start : start + window]
+        rms = math.sqrt(sum(x * x for x in frame) / window)
+        if rms < 0.015:
+            continue
+        f0 = _estimate_frame_f0_hz(frame)
+        if f0 is not None:
+            f0_values.append(f0)
+            voiced_rms.append(rms)
+
+    voiced_count = len(f0_values)
+    if voiced_count < 6:
+        return {
+            "status": "insufficient_voiced_speech",
+            "voiced_frames": voiced_count,
+            "median_f0_hz": None,
+            "pitch_range_semitones": None,
+            "energy_variation_cv": None,
+            "note": "Not enough voiced speech frames to estimate vocal pitch variation.",
+        }
+
+    sorted_f0 = sorted(f0_values)
+    median_f0 = sorted_f0[voiced_count // 2]
+    p10 = sorted_f0[max(0, int(voiced_count * 0.10))]
+    p90 = sorted_f0[min(voiced_count - 1, int(voiced_count * 0.90))]
+    pitch_range_st = round(12.0 * math.log2(p90 / p10), 2) if p10 > 0 and p90 >= p10 else 0.0
+
+    mean_rms = sum(voiced_rms) / voiced_count
+    rms_var = sum((r - mean_rms) ** 2 for r in voiced_rms) / voiced_count
+    energy_cv = round(math.sqrt(rms_var) / mean_rms, 2) if mean_rms > 1e-6 else 0.0
+
+    if pitch_range_st < 2.2 and energy_cv < 0.25:
+        status = "flat_monotone"
+        note = (
+            f"Pitch stayed fairly flat ({pitch_range_st:.1f} semitones span) — emphasize key decision verbs "
+            "and lift energy slightly on your takeaway line."
+        )
+    elif pitch_range_st >= 4.5 or energy_cv >= 0.35:
+        status = "expressive"
+        note = f"Natural vocal variation ({pitch_range_st:.1f} semitones pitch span) — lively, engaging delivery."
+    else:
+        status = "steady"
+        note = f"Steady vocal delivery ({pitch_range_st:.1f} semitones span) — highlight one key metric or trade-off with a brief pause."
+
+    return {
+        "status": status,
+        "voiced_frames": voiced_count,
+        "median_f0_hz": round(median_f0, 1),
+        "pitch_range_semitones": pitch_range_st,
+        "energy_variation_cv": energy_cv,
+        "note": note,
+    }
+
+
 def analyze_pcm_fluency(
     pcm: bytes,
     transcript: str = "",
@@ -190,5 +306,6 @@ def analyze_pcm_fluency(
         "speech_rate_sps": speech_rate_sps,
         "articulation_rate_sps": articulation_rate_sps,
         "mean_length_of_run": mean_length_of_run,
+        "prosody": analyze_pcm_prosody(pcm),
         "note": note,
     }

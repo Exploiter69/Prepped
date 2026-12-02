@@ -6810,3 +6810,22 @@ input[type="file"]::file-selector-button:hover {
   font-size: 13px;
   color: var(--text-primary);
 }
+
+
+/* ==========================================================================
+   Phase 10B — Interruption Banner & Stateful Memory UI
+   ========================================================================== */
+.mock-interrupt-opt {
+  margin: 8px 0 10px;
+  font-size: 13px;
+}
+.mock-interruption-banner {
+  margin: 8px 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mock-interruption-banner p {
+  margin: 0;
+  font-weight: 500;
+}

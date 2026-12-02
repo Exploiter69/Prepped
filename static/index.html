@@ -7,31 +7,31 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p10a">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p10a">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p10b">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p10b">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p10a">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p10a">
-    <script src="/static/audio-visualizer.js?v=atelier-p10a" defer></script>
-    <script src="/static/voice.js?v=atelier-p10a" defer></script>
-    <script src="/static/app.js?v=atelier-p10a" defer></script>
-    <script src="/static/learning.js?v=atelier-p10a" defer></script>
-    <script src="/static/memory.js?v=atelier-p10a" defer></script>
-    <script src="/static/career.js?v=atelier-p10a" defer></script>
-    <script src="/static/charts.js?v=atelier-p10a" defer></script>
-    <script src="/static/progress.js?v=atelier-p10a" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p10a" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p10a" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p10a" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p10a" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p10a" defer></script>
-    <script src="/static/motion.js?v=atelier-p10a" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p10a" defer></script>
-    <script src="/static/presence-commute.js?v=atelier-p10a" defer></script>
-    <script src="/static/packs-peer.js?v=atelier-p10a" defer></script>
-    <script src="/static/trust-benchmarks.js?v=atelier-p10a" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p10b">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p10b">
+    <script src="/static/audio-visualizer.js?v=atelier-p10b" defer></script>
+    <script src="/static/voice.js?v=atelier-p10b" defer></script>
+    <script src="/static/app.js?v=atelier-p10b" defer></script>
+    <script src="/static/learning.js?v=atelier-p10b" defer></script>
+    <script src="/static/memory.js?v=atelier-p10b" defer></script>
+    <script src="/static/career.js?v=atelier-p10b" defer></script>
+    <script src="/static/charts.js?v=atelier-p10b" defer></script>
+    <script src="/static/progress.js?v=atelier-p10b" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p10b" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p10b" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p10b" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p10b" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p10b" defer></script>
+    <script src="/static/motion.js?v=atelier-p10b" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p10b" defer></script>
+    <script src="/static/presence-commute.js?v=atelier-p10b" defer></script>
+    <script src="/static/packs-peer.js?v=atelier-p10b" defer></script>
+    <script src="/static/trust-benchmarks.js?v=atelier-p10b" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -331,14 +331,24 @@
             <div class="settings-row">
               <label for="ai-provider-select">Provider</label>
               <select id="ai-provider-select">
-                <option value="none">None (Offline only)</option>
-                <option value="gemini">Google Gemini (official API)</option>
-                <option value="groq">Groq (official API)</option>
+                <option value="none">None (Offline deterministic only)</option>
+                <option value="gemini">Google Gemini (official cloud API)</option>
+                <option value="groq">Groq (official cloud API)</option>
+                <option value="ollama">Local Ollama (127.0.0.1 or college LAN GPU)</option>
+                <option value="openai_compatible">OpenAI-Compatible (OpenRouter · DeepSeek · Cerebras · LAN)</option>
               </select>
+            </div>
+            <div id="ai-base-url-row" class="settings-row hidden">
+              <label for="ai-base-url-input">Endpoint Base URL (Ollama or OpenAI-compatible)</label>
+              <div class="ai-key-row">
+                <input id="ai-base-url-input" type="url" maxlength="240" placeholder="http://127.0.0.1:11434 or https://openrouter.ai/api/v1">
+                <button id="ai-discover-ollama-btn" class="button button-secondary hidden" type="button">Detect Ollama</button>
+              </div>
+              <span id="ai-ollama-status" class="section-help" role="status" aria-live="polite">On 8GB laptops, prefer 1B–1.5B models (qwen2.5:1.5b) or use Groq/OpenRouter cloud APIs.</span>
             </div>
             <div class="settings-row">
               <label for="ai-model-input">Model name</label>
-              <input id="ai-model-input" type="text" maxlength="120" placeholder="e.g. gemini-2.5-flash or llama-3.3-70b-versatile">
+              <input id="ai-model-input" type="text" maxlength="120" placeholder="e.g. gemini-2.5-flash, llama-3.3-70b-versatile, or qwen2.5:1.5b">
             </div>
             <div class="settings-row">
               <label for="ai-daily-limit">Local daily request cap</label>
@@ -965,6 +975,10 @@
                 </select>
               </div>
             </div>
+            <label class="settings-inline-row mock-interrupt-opt">
+              <span>Enable 45s ramble interruption cue (Impatient / Skeptical personas)</span>
+              <input id="mock-interruption-toggle" type="checkbox" checked>
+            </label>
             <div class="career-project-actions">
               <button id="mock-start-btn" class="button button-primary" type="button">Start timed mock →</button>
               <button id="warmup-start-btn" class="button button-secondary" type="button">Start 5-minute warm-up</button>
@@ -1057,6 +1071,13 @@
             <div id="mock-pressure-banner" class="al al-attention mock-pressure-banner hidden" role="status" aria-live="polite">
               <strong id="mock-pressure-text">Passed 90s on this question — wrap up your concrete outcome in 15 seconds.</strong>
             </div>
+            <div id="mock-interruption-banner" class="al al-error mock-interruption-banner hidden" role="alert">
+              <div class="rw-card-topline">
+                <strong>⚡ Interviewer Interruption</strong>
+                <button id="mock-interruption-dismiss-btn" class="button button-quiet" type="button">Got it</button>
+              </div>
+              <p id="mock-interruption-text"></p>
+            </div>
             <div class="career-prompt-card">
               <span id="mock-question-topic" class="meta-label">TOPIC</span>
               <h3 id="mock-question-prompt" class="career-prompt"></h3>
@@ -1133,7 +1154,19 @@
             </details>
             <div class="rw-card-topline">
               <label for="mock-answer-input">Your response</label>
-              <button id="mock-honesty-check-btn" class="button button-quiet" type="button">Check honesty / boundary framing</button>
+              <div class="rw-card-actions">
+                <button id="mock-stateful-probe-btn" class="button button-secondary" type="button">Cross-turn stateful probe</button>
+                <button id="mock-simulate-interrupt-btn" class="button button-quiet" type="button" title="Test how an impatient interviewer interrupts a vague or rambling answer">Test interruption</button>
+                <button id="mock-honesty-check-btn" class="button button-quiet" type="button">Check honesty</button>
+              </div>
+            </div>
+            <div id="mock-stateful-box" class="rw-inline-card hidden" role="region" aria-label="Multi-turn stateful interviewer probe">
+              <div class="rw-card-topline">
+                <span id="mock-stateful-badge" class="chip a">STATEFUL INTERVIEW MEMORY</span>
+                <button id="mock-stateful-close-btn" class="button button-quiet" type="button">Dismiss</button>
+              </div>
+              <p id="mock-stateful-ref" class="rw-quoted-claim"></p>
+              <p id="mock-stateful-question" class="rw-probe-question"></p>
             </div>
             <p id="mock-honesty-readout" class="section-help hidden" role="status" aria-live="polite"></p>
             <textarea id="mock-answer-input" rows="6" maxlength="6000" placeholder="Speak or type your response here…"></textarea>

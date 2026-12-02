@@ -211,6 +211,12 @@
   let aiConfig = null;
   let pendingAiTask = null;
 
+  function syncAiEndpointVisibility(provider) {
+    const showBase = provider === "ollama" || provider === "openai_compatible";
+    $("#ai-base-url-row")?.classList.toggle("hidden", !showBase);
+    $("#ai-discover-ollama-btn")?.classList.toggle("hidden", provider !== "ollama");
+  }
+
   async function loadAiConfig() {
     try {
       const data = await api("/api/ai/config");
@@ -218,16 +224,20 @@
       if ($("#ai-enabled-toggle")) $("#ai-enabled-toggle").checked = Boolean(aiConfig.enabled);
       if ($("#ai-provider-select")) $("#ai-provider-select").value = aiConfig.provider || "none";
       if ($("#ai-model-input")) $("#ai-model-input").value = aiConfig.model || "";
+      if ($("#ai-base-url-input")) $("#ai-base-url-input").value = aiConfig.base_url || "";
       if ($("#ai-daily-limit")) $("#ai-daily-limit").value = String(aiConfig.daily_request_limit || 25);
+      syncAiEndpointVisibility(aiConfig.provider || "none");
       if ($("#ai-key-status")) {
         const p = aiConfig.provider;
-        if (p === "none") $("#ai-key-status").textContent = "Offline mode active. Select Gemini or Groq to configure an optional key.";
+        if (p === "none") $("#ai-key-status").textContent = "Offline mode active. Select Gemini, Groq, Ollama, or OpenAI-Compatible.";
+        else if (p === "ollama") $("#ai-key-status").textContent = "Local Ollama requires no API key (runs locally on 127.0.0.1 or college LAN).";
         else if (aiConfig.has_api_key) $("#ai-key-status").textContent = "API key configured (" + aiConfig.key_source + "). Never displayed in frontend.";
+        else if (p === "openai_compatible") $("#ai-key-status").textContent = "Optional API key (required for OpenRouter/DeepSeek/Cerebras; blank for local LAN servers).";
         else $("#ai-key-status").textContent = "No API key found for " + p + ". Paste one above or set environment variable.";
       }
       if ($("#ai-config-status")) {
         $("#ai-config-status").textContent = aiConfig.enabled && aiConfig.provider !== "none"
-          ? "Optional Cloud AI ready (" + aiConfig.provider + " · " + aiConfig.requests_today + "/" + aiConfig.daily_request_limit + " today)"
+          ? (aiConfig.is_local_only ? "Local Ollama ready (" : "Optional AI ready (") + aiConfig.provider + " · " + aiConfig.requests_today + "/" + aiConfig.daily_request_limit + " today)"
           : "Offline mode active";
       }
     } catch {}
@@ -235,8 +245,30 @@
 
   $("#ai-provider-select")?.addEventListener("change", () => {
     const provider = $("#ai-provider-select").value;
-    const defaultModel = aiConfig?.providers?.[provider]?.default_model || "";
-    if ($("#ai-model-input") && defaultModel) $("#ai-model-input").value = defaultModel;
+    syncAiEndpointVisibility(provider);
+    const provInfo = aiConfig?.providers?.[provider] || {};
+    if ($("#ai-model-input") && provInfo.default_model) $("#ai-model-input").value = provInfo.default_model;
+    if ($("#ai-base-url-input") && provInfo.default_base_url) $("#ai-base-url-input").value = provInfo.default_base_url;
+  });
+
+  $("#ai-discover-ollama-btn")?.addEventListener("click", async () => {
+    const status = $("#ai-ollama-status");
+    const urlVal = ($("#ai-base-url-input")?.value || "").trim();
+    if (status) status.textContent = "Checking Ollama endpoint…";
+    try {
+      const data = await api("/api/ai/ollama/models" + (urlVal ? "?base_url=" + encodeURIComponent(urlVal) : ""));
+      if (data.reachable && Array.isArray(data.models) && data.models.length) {
+        const names = data.models.map((m) => m.name);
+        if ($("#ai-model-input") && !names.includes($("#ai-model-input").value)) {
+          $("#ai-model-input").value = names[0];
+        }
+        if (status) status.textContent = "Detected Ollama models: " + names.slice(0, 5).join(", ");
+      } else if (status) {
+        status.textContent = data.note || "Ollama not detected on that URL.";
+      }
+    } catch (err) {
+      if (status) status.textContent = err.message || "Could not probe Ollama endpoint.";
+    }
   });
 
   $("#ai-save-config-btn")?.addEventListener("click", async () => {
@@ -246,12 +278,13 @@
         enabled: Boolean($("#ai-enabled-toggle")?.checked),
         provider: $("#ai-provider-select")?.value || "none",
         model: ($("#ai-model-input")?.value || "").trim(),
+        base_url: ($("#ai-base-url-input")?.value || "").trim(),
         consent_acknowledged: true,
         daily_request_limit: Number($("#ai-daily-limit")?.value || 25),
       };
       await api("/api/ai/config", { method: "PUT", body: JSON.stringify(payload) });
       await loadAiConfig();
-      window.PreppedToast?.("Cloud AI settings saved locally.");
+      window.PreppedToast?.("AI provider settings saved locally.");
     } catch (err) {
       if (status) { status.textContent = err.message; status.classList.add("error"); }
     }
@@ -261,8 +294,8 @@
     const provider = $("#ai-provider-select")?.value || "none";
     const keyInput = $("#ai-api-key-input");
     const status = $("#ai-key-status");
-    if (!["gemini", "groq"].includes(provider)) {
-      if (status) status.textContent = "Choose Gemini or Groq before saving an API key.";
+    if (!["gemini", "groq", "openai_compatible"].includes(provider)) {
+      if (status) status.textContent = "Choose Gemini, Groq, or OpenAI-Compatible before saving an API key.";
       return;
     }
     try {
@@ -914,11 +947,15 @@
     const pressureBanner = $("#mock-pressure-banner");
     const pressureText = $("#mock-pressure-text");
     if (pressureBanner) pressureBanner.classList.add("hidden");
+    const interruptBanner = $("#mock-interruption-banner");
+    if (interruptBanner) interruptBanner.classList.add("hidden");
+    $("#mock-stateful-box")?.classList.add("hidden");
     const honestyOut = $("#mock-honesty-readout");
     if (honestyOut) { honestyOut.textContent = ""; honestyOut.classList.add("hidden"); }
 
     const turnStartedAt = Date.now();
     const cutoffSec = Number(q.cutoff_seconds || 90);
+    let interruptedThisTurn = false;
     mockStartedAt = Date.now() - (activeMock.elapsed_seconds || 0) * 1000;
     const updateClock = () => {
       const elapsed = Math.floor((Date.now() - mockStartedAt) / 1000);
@@ -936,6 +973,13 @@
           pressureText.textContent = `Passed ${cutoffSec}s on this turn — wrap up your concrete outcome in 15 seconds.`;
         }
         pressureBanner.classList.remove("hidden");
+      }
+      const persona = q.persona || "standard";
+      const interruptEnabled = Boolean($("#mock-interruption-toggle")?.checked);
+      const intThreshold = persona === "impatient_panelist" ? 45 : 60;
+      if (interruptEnabled && !interruptedThisTurn && (persona === "impatient_panelist" || persona === "skeptical_senior") && turnElapsed >= intThreshold) {
+        interruptedThisTurn = true;
+        triggerMockInterruptionCheck(turnElapsed, persona, true);
       }
     };
     updateClock();
@@ -2071,6 +2115,91 @@
       window.PreppedToast?.(res.note || "Recovery Studio & Memory cards created.");
     } catch (err) {
       if (status) { status.textContent = err.message; status.classList.add("error"); }
+    }
+  });
+
+  /* ==========================================================================
+     Phase 10B — Stateful Cross-Turn Memory & Acoustic Ramble Interruption Cue
+     ========================================================================== */
+  async function triggerMockInterruptionCheck(elapsedSec, persona, speakAloud = false) {
+    const draft = ($("#mock-answer-input")?.value || "").trim();
+    try {
+      const res = await api("/api/realworld/interruption-check", {
+        method: "POST",
+        body: JSON.stringify({ draft_text: draft, elapsed_seconds: elapsedSec, persona }),
+      });
+      if (!res.should_interrupt && speakAloud) return;
+      const banner = $("#mock-interruption-banner");
+      const textEl = $("#mock-interruption-text");
+      if (textEl) textEl.textContent = res.interruption_cue;
+      banner?.classList.remove("hidden");
+      if (speakAloud && res.interruption_cue) {
+        fetch("/api/voice/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: res.interruption_cue, speed: 1.08 }),
+        })
+          .then((r) => (r.ok ? r.blob() : null))
+          .then((blob) => {
+            if (!blob) return;
+            const u = URL.createObjectURL(blob);
+            const a = new Audio(u);
+            a.onended = () => URL.revokeObjectURL(u);
+            a.play().catch(() => {});
+          })
+          .catch(() => {});
+      }
+    } catch {}
+  }
+
+  $("#mock-interruption-dismiss-btn")?.addEventListener("click", () => {
+    $("#mock-interruption-banner")?.classList.add("hidden");
+  });
+
+  $("#mock-simulate-interrupt-btn")?.addEventListener("click", () => {
+    const persona = activeMock?.current_question?.persona || $("#mock-persona-select")?.value || "impatient_panelist";
+    triggerMockInterruptionCheck(65, persona, false);
+  });
+
+  $("#mock-stateful-close-btn")?.addEventListener("click", () => {
+    $("#mock-stateful-box")?.classList.add("hidden");
+  });
+
+  $("#mock-stateful-probe-btn")?.addEventListener("click", async () => {
+    const current = ($("#mock-answer-input")?.value || "").trim();
+    if (current.length < 12) {
+      window.PreppedToast?.("Type or speak at least one complete sentence first.");
+      return;
+    }
+    const prevTurns = Array.isArray(activeMock?.responses)
+      ? activeMock.responses.map((r) => ({ prompt: r.prompt || "", answer_text: r.answer_text || "" }))
+      : [];
+    try {
+      const res = await api("/api/realworld/stateful-probe", {
+        method: "POST",
+        body: JSON.stringify({
+          previous_turns: prevTurns,
+          current_transcript: current,
+          current_prompt: activeMock?.current_question?.prompt || "",
+        }),
+      });
+      const badge = $("#mock-stateful-badge");
+      const refEl = $("#mock-stateful-ref");
+      const qEl = $("#mock-stateful-question");
+      if (badge) {
+        badge.textContent = res.contradiction_detected
+          ? `CROSS-TURN CONTRADICTION (TURN ${res.referenced_turn})`
+          : res.referenced_turn
+            ? `TURN ${res.referenced_turn} CONTINUITY CALLBACK`
+            : "CLAIM FOLLOW-UP";
+      }
+      if (refEl) {
+        refEl.textContent = res.referenced_claim ? `Referenced claim: “${res.referenced_claim}”` : "";
+      }
+      if (qEl) qEl.textContent = res.question || "";
+      $("#mock-stateful-box")?.classList.remove("hidden");
+    } catch (err) {
+      window.PreppedToast?.(err.message || "Could not run stateful cross-turn probe.");
     }
   });
 })();

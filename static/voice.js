@@ -887,6 +887,10 @@
           if (af.articulation_syllables_per_sec != null) bits.push(Number(af.articulation_syllables_per_sec).toFixed(1) + " syl/s");
           if (af.mean_length_of_run_seconds != null) bits.push(Number(af.mean_length_of_run_seconds).toFixed(1) + "s run");
           if (af.phonation_ratio != null) bits.push(Math.round(Number(af.phonation_ratio) * 100) + "% spoken");
+          if (af.prosody && af.prosody.pitch_range_semitones != null) {
+            const pLbl = af.prosody.status === "flat_monotone" ? "flat pitch" : af.prosody.status === "expressive" ? "lively pitch" : "steady pitch";
+            bits.push(Number(af.prosody.pitch_range_semitones).toFixed(1) + " st (" + pLbl + ")");
+          }
           fluencyEl.textContent = bits.length ? bits.join(" · ") + " · in-memory VAD" : af.note;
           fluencyEl.title = af.note || "";
           fluencyEl.classList.remove("hidden");

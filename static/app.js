@@ -1297,15 +1297,41 @@ async function probePracticeClaims() {
   const btn = $("#practice-probe-claims-btn");
   if (btn) btn.disabled = true;
   try {
-    const data = await api("/api/realworld/claim-followups", {
-      method: "POST",
-      body: JSON.stringify({
-        transcript: text,
-        question_prompt: $("#question-prompt")?.textContent || "",
-        max_items: 3,
+    const priorAnswers = Array.isArray(activeSession?.answers)
+      ? activeSession.answers.map((a) => ({ prompt: a.question_prompt || "", answer_text: a.answer_text || "" }))
+      : [];
+    const [data, stateful] = await Promise.all([
+      api("/api/realworld/claim-followups", {
+        method: "POST",
+        body: JSON.stringify({
+          transcript: text,
+          question_prompt: $("#question-prompt")?.textContent || "",
+          max_items: 3,
+        }),
       }),
-    });
+      priorAnswers.length
+        ? api("/api/realworld/stateful-probe", {
+            method: "POST",
+            body: JSON.stringify({
+              previous_turns: priorAnswers,
+              current_transcript: text,
+              current_prompt: $("#question-prompt")?.textContent || "",
+            }),
+          }).catch(() => null)
+        : Promise.resolve(null),
+    ]);
     currentFollowups = Array.isArray(data.followups) ? data.followups : [];
+    if (stateful && stateful.referenced_turn && stateful.question) {
+      currentFollowups.unshift({
+        id: stateful.mode || "stateful_memory",
+        claim_label: stateful.contradiction_detected
+          ? `Turn ${stateful.referenced_turn} Contradiction`
+          : `Turn ${stateful.referenced_turn} Callback`,
+        matched_claim: stateful.referenced_claim || `Turn ${stateful.referenced_turn} claim`,
+        question: stateful.question,
+        probe_angle: stateful.contradiction_detected ? "Cross-turn consistency" : "Multi-turn continuity",
+      });
+    }
     currentFollowupIndex = 0;
     if (!currentFollowups.length) {
       window.PreppedToast?.(data.limitations || "Add a concrete technical detail to generate a cross-question.");

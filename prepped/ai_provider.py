@@ -33,13 +33,22 @@ from prepped.database import connect_database
 
 logger = logging.getLogger(__name__)
 
-ProviderName = Literal["none", "gemini", "groq"]
+ProviderName = Literal["none", "gemini", "groq", "ollama", "openai_compatible"]
 AssistTask = Literal["transcript_feedback", "project_feedback", "interview_feedback", "generate_questions"]
 
 DEFAULT_MODELS: dict[str, str] = {
     "gemini": os.environ.get("PREPPED_GEMINI_MODEL", "gemini-2.5-flash"),
     "groq": os.environ.get("PREPPED_GROQ_MODEL", "llama-3.3-70b-versatile"),
+    "ollama": os.environ.get("PREPPED_OLLAMA_MODEL", "qwen2.5:1.5b"),
+    "openai_compatible": os.environ.get("PREPPED_OPENAI_COMPAT_MODEL", "deepseek/deepseek-chat"),
 }
+
+DEFAULT_BASE_URLS: dict[str, str] = {
+    "ollama": os.environ.get("PREPPED_OLLAMA_URL", "http://127.0.0.1:11434"),
+    "openai_compatible": os.environ.get("PREPPED_OPENAI_COMPAT_URL", "https://openrouter.ai/api/v1"),
+}
+
+ACTIVE_PROVIDERS = {"gemini", "groq", "ollama", "openai_compatible"}
 
 MAX_INPUT_CHARS = 6_000
 REQUEST_TIMEOUT_SECONDS = 25.0
@@ -49,8 +58,9 @@ AI_SETTINGS_TABLE = """
 CREATE TABLE IF NOT EXISTS ai_settings (
     id INTEGER PRIMARY KEY CHECK (id = 1),
     enabled INTEGER NOT NULL DEFAULT 0 CHECK (enabled IN (0, 1)),
-    provider TEXT NOT NULL DEFAULT 'none' CHECK (provider IN ('none', 'gemini', 'groq')),
+    provider TEXT NOT NULL DEFAULT 'none' CHECK (provider IN ('none', 'gemini', 'groq', 'ollama', 'openai_compatible')),
     model TEXT NOT NULL DEFAULT '',
+    base_url TEXT NOT NULL DEFAULT '',
     consent_acknowledged INTEGER NOT NULL DEFAULT 0 CHECK (consent_acknowledged IN (0, 1)),
     daily_request_limit INTEGER NOT NULL DEFAULT 25 CHECK (daily_request_limit BETWEEN 1 AND 200),
     requests_today INTEGER NOT NULL DEFAULT 0 CHECK (requests_today >= 0),
@@ -305,8 +315,25 @@ def _write_local_key(db_path: Path, provider: str, api_key: str) -> None:
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR)
 
 
+def _sanitize_base_url(raw_url: str, *, provider: str = "") -> str:
+    cleaned = str(raw_url or "").strip().rstrip("/")
+    if not cleaned:
+        return DEFAULT_BASE_URLS.get(provider, "")
+    if not re.match(r'^https?://[A-Za-z0-9._:\[\]-]+(?:/[^\s<>\x22\x27]*)?$', cleaned, re.I):
+        raise AIProviderError(400, "Endpoint URL must start with http:// or https:// and contain a valid host.", "invalid_url")
+    return cleaned
+
+
+def _is_loopback_url(url: str) -> bool:
+    return bool(re.match(r"^https?://(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?(?:/|$)", str(url or "").strip(), re.I))
+
+
 def resolve_api_key(db_path: Path, provider: str) -> tuple[str | None, str]:
-    env_map = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY"}
+    env_map = {
+        "gemini": "GEMINI_API_KEY",
+        "groq": "GROQ_API_KEY",
+        "openai_compatible": "OPENAI_COMPAT_API_KEY",
+    }
     env_var = env_map.get(provider)
     if env_var:
         env_val = os.environ.get(env_var, "").strip()
@@ -321,6 +348,36 @@ def resolve_api_key(db_path: Path, provider: str) -> tuple[str | None, str]:
 def initialize_ai_database(db_path: Path) -> None:
     with connect_database(Path(db_path)) as conn:
         conn.executescript(AI_SETTINGS_TABLE)
+        tbl_row = conn.execute(
+            "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'ai_settings'"
+        ).fetchone()
+        ddl = str(tbl_row["sql"] or "") if tbl_row else ""
+        if "ollama" not in ddl or "base_url" not in ddl:
+            cols = {r["name"] for r in conn.execute("PRAGMA table_info(ai_settings)")}
+            has_base = "base_url" in cols
+            existing = conn.execute("SELECT * FROM ai_settings WHERE id = 1").fetchone()
+            conn.execute("DROP TABLE ai_settings")
+            conn.executescript(AI_SETTINGS_TABLE)
+            if existing is not None:
+                conn.execute(
+                    """
+                    INSERT INTO ai_settings
+                        (id, enabled, provider, model, base_url, consent_acknowledged,
+                         daily_request_limit, requests_today, requests_date, updated_at)
+                    VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        existing["enabled"],
+                        existing["provider"],
+                        existing["model"],
+                        existing["base_url"] if has_base else "",
+                        existing["consent_acknowledged"],
+                        existing["daily_request_limit"],
+                        existing["requests_today"],
+                        existing["requests_date"],
+                        existing["updated_at"],
+                    ),
+                )
 
 
 def load_ai_settings(db_path: Path) -> dict[str, Any]:
@@ -332,6 +389,7 @@ def load_ai_settings(db_path: Path) -> dict[str, Any]:
             "enabled": False,
             "provider": "none",
             "model": "",
+            "base_url": "",
             "consent_acknowledged": False,
             "daily_request_limit": 25,
             "requests_today": 0,
@@ -340,10 +398,12 @@ def load_ai_settings(db_path: Path) -> dict[str, Any]:
         }
     else:
         req_today = int(row["requests_today"]) if row["requests_date"] == today else 0
+        raw_base = row["base_url"] if "base_url" in row.keys() else ""
         settings = {
             "enabled": bool(row["enabled"]),
             "provider": row["provider"],
             "model": row["model"] or DEFAULT_MODELS.get(row["provider"], ""),
+            "base_url": raw_base or DEFAULT_BASE_URLS.get(row["provider"], ""),
             "consent_acknowledged": bool(row["consent_acknowledged"]),
             "daily_request_limit": int(row["daily_request_limit"]),
             "requests_today": req_today,
@@ -351,20 +411,29 @@ def load_ai_settings(db_path: Path) -> dict[str, Any]:
             "updated_at": row["updated_at"],
         }
     active_provider = settings["provider"]
-    key_val, key_source = resolve_api_key(db_path, active_provider) if active_provider in {"gemini", "groq"} else (None, "none")
+    key_val, key_source = (
+        resolve_api_key(db_path, active_provider)
+        if active_provider in {"gemini", "groq", "openai_compatible"}
+        else (None, "none")
+    )
     gemini_key, gemini_src = resolve_api_key(db_path, "gemini")
     groq_key, groq_src = resolve_api_key(db_path, "groq")
+    compat_key, compat_src = resolve_api_key(db_path, "openai_compatible")
+    is_local_only = active_provider == "ollama" and _is_loopback_url(settings["base_url"] or DEFAULT_BASE_URLS["ollama"])
     return {
         **settings,
-        "has_api_key": bool(key_val),
-        "key_source": key_source,
+        "has_api_key": bool(key_val) or active_provider == "ollama",
+        "key_source": "not_required" if active_provider == "ollama" else key_source,
+        "is_local_only": is_local_only,
         "providers": {
-            "gemini": {"default_model": DEFAULT_MODELS["gemini"], "has_key": bool(gemini_key), "key_source": gemini_src},
-            "groq": {"default_model": DEFAULT_MODELS["groq"], "has_key": bool(groq_key), "key_source": groq_src},
+            "gemini": {"default_model": DEFAULT_MODELS["gemini"], "has_key": bool(gemini_key), "key_source": gemini_src, "requires_key": True},
+            "groq": {"default_model": DEFAULT_MODELS["groq"], "has_key": bool(groq_key), "key_source": groq_src, "requires_key": True},
+            "ollama": {"default_model": DEFAULT_MODELS["ollama"], "default_base_url": DEFAULT_BASE_URLS["ollama"], "has_key": True, "key_source": "not_required", "requires_key": False},
+            "openai_compatible": {"default_model": DEFAULT_MODELS["openai_compatible"], "default_base_url": DEFAULT_BASE_URLS["openai_compatible"], "has_key": bool(compat_key), "key_source": compat_src, "requires_key": False},
         },
         "privacy_notice": (
-            "Cloud AI is strictly optional. Requests automatically redact common PII locally before preview and send only the text you confirm. "
-            "Raw audio recordings are never sent. Free-tier quotas and availability can change at any time; local practice always works offline."
+            "AI coaching is strictly optional. Local Ollama on 127.0.0.1 keeps 100% of text on this device; "
+            "cloud or LAN endpoints redact common PII locally before preview and send only confirmed text. Raw audio is never sent."
         ),
     }
 
@@ -396,8 +465,36 @@ def _http_post_json(url: str, headers: dict[str, str], payload: dict[str, Any], 
             return exc.code, parsed if isinstance(parsed, dict) else {}
 
 
+def _http_get_json(url: str, headers: dict[str, str] | None = None, timeout: float = 5.0) -> tuple[int, dict[str, Any]]:
+    req_headers = {"Accept": "application/json", **(headers or {})}
+    try:
+        import httpx  # type: ignore
+
+        with httpx.Client(timeout=timeout) as client:
+            resp = client.get(url, headers=req_headers)
+            try:
+                data = resp.json()
+            except Exception:
+                data = {}
+            return resp.status_code, data if isinstance(data, dict) else {}
+    except ImportError:
+        req = urllib.request.Request(url, headers=req_headers, method="GET")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8", errors="replace")
+                return resp.status, json.loads(raw) if raw else {}
+        except urllib.error.HTTPError as exc:
+            return exc.code, {}
+
+
 def _map_provider_http_error(provider: str, status_code: int) -> AIProviderError:
-    label = "Google Gemini" if provider == "gemini" else "Groq"
+    labels = {
+        "gemini": "Google Gemini",
+        "groq": "Groq",
+        "ollama": "Local Ollama",
+        "openai_compatible": "OpenAI-Compatible Endpoint",
+    }
+    label = labels.get(provider, provider)
     if status_code in (401, 403):
         return AIProviderError(
             401,
@@ -437,12 +534,13 @@ def call_cloud_provider(
     user_prompt: str,
     *,
     response_schema: dict[str, Any] | None = None,
+    base_url: str = "",
     http_post=_http_post_json,
 ) -> str:
     chosen_model = (model or DEFAULT_MODELS.get(provider, "")).strip()
     if not chosen_model:
-        raise AIProviderError(400, "Choose a model name before sending a cloud AI request.", "missing_model")
-    if not api_key:
+        raise AIProviderError(400, "Choose a model name before sending an AI request.", "missing_model")
+    if provider in {"gemini", "groq"} and not api_key:
         raise AIProviderError(400, "No API key is configured for the selected provider.", "missing_key")
 
     if provider == "gemini":
@@ -478,8 +576,47 @@ def call_cloud_provider(
                     "schema": response_schema,
                 },
             }
+    elif provider == "ollama":
+        root_url = _sanitize_base_url(base_url, provider="ollama")
+        url = f"{root_url}/api/chat"
+        headers = {"Content-Type": "application/json"}
+        payload = {
+            "model": chosen_model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "stream": False,
+            "options": {"temperature": 0.35, "num_predict": 700},
+        }
+        if response_schema is not None:
+            payload["format"] = response_schema
+    elif provider == "openai_compatible":
+        root_url = _sanitize_base_url(base_url, provider="openai_compatible")
+        url = root_url if root_url.endswith("/chat/completions") else f"{root_url}/chat/completions"
+        headers = {"Content-Type": "application/json"}
+        if api_key:
+            headers["Authorization"] = f"Bearer {api_key}"
+        payload = {
+            "model": chosen_model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": 0.35,
+            "max_tokens": 900,
+        }
+        if response_schema is not None:
+            payload["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "prepped_structured_coaching",
+                    "strict": True,
+                    "schema": response_schema,
+                },
+            }
     else:
-        raise AIProviderError(400, "Cloud AI provider is disabled.", "disabled")
+        raise AIProviderError(400, "AI provider is disabled.", "disabled")
 
     last_exc: Exception | None = None
     for attempt in range(2):
@@ -508,6 +645,12 @@ def call_cloud_provider(
             if candidates and isinstance(candidates[0], dict):
                 parts = (candidates[0].get("content") or {}).get("parts") or []
                 text = "\n".join(str(p.get("text", "")) for p in parts if isinstance(p, dict)).strip()
+        elif provider == "ollama":
+            msg = data.get("message")
+            if isinstance(msg, dict):
+                text = str(msg.get("content", "")).strip()
+            if not text and isinstance(data.get("response"), str):
+                text = data["response"].strip()
         else:
             choices = data.get("choices") or []
             if choices and isinstance(choices[0], dict):
@@ -548,12 +691,13 @@ class AIConfigUpdate(BaseModel):
     enabled: bool = False
     provider: ProviderName = "none"
     model: str = Field(default="", max_length=120)
+    base_url: str = Field(default="", max_length=240)
     consent_acknowledged: bool = False
     daily_request_limit: int = Field(default=25, ge=1, le=200)
 
 
 class AIKeyUpdate(BaseModel):
-    provider: Literal["gemini", "groq"]
+    provider: Literal["gemini", "groq", "openai_compatible"]
     api_key: str = Field(default="", max_length=300)
 
 
@@ -580,7 +724,7 @@ def _declared_learner_name(db_path: Path) -> str | None:
     return None
 
 
-def create_ai_router(db_path: Path, *, http_post=_http_post_json) -> APIRouter:
+def create_ai_router(db_path: Path, *, http_post=_http_post_json, http_get=_http_get_json) -> APIRouter:
     router = APIRouter(prefix="/api/ai", tags=["ai"])
     response_cache: OrderedDict[str, dict[str, Any]] = OrderedDict()
     cache_lock = threading.Lock()
@@ -594,30 +738,82 @@ def create_ai_router(db_path: Path, *, http_post=_http_post_json) -> APIRouter:
         now = _now()
         today = _today_iso()
         model = payload.model.strip() or DEFAULT_MODELS.get(payload.provider, "")
+        try:
+            clean_url = (
+                _sanitize_base_url(payload.base_url, provider=payload.provider)
+                if payload.provider in {"ollama", "openai_compatible"}
+                else ""
+            )
+        except AIProviderError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=exc.public_message) from exc
         with connect_database(Path(db_path)) as conn:
             existing = conn.execute("SELECT requests_today, requests_date FROM ai_settings WHERE id = 1").fetchone()
             req_today = int(existing["requests_today"]) if (existing and existing["requests_date"] == today) else 0
             conn.execute(
                 """
                 INSERT INTO ai_settings
-                    (id, enabled, provider, model, consent_acknowledged, daily_request_limit,
+                    (id, enabled, provider, model, base_url, consent_acknowledged, daily_request_limit,
                      requests_today, requests_date, updated_at)
-                VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(id) DO UPDATE SET
                     enabled = excluded.enabled,
                     provider = excluded.provider,
                     model = excluded.model,
+                    base_url = excluded.base_url,
                     consent_acknowledged = excluded.consent_acknowledged,
                     daily_request_limit = excluded.daily_request_limit,
                     updated_at = excluded.updated_at
                 """,
                 (
-                    int(payload.enabled), payload.provider, model,
+                    int(payload.enabled), payload.provider, model, clean_url,
                     int(payload.consent_acknowledged), payload.daily_request_limit,
                     req_today, today, now,
                 ),
             )
         return {"ai": load_ai_settings(Path(db_path))}
+
+    @router.get("/ollama/models")
+    def discover_ollama_models(base_url: str = "") -> dict[str, Any]:
+        cfg = load_ai_settings(Path(db_path))
+        target = base_url.strip() or (cfg["base_url"] if cfg["provider"] == "ollama" else "") or DEFAULT_BASE_URLS["ollama"]
+        try:
+            clean_root = _sanitize_base_url(target, provider="ollama")
+        except AIProviderError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=exc.public_message) from exc
+        try:
+            status_code, data = http_get(f"{clean_root}/api/tags", timeout=3.5)
+        except Exception:
+            return {
+                "reachable": False,
+                "base_url": clean_root,
+                "models": [],
+                "recommended_for_8gb": ["qwen2.5:1.5b", "llama3.2:1b"],
+                "note": "Local Ollama is not running on this endpoint. That's completely fine — Prepped's offline deterministic coaching or cloud providers (Gemini/Groq/OpenRouter) work without Ollama.",
+            }
+        if status_code >= 400:
+            return {
+                "reachable": False,
+                "base_url": clean_root,
+                "models": [],
+                "recommended_for_8gb": ["qwen2.5:1.5b", "llama3.2:1b"],
+                "note": f"Ollama endpoint returned HTTP {status_code}.",
+            }
+        raw_models = data.get("models") if isinstance(data, dict) else []
+        models: list[dict[str, Any]] = []
+        for item in raw_models if isinstance(raw_models, list) else []:
+            if isinstance(item, dict) and item.get("name"):
+                size_bytes = int(item.get("size") or 0)
+                models.append({
+                    "name": str(item["name"]),
+                    "size_gb": round(size_bytes / (1024**3), 2) if size_bytes else None,
+                })
+        return {
+            "reachable": True,
+            "base_url": clean_root,
+            "models": models,
+            "recommended_for_8gb": ["qwen2.5:1.5b", "llama3.2:1b"],
+            "note": f"Connected to Ollama ({len(models)} installed model(s)). Tip: on 8GB RAM laptops, prefer 1B–1.5B models like qwen2.5:1.5b.",
+        }
 
     @router.post("/key")
     def save_ai_key(payload: AIKeyUpdate) -> dict[str, Any]:
@@ -636,18 +832,19 @@ def create_ai_router(db_path: Path, *, http_post=_http_post_json) -> APIRouter:
     @router.post("/test")
     def test_ai_connection() -> dict[str, Any]:
         cfg = load_ai_settings(Path(db_path))
-        if cfg["provider"] not in {"gemini", "groq"}:
-            raise HTTPException(status_code=400, detail="Select Gemini or Groq before testing the connection.")
+        if cfg["provider"] not in ACTIVE_PROVIDERS:
+            raise HTTPException(status_code=400, detail="Select a provider (Gemini, Groq, Ollama, or OpenAI-Compatible) before testing.")
         api_key, _ = resolve_api_key(Path(db_path), cfg["provider"])
-        if not api_key:
+        if cfg["provider"] in {"gemini", "groq"} and not api_key:
             raise HTTPException(status_code=400, detail="Configure an API key (via environment variable or local key field) first.")
         try:
             reply = call_cloud_provider(
                 cfg["provider"],
                 cfg["model"],
-                api_key,
+                api_key or "",
                 "Reply with exactly: Connection verified.",
                 "Ping.",
+                base_url=cfg.get("base_url", ""),
                 http_post=http_post,
             )
         except AIProviderError as exc:
@@ -659,16 +856,16 @@ def create_ai_router(db_path: Path, *, http_post=_http_post_json) -> APIRouter:
         if payload.consent_confirmed is not True:
             raise HTTPException(
                 status_code=400,
-                detail="Explicit consent is required before sending learner text to a cloud AI provider.",
+                detail="Explicit consent is required before sending learner text to an AI provider.",
             )
         cfg = load_ai_settings(Path(db_path))
-        if not cfg["enabled"] or cfg["provider"] not in {"gemini", "groq"}:
+        if not cfg["enabled"] or cfg["provider"] not in ACTIVE_PROVIDERS:
             raise HTTPException(
                 status_code=400,
-                detail="Optional cloud AI is currently off. Enable it in Profile -> Cloud AI or continue with offline feedback.",
+                detail="Optional AI coaching is currently off. Enable it in Settings -> AI Coaching or continue with offline feedback.",
             )
         api_key, _ = resolve_api_key(Path(db_path), cfg["provider"])
-        if not api_key:
+        if cfg["provider"] in {"gemini", "groq"} and not api_key:
             raise HTTPException(
                 status_code=400,
                 detail="No API key is configured for the selected cloud AI provider. Add a key or continue offline.",
@@ -707,10 +904,11 @@ def create_ai_router(db_path: Path, *, http_post=_http_post_json) -> APIRouter:
             raw_text = call_cloud_provider(
                 cfg["provider"],
                 cfg["model"],
-                api_key,
+                api_key or "",
                 system_prompt,
                 user_prompt,
                 response_schema=schema,
+                base_url=cfg.get("base_url", ""),
                 http_post=http_post,
             )
         except AIProviderError as exc:

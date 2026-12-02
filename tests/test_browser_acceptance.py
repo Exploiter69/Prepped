@@ -2358,3 +2358,40 @@ def test_phase10a_dpdp_ledger_and_verified_signed_pack(
     page.locator('#career-stage-tabs button[data-career-nav="packs"]').click()
     page.locator('button[data-install-builtin="cybersecurity-intern-pack"]').click()
     page.wait_for_function("() => document.querySelector('#packs-installed-list').textContent.includes('Verified: Prepped Official')")
+
+
+def test_phase10b_ollama_config_stateful_probe_and_interruption_cue(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Settings -> AI Coaching: Select Local Ollama, reveal Endpoint URL + Detect Ollama button, save cleanly.
+    page.locator("#profile-nav-toggle").click()
+    page.locator("#ai-provider-select").select_option("ollama")
+    page.locator("#ai-base-url-row").wait_for(state="visible")
+    page.locator("#ai-discover-ollama-btn").wait_for(state="visible")
+    page.locator("#ai-enabled-toggle").check()
+    page.locator("#ai-save-config-btn").click()
+    page.wait_for_function("() => document.querySelector('#ai-config-status').textContent.includes('Local Ollama ready')")
+
+    # 2. Career -> Timed Mock: Launch Impatient Panelist mock, submit Turn 1 (SQLite), trigger Turn 2 Stateful Contradiction & Interruption cue.
+    page.locator("#career-toggle").click()
+    page.locator('#career-stage-tabs button[data-career-nav="mock"]').click()
+    page.locator("#mock-persona-select").select_option("impatient_panelist")
+    page.locator("#mock-start-btn").click()
+    page.locator("#mock-active-panel").wait_for(state="visible")
+
+    page.locator("#mock-answer-input").fill("I built a local-first SQLite backend because simplicity mattered.")
+    page.locator("#mock-submit-answer-btn").click()
+    page.wait_for_function("() => document.querySelector('#mock-active-progress').textContent.includes('Question 2')")
+
+    page.locator("#mock-answer-input").fill("Now I want to rewrite everything using Kafka and Kubernetes microservices.")
+    page.locator("#mock-stateful-probe-btn").click()
+    page.locator("#mock-stateful-box").wait_for(state="visible")
+    assert "CONTRADICTION" in page.locator("#mock-stateful-badge").inner_text().upper()
+
+    page.locator("#mock-simulate-interrupt-btn").click()
+    page.locator("#mock-interruption-banner").wait_for(state="visible")
+    assert "Hold on" in page.locator("#mock-interruption-text").inner_text()
