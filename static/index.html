@@ -7,34 +7,35 @@
     <meta name="theme-color" content="#0B100F" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Private, local-first practice for English fluency and placement interviews.">
     <title>Prepped — Practice with purpose</title>
-    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p10e">
-    <link rel="stylesheet" href="/static/style.css?v=atelier-p10e">
+    <link rel="stylesheet" href="/static/tokens.css?v=atelier-p10f">
+    <link rel="stylesheet" href="/static/style.css?v=atelier-p10f">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/static/assets/prepped-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/static/assets/prepped-icon-192.png">
-    <link rel="stylesheet" href="/static/motion.css?v=atelier-p10e">
-    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p10e">
-    <script src="/static/audio-visualizer.js?v=atelier-p10e" defer></script>
-    <script src="/static/voice.js?v=atelier-p10e" defer></script>
-    <script src="/static/app.js?v=atelier-p10e" defer></script>
-    <script src="/static/learning.js?v=atelier-p10e" defer></script>
-    <script src="/static/memory.js?v=atelier-p10e" defer></script>
-    <script src="/static/career.js?v=atelier-p10e" defer></script>
-    <script src="/static/charts.js?v=atelier-p10e" defer></script>
-    <script src="/static/progress.js?v=atelier-p10e" defer></script>
-    <script src="/static/history-memory.js?v=atelier-p10e" defer></script>
-    <script src="/static/intelligence.js?v=atelier-p10e" defer></script>
-    <script src="/static/dashboard.js?v=atelier-p10e" defer></script>
-    <script src="/static/ui-shell.js?v=atelier-p10e" defer></script>
-    <script src="/static/command-palette.js?v=atelier-p10e" defer></script>
-    <script src="/static/motion.js?v=atelier-p10e" defer></script>
-    <script src="/static/enhancements.js?v=atelier-p10e" defer></script>
-    <script src="/static/presence-commute.js?v=atelier-p10e" defer></script>
-    <script src="/static/packs-peer.js?v=atelier-p10e" defer></script>
-    <script src="/static/trust-benchmarks.js?v=atelier-p10e" defer></script>
-    <script src="/static/code-canvas.js?v=atelier-p10e" defer></script>
-    <script src="/static/learning-domains.js?v=atelier-p10e" defer></script>
-    <script src="/static/campus-dossier.js?v=atelier-p10e" defer></script>
+    <link rel="stylesheet" href="/static/motion.css?v=atelier-p10f">
+    <link rel="stylesheet" href="/static/enhancements.css?v=atelier-p10f">
+    <script src="/static/audio-visualizer.js?v=atelier-p10f" defer></script>
+    <script src="/static/voice.js?v=atelier-p10f" defer></script>
+    <script src="/static/app.js?v=atelier-p10f" defer></script>
+    <script src="/static/learning.js?v=atelier-p10f" defer></script>
+    <script src="/static/memory.js?v=atelier-p10f" defer></script>
+    <script src="/static/career.js?v=atelier-p10f" defer></script>
+    <script src="/static/charts.js?v=atelier-p10f" defer></script>
+    <script src="/static/progress.js?v=atelier-p10f" defer></script>
+    <script src="/static/history-memory.js?v=atelier-p10f" defer></script>
+    <script src="/static/intelligence.js?v=atelier-p10f" defer></script>
+    <script src="/static/dashboard.js?v=atelier-p10f" defer></script>
+    <script src="/static/ui-shell.js?v=atelier-p10f" defer></script>
+    <script src="/static/command-palette.js?v=atelier-p10f" defer></script>
+    <script src="/static/motion.js?v=atelier-p10f" defer></script>
+    <script src="/static/enhancements.js?v=atelier-p10f" defer></script>
+    <script src="/static/presence-commute.js?v=atelier-p10f" defer></script>
+    <script src="/static/packs-peer.js?v=atelier-p10f" defer></script>
+    <script src="/static/trust-benchmarks.js?v=atelier-p10f" defer></script>
+    <script src="/static/code-canvas.js?v=atelier-p10f" defer></script>
+    <script src="/static/learning-domains.js?v=atelier-p10f" defer></script>
+    <script src="/static/campus-dossier.js?v=atelier-p10f" defer></script>
+    <script src="/static/social-sync.js?v=atelier-p10f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -398,6 +399,18 @@
           <div id="settings-voice-engine-list" class="engine-status-grid" aria-live="polite">
             <p class="section-help">Checking local STT, TTS, and decoder availability…</p>
           </div>
+          <div class="divider"></div>
+          <div id="settings-model-manager-box" class="model-manager-box" aria-labelledby="model-manager-title">
+            <div class="rw-card-topline">
+              <div>
+                <span class="meta-label">IN-APP MODEL MANAGER · ZERO CLOUD DEPENDENCY</span>
+                <h4 id="model-manager-title">Local speech &amp; AI model inventory</h4>
+              </div>
+              <button id="settings-refresh-models-btn" class="button button-quiet" type="button">Rescan models/</button>
+            </div>
+            <p id="settings-model-manager-summary" class="section-help" role="status" aria-live="polite">Scanning local models/ directory…</p>
+            <div id="settings-model-manager-grid" class="model-inv-grid"></div>
+          </div>
         </section>
 
         <section id="settings-privacy-card" class="settings-card settings-full-card" aria-labelledby="settings-privacy-title">
@@ -423,6 +436,39 @@
             <p id="dpdp-status-note" class="section-help" role="status" aria-live="polite"></p>
             <div id="dpdp-telemetry-summary" class="dpdp-telemetry-summary"></div>
             <button id="dpdp-telemetry-clear-btn" class="button button-quiet button-danger-text hidden" type="button">Clear local pilot counters</button>
+          </div>
+          <div id="settings-e2e-sync-box" class="dpdp-ledger-box" aria-labelledby="e2e-sync-title">
+            <div class="rw-card-topline">
+              <strong id="e2e-sync-title">Zero-Knowledge Passphrase-Encrypted Sync (Laptop ↔ Phone)</strong>
+              <span class="chip t">PBKDF2-SHA256 · EtM</span>
+            </div>
+            <p class="section-help">Encrypt your study record locally before moving it via Google Drive or Telegram Saved Messages. Zero plaintext ever touches a server.</p>
+            <div class="profile-fields">
+              <div>
+                <label for="sync-passphrase-input">Sync passphrase (8+ characters)</label>
+                <input id="sync-passphrase-input" type="password" autocomplete="off" maxlength="200" placeholder="Enter your private sync passphrase">
+              </div>
+              <div>
+                <label for="sync-decrypt-file-input">Verify / decrypt an .enc.json sync file</label>
+                <input id="sync-decrypt-file-input" type="file" accept=".json,application/json">
+              </div>
+            </div>
+            <div class="rw-card-actions">
+              <button id="sync-encrypt-download-btn" class="button button-secondary" type="button">Encrypt &amp; Download .enc.json</button>
+            </div>
+            <p id="sync-crypto-status" class="section-help" role="status" aria-live="polite"></p>
+          </div>
+          <div id="settings-credits-box" class="dpdp-ledger-box" aria-labelledby="credits-adapter-title">
+            <div class="rw-card-topline">
+              <strong id="credits-adapter-title">Optional UPI Sprint Credits Adapter (Offline Core Always ₹0)</strong>
+              <span class="chip g">₹0 Local Core</span>
+            </div>
+            <p id="credits-status-note" class="section-help" role="status" aria-live="polite">Checking local credit balance…</p>
+            <div class="ai-key-row">
+              <label for="credits-voucher-input" class="sr-only">Redeem UPI or campus pilot credit voucher</label>
+              <input id="credits-voucher-input" type="text" maxlength="60" placeholder="Enter voucher (try PREP-PILOT-50 for campus pilot)">
+              <button id="credits-redeem-btn" class="button button-secondary" type="button">Redeem voucher</button>
+            </div>
           </div>
           <div id="settings-purge-zone" class="settings-purge-zone">
             <div>
@@ -1477,6 +1523,45 @@
             <div class="form-actions">
               <button id="peer-next-turn-btn" class="button button-primary" type="button">Log Turn &amp; Next Prompt →</button>
             </div>
+          </div>
+
+          <div class="career-pack-grid peer-social-grid">
+            <section id="peer-webrtc-card" class="career-form-card" aria-labelledby="peer-webrtc-title">
+              <div class="lab">REMOTE P2P AUDIO ROOMS · ZERO SERVER RELAY</div>
+              <h3 id="peer-webrtc-title">WebRTC Remote Peer Room</h3>
+              <p class="section-help">Mock-interview a friend in another hostel or college over direct browser-to-browser WebRTC audio using a 4-character room code.</p>
+              <div class="rw-card-actions">
+                <button id="webrtc-create-room-btn" class="button button-primary" type="button">Create Room Code →</button>
+              </div>
+              <div class="ai-key-row">
+                <label for="webrtc-join-code-input" class="sr-only">Join 4-character WebRTC room code</label>
+                <input id="webrtc-join-code-input" maxlength="8" placeholder="Enter room code (e.g. A7K2)">
+                <button id="webrtc-join-room-btn" class="button button-secondary" type="button">Join Room</button>
+              </div>
+              <div id="webrtc-active-bar" class="webrtc-active-bar hidden">
+                <span class="chip g">Room Code: <strong id="webrtc-active-code"></strong></span>
+                <button id="webrtc-mute-btn" class="button button-quiet" type="button">Mute mic</button>
+                <button id="webrtc-end-call-btn" class="button button-quiet button-danger-text" type="button">End call</button>
+                <audio id="webrtc-remote-audio" autoplay playsinline></audio>
+              </div>
+              <p id="webrtc-room-status" class="section-help" role="status" aria-live="polite">Signaling stays lightweight; audio streams directly peer-to-peer.</p>
+            </section>
+
+            <section id="peer-squads-card" class="career-form-card" aria-labelledby="peer-squads-title">
+              <div class="lab">7-DAY PLACEMENT SQUADS · 4-FRIEND PODS</div>
+              <h3 id="peer-squads-title">Non-toxic daily accountability squad</h3>
+              <p class="section-help">Keep a 2–4 friend placement pod consistent with forgiving daily 5-minute check-ins and shareable JSON snapshots.</p>
+              <form id="squad-create-form" class="packs-author-form">
+                <div class="profile-fields">
+                  <div><label for="squad-name-input">Squad name</label><input id="squad-name-input" maxlength="100" required placeholder="e.g. Hostel Block-B Placement Pod"></div>
+                  <div><label for="squad-goal-input">Daily target</label><input id="squad-goal-input" maxlength="120" value="7-Day 5-min Daily Rep"></div>
+                </div>
+                <label for="squad-members-input">Member names (up to 4, comma-separated)</label>
+                <input id="squad-members-input" maxlength="200" required placeholder="Alok, Aditya, Rashna, Priyanshi">
+                <button id="squad-create-btn" class="button button-secondary" type="submit">Create 7-Day Squad →</button>
+              </form>
+              <div id="squads-list" class="progress-list"></div>
+            </section>
           </div>
         </section>
 

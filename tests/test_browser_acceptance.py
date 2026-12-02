@@ -2499,3 +2499,34 @@ def test_phase10e_campus_tpo_dashboard_and_verifiable_readiness_dossier(
     page.locator("#campus-demo-batch-btn").click()
     page.wait_for_function("() => document.querySelectorAll('#campus-members-list .campus-member-row').length === 4")
     assert "Aarav Sharma" in page.locator("#campus-members-list").inner_text()
+
+
+def test_phase10f_webrtc_room_placement_squad_and_model_manager(
+    local_app_url: str, browser_page
+) -> None:
+    page = browser_page
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(local_app_url)
+
+    # 1. Settings: In-App Model Manager & UPI Pilot Voucher Adapter render and redeem cleanly.
+    page.locator("#profile-nav-toggle").click()
+    page.locator("#settings-model-manager-box").wait_for(state="visible")
+    page.wait_for_function("() => document.querySelectorAll('#settings-model-manager-grid .model-inv-card').length >= 6")
+    page.locator("#credits-voucher-input").fill("PREP-PILOT-50")
+    page.locator("#credits-redeem-btn").click()
+    page.wait_for_function("() => document.querySelector('#credits-status-note').textContent.includes('50')")
+
+    # 2. Career -> Peer Mock: Create WebRTC signaling room code + 7-Day Placement Squad & check in.
+    page.locator("#career-toggle").click()
+    page.locator('#career-stage-tabs button[data-career-nav="peer"]').click()
+    page.locator("#webrtc-create-room-btn").click()
+    page.locator("#webrtc-active-bar").wait_for(state="visible")
+    assert len(page.locator("#webrtc-active-code").inner_text().strip()) == 4
+    page.locator("#webrtc-end-call-btn").click()
+
+    page.locator("#squad-name-input").fill("Block-B Placement Pod")
+    page.locator("#squad-members-input").fill("Alok, Aditya, Rashna")
+    page.locator("#squad-create-btn").click()
+    page.wait_for_function("() => document.querySelector('#squads-list').textContent.includes('Block-B Placement Pod')")
+    page.locator('button[data-squad-checkin="Alok"]').click()
+    page.wait_for_function("() => document.querySelector('#squads-list').textContent.includes('1/3 checked in today')")

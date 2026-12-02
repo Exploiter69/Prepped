@@ -9,8 +9,11 @@ Design principles:
 from __future__ import annotations
 
 import ast
+import base64
 import csv
 import hashlib
+import secrets
+import time
 import html as html_lib
 import io
 import hmac
@@ -1348,6 +1351,35 @@ CREATE TABLE IF NOT EXISTS campus_cohort_members (
     imported_at TEXT NOT NULL,
     UNIQUE(cohort_id, student_ref),
     FOREIGN KEY (cohort_id) REFERENCES campus_cohorts(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS placement_squads (
+    id TEXT PRIMARY KEY,
+    squad_code TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    target_goal TEXT NOT NULL DEFAULT '7-Day 5-min Daily Rep',
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS placement_squad_members (
+    id TEXT PRIMARY KEY,
+    squad_id TEXT NOT NULL,
+    member_name TEXT NOT NULL,
+    streak_days INTEGER NOT NULL DEFAULT 0,
+    last_checkin_date TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    UNIQUE(squad_id, member_name),
+    FOREIGN KEY (squad_id) REFERENCES placement_squads(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS credit_ledger (
+    id TEXT PRIMARY KEY,
+    voucher_code TEXT NOT NULL UNIQUE,
+    pack_name TEXT NOT NULL,
+    credits_delta INTEGER NOT NULL,
+    amount_inr INTEGER NOT NULL DEFAULT 0,
+    provider_mode TEXT NOT NULL DEFAULT 'local_pilot',
+    recorded_at TEXT NOT NULL
 );
 """
 
@@ -3993,6 +4025,287 @@ def generate_faculty_viva_csv(peer_mocks: list[dict[str, Any]], *, college_name:
     return buf.getvalue()
 
 
+
+
+# ============================================================================
+# Phase 10F — Remote WebRTC Peer Rooms, 7-Day Placement Squads,
+# In-App Voice/AI Model Manager, E2E Encrypted Sync & Managed Credit Adapter
+# ============================================================================
+
+WEBRTC_ROOM_TTL_SECONDS = 7200
+_WEBRTC_ROOMS: dict[str, dict[str, Any]] = {}
+
+
+def _prune_webrtc_rooms() -> None:
+    now_ts = time.time()
+    expired = [k for k, v in _WEBRTC_ROOMS.items() if now_ts - float(v.get("updated_ts", 0)) > WEBRTC_ROOM_TTL_SECONDS]
+    for k in expired:
+        _WEBRTC_ROOMS.pop(k, None)
+    while len(_WEBRTC_ROOMS) > 64:
+        oldest = min(_WEBRTC_ROOMS.items(), key=lambda kv: float(kv[1].get("updated_ts", 0)))[0]
+        _WEBRTC_ROOMS.pop(oldest, None)
+
+
+def _new_room_code() -> str:
+    alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+    for _ in range(20):
+        code = "".join(secrets.choice(alphabet) for _ in range(4))
+        if code not in _WEBRTC_ROOMS:
+            return code
+    return secrets.token_hex(3).upper()
+
+
+def _squad_summary_from_db(conn: sqlite3.Connection, row: sqlite3.Row) -> dict[str, Any]:
+    sq = dict(row)
+    today_s = date.today().isoformat()
+    m_rows = conn.execute(
+        "SELECT * FROM placement_squad_members WHERE squad_id = ? ORDER BY streak_days DESC, member_name ASC",
+        (sq["id"],),
+    ).fetchall()
+    members: list[dict[str, Any]] = []
+    checked_today = 0
+    for mr in m_rows:
+        md = dict(mr)
+        done_today = md["last_checkin_date"] == today_s
+        if done_today:
+            checked_today += 1
+        md["checked_in_today"] = done_today
+        members.append(md)
+    total = len(members)
+    return {
+        **sq,
+        "member_count": total,
+        "checked_in_today": checked_today,
+        "today_date": today_s,
+        "summary_line": (
+            f"{checked_today} of {total} squad member(s) completed today's rep."
+            if total
+            else "Add up to 4 friends to start a forgiving 7-day accountability squad."
+        ),
+        "members": members,
+    }
+
+
+def inspect_local_model_inventory(root_dir: Path | None = None) -> dict[str, Any]:
+    """Scan local models/ directory and report readiness, disk size, and setup commands."""
+    repo_root = root_dir or Path(__file__).resolve().parent.parent
+    models_dir = repo_root / "models"
+
+    def _dir_size_mb(p: Path) -> float:
+        if not p.exists():
+            return 0.0
+        if p.is_file():
+            return round(p.stat().st_size / (1024 * 1024), 1)
+        total_b = 0
+        for f in p.rglob("*"):
+            if f.is_file():
+                try:
+                    total_b += f.stat().st_size
+                except OSError:
+                    pass
+        return round(total_b / (1024 * 1024), 1)
+
+    vosk_matches = list(models_dir.glob("vosk-model*")) if models_dir.is_dir() else []
+    whisper_matches = [p for p in (models_dir.glob("ggml-*.bin") if models_dir.is_dir() else []) if p.is_file()]
+    piper_matches = [p for p in (models_dir.glob("*.onnx") if models_dir.is_dir() else []) if "silero" not in p.name.lower() and "kokoro" not in p.name.lower()]
+    kokoro_matches = [p for p in (models_dir.glob("*kokoro*") if models_dir.is_dir() else [])]
+    silero_path = models_dir / "silero_vad.onnx"
+
+    entries = [
+        {
+            "id": "vosk_stt",
+            "name": "Vosk Small English STT",
+            "category": "Speech-to-Text",
+            "installed": bool(vosk_matches),
+            "size_mb": round(sum(_dir_size_mb(p) for p in vosk_matches), 1),
+            "ram_hint": "~180 MB RAM · runs on any CPU",
+            "install_cmd": "bash scripts/setup_voice.sh",
+            "path_hint": vosk_matches[0].name if vosk_matches else "models/vosk-model-small-en-in-0.4",
+        },
+        {
+            "id": "whisper_cpp",
+            "name": "Whisper.cpp Local STT (Optional)",
+            "category": "Speech-to-Text",
+            "installed": bool(whisper_matches),
+            "size_mb": round(sum(_dir_size_mb(p) for p in whisper_matches), 1),
+            "ram_hint": "~450 MB RAM · higher accuracy for technical terms",
+            "install_cmd": "PREPPED_STT_ENGINE=whisper bash scripts/setup_voice.sh",
+            "path_hint": whisper_matches[0].name if whisper_matches else "models/ggml-base.en.bin",
+        },
+        {
+            "id": "piper_tts",
+            "name": "Piper Neural Local TTS",
+            "category": "Text-to-Speech",
+            "installed": bool(piper_matches),
+            "size_mb": round(sum(_dir_size_mb(p) for p in piper_matches), 1),
+            "ram_hint": "~90 MB RAM · natural offline interviewer voice",
+            "install_cmd": "bash scripts/setup_voice.sh",
+            "path_hint": piper_matches[0].name if piper_matches else "models/en_US-lessac-medium.onnx",
+        },
+        {
+            "id": "kokoro_tts",
+            "name": "Kokoro-82M Neural TTS (Optional)",
+            "category": "Text-to-Speech",
+            "installed": bool(kokoro_matches),
+            "size_mb": round(sum(_dir_size_mb(p) for p in kokoro_matches), 1),
+            "ram_hint": "~300 MB RAM · expressive Apache-2.0 voice",
+            "install_cmd": "PREPPED_TTS_ENGINE=kokoro bash scripts/setup_voice.sh",
+            "path_hint": kokoro_matches[0].name if kokoro_matches else "models/kokoro-v1.0.onnx",
+        },
+        {
+            "id": "silero_vad",
+            "name": "Silero VAD ONNX (Optional)",
+            "category": "Acoustic Fluency",
+            "installed": silero_path.is_file(),
+            "size_mb": _dir_size_mb(silero_path),
+            "ram_hint": "~2 MB · adaptive PCM fallback always built in",
+            "install_cmd": "bash scripts/setup_voice.sh",
+            "path_hint": "models/silero_vad.onnx",
+        },
+        {
+            "id": "ollama_llm",
+            "name": "Local Ollama 1.5B (Optional / College LAN)",
+            "category": "Conversational AI",
+            "installed": False,
+            "size_mb": 0.0,
+            "ram_hint": "~1.1 GB RAM (qwen2.5:1.5b) or 0 MB via Cloud BYOK",
+            "install_cmd": "ollama pull qwen2.5:1.5b",
+            "path_hint": "http://127.0.0.1:11434",
+        },
+    ]
+    installed_count = sum(1 for e in entries if e["installed"])
+    total_mb = round(sum(float(e["size_mb"]) for e in entries), 1)
+    return {
+        "models_dir": str(models_dir),
+        "installed_count": installed_count,
+        "total_disk_mb": total_mb,
+        "entries": entries,
+        "note": "Prepped runs 100% offline in text + deterministic mode with 0 models installed; add Vosk + Piper for offline voice.",
+    }
+
+
+SYNC_ENVELOPE_FORMAT = "prepped-e2e-sync"
+SYNC_ENVELOPE_VERSION = 1
+SYNC_KDF_ITERATIONS = 120_000
+
+
+def _xor_sha256_ctr(enc_key: bytes, nonce: bytes, data: bytes) -> bytes:
+    """Pure-stdlib SHA-256 CTR stream cipher (zero external crypto dependencies)."""
+    out = bytearray(len(data))
+    offset = 0
+    counter = 0
+    total = len(data)
+    while offset < total:
+        block = hashlib.sha256(enc_key + nonce + counter.to_bytes(8, "big")).digest()
+        chunk_len = min(32, total - offset)
+        for i in range(chunk_len):
+            out[offset + i] = data[offset + i] ^ block[i]
+        offset += chunk_len
+        counter += 1
+    return bytes(out)
+
+
+def encrypt_sync_payload(payload: dict[str, Any], passphrase: str) -> dict[str, Any]:
+    """Encrypt a JSON payload with PBKDF2-HMAC-SHA256 + SHA-256 CTR + Encrypt-then-MAC HMAC-SHA256."""
+    pw = str(passphrase or "").strip()
+    if len(pw) < 8:
+        raise ValueError("Sync passphrase must be at least 8 characters.")
+    plaintext = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    salt = secrets.token_bytes(16)
+    nonce = secrets.token_bytes(16)
+    derived = hashlib.pbkdf2_hmac("sha256", pw.encode("utf-8"), salt, SYNC_KDF_ITERATIONS, dklen=64)
+    enc_key, mac_key = derived[:32], derived[32:]
+    ciphertext = _xor_sha256_ctr(enc_key, nonce, plaintext)
+    tag = hmac.new(mac_key, b"prepped-sync-v1|" + salt + nonce + ciphertext, hashlib.sha256).hexdigest()
+    return {
+        "format": SYNC_ENVELOPE_FORMAT,
+        "version": SYNC_ENVELOPE_VERSION,
+        "kdf": "pbkdf2-hmac-sha256",
+        "iterations": SYNC_KDF_ITERATIONS,
+        "cipher": "sha256-ctr-hmac-sha256",
+        "salt_b64": base64.b64encode(salt).decode("ascii"),
+        "nonce_b64": base64.b64encode(nonce).decode("ascii"),
+        "ciphertext_b64": base64.b64encode(ciphertext).decode("ascii"),
+        "mac_hex": tag,
+        "encrypted_at": _rw_now(),
+    }
+
+
+def decrypt_sync_payload(envelope: dict[str, Any], passphrase: str) -> dict[str, Any]:
+    """Authenticate and decrypt a Prepped E2E encrypted sync envelope."""
+    if not isinstance(envelope, dict) or envelope.get("format") != SYNC_ENVELOPE_FORMAT:
+        raise ValueError("Not a valid Prepped E2E encrypted sync envelope.")
+    pw = str(passphrase or "").strip()
+    if len(pw) < 8:
+        raise ValueError("Enter the 8+ character passphrase used to encrypt this sync bundle.")
+    try:
+        salt = base64.b64decode(str(envelope["salt_b64"]), validate=True)
+        nonce = base64.b64decode(str(envelope["nonce_b64"]), validate=True)
+        ciphertext = base64.b64decode(str(envelope["ciphertext_b64"]), validate=True)
+        iterations = int(envelope.get("iterations", SYNC_KDF_ITERATIONS))
+        mac_hex = str(envelope["mac_hex"]).lower()
+    except Exception as exc:
+        raise ValueError("Encrypted sync envelope is malformed or incomplete.") from exc
+    if iterations < 10_000 or iterations > 500_000:
+        raise ValueError("Unsupported KDF iteration count.")
+    derived = hashlib.pbkdf2_hmac("sha256", pw.encode("utf-8"), salt, iterations, dklen=64)
+    enc_key, mac_key = derived[:32], derived[32:]
+    expected_tag = hmac.new(mac_key, b"prepped-sync-v1|" + salt + nonce + ciphertext, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected_tag, mac_hex):
+        raise ValueError("Decryption failed — wrong passphrase or tampered sync file.")
+    plaintext = _xor_sha256_ctr(enc_key, nonce, ciphertext)
+    try:
+        parsed = json.loads(plaintext.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError("Decrypted payload is not valid JSON.") from exc
+    if not isinstance(parsed, dict):
+        raise ValueError("Decrypted sync payload must be a JSON object.")
+    return parsed
+
+
+MANAGED_CREDIT_PACKS: dict[str, dict[str, Any]] = {
+    "PREP-PILOT-50": {"pack_name": "Campus Pilot Starter Pack", "credits": 50, "amount_inr": 0, "mode": "campus_pilot"},
+    "PREP-SPRINT-99": {"pack_name": "7-Day Placement Sprint Pack (₹99 UPI)", "credits": 120, "amount_inr": 99, "mode": "upi_voucher"},
+    "PREP-PRO-299": {"pack_name": "Placement Season Pro Pack (₹299 UPI)", "credits": 400, "amount_inr": 299, "mode": "upi_voucher"},
+}
+
+
+class WebRtcRoomCreateRequest(BaseModel):
+    host_name: str = Field(default="Interviewer", max_length=80)
+    deck_title: str = Field(default="Core Placement Round", max_length=140)
+    offer_sdp: str = Field(default="", max_length=40_000)
+
+
+class WebRtcSignalRequest(BaseModel):
+    role: str = Field(pattern="^(host|guest)$")
+    kind: str = Field(pattern="^(offer|answer|ice)$")
+    payload: str = Field(min_length=1, max_length=40_000)
+
+
+class SquadCreateRequest(BaseModel):
+    name: str = Field(min_length=2, max_length=100)
+    target_goal: str = Field(default="7-Day 5-min Daily Rep", max_length=120)
+    members: list[str] = Field(min_length=1, max_length=4)
+
+
+class SquadCheckinRequest(BaseModel):
+    member_name: str = Field(min_length=1, max_length=80)
+
+
+class SyncEncryptRequest(BaseModel):
+    passphrase: str = Field(min_length=8, max_length=200)
+    include_dossier: bool = True
+
+
+class SyncDecryptRequest(BaseModel):
+    passphrase: str = Field(min_length=8, max_length=200)
+    envelope: dict[str, Any]
+
+
+class CreditRedeemRequest(BaseModel):
+    voucher_code: str = Field(min_length=4, max_length=60)
+
+
 class CohortCreateRequest(BaseModel):
     college_name: str = Field(min_length=2, max_length=120)
     cohort_name: str = Field(min_length=2, max_length=120)
@@ -5005,5 +5318,233 @@ def create_realworld_router(db_path: Path) -> APIRouter:
             if cur.rowcount == 0:
                 raise HTTPException(status_code=404, detail="Campus cohort not found.")
         return None
+
+    @router.post("/webrtc/rooms", status_code=201)
+    def api_create_webrtc_room(payload: WebRtcRoomCreateRequest) -> dict[str, Any]:
+        _prune_webrtc_rooms()
+        code = _new_room_code()
+        now_ts = time.time()
+        room = {
+            "room_code": code,
+            "host_name": payload.host_name.strip()[:80] or "Interviewer",
+            "deck_title": payload.deck_title.strip()[:140] or "Core Placement Round",
+            "offer_sdp": payload.offer_sdp.strip(),
+            "answer_sdp": "",
+            "host_ice": [],
+            "guest_ice": [],
+            "created_at": _rw_now(),
+            "updated_ts": now_ts,
+        }
+        _WEBRTC_ROOMS[code] = room
+        return {
+            "room": {k: v for k, v in room.items() if k != "updated_ts"},
+            "note": f"Created P2P signaling room {code}. Share this 4-character code with your mock partner (audio/video flows peer-to-peer, never through the server).",
+        }
+
+    @router.get("/webrtc/rooms/{room_code}")
+    def api_get_webrtc_room(room_code: str) -> dict[str, Any]:
+        _prune_webrtc_rooms()
+        code = room_code.strip().upper()
+        room = _WEBRTC_ROOMS.get(code)
+        if room is None:
+            raise HTTPException(status_code=404, detail=f"WebRTC room '{code}' not found or expired.")
+        return {"room": {k: v for k, v in room.items() if k != "updated_ts"}}
+
+    @router.post("/webrtc/rooms/{room_code}/signal")
+    def api_post_webrtc_signal(room_code: str, payload: WebRtcSignalRequest) -> dict[str, Any]:
+        _prune_webrtc_rooms()
+        code = room_code.strip().upper()
+        room = _WEBRTC_ROOMS.get(code)
+        if room is None:
+            raise HTTPException(status_code=404, detail=f"WebRTC room '{code}' not found or expired.")
+        if payload.kind == "offer":
+            room["offer_sdp"] = payload.payload.strip()
+        elif payload.kind == "answer":
+            room["answer_sdp"] = payload.payload.strip()
+        elif payload.kind == "ice":
+            bucket = "host_ice" if payload.role == "host" else "guest_ice"
+            if len(room[bucket]) < 40:
+                room[bucket].append(payload.payload.strip())
+        room["updated_ts"] = time.time()
+        return {"ok": True, "room": {k: v for k, v in room.items() if k != "updated_ts"}}
+
+    @router.delete("/webrtc/rooms/{room_code}", status_code=204)
+    def api_delete_webrtc_room(room_code: str) -> None:
+        _WEBRTC_ROOMS.pop(room_code.strip().upper(), None)
+        return None
+
+    @router.get("/squads")
+    def api_list_squads() -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            rows = conn.execute("SELECT * FROM placement_squads ORDER BY created_at DESC LIMIT 15").fetchall()
+            squads = [_squad_summary_from_db(conn, r) for r in rows]
+        return {"squads": squads}
+
+    @router.post("/squads", status_code=201)
+    def api_create_squad(payload: SquadCreateRequest) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        cleaned_members: list[str] = []
+        for m in payload.members:
+            nm = str(m or "").strip()[:80]
+            if nm and nm not in cleaned_members:
+                cleaned_members.append(nm)
+        if not cleaned_members:
+            raise HTTPException(status_code=400, detail="Add at least 1 squad member name (up to 4).")
+        sid = str(uuid4())
+        code = f"SQUAD-{secrets.token_hex(2).upper()}"
+        now = _rw_now()
+        with connect_database(Path(db_path)) as conn:
+            conn.execute(
+                "INSERT INTO placement_squads (id, squad_code, name, target_goal, created_at) VALUES (?, ?, ?, ?, ?)",
+                (sid, code, payload.name.strip()[:100], payload.target_goal.strip()[:120], now),
+            )
+            for nm in cleaned_members[:4]:
+                conn.execute(
+                    "INSERT INTO placement_squad_members (id, squad_id, member_name, streak_days, last_checkin_date, created_at) VALUES (?, ?, ?, 0, '', ?)",
+                    (str(uuid4()), sid, nm, now),
+                )
+            row = conn.execute("SELECT * FROM placement_squads WHERE id = ?", (sid,)).fetchone()
+            squad = _squad_summary_from_db(conn, row)
+        return {"squad": squad, "note": f"Created 7-Day Placement Squad '{squad['name']}' ({squad['squad_code']})."}
+
+    @router.post("/squads/{squad_id}/checkin")
+    def api_squad_checkin(squad_id: str, payload: SquadCheckinRequest) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        today_s = date.today().isoformat()
+        with connect_database(Path(db_path)) as conn:
+            sq_row = conn.execute(
+                "SELECT * FROM placement_squads WHERE id = ? OR squad_code = ?",
+                (squad_id, squad_id.upper()),
+            ).fetchone()
+            if sq_row is None:
+                raise HTTPException(status_code=404, detail="Placement squad not found.")
+            mem = conn.execute(
+                "SELECT * FROM placement_squad_members WHERE squad_id = ? AND lower(member_name) = lower(?)",
+                (sq_row["id"], payload.member_name.strip()),
+            ).fetchone()
+            if mem is None:
+                raise HTTPException(status_code=404, detail="Squad member not found.")
+            if mem["last_checkin_date"] != today_s:
+                conn.execute(
+                    "UPDATE placement_squad_members SET streak_days = streak_days + 1, last_checkin_date = ? WHERE id = ?",
+                    (today_s, mem["id"]),
+                )
+            squad = _squad_summary_from_db(conn, sq_row)
+        return {"squad": squad, "note": f"Logged today's 5-min rep for {payload.member_name.strip()}!"}
+
+    @router.get("/squads/{squad_id}/snapshot")
+    def api_export_squad_snapshot(squad_id: str) -> Response:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            sq_row = conn.execute(
+                "SELECT * FROM placement_squads WHERE id = ? OR squad_code = ?",
+                (squad_id, squad_id.upper()),
+            ).fetchone()
+            if sq_row is None:
+                raise HTTPException(status_code=404, detail="Placement squad not found.")
+            squad = _squad_summary_from_db(conn, sq_row)
+        return Response(
+            content=json.dumps({"format": "prepped-placement-squad", "version": 1, "squad": squad}, indent=2, ensure_ascii=False) + "\n",
+            media_type="application/json",
+            headers={"Content-Disposition": f'attachment; filename="{squad["squad_code"].lower()}.json"'},
+        )
+
+    @router.delete("/squads/{squad_id}", status_code=204)
+    def api_delete_squad(squad_id: str) -> None:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            cur = conn.execute("DELETE FROM placement_squads WHERE id = ? OR squad_code = ?", (squad_id, squad_id.upper()))
+            if cur.rowcount == 0:
+                raise HTTPException(status_code=404, detail="Placement squad not found.")
+        return None
+
+    @router.get("/models/inventory")
+    def api_get_model_inventory() -> dict[str, Any]:
+        return inspect_local_model_inventory()
+
+    @router.post("/sync/encrypt")
+    def api_encrypt_sync_bundle(payload: SyncEncryptRequest) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            dossier = build_local_readiness_dossier(conn) if payload.include_dossier else {}
+            sprints = [dict(r) for r in conn.execute("SELECT * FROM interview_sprints ORDER BY created_at DESC LIMIT 10").fetchall()]
+            mem_rows = [dict(r) for r in conn.execute("SELECT id, item_type, front, back, due_at, repetitions FROM learning_memory WHERE status = 'active' LIMIT 200").fetchall()]
+        bundle = {
+            "exported_at": _rw_now(),
+            "dossier": dossier,
+            "sprints": sprints,
+            "active_memory_cards": mem_rows,
+        }
+        try:
+            envelope = encrypt_sync_payload(bundle, payload.passphrase)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {
+            "envelope": envelope,
+            "note": "Encrypted locally with PBKDF2-HMAC-SHA256 + Encrypt-then-MAC. Safe to store in Drive/Telegram Saved Messages for cross-device sync.",
+        }
+
+    @router.post("/sync/decrypt")
+    def api_decrypt_sync_bundle(payload: SyncDecryptRequest) -> dict[str, Any]:
+        try:
+            decrypted = decrypt_sync_payload(payload.envelope, payload.passphrase)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {
+            "verified": True,
+            "summary": {
+                "exported_at": decrypted.get("exported_at"),
+                "memory_card_count": len(decrypted.get("active_memory_cards") or []),
+                "sprint_count": len(decrypted.get("sprints") or []),
+                "learner_name": (decrypted.get("dossier") or {}).get("learner", {}).get("display_name", "Learner"),
+            },
+            "payload": decrypted,
+        }
+
+    @router.get("/credits/status")
+    def api_credits_status() -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        with connect_database(Path(db_path)) as conn:
+            rows = conn.execute("SELECT * FROM credit_ledger ORDER BY recorded_at DESC LIMIT 30").fetchall()
+        history = [dict(r) for r in rows]
+        balance = sum(int(r["credits_delta"]) for r in history)
+        return {
+            "offline_core_price_inr": 0,
+            "credit_balance": max(0, balance),
+            "available_packs": [
+                {"code": code, **meta} for code, meta in MANAGED_CREDIT_PACKS.items()
+            ],
+            "history": history,
+            "note": "Offline core & BYOK remain ₹0 forever. Optional UPI Sprint Credit Vouchers (₹99–₹299) unlock managed AI coaching without API key setup.",
+        }
+
+    @router.post("/credits/redeem", status_code=201)
+    def api_credits_redeem(payload: CreditRedeemRequest) -> dict[str, Any]:
+        initialize_realworld_database(Path(db_path))
+        code = payload.voucher_code.strip().upper()
+        pack = MANAGED_CREDIT_PACKS.get(code)
+        if pack is None:
+            raise HTTPException(status_code=400, detail="Unrecognized voucher code. Try PREP-PILOT-50 for local campus pilot testing.")
+        with connect_database(Path(db_path)) as conn:
+            dup = conn.execute("SELECT id FROM credit_ledger WHERE voucher_code = ?", (code,)).fetchone()
+            if dup:
+                raise HTTPException(status_code=409, detail=f"Voucher '{code}' has already been redeemed on this device.")
+            conn.execute(
+                """
+                INSERT INTO credit_ledger (id, voucher_code, pack_name, credits_delta, amount_inr, provider_mode, recorded_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (str(uuid4()), code, pack["pack_name"], int(pack["credits"]), int(pack["amount_inr"]), pack["mode"], _rw_now()),
+            )
+            rows = conn.execute("SELECT * FROM credit_ledger ORDER BY recorded_at DESC LIMIT 30").fetchall()
+        balance = sum(int(r["credits_delta"]) for r in rows)
+        return {
+            "redeemed": True,
+            "voucher_code": code,
+            "credits_added": int(pack["credits"]),
+            "credit_balance": balance,
+            "note": f"Redeemed {pack['pack_name']} (+{pack['credits']} managed AI credits).",
+        }
 
     return router
