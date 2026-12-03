@@ -14,6 +14,7 @@ from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field, field_validator
 
 from prepped.database import connect_database
+from prepped.starter_decks import STARTER_DECKS
 
 ItemType = Literal["word", "phrase", "correction", "concept", "example"]
 Rating = Literal["again", "hard", "good", "easy"]
@@ -31,53 +32,6 @@ FSRS6_DEFAULT_WEIGHTS: tuple[float, ...] = (
 )
 
 RATING_TO_GRADE: dict[Rating, int] = {"again": 1, "hard": 2, "good": 3, "easy": 4}
-
-STARTER_DECKS: tuple[dict[str, Any], ...] = (
-    {
-        "id": "engineering-action-verbs",
-        "title": "Engineering Action Verbs",
-        "description": "High-clarity verbs that separate personal ownership from vague team phrasing.",
-        "cards": [
-            ("phrase", "I architected and implemented…", "Use when describing a module you personally designed and coded from scratch."),
-            ("phrase", "I diagnosed the root cause by…", "Frames debugging as systematic hypothesis testing rather than guessing."),
-            ("phrase", "I verified the fix with automated regression tests.", "Anchors claims in repeatable engineering evidence instead of 'it worked'."),
-            ("phrase", "I refactored the bottleneck to cut latency.", "Shows disciplined engineering iteration with a clear performance purpose."),
-        ],
-    },
-    {
-        "id": "polite-clarification",
-        "title": "Polite Clarification & Recovery",
-        "description": "Calm interview phrases for buying thinking time, clarifying scope, and recovering honestly.",
-        "cards": [
-            ("phrase", "Could you clarify whether we are optimising for latency or memory?", "Shows structured engineering thinking before jumping into a solution."),
-            ("phrase", "Let me take five seconds to structure my answer.", "Normalises a calm pause instead of filling silence with 'um' or 'basically'."),
-            ("phrase", "I haven't used that tool in production yet, so let me reason from fundamentals.", "Honest boundary + problem-solving posture; avoids bluffing."),
-            ("phrase", "To make sure I understood your constraint correctly…", "Confirms interviewer requirements before committing to a design."),
-        ],
-    },
-    {
-        "id": "indian-english-contrasts",
-        "title": "Indian-English Phrasing Contrasts",
-        "description": "Standard international workplace alternatives for frequent L1-transfer patterns.",
-        "cards": [
-            ("correction", "I have two months of internship experience (not 'I am having')", "Use simple present 'have' for possession, skills, and experience."),
-            ("correction", "I am [Name] / My name is [Name] (not 'Myself [Name]')", "Open formal introductions with a subject pronoun rather than a reflexive pronoun."),
-            ("correction", "I graduated from… (not 'passed out from')", "In international English, 'passed out' means fainted; use 'graduated from'."),
-            ("correction", "Let's discuss the trade-off (not 'discuss about')", "'Discuss' is transitive and takes the object directly without 'about'."),
-        ],
-    },
-    {
-        "id": "star-signposts",
-        "title": "STAR & Trade-Off Signposts",
-        "description": "Spoken transitions that help panels follow Problem -> Ownership -> Trade-off -> Result.",
-        "cards": [
-            ("phrase", "The core constraint we faced was…", "Opens the Situation/Task beat with a concrete technical problem."),
-            ("phrase", "We considered X, but I chose Y because…", "Signals engineering trade-off reasoning clearly to interviewers."),
-            ("phrase", "My specific ownership in this project was…", "Transitions cleanly from team context ('we') to individual proof ('I')."),
-            ("phrase", "As a result, we verified that…", "Closes the STAR arc with honest, measurable verification."),
-        ],
-    },
-)
 
 
 def _now() -> datetime:
@@ -367,16 +321,35 @@ def create_memory_router(db_path: Path) -> APIRouter:
 
     @router.get("/starter-decks")
     def list_starter_decks() -> dict[str, Any]:
+        existing_keys: set[tuple[str, str]] = set()
+        with connect_database(Path(db_path)) as conn:
+            rows = conn.execute(
+                "SELECT item_type, normalised_front FROM learning_memory WHERE status != 'deleted'"
+            ).fetchall()
+            existing_keys = {(row["item_type"], row["normalised_front"]) for row in rows}
+        decks_payload = []
+        categories: list[str] = []
+        for deck in STARTER_DECKS:
+            category = str(deck.get("category", "Foundations"))
+            if category not in categories:
+                categories.append(category)
+            installed_count = sum(
+                1 for item_type, front, _ in deck["cards"]
+                if (item_type, _normalise(front)) in existing_keys
+            )
+            decks_payload.append({
+                "id": deck["id"],
+                "title": deck["title"],
+                "category": category,
+                "description": deck["description"],
+                "card_count": len(deck["cards"]),
+                "installed_count": installed_count,
+            })
         return {
-            "decks": [
-                {
-                    "id": deck["id"],
-                    "title": deck["title"],
-                    "description": deck["description"],
-                    "card_count": len(deck["cards"]),
-                }
-                for deck in STARTER_DECKS
-            ]
+            "decks": decks_payload,
+            "categories": categories,
+            "total_decks": len(decks_payload),
+            "total_cards": sum(item["card_count"] for item in decks_payload),
         }
 
     @router.post("/starter-decks/{deck_id}/install", status_code=201)

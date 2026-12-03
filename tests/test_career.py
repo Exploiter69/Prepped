@@ -263,3 +263,76 @@ def test_career_studios_have_observable_outcomes_sources_and_skill_mappings() ->
             assert question["learning_outcome"]
             assert question["skill_ids"]
             assert set(question["skill_ids"]).issubset(set(studio["skill_ids"]))
+def test_wave1_tiered_career_bank_model_answers_and_followup_trees(tmp_path: Path) -> None:
+    catalog = load_studios()
+    total_questions = sum(len(studio["questions"]) for studio in catalog["studios"])
+    assert total_questions == 78
+    for studio in catalog["studios"]:
+        assert len(studio["questions"]) == 26
+        tiers = [q["tier"] for q in studio["questions"]]
+        assert tiers.count("easy") == 8
+        assert tiers.count("medium") == 10
+        assert tiers.count("bar_raiser") == 8
+        for q in studio["questions"]:
+            assert q["topic"].strip()
+            tree = q["followup_tree"]
+            assert tree["bar_raiser_probe"].strip()
+            assert tree["if_vague"]["prompt"].strip()
+            assert set(tree["by_pace"]) == {"guided", "standard", "challenging"}
+            models = q["model_answers"]
+            assert set(models) == {"weak", "average", "strong"}
+            for level in ("weak", "average", "strong"):
+                assert models[level]["transcript"].strip()
+                assert len(models[level]["callouts"]) >= 2
+
+    with client_for(tmp_path) as client:
+        catalog_resp = client.get("/api/career/studios").json()
+        assert catalog_resp["total_bank_questions"] == 78
+        for studio in catalog_resp["studios"]:
+            assert studio["question_count"] == 4
+            assert studio["bank_question_count"] == 26
+            assert studio["tier_counts"] == {"easy": 8, "medium": 10, "bar_raiser": 8}
+
+        bank = client.get("/api/career/studios/technical-fundamentals/questions?tier=bar_raiser")
+        assert bank.status_code == 200
+        bank_json = bank.json()
+        assert bank_json["count"] == 8
+        assert all(q["tier"] == "bar_raiser" for q in bank_json["questions"])
+        assert bank_json["questions"][0]["model_answers"]["strong"]["transcript"]
+
+        created = client.post(
+            "/api/career/sessions",
+            json={
+                "studio_id": "project-explanation",
+                "difficulty": "challenging",
+                "tier": "bar_raiser",
+                "question_count": 6,
+                "selection_mode": "fresh",
+            },
+        )
+        assert created.status_code == 201
+        session = created.json()
+        assert session["primary_question_count"] == 6
+        assert session["current_prompt"]["tier"] == "bar_raiser"
+
+        for idx in range(6):
+            p = client.post(
+                f"/api/career/sessions/{session['id']}/answers",
+                json={"answer_text": f"For example, I designed the architecture because reliability mattered and verified it with tests ({idx})."},
+            )
+            assert p.status_code == 200
+            f = client.post(
+                f"/api/career/sessions/{session['id']}/answers",
+                json={"answer_text": "Because the trade-off affects tail latency, I measured p95 before and after."},
+            )
+            assert f.status_code == 200
+
+        fb = client.get(f"/api/career/sessions/{session['id']}/feedback").json()
+        assert len(fb["notes"]) == 12
+        primary_notes = [n for n in fb["notes"] if n["turn_type"] == "primary"]
+        assert len(primary_notes) == 6
+        assert all(n["tier"] == "bar_raiser" for n in primary_notes)
+        assert all(n["model_answers"]["strong"]["transcript"] for n in primary_notes)
+        assert all(n["followup_tree"]["bar_raiser_probe"] for n in primary_notes)
+        assert "overall_score" not in fb
+        assert "rating" not in fb

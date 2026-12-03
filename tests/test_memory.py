@@ -213,3 +213,48 @@ def test_memory_additive_migration_preserves_pre_dismissal_cards(tmp_path: Path)
         assert migrated.status_code == 200
         assert migrated.json()["item"]["dismissed_at"] is None
         assert migrated.json()["item"]["front"] == "clarify"
+def test_wave1_starter_decks_catalog_depth_uniqueness_and_install(tmp_path: Path) -> None:
+    from prepped.memory import STARTER_DECKS, _normalise
+
+    assert len(STARTER_DECKS) == 14
+    total_cards = sum(len(deck["cards"]) for deck in STARTER_DECKS)
+    assert total_cards >= 270
+    seen_keys: set[tuple[str, str]] = set()
+    for deck in STARTER_DECKS:
+        assert deck["category"]
+        for item_type, front, back in deck["cards"]:
+            assert item_type in {"word", "phrase", "correction", "concept", "example"}
+            assert 1 <= len(front.strip()) <= 240
+            assert 1 <= len(back.strip()) <= 2000
+            key = (item_type, _normalise(front))
+            assert key not in seen_keys, f"Duplicate card front across decks: {key}"
+            seen_keys.add(key)
+
+    with client_for(tmp_path) as client:
+        listing = client.get("/api/memory/starter-decks")
+        assert listing.status_code == 200
+        body = listing.json()
+        assert body["total_decks"] == 14
+        assert body["total_cards"] == total_cards
+        assert "Core CS Viva" in body["categories"]
+        assert "DSA & System Design" in body["categories"]
+        assert "Placement & HR" in body["categories"]
+        assert "Exam & Screening" in body["categories"]
+
+        os_install = client.post("/api/memory/starter-decks/os-concurrency-viva/install")
+        assert os_install.status_code == 201
+        assert os_install.json()["added"] == 25
+        assert os_install.json()["skipped_duplicates"] == 0
+
+        hr_install = client.post("/api/memory/starter-decks/top-30-hr-stress/install")
+        assert hr_install.status_code == 201
+        assert hr_install.json()["added"] == 30
+
+        # Idempotent re-install and installed_count reporting
+        reinstall = client.post("/api/memory/starter-decks/os-concurrency-viva/install")
+        assert reinstall.json()["added"] == 0
+        assert reinstall.json()["skipped_duplicates"] == 25
+
+        refreshed = client.get("/api/memory/starter-decks").json()["decks"]
+        os_deck = next(d for d in refreshed if d["id"] == "os-concurrency-viva")
+        assert os_deck["installed_count"] == 25

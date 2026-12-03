@@ -867,8 +867,21 @@
             <button id="career-setup-back" class="button button-quiet" type="button">← Back to studios</button>
           </div>
           <div class="career-setup-heading"><span class="meta-label">SESSION SETUP</span><h3 id="career-selected-title"></h3><p id="career-selected-description" class="section-help"></p></div>
-          <div class="career-setup-row"><div><label for="career-difficulty">Practice pace</label><select id="career-difficulty"><option value="guided">Guided · take your time</option><option value="standard" selected>Standard · realistic pace</option><option value="challenging">Challenging · stretch yourself</option></select></div><p class="career-setup-tip"><strong>Reminder</strong><br>You can pause, view a hint, or type. This is calm practice, not a scored test.</p></div>
+          <div class="career-setup-row">
+            <div class="career-setup-controls">
+              <div><label for="career-difficulty">Practice pace</label><select id="career-difficulty"><option value="guided">Guided · take your time</option><option value="standard" selected>Standard · realistic pace</option><option value="challenging">Challenging · stretch yourself</option></select></div>
+              <div><label for="career-tier">Question tier</label><select id="career-tier"><option value="all" selected>All tiers (Easy · Medium · Bar-Raiser)</option><option value="easy">Easy · Foundations</option><option value="medium">Medium · Placement Ready</option><option value="bar_raiser">Bar-Raiser · Product SDE-1</option></select></div>
+              <div><label for="career-question-count">Round length</label><select id="career-question-count"><option value="4" selected>4 questions · Quick round (~12 min)</option><option value="6">6 questions · Full round (~18 min)</option><option value="8">8 questions · Deep round (~24 min)</option></select></div>
+              <div><label for="career-selection-mode">Question order</label><select id="career-selection-mode"><option value="core" selected>Core sequence</option><option value="fresh">Fresh unseen first</option><option value="random">Shuffled mix</option></select></div>
+            </div>
+            <p class="career-setup-tip"><strong>Reminder</strong><br>You can pause, view a hint, or type. This is calm practice, not a scored test.</p>
+          </div>
           <button id="career-start" class="button button-primary" type="button">Begin interview <span aria-hidden="true">→</span></button>
+          <details id="career-bank-details" class="career-bank-details">
+            <summary id="career-bank-summary">Browse question bank &amp; annotated Weak → Average → Strong model answers</summary>
+            <div id="career-bank-filters" class="career-bank-filters" role="tablist" aria-label="Filter question bank by tier"></div>
+            <div id="career-bank-list" class="career-bank-list"></div>
+          </details>
         </section>
 
         <section id="career-active" class="career-active hidden" aria-labelledby="career-prompt-title">

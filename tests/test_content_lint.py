@@ -20,7 +20,7 @@ def test_content_bundle_has_complete_skill_and_studio_coverage() -> None:
         "lessons": 46,
         "exercises": 160,
         "studios": 3,
-        "studio_questions": 12,
+        "studio_questions": 78,
         "sources": 18,
     }
 

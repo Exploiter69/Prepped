@@ -45,7 +45,7 @@ def test_phase2_fsrs6_target_date_cap_starter_decks_and_schema_v6_upgrade(tmp_pa
 
     with TestClient(create_app(db_path=tmp_path / "fsrs.sqlite3")) as client:
         decks = client.get("/api/memory/starter-decks").json()["decks"]
-        assert len(decks) == 4
+        assert len(decks) == 14
         installed = client.post("/api/memory/starter-decks/indian-english-contrasts/install")
         assert installed.status_code == 201
         assert installed.json()["added"] == 4

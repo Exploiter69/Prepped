@@ -1,7 +1,7 @@
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const MAX_ANSWER_CHARS = 6000;
-  const state = { studios: [], selected: null, session: null, currentPrompt: null, simplifiedPrompt: false, clarificationVisible: false, recorder: null, stream: null, chunks: [], timer: null, audioUrl: null, audio: null, ttsController: null, ttsRequestId: 0, stt: null, recordingRequestId: 0, recordingPending: false, transcriptionController: null, transcribing: false };
+  const state = { studios: [], selected: null, session: null, currentPrompt: null, simplifiedPrompt: false, clarificationVisible: false, bankCache: {}, bankFilter: "all", recorder: null, stream: null, chunks: [], timer: null, audioUrl: null, audio: null, ttsController: null, ttsRequestId: 0, stt: null, recordingRequestId: 0, recordingPending: false, transcriptionController: null, transcribing: false };
   const viewIds = ["home-view", "practice-view", "feedback-view", "history-view", "learning-view", "career-view", "progress-view"];
   async function api(url, options = {}) {
     const response = await fetch(url, { ...options, headers: { "Content-Type": "application/json", ...(options.headers || {}) } });
@@ -101,7 +101,7 @@
       const meta = make("p", null, "career-studio-meta");
       meta.append(make("span", studio.estimated_minutes + " min"));
       meta.append(make("span", "·"));
-      meta.append(make("span", studio.question_count + " main questions + follow-ups"));
+      meta.append(make("span", studio.question_count + " per round · " + (studio.bank_question_count || studio.question_count) + "-question bank"));
       card.append(meta);
       const diffRow = make("div", null, "career-studio-modes");
       diffRow.setAttribute("aria-hidden", "true");
@@ -120,17 +120,144 @@
       list.append(card);
     }
   }
+  const TIER_LABELS = { easy: "Easy", medium: "Medium", bar_raiser: "Bar-Raiser" };
+
+  function buildModelAnswersPanel(modelAnswers, followupTree) {
+    if (!modelAnswers) return null;
+    const details = make("details", null, "career-model-answers");
+    details.append(make("summary", "Compare Weak → Average → Strong spoken transcripts & follow-up tree"));
+    const grid = make("div", null, "career-model-grid");
+    const levels = [
+      ["weak", "Weak (Needs work)", "is-weak"],
+      ["average", "Average (Borderline)", "is-average"],
+      ["strong", "Strong (Shortlisted)", "is-strong"],
+    ];
+    for (const [key, label, cls] of levels) {
+      const sample = modelAnswers[key];
+      if (!sample) continue;
+      const col = make("div", null, "career-model-col " + cls);
+      col.append(make("span", label, "career-model-badge"));
+      col.append(make("blockquote", "“" + sample.transcript + "”", "career-model-quote"));
+      if (Array.isArray(sample.callouts) && sample.callouts.length) {
+        const ul = make("ul", null, "career-model-callouts");
+        for (const callout of sample.callouts) ul.append(make("li", callout));
+        col.append(ul);
+      }
+      grid.append(col);
+    }
+    details.append(grid);
+    if (followupTree?.bar_raiser_probe) {
+      const probe = make("div", null, "career-probe-box");
+      probe.append(
+        make("span", "BAR-RAISER FOLLOW-UP PROBE", "meta-label"),
+        make("p", followupTree.bar_raiser_probe, "section-help")
+      );
+      if (followupTree.if_vague?.prompt) {
+        probe.append(
+          make("span", "IF ANSWER LACKS " + String(followupTree.if_vague.cue_label || "DETAIL").toUpperCase(), "meta-label"),
+          make("p", followupTree.if_vague.prompt, "section-help")
+        );
+      }
+      details.append(probe);
+    }
+    return details;
+  }
+
+  async function renderStudioBank(studio) {
+    const filtersEl = $("#career-bank-filters");
+    const listEl = $("#career-bank-list");
+    if (!filtersEl || !listEl || !studio) return;
+    listEl.replaceChildren(make("p", "Loading tiered question bank…", "section-help"));
+    try {
+      let data = state.bankCache[studio.id];
+      if (!data) {
+        data = await api("/api/career/studios/" + encodeURIComponent(studio.id) + "/questions");
+        state.bankCache[studio.id] = data;
+      }
+      const counts = data.tier_counts || {};
+      filtersEl.replaceChildren();
+      const tiers = [
+        ["all", "All (" + data.count + ")"],
+        ["easy", "Easy (" + (counts.easy || 0) + ")"],
+        ["medium", "Medium (" + (counts.medium || 0) + ")"],
+        ["bar_raiser", "Bar-Raiser (" + (counts.bar_raiser || 0) + ")"],
+      ];
+      for (const [key, label] of tiers) {
+        const chip = make("button", label, "starter-deck-filter-btn" + (state.bankFilter === key ? " is-active" : ""));
+        chip.type = "button";
+        chip.setAttribute("role", "tab");
+        chip.setAttribute("aria-selected", String(state.bankFilter === key));
+        chip.addEventListener("click", () => {
+          state.bankFilter = key;
+          renderStudioBank(studio);
+        });
+        filtersEl.append(chip);
+      }
+      const visible = state.bankFilter === "all"
+        ? (data.questions || [])
+        : (data.questions || []).filter((q) => q.tier === state.bankFilter);
+      listEl.replaceChildren();
+      for (const q of visible) {
+        const card = make("article", null, "career-bank-item");
+        const top = make("div", null, "career-bank-item-head");
+        top.append(
+          make("span", TIER_LABELS[q.tier] || "Standard", "career-tier-pill is-" + (q.tier || "medium")),
+          make("span", q.topic || "Interview prompt", "meta-label")
+        );
+        card.append(top, make("strong", q.prompt), make("p", q.learning_outcome || "", "section-help"));
+        const panel = buildModelAnswersPanel(q.model_answers, q.followup_tree);
+        if (panel) card.append(panel);
+        listEl.append(card);
+      }
+    } catch (err) {
+      listEl.replaceChildren(make("p", err.message || "Could not load question bank.", "section-help"));
+    }
+  }
+
   function selectStudio(studio) {
     state.selected = studio;
+    state.bankFilter = "all";
     $("#career-selected-title").textContent = studio.title;
     $("#career-selected-description").textContent = studio.description;
+    const tierEl = $("#career-tier");
+    const counts = studio.tier_counts || {};
+    if (tierEl) {
+      tierEl.value = "all";
+      const opts = {
+        all: "All tiers (" + (studio.bank_question_count || studio.question_count) + " questions)",
+        easy: "Easy · Foundations (" + (counts.easy || 0) + ")",
+        medium: "Medium · Placement Ready (" + (counts.medium || 0) + ")",
+        bar_raiser: "Bar-Raiser · Product SDE-1 (" + (counts.bar_raiser || 0) + ")",
+      };
+      for (const opt of tierEl.options) {
+        if (opts[opt.value]) opt.textContent = opts[opt.value];
+      }
+    }
+    if ($("#career-question-count")) $("#career-question-count").value = "4";
+    if ($("#career-selection-mode")) $("#career-selection-mode").value = "core";
+    const bankDetails = $("#career-bank-details");
+    const bankSummary = $("#career-bank-summary");
+    if (bankSummary) {
+      bankSummary.textContent = "Browse " + (studio.bank_question_count || studio.question_count) + "-question tiered bank & Weak → Average → Strong model answers";
+    }
+    if (bankDetails) {
+      bankDetails.open = false;
+      $("#career-bank-list")?.replaceChildren();
+    }
     setCareerStage("setup");
     $("#career-setup")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   async function startInterview() {
     if (!state.selected) return;
     try {
-      state.session = await api("/api/career/sessions", { method: "POST", body: JSON.stringify({ studio_id: state.selected.id, difficulty: $("#career-difficulty").value }) });
+      const body = {
+        studio_id: state.selected.id,
+        difficulty: $("#career-difficulty").value,
+        tier: $("#career-tier")?.value || "all",
+        question_count: Number($("#career-question-count")?.value || 4),
+        selection_mode: $("#career-selection-mode")?.value || "core",
+      };
+      state.session = await api("/api/career/sessions", { method: "POST", body: JSON.stringify(body) });
       setCareerStage("session");
       renderPrompt();
       status("Interview in progress");
@@ -157,7 +284,8 @@
     $("#career-prompt-help").classList.add("hidden");
     const primary = prompt.turn_type === "primary";
     const current = state.session.answered_primary_count + (primary ? 1 : 0);
-    $("#career-turn-label").textContent = primary ? "MAIN QUESTION " + current : "FOLLOW-UP · QUESTION " + state.session.answered_primary_count;
+    const tierTag = prompt.tier ? " · " + (TIER_LABELS[prompt.tier] || prompt.tier).toUpperCase() : "";
+    $("#career-turn-label").textContent = (primary ? "MAIN QUESTION " + current : "FOLLOW-UP · QUESTION " + state.session.answered_primary_count) + tierTag;
     const total = Math.max(1, Number(state.session.primary_question_count) || 1);
     const answered = Math.min(Number(state.session.answered_primary_count) || 0, total);
     const percent = Math.round(answered / total * 100);
@@ -368,6 +496,10 @@
           }}));
         });
         card.append(saveCoaching);
+      }
+      if (note.model_answers) {
+        const modelPanel = buildModelAnswersPanel(note.model_answers, note.followup_tree);
+        if (modelPanel) card.append(modelPanel);
       }
       notes.append(card);
     }
@@ -817,6 +949,9 @@
     $("#career-record").addEventListener("click", startRecording);
     $("#career-stop-record").addEventListener("click", () => stopRecording(false));
     $("#career-setup-back")?.addEventListener("click", () => setCareerStage("studios"));
+    $("#career-bank-details")?.addEventListener("toggle", (event) => {
+      if (event.currentTarget.open && state.selected) renderStudioBank(state.selected);
+    });
     $("#career-specialized-strip")?.addEventListener("click", (event) => {
       const btn = event.target.closest("[data-special-studio]");
       if (!btn) return;

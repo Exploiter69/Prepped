@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const $ = (selector) => document.querySelector(selector);
-  const state = { items: [], queue: [], editingId: null, revealed: false, audio: null, audioUrl: null, calmBatchLimit: null, voiceVerifyMode: false, lastRecallVerification: null };
+  const state = { items: [], queue: [], editingId: null, revealed: false, audio: null, audioUrl: null, calmBatchLimit: null, voiceVerifyMode: false, lastRecallVerification: null, starterCategory: "All" };
 
   async function speakMemoryText(text, triggerButton) {
     const clean = String(text || "").trim();
@@ -131,11 +131,48 @@
       }
     }
     target.replaceChildren();
-    for (const deck of state.starterDecks || []) {
+    const decks = state.starterDecks || [];
+    const categories = ["All", ...Array.from(new Set(decks.map((d) => d.category || "Foundations")))];
+    if (!categories.includes(state.starterCategory)) state.starterCategory = "All";
+
+    if (categories.length > 2) {
+      const filterBar = node("div", undefined, "starter-deck-filters");
+      filterBar.setAttribute("role", "tablist");
+      filterBar.setAttribute("aria-label", "Filter starter decks by category");
+      for (const cat of categories) {
+        const chip = node("button", cat, "starter-deck-filter-btn" + (state.starterCategory === cat ? " is-active" : ""));
+        chip.type = "button";
+        chip.setAttribute("role", "tab");
+        chip.setAttribute("aria-selected", String(state.starterCategory === cat));
+        chip.addEventListener("click", () => {
+          state.starterCategory = cat;
+          renderStarterDecks();
+        });
+        filterBar.append(chip);
+      }
+      target.append(filterBar);
+    }
+
+    const visibleDecks = state.starterCategory === "All"
+      ? decks
+      : decks.filter((d) => (d.category || "Foundations") === state.starterCategory);
+
+    const listWrap = node("div", undefined, "starter-deck-scroll");
+    for (const deck of visibleDecks) {
       const row = node("div", undefined, "starter-deck-item");
+      row.dataset.deckId = deck.id;
       const copy = node("div");
-      copy.append(node("strong", deck.title), node("small", deck.card_count + " cards · " + deck.description, "section-help"));
-      const btn = node("button", "Install", "button button-quiet");
+      const metaParts = [deck.category || "Foundations", deck.card_count + " cards"];
+      if (Number(deck.installed_count || 0) > 0) {
+        metaParts.push(deck.installed_count + "/" + deck.card_count + " saved");
+      }
+      copy.append(
+        node("span", metaParts.join(" · "), "starter-deck-meta"),
+        node("strong", deck.title),
+        node("small", deck.description, "section-help")
+      );
+      const fullyInstalled = Number(deck.installed_count || 0) >= Number(deck.card_count || 0) && Number(deck.card_count || 0) > 0;
+      const btn = node("button", fullyInstalled ? "Saved ✓" : "Install", "button button-quiet");
       btn.type = "button";
       btn.addEventListener("click", async () => {
         btn.disabled = true;
@@ -150,8 +187,9 @@
         }
       });
       row.append(copy, btn);
-      target.append(row);
+      listWrap.append(row);
     }
+    target.append(listWrap);
   }
 
   function renderStats(stats) {

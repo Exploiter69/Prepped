@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import random
 import re
 import sqlite3
 from datetime import datetime, timezone
@@ -9,7 +10,7 @@ from pathlib import Path
 from typing import Any, Literal
 from uuid import uuid4
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field, field_validator
 
 from prepped.database import connect_database
@@ -17,7 +18,10 @@ from prepped.database import connect_database
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_STUDIOS_PATH = ROOT / "content" / "career-studios.v1.json"
 STUDIO_IDS = {"project-explanation", "hr-behavioural", "technical-fundamentals"}
-MAX_QUESTIONS = 8
+MAX_QUESTIONS = 40
+DEFAULT_SESSION_QUESTIONS = 4
+MAX_SESSION_QUESTIONS = 12
+QUESTION_TIERS: tuple[str, ...] = ("easy", "medium", "bar_raiser")
 CONTEXTUAL_TRIGGERS = {
     "no_example_marker": (
         re.compile(r"\b(for example|for instance|such as|e\.g\.|when I|when we|in my project)\b", re.I),
@@ -133,7 +137,7 @@ def load_studios(path: Path = DEFAULT_STUDIOS_PATH) -> dict[str, Any]:
             raise ValueError("Career studio needs a transparent review record and human sign-off flag.")
         questions = studio.get("questions")
         if not isinstance(questions, list) or not questions or len(questions) > MAX_QUESTIONS:
-            raise ValueError("Each studio must contain between 1 and 8 primary questions.")
+            raise ValueError(f"Each studio must contain between 1 and {MAX_QUESTIONS} primary questions.")
         qids: set[str] = set()
         for question in questions:
             if not isinstance(question, dict) or not isinstance(question.get("id"), str) or not question.get("prompt"):
@@ -164,6 +168,32 @@ def load_studios(path: Path = DEFAULT_STUDIOS_PATH) -> dict[str, Any]:
                         not isinstance(prompt_group[optional_text], str) or not prompt_group[optional_text].strip()
                     ):
                         raise ValueError("Simpler prompts and clarification text must be non-empty strings.")
+            tier = question.get("tier")
+            if tier is not None and tier not in QUESTION_TIERS:
+                raise ValueError("Question tier must be one of easy, medium, or bar_raiser.")
+            model_answers = question.get("model_answers")
+            if model_answers is not None:
+                if not isinstance(model_answers, dict):
+                    raise ValueError("Question model_answers must be an object with weak, average, and strong entries.")
+                for level in ("weak", "average", "strong"):
+                    sample = model_answers.get(level)
+                    if (
+                        not isinstance(sample, dict)
+                        or not isinstance(sample.get("transcript"), str)
+                        or not sample["transcript"].strip()
+                        or not isinstance(sample.get("callouts"), list)
+                        or not sample["callouts"]
+                        or any(not isinstance(c, str) or not c.strip() for c in sample["callouts"])
+                    ):
+                        raise ValueError(f"Model answer '{level}' must include a transcript and non-empty callouts.")
+            followup_tree = question.get("followup_tree")
+            if followup_tree is not None:
+                if (
+                    not isinstance(followup_tree, dict)
+                    or not isinstance(followup_tree.get("bar_raiser_probe"), str)
+                    or not followup_tree["bar_raiser_probe"].strip()
+                ):
+                    raise ValueError("Question followup_tree must include a non-empty bar_raiser_probe.")
     if seen != STUDIO_IDS:
         raise ValueError("The career catalog must include all three studios.")
     return data
@@ -205,6 +235,9 @@ def initialize_career_database(db_path: Path) -> None:
 class StartInterview(BaseModel):
     studio_id: str
     difficulty: Literal["guided", "standard", "challenging"] = "standard"
+    tier: Literal["all", "easy", "medium", "bar_raiser"] = "all"
+    question_count: int = Field(default=DEFAULT_SESSION_QUESTIONS, ge=1, le=MAX_SESSION_QUESTIONS)
+    selection_mode: Literal["core", "fresh", "random"] = "core"
 
     @field_validator("studio_id")
     @classmethod
@@ -225,6 +258,46 @@ class SubmitInterviewAnswer(BaseModel):
         if not value:
             raise ValueError("Write or transcribe an answer before continuing.")
         return value
+
+
+def _tier_counts(questions: list[dict[str, Any]]) -> dict[str, int]:
+    return {
+        tier: sum(1 for item in questions if item.get("tier") == tier)
+        for tier in QUESTION_TIERS
+    }
+
+
+def _select_session_questions(
+    connection: sqlite3.Connection,
+    studio: dict[str, Any],
+    *,
+    tier: str = "all",
+    question_count: int = DEFAULT_SESSION_QUESTIONS,
+    selection_mode: str = "core",
+) -> list[dict[str, Any]]:
+    pool = list(studio["questions"])
+    if tier != "all":
+        filtered = [q for q in pool if q.get("tier") == tier]
+        if filtered:
+            pool = filtered
+    count = min(max(1, question_count), len(pool))
+    if selection_mode == "random":
+        shuffled = list(pool)
+        random.shuffle(shuffled)
+        return shuffled[:count]
+    if selection_mode == "fresh":
+        seen_rows = connection.execute(
+            """SELECT DISTINCT t.question_id
+               FROM career_turns t
+               JOIN career_sessions s ON s.id = t.session_id
+               WHERE s.studio_id = ? AND t.turn_type = 'primary'""",
+            (studio["id"],),
+        ).fetchall()
+        seen_ids = {row["question_id"] for row in seen_rows}
+        unseen = [q for q in pool if q["id"] not in seen_ids]
+        seen = [q for q in pool if q["id"] in seen_ids]
+        return (unseen + seen)[:count]
+    return pool[:count]
 
 
 def _session(connection: sqlite3.Connection, session_id: str) -> sqlite3.Row:
@@ -254,6 +327,8 @@ def _current_prompt(row: sqlite3.Row) -> dict[str, Any] | None:
         "question_id": question["id"], "turn_type": "primary", "prompt": question["prompt"],
         "simpler_prompt": question.get("simpler_prompt", question["prompt"]),
         "clarification": question.get("clarification", ""),
+        "tier": question.get("tier"),
+        "topic": question.get("topic"),
     }
 
 
@@ -277,6 +352,7 @@ def _feedback(
     turns: list[dict[str, Any]],
     previous_turns: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
+    questions_by_id = {q["id"]: q for q in studio.get("questions", []) if isinstance(q, dict) and q.get("id")}
     notes = []
     for turn in turns:
         answer = turn["answer_text"]
@@ -333,10 +409,19 @@ def _feedback(
                 "basis": "Example, reasoning, and evidence-related text cues were detected; their accuracy and relevance still need human judgement.",
                 "evidence": answer[max(0, evidence.start()-45):min(len(answer), evidence.end()+100)],
             }
-        notes.append({
+        q_meta = questions_by_id.get(turn["question_id"], {})
+        note_entry: dict[str, Any] = {
             "question_id": turn["question_id"], "turn_type": turn["turn_type"],
             "prompt": turn["prompt"], "answer": answer, "checks": checks, "coaching": coaching,
-        })
+            "tier": q_meta.get("tier"),
+            "topic": q_meta.get("topic"),
+        }
+        if turn["turn_type"] == "primary":
+            if q_meta.get("model_answers"):
+                note_entry["model_answers"] = q_meta["model_answers"]
+            if q_meta.get("followup_tree"):
+                note_entry["followup_tree"] = q_meta["followup_tree"]
+        notes.append(note_entry)
     comparisons = []
     if previous_turns:
         previous_by_key = {(turn["question_id"], turn["turn_type"]): turn for turn in previous_turns}
@@ -377,10 +462,20 @@ def create_career_router(db_path: Path, studios_path: Path = DEFAULT_STUDIOS_PAT
             catalog = load_studios(studios_path)
         except ValueError as exc:
             raise HTTPException(status_code=500, detail=str(exc)) from exc
-        return {"version": catalog["version"], "studios": [
-            {key: studio[key] for key in ("id", "title", "category", "description", "estimated_minutes", "question_count", "skills")}
-            for studio in catalog["studios"]
-        ]}
+        studios_out = []
+        for studio in catalog["studios"]:
+            entry = {
+                key: studio[key]
+                for key in ("id", "title", "category", "description", "estimated_minutes", "question_count", "skills")
+            }
+            entry["bank_question_count"] = len(studio["questions"])
+            entry["tier_counts"] = _tier_counts(studio["questions"])
+            studios_out.append(entry)
+        return {
+            "version": catalog["version"],
+            "total_bank_questions": sum(item["bank_question_count"] for item in studios_out),
+            "studios": studios_out,
+        }
 
     @router.get("/studios/{studio_id}")
     def get_studio(studio_id: str) -> dict[str, Any]:
@@ -392,7 +487,32 @@ def create_career_router(db_path: Path, studios_path: Path = DEFAULT_STUDIOS_PAT
         if studio is None:
             raise HTTPException(status_code=404, detail="Interview studio not found.")
         return {key: value for key, value in studio.items() if key != "questions"} | {
-            "question_count": len(studio["questions"])
+            "question_count": studio.get("question_count", DEFAULT_SESSION_QUESTIONS),
+            "bank_question_count": len(studio["questions"]),
+            "tier_counts": _tier_counts(studio["questions"]),
+        }
+
+    @router.get("/studios/{studio_id}/questions")
+    def list_studio_questions(
+        studio_id: str,
+        tier: Literal["all", "easy", "medium", "bar_raiser"] = Query(default="all"),
+    ) -> dict[str, Any]:
+        try:
+            catalog = load_studios(studios_path)
+        except ValueError as exc:
+            raise HTTPException(status_code=500, detail=str(exc)) from exc
+        studio = next((item for item in catalog["studios"] if item["id"] == studio_id), None)
+        if studio is None:
+            raise HTTPException(status_code=404, detail="Interview studio not found.")
+        all_questions = studio["questions"]
+        filtered = all_questions if tier == "all" else [q for q in all_questions if q.get("tier") == tier]
+        return {
+            "studio_id": studio["id"],
+            "studio_title": studio["title"],
+            "tier": tier,
+            "tier_counts": _tier_counts(all_questions),
+            "count": len(filtered),
+            "questions": filtered,
         }
 
     @router.post("/sessions", status_code=201)
@@ -407,11 +527,23 @@ def create_career_router(db_path: Path, studios_path: Path = DEFAULT_STUDIOS_PAT
         session_id = str(uuid4())
         now = _now()
         with connect_database(Path(db_path)) as connection:
+            selected_questions = _select_session_questions(
+                connection,
+                studio,
+                tier=payload.tier,
+                question_count=payload.question_count,
+                selection_mode=payload.selection_mode,
+            )
+            session_studio = dict(studio)
+            session_studio["questions"] = selected_questions
+            session_studio["question_count"] = len(selected_questions)
+            session_studio["selected_tier"] = payload.tier
+            session_studio["selection_mode"] = payload.selection_mode
             connection.execute(
                 """INSERT INTO career_sessions
                 (id, studio_id, studio_version, studio_json, difficulty, status, attempt_group_id, created_at)
                 VALUES (?, ?, ?, ?, ?, 'in_progress', ?, ?)""",
-                (session_id, studio["id"], catalog["version"], json.dumps(studio, ensure_ascii=False),
+                (session_id, studio["id"], catalog["version"], json.dumps(session_studio, ensure_ascii=False),
                  payload.difficulty, session_id, now),
             )
             return _session_view(connection, _session(connection, session_id))
