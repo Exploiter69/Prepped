@@ -38,6 +38,7 @@
     <script src="/static/social-sync.js?v=atelier-p10f" defer></script>
     <script src="/static/voice-screening.js?v=atelier-p10f" defer></script>
     <script src="/static/study-library.js?v=atelier-p10f" defer></script>
+    <script src="/static/programs.js?v=atelier-p10f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -805,6 +806,7 @@
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="mock">Timed Mock</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="screening">Voice Screening</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="library">Study &amp; STAR</button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="programs">Programs</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="sprint">Sprint</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="autopsy">Autopsy</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="peer">Peer Mock</button>
@@ -1669,6 +1671,7 @@
                 <div class="rw-card-actions">
                   <a id="campus-viva-csv-link" class="button button-secondary" href="/api/realworld/viva-rubric/csv" download>Viva Rubric CSV</a>
                   <button id="campus-viva-print-pdf-btn" class="button button-quiet" type="button">Print PDF</button>
+                  <button id="campus-open-aicte-syllabus-btn" class="button button-quiet" type="button">16-Week AICTE Lab Syllabus →</button>
                 </div>
               </div>
             </form>
@@ -1922,6 +1925,39 @@
               <span class="meta-label">RECENT JAM &amp; GD ROOM DRILLS</span>
               <div id="gdjam-history-list" class="career-history-list"></div>
             </div>
+          </div>
+        </section>
+
+        <section id="career-programs-stage" class="career-stage-panel hidden" aria-labelledby="career-programs-title">
+          <div class="panel-topline">
+            <span class="eyebrow">TURNKEY CURRICULA &amp; TPO SYLLABI</span>
+            <span id="programs-status" class="status" role="status" aria-live="polite">Ready</span>
+          </div>
+
+          <div class="career-form-card">
+            <h3 id="career-programs-title">Structured Time-Bound Placement &amp; Semester Plans</h3>
+            <p class="section-help">Follow a turnkey <strong>30-Day Placement Accelerator (15 min/day)</strong>, <strong>8-Week Placement Intensive</strong>, or <strong>16-Week AICTE Semester Employability Lab</strong> with exportable TPO CSV &amp; printable syllabi.</p>
+            <div id="programs-catalog-grid" class="programs-catalog-grid"></div>
+          </div>
+
+          <div id="program-detail-panel" class="career-form-card hidden">
+            <div class="screening-active-topbar">
+              <div>
+                <span class="meta-label">PROGRAM SYLLABUS &amp; TRACKER</span>
+                <h3 id="program-detail-title"></h3>
+                <p id="program-detail-credit" class="section-help"></p>
+                <p id="program-detail-next" class="screening-strength-line"></p>
+              </div>
+              <div class="career-project-actions">
+                <input id="program-target-date" type="date" aria-label="Optional target placement date">
+                <button id="program-enroll-btn" class="button button-primary" type="button">Start This Program →</button>
+                <button id="program-export-md-btn" class="button button-secondary" type="button">Print / Save Syllabus</button>
+                <a id="program-export-csv-link" class="button button-quiet" href="/api/programs/semester-16w-aicte/syllabus.csv" download>TPO CSV</a>
+              </div>
+            </div>
+            <div id="program-detail-kpis" class="screening-kpi-grid"></div>
+            <div id="program-phase-filters" class="starter-deck-filters"></div>
+            <div id="program-steps-list" class="program-steps-list"></div>
           </div>
         </section>
 

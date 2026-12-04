@@ -33,6 +33,7 @@ from prepped.ai_provider import create_ai_router, initialize_ai_database
 from prepped.realworld import create_realworld_router, initialize_realworld_database
 from prepped.voice_screening import create_voice_screening_router, initialize_voice_screening_database
 from prepped.study_library import create_study_library_router, initialize_study_library_database
+from prepped.programs import create_programs_router, initialize_programs_database
 from prepped.speaking_analytics import compare_attempts
 from prepped.scenarios import DEFAULT_SCENARIO_PATH, ScenarioValidationError, list_scenarios, load_scenario, load_scenario_by_id
 from prepped.security import RequestSizeLimitMiddleware
@@ -131,6 +132,7 @@ def create_app(
         initialize_realworld_database(Path(db_path))
         initialize_voice_screening_database(Path(db_path))
         initialize_study_library_database(Path(db_path))
+        initialize_programs_database(Path(db_path))
         with connect_database(Path(db_path)) as ver_conn:
             ver_conn.execute("PRAGMA user_version = 7")
         validate_content_bundle(Path(curriculum_path))
@@ -261,6 +263,7 @@ def create_app(
     application.include_router(create_realworld_router(Path(db_path)))
     application.include_router(create_voice_screening_router(Path(db_path)))
     application.include_router(create_study_library_router(Path(db_path)))
+    application.include_router(create_programs_router(Path(db_path)))
 
     @application.get("/", include_in_schema=False)
     def home() -> FileResponse:

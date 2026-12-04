@@ -518,3 +518,15 @@
 
 .gdjam-phrase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-top: 10px; }
 .gdjam-phrase-chip { padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; }
+
+/* Wave 2.3 Structured Time-Bound Curricula & TPO Syllabi */
+.programs-catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+.program-card { padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.program-card.is-selected { border-color: var(--teal-700); box-shadow: 0 0 0 1px var(--teal-700); }
+.program-progress-track { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.program-progress-fill { display: block; height: 100%; background: var(--teal-700); transition: width 0.25s ease; }
+.program-steps-list { display: grid; gap: 10px; margin-top: 12px; }
+.program-step-card { padding: 12px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); display: grid; gap: 6px; }
+.program-step-card.is-done { border-color: var(--teal-700); background: var(--surface); }
+.program-step-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.program-asset-chips { display: flex; flex-wrap: wrap; gap: 5px; }
