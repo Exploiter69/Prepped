@@ -36,6 +36,7 @@
     <script src="/static/learning-domains.js?v=atelier-p10f" defer></script>
     <script src="/static/campus-dossier.js?v=atelier-p10f" defer></script>
     <script src="/static/social-sync.js?v=atelier-p10f" defer></script>
+    <script src="/static/voice-screening.js?v=atelier-p10f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -801,6 +802,7 @@
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="projects">Project Studio</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="resume">Resume Prep</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="mock">Timed Mock</button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="screening">Voice Screening</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="sprint">Sprint</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="autopsy">Autopsy</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="peer">Peer Mock</button>
@@ -1702,6 +1704,82 @@
 
             <div id="campus-members-list" class="campus-members-list"></div>
           </section>
+        </section>
+
+        <section id="career-screening-stage" class="career-stage-panel hidden" aria-labelledby="career-screening-title">
+          <div class="panel-topline">
+            <span class="eyebrow">AUTOMATED VOICE SCREENING SIMULATOR</span>
+            <span id="screening-status" class="status" role="status" aria-live="polite">Ready</span>
+          </div>
+
+          <div id="screening-setup-panel" class="career-form-card">
+            <h3 id="career-screening-title">Versant / SHL / HirePro 5-Part Voice Screen</h3>
+            <p class="section-help">Rehearse Round-1 automated campus English screening under realistic per-item countdowns: <strong>Part A Read Aloud → Part B Repeat Sentence → Part C Short Answer → Part D Story Retell → Part E 40s Opinion</strong>.</p>
+            <div id="screening-form-list" class="screening-form-grid"></div>
+            <div class="divider"></div>
+            <div>
+              <span class="meta-label">RECENT SCREENING RUNS</span>
+              <div id="screening-history-list" class="career-history-list"></div>
+            </div>
+          </div>
+
+          <div id="screening-active-panel" class="career-form-card hidden">
+            <div class="screening-active-topbar">
+              <button id="screening-back-setup-btn" class="button button-quiet" type="button">← Back to screening forms</button>
+              <div class="screening-timer-cluster">
+                <span id="screening-global-timer" class="chip">Session 15:00</span>
+                <span id="screening-item-timer" class="chip a">20s left</span>
+              </div>
+            </div>
+            <div class="screening-timer-bar" aria-hidden="true"><span id="screening-item-timer-fill"></span></div>
+            <div id="screening-part-stepper" class="career-turn-stepper" aria-label="Voice screening parts"></div>
+
+            <div class="career-prompt-card">
+              <div class="screening-part-card-head">
+                <span id="screening-part-label" class="eyebrow">PART A · READ ALOUD</span>
+                <span id="screening-progress-copy" class="section-help"></span>
+              </div>
+              <p id="screening-part-goal" class="section-help"></p>
+              <h4 id="screening-prompt-text" class="screening-prompt-text"></h4>
+              <p id="screening-item-hint" class="section-help"></p>
+              <div class="form-actions">
+                <button id="screening-play-btn" class="button button-secondary" type="button">▶ Play prompt audio</button>
+                <button id="screening-reveal-prompt-btn" class="button button-quiet hidden" type="button">Show prompt text (fallback)</button>
+              </div>
+            </div>
+
+            <p id="screening-last-cue" class="notice hidden" role="status" aria-live="polite"></p>
+
+            <div class="voice-actions">
+              <button id="screening-record-btn" class="button button-secondary" type="button">Record spoken response</button>
+              <button id="screening-stop-record-btn" class="button button-quiet" type="button" disabled>Stop recording</button>
+            </div>
+            <p id="screening-voice-status" class="voice-status" role="status" aria-live="polite"></p>
+
+            <label for="screening-answer">Your spoken transcript (or typed response)</label>
+            <textarea id="screening-answer" rows="4" maxlength="4000" placeholder="Record your voice or type your response before the timer expires…"></textarea>
+            <p id="screening-error" class="inline-error" role="alert"></p>
+
+            <div class="form-actions">
+              <button id="screening-finish-btn" class="button button-quiet" type="button">Finish early &amp; debrief</button>
+              <button id="screening-submit-btn" class="button button-primary" type="button">Submit &amp; next →</button>
+            </div>
+          </div>
+
+          <div id="screening-report-panel" class="career-form-card hidden">
+            <div class="screening-active-topbar">
+              <div>
+                <span class="eyebrow">VOICE SCREENING DEBRIEF</span>
+                <h3 id="screening-report-title"></h3>
+              </div>
+              <button id="screening-report-back-btn" class="button button-secondary" type="button">Run another simulation</button>
+            </div>
+            <p id="screening-report-disclaimer" class="section-help"></p>
+            <div id="screening-report-kpis" class="screening-kpi-grid"></div>
+            <div id="screening-report-parts" class="screening-parts-grid"></div>
+            <div id="screening-report-drills" class="notice"></div>
+            <div id="screening-report-items" class="career-review-notes"></div>
+          </div>
         </section>
 
         <section id="career-history-stage" class="career-history hidden" aria-labelledby="career-history-title">

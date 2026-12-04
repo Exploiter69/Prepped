@@ -31,6 +31,7 @@ from prepped.preferences import create_preferences_router, initialize_preference
 from prepped.career_prep import create_career_prep_router, initialize_career_prep_database
 from prepped.ai_provider import create_ai_router, initialize_ai_database
 from prepped.realworld import create_realworld_router, initialize_realworld_database
+from prepped.voice_screening import create_voice_screening_router, initialize_voice_screening_database
 from prepped.speaking_analytics import compare_attempts
 from prepped.scenarios import DEFAULT_SCENARIO_PATH, ScenarioValidationError, list_scenarios, load_scenario, load_scenario_by_id
 from prepped.security import RequestSizeLimitMiddleware
@@ -127,6 +128,7 @@ def create_app(
         initialize_career_prep_database(Path(db_path))
         initialize_ai_database(Path(db_path))
         initialize_realworld_database(Path(db_path))
+        initialize_voice_screening_database(Path(db_path))
         with connect_database(Path(db_path)) as ver_conn:
             ver_conn.execute("PRAGMA user_version = 7")
         validate_content_bundle(Path(curriculum_path))
@@ -255,6 +257,7 @@ def create_app(
     application.include_router(create_career_prep_router(Path(db_path)))
     application.include_router(create_ai_router(Path(db_path)))
     application.include_router(create_realworld_router(Path(db_path)))
+    application.include_router(create_voice_screening_router(Path(db_path)))
 
     @application.get("/", include_in_schema=False)
     def home() -> FileResponse:

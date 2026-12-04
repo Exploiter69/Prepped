@@ -32,11 +32,12 @@
     $("#career-peer-stage")?.classList.toggle("hidden", stage !== "peer");
     $("#career-packs-stage")?.classList.toggle("hidden", stage !== "packs");
     $("#career-campus-stage")?.classList.toggle("hidden", stage !== "campus");
+    $("#career-screening-stage")?.classList.toggle("hidden", stage !== "screening");
     $("#career-history-stage")?.classList.toggle("hidden", stage !== "history");
     const stageTabs = $("#career-stage-tabs");
     if (stageTabs) {
       stageTabs.classList.toggle("hidden", stage === "session");
-      const activeNav = ["history", "projects", "resume", "mock", "warmup"].includes(stage) ? stage : "studios";
+      const activeNav = ["history", "projects", "resume", "mock", "warmup", "screening", "sprint", "autopsy", "peer", "packs", "campus"].includes(stage) ? stage : "studios";
       for (const tab of stageTabs.querySelectorAll("[data-career-nav]")) {
         const on = tab.dataset.careerNav === activeNav;
         tab.classList.toggle("is-active", on);
