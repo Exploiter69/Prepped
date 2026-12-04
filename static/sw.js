@@ -34,6 +34,7 @@ const SHELL_ASSETS = [
   `/static/campus-dossier.js?v=${ASSET_V}`,
   `/static/social-sync.js?v=${ASSET_V}`,
   `/static/voice-screening.js?v=${ASSET_V}`,
+  `/static/study-library.js?v=${ASSET_V}`,
   "/static/assets/icons.svg",
   "/static/assets/prepped-icon.svg",
   "/static/assets/prepped-icon-192.png",

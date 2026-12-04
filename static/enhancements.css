@@ -494,3 +494,27 @@
 .screening-band-pill.is-needs_drill { background: var(--attention-bg, #FDF3D7); color: var(--attention-ink, #6C4A00); }
 .screening-band-pill.is-skipped, .screening-band-pill.is-incomplete { background: var(--surface-2); color: var(--ink-2); }
 .screening-strength-line { font-size: 13px; color: var(--teal-ink); margin: 2px 0; }
+
+/* Wave 2.2 Study Reference Library: 2-Min Cheat Sheets, 8-Story STAR Bank & GD/JAM Studio */
+.cheatsheet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
+.cheatsheet-card { padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.cheatsheet-body-details { padding: 8px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.cheatsheet-body-details > summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--teal-ink); }
+.cheatsheet-section { margin-top: 10px; }
+.cheatsheet-traps { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); display: grid; gap: 8px; }
+.cheatsheet-trap-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 8px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+.cheatsheet-trap-row strong { display: block; font-size: 13px; }
+
+.star-bank-layout { display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 14px; margin-top: 10px; }
+@media (max-width: 840px) { .star-bank-layout { grid-template-columns: 1fr; } }
+.star-slot-list { display: grid; gap: 8px; align-content: start; }
+.star-slot-btn { text-align: left; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); cursor: pointer; display: grid; gap: 4px; color: var(--ink); }
+.star-slot-btn.is-active { border-color: var(--teal-700); background: var(--teal-soft); }
+.star-editor-pane { padding: 12px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
+.star-editor-fields { display: grid; gap: 8px; }
+.star-editor-fields label { display: grid; gap: 2px; font-weight: 600; font-size: 13px; }
+.star-qmap-list { display: grid; gap: 8px; max-height: 360px; overflow-y: auto; margin-top: 8px; padding-right: 2px; }
+.star-qmap-row { padding: 9px 11px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); display: grid; gap: 3px; }
+
+.gdjam-phrase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-top: 10px; }
+.gdjam-phrase-chip { padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; }

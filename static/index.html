@@ -37,6 +37,7 @@
     <script src="/static/campus-dossier.js?v=atelier-p10f" defer></script>
     <script src="/static/social-sync.js?v=atelier-p10f" defer></script>
     <script src="/static/voice-screening.js?v=atelier-p10f" defer></script>
+    <script src="/static/study-library.js?v=atelier-p10f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -803,6 +804,7 @@
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="resume">Resume Prep</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="mock">Timed Mock</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="screening">Voice Screening</button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="library">Study &amp; STAR</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="sprint">Sprint</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="autopsy">Autopsy</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-career-nav="peer">Peer Mock</button>
@@ -1779,6 +1781,147 @@
             <div id="screening-report-parts" class="screening-parts-grid"></div>
             <div id="screening-report-drills" class="notice"></div>
             <div id="screening-report-items" class="career-review-notes"></div>
+          </div>
+        </section>
+
+        <section id="career-library-stage" class="career-stage-panel hidden" aria-labelledby="career-library-title">
+          <div class="panel-topline">
+            <span class="eyebrow">STUDY REFERENCE LIBRARY · STAR BANK · GD &amp; JAM</span>
+            <span id="study-library-status" class="status" role="status" aria-live="polite">Ready</span>
+          </div>
+
+          <div class="workspace-header-row">
+            <div>
+              <h3 id="career-library-title">Learn before you rehearse</h3>
+              <p class="section-help">Offline 2-minute cheat sheets, your reusable 8-Story STAR Bank mapped to 48 HR prompts, and 60-second JAM / high-pressure GD drills.</p>
+            </div>
+            <div id="study-library-subtabs" class="seg-tabs" role="tablist" aria-label="Study library sections">
+              <button class="seg-tab is-active" type="button" role="tab" aria-selected="true" data-study-subtab="cheatsheets">2-Min Cheat Sheets</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-study-subtab="star">8-Story STAR Bank</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-study-subtab="gdjam">GD &amp; JAM Studio</button>
+            </div>
+          </div>
+
+          <div id="study-subtab-cheatsheets" class="career-form-card">
+            <div class="screening-active-topbar">
+              <div id="cheatsheet-category-filters" class="starter-deck-filters"></div>
+              <input id="cheatsheet-search-input" type="search" maxlength="80" placeholder="Filter topics (ACID, deadlock, TLS, p99, Big-O…)">
+            </div>
+            <div id="cheatsheet-grid" class="cheatsheet-grid"></div>
+          </div>
+
+          <div id="study-subtab-star" class="career-form-card hidden">
+            <div class="screening-active-topbar">
+              <div>
+                <span class="meta-label">8-STORY STAR BANK WORKBOOK</span>
+                <h4>Author 8 stories once → cover 48 HR &amp; behavioural questions</h4>
+              </div>
+              <button id="star-export-btn" class="button button-secondary" type="button">Print / Export Workbook</button>
+            </div>
+            <div id="star-bank-kpis" class="screening-kpi-grid"></div>
+            <div class="star-bank-layout">
+              <div id="star-bank-slots" class="star-slot-list"></div>
+              <div class="star-editor-pane">
+                <h4 id="star-editor-heading">1. Flagship Project</h4>
+                <p id="star-editor-subtitle" class="section-help"></p>
+                <div class="star-editor-fields">
+                  <label for="star-field-title">Story title / shorthand hook</label>
+                  <input id="star-field-title" type="text" maxlength="160" placeholder="e.g., Prepped local voice cancellation bug">
+
+                  <label for="star-field-situation">Situation <small id="star-prompt-situation" class="section-help"></small></label>
+                  <textarea id="star-field-situation" rows="2" maxlength="1200"></textarea>
+
+                  <label for="star-field-task">Task <small id="star-prompt-task" class="section-help"></small></label>
+                  <textarea id="star-field-task" rows="2" maxlength="1200"></textarea>
+
+                  <label for="star-field-action">Action (Use 'I' ownership) <small id="star-prompt-action" class="section-help"></small></label>
+                  <textarea id="star-field-action" rows="3" maxlength="2000"></textarea>
+
+                  <label for="star-field-result">Result (Concrete verification) <small id="star-prompt-result" class="section-help"></small></label>
+                  <textarea id="star-field-result" rows="2" maxlength="1200"></textarea>
+
+                  <label for="star-field-reflection">Reflection / Guardrail <small id="star-prompt-reflection" class="section-help"></small></label>
+                  <textarea id="star-field-reflection" rows="2" maxlength="1000"></textarea>
+                </div>
+                <div id="star-editor-diagnostics" class="notice"></div>
+                <div class="form-actions">
+                  <button id="star-save-btn" class="button button-primary" type="button">Save STAR story</button>
+                  <button id="star-save-memory-btn" class="button button-secondary" type="button">Save hook to Memory</button>
+                  <button id="star-clear-btn" class="button button-quiet button-danger-text" type="button">Clear slot</button>
+                </div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div>
+              <div class="screening-active-topbar">
+                <span class="meta-label">48 BEHAVIOURAL QUESTIONS → STORY COVERAGE MATRIX</span>
+                <div id="star-qmap-filters" class="starter-deck-filters"></div>
+              </div>
+              <div id="star-qmap-list" class="star-qmap-list"></div>
+            </div>
+          </div>
+
+          <div id="study-subtab-gdjam" class="career-form-card hidden">
+            <div class="screening-active-topbar">
+              <div>
+                <span class="meta-label">GD &amp; JAM (JUST A MINUTE) STUDIO</span>
+                <h4>Master 60-second solo JAM &amp; chaotic Indian campus GD rooms</h4>
+              </div>
+              <button id="gdjam-launch-full-gd-btn" class="button button-secondary" type="button">Launch 4-Turn Peer GD Studio →</button>
+            </div>
+
+            <div class="profile-fields">
+              <div>
+                <label for="gdjam-mode-select">Drill mode</label>
+                <select id="gdjam-mode-select">
+                  <option value="jam" selected>JAM · 60-Second Solo Speaker (12 topics)</option>
+                  <option value="gd_drill">GD Room · High-Pressure &amp; Aggressive Speaker Drills (6)</option>
+                </select>
+              </div>
+              <div>
+                <label for="gdjam-topic-select">Topic / Scenario</label>
+                <select id="gdjam-topic-select"></select>
+              </div>
+            </div>
+
+            <div class="career-prompt-card">
+              <div class="screening-part-card-head">
+                <span id="gdjam-mode-badge" class="eyebrow">JAM · 60 SECONDS</span>
+                <span id="gdjam-timer-badge" class="chip a">60s ready</span>
+              </div>
+              <h4 id="gdjam-prompt-title"></h4>
+              <div id="gdjam-peer-box" class="gd-peer-turn-item hidden">
+                <span id="gdjam-peer-speaker" class="meta-label"></span>
+                <p id="gdjam-peer-line"></p>
+              </div>
+              <p id="gdjam-prompt-cue" class="section-help"></p>
+              <div class="form-actions">
+                <button id="gdjam-start-timer-btn" class="button button-secondary" type="button">Start countdown timer</button>
+                <button id="gdjam-play-peer-btn" class="button button-quiet hidden" type="button">▶ Play peer interruption</button>
+                <button id="gdjam-record-btn" class="button button-secondary" type="button">Record spoken turn</button>
+                <button id="gdjam-stop-record-btn" class="button button-quiet" type="button" disabled>Stop recording</button>
+              </div>
+              <p id="gdjam-voice-status" class="voice-status" role="status" aria-live="polite">Speak smoothly or type your response, then evaluate.</p>
+            </div>
+
+            <label for="gdjam-answer">Your spoken transcript (or typed turn)</label>
+            <textarea id="gdjam-answer" rows="4" maxlength="4000" placeholder="Deliver your 60s JAM speech or 35s polite GD intervention…"></textarea>
+            <div class="form-actions">
+              <button id="gdjam-evaluate-btn" class="button button-primary" type="button">Evaluate turn →</button>
+            </div>
+
+            <div id="gdjam-feedback" class="notice hidden"></div>
+
+            <details class="career-bank-details">
+              <summary>Polite GD Entry, Reclaim &amp; Summary Phrase Card</summary>
+              <div id="gdjam-polite-phrases" class="gdjam-phrase-grid"></div>
+            </details>
+
+            <div class="divider"></div>
+            <div>
+              <span class="meta-label">RECENT JAM &amp; GD ROOM DRILLS</span>
+              <div id="gdjam-history-list" class="career-history-list"></div>
+            </div>
           </div>
         </section>
 
