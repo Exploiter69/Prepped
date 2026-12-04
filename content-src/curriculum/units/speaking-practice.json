@@ -1,0 +1,476 @@
+[
+  {
+    "id": "speaking-structured",
+    "version": "1.1.0",
+    "track_id": "english-foundations",
+    "unit_id": "speaking-practice",
+    "level_id": "foundation",
+    "title": "Give a clear short response",
+    "summary": "Practise describing a task, explaining a process, and retelling a short update in your own words.",
+    "estimated_minutes": 10,
+    "skill_ids": [
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional"
+    ],
+    "prerequisites": [
+      "sentence-shaping"
+    ],
+    "learning_outcomes": [
+      "Describe a task with context and action",
+      "Explain a simple process in order",
+      "Retell a short update in the learner's own words",
+      "Explain how a feature was checked and describe the observed result"
+    ],
+    "introduction": "A clear spoken response can use three simple parts: context, action, and detail. You do not need complicated vocabulary. Speak at a comfortable pace, pause between ideas, and use the optional recording only if you want to review a transcript. Prepped does not grade fluency or confidence.",
+    "exercises": [
+      {
+        "id": "speaking-description",
+        "type": "short_response",
+        "prompt": "Describe a task you completed recently. Include the context, what you did, and one specific detail.",
+        "placeholder": "I was working on… I… One detail is…",
+        "guidance": "You may type or record. Keep the response to three or four sentences. Use only details that are true for you.",
+        "learning_outcome": "Write a concise response that addresses: Describe a task you completed recently. Include the context, what you did, and one specific detail.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "speaking-process",
+        "type": "short_response",
+        "prompt": "Explain a simple process you know—for example, how you test a form or prepare for a class. Describe the steps in order.",
+        "placeholder": "First… Then… Finally…",
+        "guidance": "Use sequence words such as first, then, after that, and finally. A listener should be able to follow the steps.",
+        "learning_outcome": "Write a concise response that addresses: Explain a simple process you know—for example, how you test a form or prepare for a class. Describe the steps in order.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "speaking-explanation",
+        "type": "short_response",
+        "prompt": "Explain how you checked one feature in a project and what you observed. Separate what you tested from what you have not tested yet.",
+        "placeholder": "I checked… I observed… I have not yet…",
+        "guidance": "Describe one real check and its observed result. State any important limitation; do not claim that a test proves the whole application is error-free.",
+        "learning_outcome": "Write a concise response that addresses: Explain how you checked one feature in a project and what you observed. Separate what you tested from what you have not tested yet.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "speaking-retell",
+        "type": "short_response",
+        "prompt": "Retell this update in your own words: “The first version is ready. The team found two issues during testing. We will fix them before sharing the next version.”",
+        "placeholder": "The update says…",
+        "guidance": "Keep the three facts: first version ready, two issues found, fixes planned before sharing. Do not add an outcome that was not stated.",
+        "learning_outcome": "Write a concise response that addresses: Retell this update in your own words: “The first version is ready. The team found two issues during testing. We will fix them before sharing the next version.”",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional"
+        ],
+        "source_ids": []
+      }
+    ],
+    "example": {
+      "label": "Example",
+      "before": "I did some work on the form.",
+      "after": "I added validation to the form and checked three invalid inputs.",
+      "explanation": "The second version gives a concrete action and an observable detail."
+    },
+    "source_ids": [],
+    "completion_condition": "Complete the short response prompts by typing or optional recording; responses are saved for private review, not scored.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+      "reviewed_on": "2026-11-20",
+      "human_review_required": true,
+      "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+      "scope": "Lesson explanation, worked example, sequence, exercise prompts, answer keys or self-review guidance, and accessibility alternatives."
+    }
+  },
+  {
+    "id": "speaking-opinions",
+    "version": "1.1.0",
+    "track_id": "english-foundations",
+    "unit_id": "speaking-practice",
+    "level_id": "foundation",
+    "title": "Express an opinion and handle a follow-up",
+    "summary": "Practise giving a reason, an example, and a relevant response to a follow-up question.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional"
+    ],
+    "prerequisites": [
+      "speaking-structured"
+    ],
+    "learning_outcomes": [
+      "State an opinion and support it with a reason",
+      "Add a relevant example",
+      "Respond to a follow-up without changing the original point",
+      "Compare two options fairly before stating a preference"
+    ],
+    "introduction": "A useful opinion response states your view, gives a reason, and adds an example. A follow-up may ask you to explain a choice or consider another option. It is fine to pause and clarify the question before answering.",
+    "exercises": [
+      {
+        "id": "speaking-compare",
+        "type": "short_response",
+        "prompt": "Compare reading documentation first with trying a small example first. Give one advantage of each approach, then say when you would choose one.",
+        "placeholder": "Reading documentation first can… Trying a small example can… I would choose… when…",
+        "guidance": "Represent both options fairly. Give a real advantage for each and connect your choice to the situation. There is no single correct preference.",
+        "learning_outcome": "Write a concise response that addresses: Compare reading documentation first with trying a small example first. Give one advantage of each approach, then say when you would choose one.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "opinion-response",
+        "type": "short_response",
+        "prompt": "Which is more useful when learning a new programming tool: reading documentation first or trying a small example first? Give your opinion and one reason.",
+        "placeholder": "I think… because… For example…",
+        "guidance": "There is no single correct opinion. State your preference and support it with a relevant reason or example.",
+        "learning_outcome": "Write a concise response that addresses: Which is more useful when learning a new programming tool: reading documentation first or trying a small example first? Give your opinion and one reason.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "opinion-followup",
+        "type": "short_response",
+        "prompt": "Follow-up: Someone prefers the other approach. How would you acknowledge their view and explain when it might be useful?",
+        "placeholder": "That approach can be useful when… I prefer… because…",
+        "guidance": "Acknowledge the alternative fairly. Explain a situation where it helps, then restate your own reason without dismissing the other person.",
+        "learning_outcome": "Write a concise response that addresses: Follow-up: Someone prefers the other approach. How would you acknowledge their view and explain when it might be useful?",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "clarification-request",
+        "type": "short_response",
+        "prompt": "Write a polite sentence you could use if you did not understand a follow-up question.",
+        "placeholder": "Could you please rephrase…?",
+        "guidance": "Ask for clarification directly and respectfully. You are practising a communication strategy, not being graded.",
+        "learning_outcome": "Write a concise response that addresses: Write a polite sentence you could use if you did not understand a follow-up question.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional"
+        ],
+        "source_ids": []
+      }
+    ],
+    "example": {
+      "label": "Example",
+      "before": "This way is better.",
+      "after": "I prefer a small example first because it lets me test the basic workflow quickly.",
+      "explanation": "A clear opinion states a preference and supports it with a reason."
+    },
+    "source_ids": [],
+    "completion_condition": "Complete the comparison, opinion, follow-up, and clarification prompts; there is no single correct opinion.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+      "reviewed_on": "2026-11-20",
+      "human_review_required": true,
+      "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+      "scope": "Lesson explanation, worked example, sequence, exercise prompts, answer keys or self-review guidance, and accessibility alternatives."
+    }
+  },
+  {
+    "id": "speaking-432-fluency",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "unit_id": "speaking-practice",
+    "level_id": "developing",
+    "title": "Build oral fluency with the 4/3/2 method",
+    "summary": "Learn why repeating the exact same explanation under shrinking time limits eliminates hesitation.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.fluency",
+      "communication.confidence"
+    ],
+    "prerequisites": [
+      "speaking-opinions"
+    ],
+    "source_ids": [
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Understand why repeating the same topic beats switching topics every time",
+      "Compress a rough 90-second draft into a crisp 60-second and 45-second delivery",
+      "Apply compressed repetition in Prepped's Fluency Drill"
+    ],
+    "method_tag": "4/3/2 Fluency Proceduralization",
+    "method_note": "Directly implements Nation (1989) & de Jong & Perfetti (2011): repeated meaning-focused output under shrinking time pressure.",
+    "introduction": "Research by Paul Nation (1989) and de Jong & Perfetti (2011) proved one of the most reliable speaking-fluency techniques in second-language science: the 4/3/2 method. Speaking on the *same* familiar topic three times while shrinking the time window forces your brain to proceduralize phrases—cutting pauses and transferring fluency even to brand-new topics.",
+    "example": {
+      "label": "Worked example",
+      "before": "Practising 10 different random questions once each and stumbling on all 10.",
+      "after": "Delivering the SAME project explanation three times: Round 1 (90s explore) -> Round 2 (60s tighten) -> Round 3 (45s crisp).",
+      "explanation": "Repetition frees your working memory from inventing new ideas, letting your brain practice smooth, fluent phrasing."
+    },
+    "exercises": [
+      {
+        "id": "s432-why",
+        "type": "choice",
+        "prompt": "According to de Jong & Perfetti's (2011) study of the 4/3/2 method, which learners kept long-term fluency gains that transferred to NEW topics?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Learners who spoke about a brand-new topic on every single round"
+          },
+          {
+            "id": "b",
+            "label": "Learners who repeated the SAME speech three times under shrinking time limits"
+          },
+          {
+            "id": "c",
+            "label": "Learners who only read grammar rules silently without speaking"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Repeating the same topic proceduralizes reusable sentence frames and transitions, which then transfer to new topics.",
+        "learning_outcome": "Select the clearest option for: According to de Jong & Perfetti's (2011) study of the 4/3/2 method, which learners kept long-term fluency gains that transferred to NEW topics?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "s432-rule",
+        "type": "choice",
+        "prompt": "What makes a true fluency-development exercise work (Nation, 2007)?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Using unfamiliar jargon and stopping every second to look up grammar"
+          },
+          {
+            "id": "b",
+            "label": "Working with familiar content, focusing on meaning, with gentle time pressure to deliver smoothly"
+          },
+          {
+            "id": "c",
+            "label": "Talking as fast as physically possible regardless of clarity"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Fluency means smooth, low-hesitation delivery of what you already know—not frantic speed.",
+        "learning_outcome": "Select the clearest option for: What makes a true fluency-development exercise work (Nation, 2007)?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "s432-round1",
+        "type": "short_response",
+        "prompt": "Round 1 (Explore): Write or record a natural 4–5 sentence explanation of your favourite college subject or project.",
+        "placeholder": "Speak or write freely without worrying about perfection…",
+        "guidance": "Get the main points out first: what it is, why it matters, and one concrete detail. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Round 1 (Explore): Write or record a natural 4–5 sentence explanation of your favourite college subject or project.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "s432-round2",
+        "type": "short_response",
+        "prompt": "Round 2 (Compress): Now deliver the EXACT SAME explanation in 2–3 tighter, cleaner sentences—keeping the strongest details and cutting filler.",
+        "placeholder": "Tighten your Round 1 answer here…",
+        "guidance": "Notice how much smoother the second pass feels! Try the timed 90s -> 60s -> 45s drill in Career -> Timed Mock -> 4/3/2 Fluency Drill next. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Round 2 (Compress): Now deliver the EXACT SAME explanation in 2–3 tighter, cleaner sentences—keeping the strongest details and cutting filler.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "speaking-thinking-aloud",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "unit_id": "speaking-practice",
+    "level_id": "placement-ready",
+    "title": "Pause calmly instead of using filler words",
+    "summary": "Replace 'um', 'uh', and 'basically' with silent half-second pauses and composed thinking phrases.",
+    "estimated_minutes": 6,
+    "skill_ids": [
+      "english.fluency",
+      "communication.confidence"
+    ],
+    "prerequisites": [
+      "speaking-432-fluency"
+    ],
+    "source_ids": [
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Recognise why silent pauses sound more confident than verbal fillers",
+      "Use natural bridge phrases when you need 3 seconds to think",
+      "Review filler counts in Prepped's speaking analytics"
+    ],
+    "method_tag": "Metalinguistic Monitoring",
+    "method_note": "Pairs Swain's noticing mechanism with Prepped's filler & pause analytics so learners convert hesitation into deliberate pauses.",
+    "introduction": "Learners often use 'um', 'actually', and 'like' because silence feels longer in your own head than it sounds to an interviewer. A silent half-second pause between sentences sounds thoughtful and composed—and lets your brain assemble the next clause cleanly.",
+    "example": {
+      "label": "Worked example",
+      "before": "Um, so basically, like, the main reason was, uh, we actually wanted faster search.",
+      "after": "Good question—let me think for a second. [pause] The main reason was faster search on low-RAM laptops.",
+      "explanation": "One calm bridge phrase plus a brief silent pause replaces five filler words and projects composure."
+    },
+    "exercises": [
+      {
+        "id": "sta-bridge",
+        "type": "choice",
+        "prompt": "You need 3 seconds to recall an exact example during an interview. What sounds most composed?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ummmm, basically, like, let me think, um…"
+          },
+          {
+            "id": "b",
+            "label": "That's a good question—give me a quick second to pick the clearest example."
+          },
+          {
+            "id": "c",
+            "label": "Panic and start talking before you know your point."
+          }
+        ],
+        "answer": "b",
+        "explanation": "A calm bridge phrase buys genuine thinking time without eroding listener confidence.",
+        "learning_outcome": "Select the clearest option for: You need 3 seconds to recall an exact example during an interview. What sounds most composed?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "sta-pause",
+        "type": "choice",
+        "prompt": "Where is the most natural place to take a brief silent breath while speaking?",
+        "options": [
+          {
+            "id": "a",
+            "label": "In the middle of a two-word phrase"
+          },
+          {
+            "id": "b",
+            "label": "Right after completing a sentence or before a signpost like 'For example' or 'As a result'"
+          },
+          {
+            "id": "c",
+            "label": "Never pause until the whole answer is finished"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Pausing at clause boundaries helps listeners absorb each idea and keeps your pace steady.",
+        "learning_outcome": "Select the clearest option for: Where is the most natural place to take a brief silent breath while speaking?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "sta-produce",
+        "type": "short_response",
+        "prompt": "Record or write a 3-sentence answer to 'What is one skill you are actively improving right now?' Deliberately pause silently between each sentence instead of adding filler words.",
+        "placeholder": "One skill I am actively improving is…",
+        "guidance": "Read your transcript back and spot any 'um', 'basically', or 'actually' you can replace with a full stop. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Record or write a 3-sentence answer to 'What is one skill you are actively improving right now?' Deliberately pause silently between each sentence instead of adding filler words.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.fluency",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ],
+        "example_to_compare": "One skill I am actively improving is explaining system trade-offs concisely. Right now, I practise recording short project summaries and trimming long sentences. Next, I want to keep my pace steady during technical follow-ups."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  }
+]

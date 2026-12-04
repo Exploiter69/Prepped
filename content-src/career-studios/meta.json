@@ -1,0 +1,50 @@
+{
+  "version": "1.3.0",
+  "studio_order": [
+    "project-explanation",
+    "hr-behavioural",
+    "technical-fundamentals"
+  ],
+  "review": {
+    "status": "ai_assisted_editorial_review",
+    "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+    "reviewed_on": "2026-11-20",
+    "human_review_required": true,
+    "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+    "scope": "All three studios and their primary/follow-up prompts."
+  },
+  "sources": [
+    {
+      "id": "opendsa-lists",
+      "title": "OpenDSA — Lists and linked lists",
+      "publisher": "Virginia Tech OpenDSA",
+      "url": "https://opendsa.cs.vt.edu/ODSA/StandaloneModules/20231208145515/html/ListIntro.html",
+      "checked_on": "2026-11-20",
+      "supports": "Array-based and linked list representations and their relative merits."
+    },
+    {
+      "id": "mdn-http-status",
+      "title": "MDN — HTTP response status codes",
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+      "checked_on": "2026-11-20",
+      "supports": "HTTP response status classes and common client/server error meanings."
+    },
+    {
+      "id": "postgresql-indexes",
+      "title": "PostgreSQL documentation — Indexes",
+      "publisher": "PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/current/indexes.html",
+      "checked_on": "2026-11-20",
+      "supports": "Indexes can speed selected reads while adding storage and write overhead."
+    },
+    {
+      "id": "ostep-processes-threads",
+      "title": "Operating Systems: Three Easy Pieces",
+      "publisher": "Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "checked_on": "2026-11-20",
+      "supports": "Operating-system process, address-space, and concurrency/thread concepts."
+    }
+  ]
+}

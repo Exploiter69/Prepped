@@ -1,0 +1,1756 @@
+{
+  "id": "hr-behavioural",
+  "title": "HR & Behavioural Interview Studio",
+  "category": "Behavioural interview",
+  "description": "Practise structured, truthful examples about teamwork, conflict, setbacks, learning, motivation, and professional judgement.",
+  "estimated_minutes": 12,
+  "question_count": 4,
+  "skills": [
+    "Situation and context",
+    "Personal action",
+    "Communication",
+    "Learning and reflection"
+  ],
+  "questions": [
+    {
+      "id": "introduction",
+      "prompt": "Tell me about yourself and the kind of role or opportunity you are preparing for.",
+      "followup": {
+        "prompt": "Which experience or project best supports that introduction, and what was your specific contribution?",
+        "prompts": {
+          "guided": "What is one experience that shows the kind of work you enjoy?",
+          "standard": "Which experience or project best supports that introduction, and what was your specific contribution?",
+          "challenging": "What differentiates your experience from another candidate's, and what evidence can you point to?"
+        },
+        "simpler_prompt": "Which experience supports what you said? What did you do in it?",
+        "clarification": "Choose one real experience and explain your own contribution."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Which specific experience best demonstrates one strength you mentioned, and what did you personally do?",
+        "simpler_prompt": "Which experience shows one strength you mentioned? What did you do?",
+        "clarification": "Choose one real experience and explain your own contribution."
+      },
+      "simpler_prompt": "Tell me about yourself. What kind of role are you preparing for?",
+      "clarification": "Choose a few relevant details about your studies, interests, projects, or experience.",
+      "skill_ids": [
+        "communication.professional"
+      ],
+      "learning_outcome": "Give a concise, truthful introduction linked to a real experience or goal.",
+      "tier": "easy",
+      "topic": "Self-Introduction",
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Which specific experience best demonstrates one strength you mentioned, and what did you personally do?"
+        },
+        "by_pace": {
+          "guided": "What is one experience that shows the kind of work you enjoy?",
+          "standard": "Which experience or project best supports that introduction, and what was your specific contribution?",
+          "challenging": "What differentiates your experience from another candidate's, and what evidence can you point to?"
+        },
+        "bar_raiser_probe": "Of everything you just mentioned, which single project or habit best predicts how you'll perform in your first 6 months here?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Myself Rahul, I am from Jaipur, my father is a businessman, and I am pursuing B.Tech CSE. My hobbies are cricket and music, and I am a hardworking quick learner.",
+          "callouts": [
+            "Opens with 'Myself' and personal family trivia instead of role fit",
+            "Uses unverified adjectives ('hardworking', 'quick learner') with zero proof"
+          ]
+        },
+        "average": {
+          "transcript": "I am a B.Tech CSE student focused on Python and backend development. I have built two web projects and completed a summer internship, and I am preparing for software engineering roles.",
+          "callouts": [
+            "Professional, clean tone without filler",
+            "Generic—doesn't name a concrete project impact or why this role fits"
+          ]
+        },
+        "strong": {
+          "transcript": "I'm a B.Tech CSE student focused on backend and systems engineering. Most recently I built a local-first interview practice engine in FastAPI and SQLite with automated tests, after completing a Python summer internship. I'm targeting an SDE-1 role where I can own reliable backend services and learn from production code reviews.",
+          "callouts": [
+            "Crisp Present -> Concrete Proof -> Target Role arc under 35s",
+            "Avoids L1 slips and empty adjectives",
+            "Gives the interviewer an easy hook for follow-up"
+          ]
+        }
+      }
+    },
+    {
+      "id": "teamwork",
+      "prompt": "Describe a time you worked with other people toward a shared goal. What was your role?",
+      "followup": {
+        "prompt": "How did you coordinate when people had different priorities or working styles?",
+        "prompts": {
+          "guided": "What was the shared goal, and what part did you take responsibility for?",
+          "standard": "How did you coordinate when people had different priorities or working styles?",
+          "challenging": "Describe a disagreement that changed the plan. How did you reach a decision and what was the outcome?"
+        },
+        "simpler_prompt": "How did you work with people who had different priorities?",
+        "clarification": "Describe one moment when you had to coordinate, listen, or agree on a decision."
+      },
+      "contextual_followup": {
+        "trigger": "no_first_person_action",
+        "prompt": "What action did you personally take when coordinating with the team, and how did others respond?",
+        "simpler_prompt": "What did you personally do to help the team work together?",
+        "clarification": "Describe one moment when you had to coordinate, listen, or agree on a decision."
+      },
+      "simpler_prompt": "Tell me about a time you worked with a team. What was your role?",
+      "clarification": "Set the scene briefly, then explain your own action and the shared goal.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.professional"
+      ],
+      "learning_outcome": "Describe a shared goal and the learner's own contribution.",
+      "tier": "easy",
+      "topic": "Team Collaboration",
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_first_person_action",
+          "cue_label": "your personal action",
+          "prompt": "What action did you personally take when coordinating with the team, and how did others respond?"
+        },
+        "by_pace": {
+          "guided": "What was the shared goal, and what part did you take responsibility for?",
+          "standard": "How did you coordinate when people had different priorities or working styles?",
+          "challenging": "Describe a disagreement that changed the plan. How did you reach a decision and what was the outcome?"
+        },
+        "bar_raiser_probe": "Tell me about a moment in that project when a teammate disagreed with your plan—how did you handle it?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "In our college project, our whole team worked together very nicely and divided the work equally, and everyone helped each other to finish on time.",
+          "callouts": [
+            "Generic 'everyone worked nicely' with zero conflict or real stakes",
+            "Never states personal ownership"
+          ]
+        },
+        "average": {
+          "transcript": "During a four-person semester project, I built the backend routes while two teammates built the UI and one wrote slides. We synced on WhatsApp every evening to stay aligned.",
+          "callouts": [
+            "Clarifies role split",
+            "Doesn't show how you actively solved a coordination snag"
+          ]
+        },
+        "strong": {
+          "transcript": "In our four-person semester project, our frontend and backend broke two days before review because field names drifted. I set up a shared JSON contract file in git, walked both UI teammates through the updated endpoints in a 20-minute pairing call, and added an API smoke check so integration stayed green until demo day.",
+          "callouts": [
+            "Names real team friction instead of 'everything was smooth'",
+            "Shows proactive personal initiative ('I set up', 'I walked')",
+            "Verifiable team outcome"
+          ]
+        }
+      }
+    },
+    {
+      "id": "challenge",
+      "prompt": "Tell me about a difficult problem, mistake, or setback. What did you do?",
+      "followup": {
+        "prompt": "What would the people involved say you handled well, and what would you change next time?",
+        "prompts": {
+          "guided": "What happened, what did you do, and what did you learn?",
+          "standard": "What would the people involved say you handled well, and what would you change next time?",
+          "challenging": "What assumption failed, how did you respond under pressure, and what process change prevents recurrence?"
+        },
+        "simpler_prompt": "What did you learn, and what would you change next time?",
+        "clarification": "Focus on one lesson you can use in a similar situation."
+      },
+      "contextual_followup": {
+        "trigger": "no_reflection_marker",
+        "prompt": "What did this experience change about how you would approach a similar problem next time?",
+        "simpler_prompt": "What did you learn, and what would you do differently next time?",
+        "clarification": "Focus on one lesson you can use in a similar situation."
+      },
+      "simpler_prompt": "Tell me about a difficult problem or mistake. What did you do?",
+      "clarification": "Choose a real challenge. Explain the situation, your action, and what happened.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.confidence"
+      ],
+      "learning_outcome": "Explain a real challenge, personal response, and lesson learned.",
+      "tier": "medium",
+      "topic": "Setback & Recovery",
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reflection_marker",
+          "cue_label": "a lesson or reflection",
+          "prompt": "What did this experience change about how you would approach a similar problem next time?"
+        },
+        "by_pace": {
+          "guided": "What happened, what did you do, and what did you learn?",
+          "standard": "What would the people involved say you handled well, and what would you change next time?",
+          "challenging": "What assumption failed, how did you respond under pressure, and what process change prevents recurrence?"
+        },
+        "bar_raiser_probe": "If the exact same deadline pressure happened again next month, what specific guardrail stops you from repeating that mistake?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Once my code had a big bug before submission, I stayed up all night debugging it, and thankfully it worked in the morning.",
+          "callouts": [
+            "Frames poor planning as heroism",
+            "Zero root-cause reflection or process change"
+          ]
+        },
+        "average": {
+          "transcript": "I pushed a database change without checking older saved rows, which crashed our demo database. I fixed the migration script and learned to test migrations more carefully.",
+          "callouts": [
+            "Honest ownership of a real mistake",
+            "Needs a concrete systemic guardrail rather than 'be more careful'"
+          ]
+        },
+        "strong": {
+          "transcript": "During a project milestone, I altered a SQLite table without verifying legacy rows and broke local startup for my teammate. I owned it immediately, wrote an additive migration with a rollback-safe copy, and added a pytest fixture seeded with an old v1 schema so CI blocks any breaking schema edit before merge.",
+          "callouts": [
+            "Zero excuses—immediate personal accountability",
+            "Concrete technical recovery",
+            "Permanent systemic guardrail (automated legacy-schema test)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "motivation",
+      "prompt": "Why are you interested in this role, and what would you want to learn in your first few months?",
+      "followup": {
+        "prompt": "What have you done so far to understand the role or build the skills it needs?",
+        "prompts": {
+          "guided": "What interests you about this role, and what would you like to learn?",
+          "standard": "What have you done so far to understand the role or build the skills it needs?",
+          "challenging": "Which part of the role will be most challenging for you initially, and what is your concrete plan to close that gap?"
+        },
+        "simpler_prompt": "What have you done to learn about this role or build its skills?",
+        "clarification": "Mention one concrete step, such as a project, course, conversation, or practice task."
+      },
+      "contextual_followup": {
+        "trigger": "no_preparation_marker",
+        "prompt": "What have you already done to learn about this role, and what did that teach you?",
+        "simpler_prompt": "What have you done to learn about this role? What did you learn?",
+        "clarification": "Mention one concrete step, such as a project, course, conversation, or practice task."
+      },
+      "simpler_prompt": "Why do you want this role? What would you like to learn?",
+      "clarification": "Connect the role to your interests and name one skill you want to develop.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.professional"
+      ],
+      "learning_outcome": "Connect interest in a role with a concrete preparation or learning step.",
+      "tier": "easy",
+      "topic": "Role Motivation",
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_preparation_marker",
+          "cue_label": "a preparation step",
+          "prompt": "What have you already done to learn about this role, and what did that teach you?"
+        },
+        "by_pace": {
+          "guided": "What interests you about this role, and what would you like to learn?",
+          "standard": "What have you done so far to understand the role or build the skills it needs?",
+          "challenging": "Which part of the role will be most challenging for you initially, and what is your concrete plan to close that gap?"
+        },
+        "bar_raiser_probe": "What specifically did you read, build, or test about our domain that convinced you this isn't just another campus drive?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Your company is a very reputed MNC with great work culture and growth opportunities, so it has always been my dream to join here.",
+          "callouts": [
+            "Copy-paste flattery that could apply to 500 companies",
+            "Shows zero research or concrete preparation"
+          ]
+        },
+        "average": {
+          "transcript": "I want to join as a backend engineer because I enjoy Python and SQL, and I saw your team works on developer tools and cloud APIs, which matches my projects.",
+          "callouts": [
+            "Connects skills to team domain",
+            "Missing concrete first-90-days learning goal and preparation evidence"
+          ]
+        },
+        "strong": {
+          "transcript": "Two things drew me to this role: your engineering blog post on cutting payment API p99 latency and the ownership new grads get on production microservices. To prepare, I've been building end-to-end APIs with automated test suites and drilling system trade-offs; in my first 90 days I want to learn your observability stack and own a production service cleanly.",
+          "callouts": [
+            "Cites specific company engineering work",
+            "Links motivation to real self-directed preparation",
+            "Concrete, realistic 90-day learning goal"
+          ]
+        }
+      }
+    },
+    {
+      "id": "resume-trajectory",
+      "tier": "easy",
+      "topic": "Resume Walkthrough",
+      "prompt": "Walk me through your resume—not line by line, but the progression of how you grew as an engineer.",
+      "followup": {
+        "prompt": "What skill did your latest project force you to learn that coursework never taught you?",
+        "prompts": {
+          "guided": "Which two milestones on your resume best show how you leveled up?",
+          "standard": "What skill did your latest project force you to learn that coursework never taught you?",
+          "challenging": "If I removed your favorite project from your resume, what remaining evidence shows you're ready for this role?"
+        },
+        "simpler_prompt": "What did your newest project teach you that classes didn't?",
+        "clarification": "Name one engineering practice like testing, debugging, or deployment."
+      },
+      "contextual_followup": {
+        "trigger": "no_sequence_marker",
+        "prompt": "Can you connect your milestones in order—showing how each step led to the next level of engineering skill?",
+        "simpler_prompt": "Walk through 2–3 milestones in order from earliest to most recent.",
+        "clarification": "Use First -> Next -> Most recently to tell a clear growth story."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_sequence_marker",
+          "cue_label": "the sequence of steps",
+          "prompt": "Can you connect your milestones in order—showing how each step led to the next level of engineering skill?"
+        },
+        "by_pace": {
+          "guided": "Which two milestones on your resume best show how you leveled up?",
+          "standard": "What skill did your latest project force you to learn that coursework never taught you?",
+          "challenging": "If I removed your favorite project from your resume, what remaining evidence shows you're ready for this role?"
+        },
+        "bar_raiser_probe": "Looking at your resume as a hiring manager, which single line looks weakest right now and how are you addressing it?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I did 10th from CBSE, 12th with 70%, then joined B.Tech CSE. I know C, C++, Python, HTML, CSS, JS, and I made three projects listed here.",
+          "callouts": [
+            "Recites raw headers the interviewer already read",
+            "No narrative arc or engineering depth"
+          ]
+        },
+        "average": {
+          "transcript": "I started with C++ and DSA in year one, did a remote Python internship last summer, and this year built two full web projects with FastAPI and Cloudflare Workers.",
+          "callouts": [
+            "Good chronological summary",
+            "Doesn't highlight what actually changed in your engineering rigor"
+          ]
+        },
+        "strong": {
+          "transcript": "First, in year one I locked in CS fundamentals—C++, DSA, and Linux tooling—maintaining an 8.67 CGPA. Next, a remote Python internship taught me writing clean, testable code for someone else's requirements. Most recently, I combined those habits into shipping local-first systems like Prepped with CI verification and offline voice pipelines—moving from solo scripts to reliable software.",
+          "callouts": [
+            "Clear 3-step growth arc",
+            "Shows shift from syntax to software-engineering reliability",
+            "Concise and engaging in under 45 seconds"
+          ]
+        }
+      },
+      "simpler_prompt": "Highlight the key milestones on your resume that show how your skills developed.",
+      "clarification": "Pick 3 chronological proof points: foundation -> first real build/internship -> flagship project.",
+      "skill_ids": [
+        "communication.professional",
+        "interview.hr-behavioural"
+      ],
+      "learning_outcome": "Narrate resume progression cleanly without reciting bullet points verbatim."
+    },
+    {
+      "id": "biggest-strength-proof",
+      "tier": "easy",
+      "topic": "Proven Core Strength",
+      "prompt": "What is your strongest working habit as an engineer, and what real story proves it?",
+      "followup": {
+        "prompt": "When can that exact strength become a blind spot if you push it too far?",
+        "prompts": {
+          "guided": "Give one specific moment where that strength helped you finish a tough task.",
+          "standard": "When can that exact strength become a blind spot if you push it too far?",
+          "challenging": "If I called a former teammate or faculty mentor, what exact example would they cite without prompting?"
+        },
+        "simpler_prompt": "When could that strength ever work against you?",
+        "clarification": "Show self-awareness about overusing a good habit."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Can you back up that strength with one concrete project or team example where it changed the outcome?",
+        "simpler_prompt": "Give one real story that proves this strength.",
+        "clarification": "State the situation, what you did, and the measurable result."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Can you back up that strength with one concrete project or team example where it changed the outcome?"
+        },
+        "by_pace": {
+          "guided": "Give one specific moment where that strength helped you finish a tough task.",
+          "standard": "When can that exact strength become a blind spot if you push it too far?",
+          "challenging": "If I called a former teammate or faculty mentor, what exact example would they cite without prompting?"
+        },
+        "bar_raiser_probe": "How do you pass that habit on to a teammate without sounding bossy?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "My biggest strength is that I am a perfectionist, a fast learner, and a good team player.",
+          "callouts": [
+            "Three clichés stacked together with zero evidence",
+            "Recruiters tune out immediately"
+          ]
+        },
+        "average": {
+          "transcript": "My strength is methodical debugging—whenever something breaks in our project, I check logs carefully instead of guessing randomly.",
+          "callouts": [
+            "Believable engineering strength",
+            "Needs a specific incident and outcome to prove it"
+          ]
+        },
+        "strong": {
+          "transcript": "My strongest habit is turning messy, ambiguous bugs into reproducible test cases before changing code. For example, when our browser audio recorder kept dropping transcripts on tab switches, instead of patching random handlers I isolated the exact cancel sequence, added a request-ID guard, and locked it in with an automated test. The blind spot is occasionally spending too long testing low-risk spikes, so I time-box prototypes first.",
+          "callouts": [
+            "Specific, concrete strength rather than buzzword",
+            "Proved with real debugging story",
+            "Mature self-awareness of the strength's edge case"
+          ]
+        }
+      },
+      "simpler_prompt": "Name one real strength you bring to a team and back it up with a concrete story.",
+      "clarification": "Skip generic labels unless you immediately anchor them in a specific situation and verified result.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.confidence"
+      ],
+      "learning_outcome": "Support a claimed strength with verifiable behavioral evidence and self-awareness."
+    },
+    {
+      "id": "real-weakness-guardrail",
+      "tier": "easy",
+      "topic": "Authentic Weakness & Guardrail",
+      "prompt": "Tell me about a genuine work weakness or habit you've had to actively correct—not a disguised strength.",
+      "followup": {
+        "prompt": "What concrete check or routine shows you've actually improved on it in the last few months?",
+        "prompts": {
+          "guided": "When did you first notice this habit holding you back?",
+          "standard": "What concrete check or routine shows you've actually improved on it in the last few months?",
+          "challenging": "Give a recent situation where that old habit tempted you again—and what you did differently."
+        },
+        "simpler_prompt": "What concrete habit helps you manage this weakness today?",
+        "clarification": "Mention a checklist, time-box, or peer check you actively use."
+      },
+      "contextual_followup": {
+        "trigger": "no_reflection_marker",
+        "prompt": "What concrete change in your daily workflow proves you are actively improving this habit?",
+        "simpler_prompt": "What specific routine did you change after noticing this weakness?",
+        "clarification": "Name a real habit change rather than 'I am trying to improve.'"
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reflection_marker",
+          "cue_label": "a lesson or reflection",
+          "prompt": "What concrete change in your daily workflow proves you are actively improving this habit?"
+        },
+        "by_pace": {
+          "guided": "When did you first notice this habit holding you back?",
+          "standard": "What concrete check or routine shows you've actually improved on it in the last few months?",
+          "challenging": "Give a recent situation where that old habit tempted you again—and what you did differently."
+        },
+        "bar_raiser_probe": "Why shouldn't this weakness worry a manager trusting you with a tight sprint deadline?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "My biggest weakness is that I work too hard and don't stop until my code is 100% perfect.",
+          "callouts": [
+            "Classic fake humblebrag—instantly loses interviewer trust",
+            "Shows zero genuine self-reflection"
+          ]
+        },
+        "average": {
+          "transcript": "Sometimes I hesitate to ask for help early when stuck on a bug, so I'm trying to communicate more with my teammates.",
+          "callouts": [
+            "Honest, realistic junior-engineer weakness",
+            "Needs a concrete trigger/rule showing real behavior change"
+          ]
+        },
+        "strong": {
+          "transcript": "Early on, I used to spend too long polishing edge cases or stuck on a single bug before asking for a second pair of eyes. During a semester build, that cost me a full day on a config issue a peer spotted in five minutes. Now I follow a strict 45-minute rule: if I haven't narrowed a blocker after testing two hypotheses, I write a 3-line summary of what I tried and ask for input—which kept my last two releases right on schedule.",
+          "callouts": [
+            "Real, relatable engineering habit",
+            "Specific incident showing why it mattered",
+            "Concrete, verifiable guardrail (45-minute rule + 3-line summary)"
+          ]
+        }
+      },
+      "simpler_prompt": "What is one real weakness you noticed in your own work, and what concrete step are you taking to improve it?",
+      "clarification": "Pick a real, non-fatal habit and pair it with a specific system/guardrail you already use.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.confidence"
+      ],
+      "learning_outcome": "Articulate an authentic weakness paired with a concrete behavioral guardrail."
+    },
+    {
+      "id": "why-computer-science",
+      "tier": "easy",
+      "topic": "Intrinsic Motivation for CS",
+      "prompt": "Why did you choose software engineering, and what kind of engineering problem genuinely pulls you in?",
+      "followup": {
+        "prompt": "What part of software engineering feels tedious to you, and how do you handle it responsibly?",
+        "prompts": {
+          "guided": "What was the first tool or script you built that made you genuinely excited?",
+          "standard": "What part of software engineering feels tedious to you, and how do you handle it responsibly?",
+          "challenging": "How has your view of 'good engineering' changed from your first semester to today?"
+        },
+        "simpler_prompt": "What kind of engineering problems interest you most today?",
+        "clarification": "Name a concrete area (systems, APIs, tooling, reliability) and why."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Can you point to one concrete tool, bug, or project moment that sparked that interest?",
+        "simpler_prompt": "Give one real example of a coding problem you genuinely enjoyed solving.",
+        "clarification": "Focus on a specific build or debugging win."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Can you point to one concrete tool, bug, or project moment that sparked that interest?"
+        },
+        "by_pace": {
+          "guided": "What was the first tool or script you built that made you genuinely excited?",
+          "standard": "What part of software engineering feels tedious to you, and how do you handle it responsibly?",
+          "challenging": "How has your view of 'good engineering' changed from your first semester to today?"
+        },
+        "bar_raiser_probe": "If you couldn't write brand-new greenfield code for 3 months and mostly maintained legacy systems, how would you stay engaged?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I chose CSE because technology is the future and software engineering offers good career growth and packages.",
+          "callouts": [
+            "Generic and purely transactional",
+            "Zero builder curiosity or personal story"
+          ]
+        },
+        "average": {
+          "transcript": "I've always liked computers and solving logic puzzles, and once I started Python and Linux in college I really enjoyed building backend tools.",
+          "callouts": [
+            "Sincere and relatable",
+            "Missing a specific turning-point project or craft reflection"
+          ]
+        },
+        "strong": {
+          "transcript": "What hooked me wasn't theory—it was building a small automation script that saved my classmates hours of manual work, and then discovering Linux and systems internals underneath. Early on I thought good engineering meant clever algorithms; after shipping real projects, I realized I enjoy making unreliable systems dependable—clean APIs, fast SQLite queries, and crisp CLI tooling that works offline without drama.",
+          "callouts": [
+            "Grounded personal hook instead of clichés",
+            "Shows evolution in engineering maturity",
+            "Clear technical taste aligned with SDE work"
+          ]
+        }
+      },
+      "simpler_prompt": "What drew you to Computer Science, and what type of coding work do you enjoy most?",
+      "clarification": "Connect your interest to a real moment you built or debugged something—skip 'IT has good scope.'",
+      "skill_ids": [
+        "communication.professional",
+        "interview.hr-behavioural"
+      ],
+      "learning_outcome": "Express genuine, concrete engineering motivation grounded in lived experience."
+    },
+    {
+      "id": "outside-academics-habits",
+      "tier": "easy",
+      "topic": "Balance & Personal Drive",
+      "prompt": "Outside classes and coding, how do you recharge—and what does that habit teach you?",
+      "followup": {
+        "prompt": "What habit from outside tech carries over into how you work with a team?",
+        "prompts": {
+          "guided": "How do you stay consistent with that habit during busy exam or project weeks?",
+          "standard": "What habit from outside tech carries over into how you work with a team?",
+          "challenging": "How do you spot burnout early before your code quality or communication drops?"
+        },
+        "simpler_prompt": "What keeps you consistent outside academics?",
+        "clarification": "Share one genuine activity and what it gives you."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Share one specific routine or moment from outside tech that keeps you grounded during high-pressure weeks.",
+        "simpler_prompt": "Give one real routine you actually stick to.",
+        "clarification": "Keep it natural and concise (20–30 seconds)."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Share one specific routine or moment from outside tech that keeps you grounded during high-pressure weeks."
+        },
+        "by_pace": {
+          "guided": "How do you stay consistent with that habit during busy exam or project weeks?",
+          "standard": "What habit from outside tech carries over into how you work with a team?",
+          "challenging": "How do you spot burnout early before your code quality or communication drops?"
+        },
+        "bar_raiser_probe": "When a major deadline collides with personal downtime, how do you reset afterward without burning out?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I like watching movies, scrolling Instagram, listening to music, and hanging out with friends.",
+          "callouts": [
+            "Passive list that adds zero signal about energy or discipline",
+            "Feels unrehearsed"
+          ]
+        },
+        "average": {
+          "transcript": "I play basketball in the evenings and do regular home workouts, which helps me stay active and clear my mind after coding.",
+          "callouts": [
+            "Authentic and grounded",
+            "Could connect briefly to consistency or teamwork"
+          ]
+        },
+        "strong": {
+          "transcript": "I play pickup basketball on campus most evenings and track daily walking and bodyweight routines. Keeping a simple physical routine forces me to step away from a stuck bug for 30 minutes—and honestly, half my cleanest debugging ideas happen right after a game instead of staring blindly at the screen.",
+          "callouts": [
+            "Genuine, specific, and concise",
+            "Shows healthy energy management",
+            "Naturally ties back to clear thinking"
+          ]
+        }
+      },
+      "simpler_prompt": "What do you enjoy doing outside academics and coding, and why?",
+      "clarification": "Keep it authentic, brief, and grounded; avoid listing 8 passive hobbies.",
+      "skill_ids": [
+        "communication.professional",
+        "communication.confidence"
+      ],
+      "learning_outcome": "Communicate authentic personal balance concisely and professionally."
+    },
+    {
+      "id": "team-technical-conflict",
+      "tier": "medium",
+      "topic": "Resolving Technical Disagreement",
+      "prompt": "Tell me about a time you and a teammate strongly disagreed on a technical or design choice. How did you resolve it?",
+      "followup": {
+        "prompt": "What would you have done if the benchmark had favored your teammate's option instead of yours?",
+        "prompts": {
+          "guided": "What were the two options on the table, and why did each of you care?",
+          "standard": "What would you have done if the benchmark had favored your teammate's option instead of yours?",
+          "challenging": "How did you preserve trust with that teammate after the decision was made?"
+        },
+        "simpler_prompt": "How did you both agree on which option to pick?",
+        "clarification": "Explain the evidence or criteria that settled the discussion."
+      },
+      "contextual_followup": {
+        "trigger": "no_first_person_action",
+        "prompt": "What specific step did you personally take to de-escalate the debate and bring objective data into the decision?",
+        "simpler_prompt": "What did you personally do to resolve the disagreement?",
+        "clarification": "Focus on your exact action—not just 'we talked it out.'"
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_first_person_action",
+          "cue_label": "your personal action",
+          "prompt": "What specific step did you personally take to de-escalate the debate and bring objective data into the decision?"
+        },
+        "by_pace": {
+          "guided": "What were the two options on the table, and why did each of you care?",
+          "standard": "What would you have done if the benchmark had favored your teammate's option instead of yours?",
+          "challenging": "How did you preserve trust with that teammate after the decision was made?"
+        },
+        "bar_raiser_probe": "Tell me about a time you were convinced you were right in a technical debate and ended up changing your mind."
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "My teammate wanted one database and I wanted another, so I convinced him mine was better and we went with mine.",
+          "callouts": [
+            "Sounds dismissive and ego-driven ('I convinced him')",
+            "No evidence, listening, or shared criteria"
+          ]
+        },
+        "average": {
+          "transcript": "In our project, a teammate wanted MongoDB while I preferred SQLite. We discussed pros and cons and realized relational tables and offline setup fit better, so we chose SQLite.",
+          "callouts": [
+            "Healthy collaborative tone",
+            "Missing a concrete tie-breaker or experiment"
+          ]
+        },
+        "strong": {
+          "transcript": "During our semester build, my teammate pushed for a cloud NoSQL store while I advocated embedded SQLite. Rather than debating opinions, I proposed listing our top three constraints—zero-cost offline demo, relational review joins, and setup speed—and running a 20-minute spike on both. Seeing the relational queries and zero-network boot convinced both of us cleanly, and I adopted his idea of clean JSON export/import so portability stayed easy.",
+          "callouts": [
+            "Moves conflict from ego to shared constraints + quick spike",
+            "Clear personal initiative",
+            "Integrates teammate's best idea to preserve trust"
+          ]
+        }
+      },
+      "simpler_prompt": "Describe a technical disagreement with a teammate and how you reached a decision.",
+      "clarification": "Show how you moved the debate from personal ego to shared criteria, prototypes, or data.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.professional"
+      ],
+      "learning_outcome": "Resolve a technical disagreement using objective criteria while preserving team trust."
+    },
+    {
+      "id": "unblocking-stalled-team",
+      "tier": "medium",
+      "topic": "Informal Leadership & Ownership",
+      "prompt": "Describe a time a group task or project stalled and nobody was formally in charge. What did you do?",
+      "followup": {
+        "prompt": "How did you get quiet or behind-schedule teammates engaged without micromanaging them?",
+        "prompts": {
+          "guided": "What caused the team to stall in the first place?",
+          "standard": "How did you get quiet or behind-schedule teammates engaged without micromanaging them?",
+          "challenging": "What did that experience teach you about setting ownership boundaries on day one of a project?"
+        },
+        "simpler_prompt": "How did you get everyone moving again?",
+        "clarification": "Mention breaking down tasks, clarifying interfaces, or pairing."
+      },
+      "contextual_followup": {
+        "trigger": "no_first_person_action",
+        "prompt": "What exact action did you personally initiate to move the group from stuck to shipping?",
+        "simpler_prompt": "What specific step did you take yourself?",
+        "clarification": "Name the concrete artifact or conversation you drove."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_first_person_action",
+          "cue_label": "your personal action",
+          "prompt": "What exact action did you personally initiate to move the group from stuck to shipping?"
+        },
+        "by_pace": {
+          "guided": "What caused the team to stall in the first place?",
+          "standard": "How did you get quiet or behind-schedule teammates engaged without micromanaging them?",
+          "challenging": "What did that experience teach you about setting ownership boundaries on day one of a project?"
+        },
+        "bar_raiser_probe": "What if a teammate still missed their agreed checkpoint after you offered to pair—what's your next step?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Everyone was confused before submission, so I took over and wrote almost the whole project myself the night before.",
+          "callouts": [
+            "Hero-ball takeover—breaks team trust and fails in real workplaces",
+            "No coordination or delegation"
+          ]
+        },
+        "average": {
+          "transcript": "Three days before our presentation, nothing was integrated yet. I made a checklist of remaining tasks, assigned modules to each person, and helped merge the branches.",
+          "callouts": [
+            "Proactive and practical",
+            "Could sound directive unless you show collaborative buy-in and verification"
+          ]
+        },
+        "strong": {
+          "transcript": "Three days before our college demo, our 4-person build stalled because everyone waited on everyone else's endpoints. I proposed a 15-minute reset: I mapped the exact integration blockers on one board, asked each teammate which piece they felt confident owning, and paired for an hour with the teammate stuck on auth errors. Within one evening all four modules merged cleanly and passed our smoke walkthrough together.",
+          "callouts": [
+            "Diagnoses root cause of stall (interface ambiguity)",
+            "Collaborative buy-in rather than bossing or taking over",
+            "Unblocks teammate via pairing with clear team outcome"
+          ]
+        }
+      },
+      "simpler_prompt": "Tell me about a time you stepped up to organize or unblock a team without being the official leader.",
+      "clarification": "Define leadership as creating clarity and unblocking others—not giving orders.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.confidence"
+      ],
+      "learning_outcome": "Demonstrate servant leadership through clear decomposition and unblocking."
+    },
+    {
+      "id": "fast-learning-new-stack",
+      "tier": "medium",
+      "topic": "Rapid Self-Directed Learning",
+      "prompt": "Tell me about a time you had to learn an unfamiliar language, framework, or system quickly to deliver something real.",
+      "followup": {
+        "prompt": "What misconception tripped you up early, and how did you verify your understanding?",
+        "prompts": {
+          "guided": "How did you decide what to learn first versus what to skip for later?",
+          "standard": "What misconception tripped you up early, and how did you verify your understanding?",
+          "challenging": "If you joined a team using Go or Rust on Monday, walk through your exact first-week ramp-up plan."
+        },
+        "simpler_prompt": "How did you learn it fast enough to build with it?",
+        "clarification": "Explain how you combined official docs, small prototypes, and testing."
+      },
+      "contextual_followup": {
+        "trigger": "no_preparation_marker",
+        "prompt": "What concrete study or prototyping steps did you take to go from zero to shipping with that tool?",
+        "simpler_prompt": "What exact steps did you use to learn the new tool quickly?",
+        "clarification": "Mention docs, minimal spikes, or test-driven experiments."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_preparation_marker",
+          "cue_label": "a preparation step",
+          "prompt": "What concrete study or prototyping steps did you take to go from zero to shipping with that tool?"
+        },
+        "by_pace": {
+          "guided": "How did you decide what to learn first versus what to skip for later?",
+          "standard": "What misconception tripped you up early, and how did you verify your understanding?",
+          "challenging": "If you joined a team using Go or Rust on Monday, walk through your exact first-week ramp-up plan."
+        },
+        "bar_raiser_probe": "How do you prevent cargo-culting snippets you don't fully understand when ramping up under a deadline?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I watched a YouTube crash course in one night and then copied code from Stack Overflow until it compiled.",
+          "callouts": [
+            "Passive tutorial consumption and blind copy-paste",
+            "No verification of core mental model"
+          ]
+        },
+        "average": {
+          "transcript": "When I needed Cloudflare Workers and D1 for a campus PWA, I read the official docs over a weekend and built the API routes the following week.",
+          "callouts": [
+            "Shows self-directed initiative",
+            "Doesn't show how you verified edge cases or avoided blind spots"
+          ]
+        },
+        "strong": {
+          "transcript": "When building VGU Pulse Next on Cloudflare Workers and D1—which I'd never used before—I skipped long tutorials and started with the official Worker lifecycle and D1 binding docs. On day one I built a 30-line minimal prototype to test local migrations and cold-start limits; by day four I had shipped our core timetable and calculator routes with automated smoke checks. That prototype-first method now lets me ramp up on any stack quickly.",
+          "callouts": [
+            "Concrete, repeatable ramp-up system (docs -> 30-line edge-case spike -> tests)",
+            "Real project context",
+            "Directly answers 'Can you learn our stack fast?'"
+          ]
+        }
+      },
+      "simpler_prompt": "Describe a time you had to pick up a new technology fast to finish a project or task.",
+      "clarification": "Show your repeatable learning method—not just 'I watched a 10-hour YouTube tutorial.'",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.professional"
+      ],
+      "learning_outcome": "Show a structured, repeatable method for ramping up on unfamiliar technology."
+    },
+    {
+      "id": "receiving-critical-feedback",
+      "tier": "medium",
+      "topic": "Coachability & Low Ego",
+      "prompt": "Tell me about a time you received tough or unexpected feedback on your code, writing, or presentation. How did you react?",
+      "followup": {
+        "prompt": "How did you close the loop with the reviewer after making the change?",
+        "prompts": {
+          "guided": "What was your immediate gut reaction, and how did you respond outwardly?",
+          "standard": "How did you close the loop with the reviewer after making the change?",
+          "challenging": "Tell me about a time you received feedback you partly disagreed with—how did you handle that?"
+        },
+        "simpler_prompt": "What did you change right after getting that feedback?",
+        "clarification": "Give a concrete before-and-after change."
+      },
+      "contextual_followup": {
+        "trigger": "no_reflection_marker",
+        "prompt": "What lasting habit did you change because of that feedback, beyond fixing the one item?",
+        "simpler_prompt": "What did you keep doing differently afterward?",
+        "clarification": "Connect the feedback to a lasting engineering habit."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reflection_marker",
+          "cue_label": "a lesson or reflection",
+          "prompt": "What lasting habit did you change because of that feedback, beyond fixing the one item?"
+        },
+        "by_pace": {
+          "guided": "What was your immediate gut reaction, and how did you respond outwardly?",
+          "standard": "How did you close the loop with the reviewer after making the change?",
+          "challenging": "Tell me about a time you received feedback you partly disagreed with—how did you handle that?"
+        },
+        "bar_raiser_probe": "What signals to a senior engineer that a fresher is genuinely coachable versus merely polite?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "A senior reviewed my code and pointed out a few minor issues, so I said thank you and fixed them.",
+          "callouts": [
+            "Too shallow—no concrete critique, emotion, or lasting change",
+            "Misses the point of a coachability question"
+          ]
+        },
+        "average": {
+          "transcript": "During a mock presentation, my mentor told me I spoke too fast and skipped explaining why I chose my database. I slowed down and added a trade-off slide for the final demo.",
+          "callouts": [
+            "Real feedback and direct fix",
+            "Could show stronger verification and lasting habit change"
+          ]
+        },
+        "strong": {
+          "transcript": "During a project review, a mentor bluntly told me my error handling swallowed exceptions and made debugging impossible, and my pitch sounded like a feature list. My first instinct was to defend how fast I'd shipped, but I paused and asked him to walk through one bad block. I refactored the handler to surface typed HTTP errors, added negative test cases, and re-recorded my 60-second pitch—now I run a failure-path checklist before asking anyone for a review.",
+          "callouts": [
+            "Honest about initial gut reaction—then shows emotional control",
+            "Concrete code + communication improvements",
+            "Turns one critique into a repeatable pre-review checklist"
+          ]
+        }
+      },
+      "simpler_prompt": "Describe a time someone gave you tough feedback and what you did next.",
+      "clarification": "Focus on listening without defensiveness, clarifying the gap, and applying the change visibly.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.confidence"
+      ],
+      "learning_outcome": "Demonstrate low ego, active listening, and concrete behavioral follow-through on critique."
+    },
+    {
+      "id": "handling-tight-deadline",
+      "tier": "medium",
+      "topic": "Composure Under Time Pressure",
+      "prompt": "Describe a time you faced an aggressive deadline with real consequences. How did you plan and execute?",
+      "followup": {
+        "prompt": "What risk showed up halfway through, and how did you handle it without panicking?",
+        "prompts": {
+          "guided": "How did you split the work into daily checkpoints?",
+          "standard": "What risk showed up halfway through, and how did you handle it without panicking?",
+          "challenging": "If you realized 24 hours before the deadline that a key requirement couldn't be met safely, what would you do?"
+        },
+        "simpler_prompt": "What kept you calm and organized during that crunch?",
+        "clarification": "Name your exact prioritization or checkpoint method."
+      },
+      "contextual_followup": {
+        "trigger": "no_sequence_marker",
+        "prompt": "Walk through your exact plan in order—from the moment the deadline hit to final delivery.",
+        "simpler_prompt": "Break down how you handled the deadline step by step.",
+        "clarification": "Show Triage -> Execution -> Verification -> Delivery."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_sequence_marker",
+          "cue_label": "the sequence of steps",
+          "prompt": "Walk through your exact plan in order—from the moment the deadline hit to final delivery."
+        },
+        "by_pace": {
+          "guided": "How did you split the work into daily checkpoints?",
+          "standard": "What risk showed up halfway through, and how did you handle it without panicking?",
+          "challenging": "If you realized 24 hours before the deadline that a key requirement couldn't be met safely, what would you do?"
+        },
+        "bar_raiser_probe": "Why is silently slipping a deadline worse than flagging a 2-day risk early?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "We had an exam and project demo in the same week, so I drank coffee and worked 16 hours straight until it was done.",
+          "callouts": [
+            "Confuses exhaustion with execution discipline",
+            "No triage or quality protection"
+          ]
+        },
+        "average": {
+          "transcript": "When two assignments and a project demo landed in the same week, I made a priority list, finished the core demo features first, and left nice-to-have UI tweaks for last.",
+          "callouts": [
+            "Sensible prioritization",
+            "Missing early stakeholder check-in and verification step"
+          ]
+        },
+        "strong": {
+          "transcript": "When our semester project demo moved up by four days during mid-term week, I first split our backlog into must-pass demo flows versus polish items. Next, I locked daily 2-hour focused blocks and flagged the deferred polish items to our faculty guide early so there were no surprises. Finally, I froze new features 12 hours before demo to run our full test script end-to-end—shipping a stable build with zero live glitches.",
+          "callouts": [
+            "Structured 3-step triage under real constraints",
+            "Proactive early communication with stakeholders",
+            "Feature freeze + verification protects reliability"
+          ]
+        }
+      },
+      "simpler_prompt": "Tell me about a tight deadline you faced and how you delivered without breaking quality.",
+      "clarification": "Highlight triage, daily checkpoints, early communication, and protecting core correctness.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.confidence"
+      ],
+      "learning_outcome": "Demonstrate structured triage and calm execution under deadline pressure."
+    },
+    {
+      "id": "prioritizing-two-urgents",
+      "tier": "medium",
+      "topic": "Managing Competing Priorities",
+      "prompt": "Suppose you have two urgent tasks due on the same afternoon from different stakeholders and realistically only time to finish one well. What do you do?",
+      "followup": {
+        "prompt": "What if both stakeholders insist their task is #1 priority?",
+        "prompts": {
+          "guided": "What questions do you ask before deciding which task goes first?",
+          "standard": "What if both stakeholders insist their task is #1 priority?",
+          "challenging": "How do you handle the temptation to rush both tasks and deliver two buggy solutions?"
+        },
+        "simpler_prompt": "What would you say to the stakeholder whose task goes second?",
+        "clarification": "Be clear, polite, and offer a realistic delivery time."
+      },
+      "contextual_followup": {
+        "trigger": "no_reasoning_marker",
+        "prompt": "What concrete criteria—impact, blockers, or hard deadlines—would guide your ordering decision?",
+        "simpler_prompt": "How do you decide which urgent task comes first?",
+        "clarification": "Explain the reasoning criteria you apply."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reasoning_marker",
+          "cue_label": "your reasoning or trade-off",
+          "prompt": "What concrete criteria—impact, blockers, or hard deadlines—would guide your ordering decision?"
+        },
+        "by_pace": {
+          "guided": "What questions do you ask before deciding which task goes first?",
+          "standard": "What if both stakeholders insist their task is #1 priority?",
+          "challenging": "How do you handle the temptation to rush both tasks and deliver two buggy solutions?"
+        },
+        "bar_raiser_probe": "Give a real example from college or an internship where you had to say 'not today, here's when' cleanly."
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I would try my best to work overtime and finish both tasks so nobody gets disappointed.",
+          "callouts": [
+            "Overpromises and risks delivering two broken results",
+            "Hides capacity trade-offs from managers"
+          ]
+        },
+        "average": {
+          "transcript": "I would check which task has a harder deadline or blocks more people, do that one first, and tell the other person I'll finish theirs next.",
+          "callouts": [
+            "Good prioritization instinct",
+            "Should confirm the trade-off explicitly with the manager/stakeholders before silently delaying"
+          ]
+        },
+        "strong": {
+          "transcript": "First, I'd evaluate blast radius and hard dependencies: which task unblocks other teammates or prevents a live failure versus which has flexibility. Next, instead of silently rushing both and risking bugs, I'd message both stakeholders—or my manager if priorities conflict—with a clear proposal: 'I can ship Task A verified by 3 PM and Task B by 10 AM tomorrow; does that sequence match your priority?' That protects quality and gives leadership full visibility.",
+          "callouts": [
+            "Evaluates impact and blockers systematically",
+            "Protects engineering quality over silent overpromising",
+            "Proposes concrete timeline and invites explicit alignment"
+          ]
+        }
+      },
+      "simpler_prompt": "How do you handle two equally urgent tasks landing on your plate at the same time?",
+      "clarification": "Walk through clarifying impact, proposing a transparent sequence, and confirming trade-offs.",
+      "skill_ids": [
+        "communication.professional",
+        "interview.hr-behavioural"
+      ],
+      "learning_outcome": "Prioritize competing urgencies transparently without dropping quality or hiding delays."
+    },
+    {
+      "id": "supporting-struggling-peer",
+      "tier": "medium",
+      "topic": "Empathy & Peer Collaboration",
+      "prompt": "Tell me about a time a teammate was falling behind or struggling with a technical concept. How did you help?",
+      "followup": {
+        "prompt": "How did you make sure they still felt respected and owned the solution?",
+        "prompts": {
+          "guided": "How did you realize they were stuck before it was too late?",
+          "standard": "How did you make sure they still felt respected and owned the solution?",
+          "challenging": "What if you tried pairing and they still lacked time or motivation right before delivery?"
+        },
+        "simpler_prompt": "How did you help them learn rather than doing it yourself?",
+        "clarification": "Describe guiding questions, pairing, or breaking down the task."
+      },
+      "contextual_followup": {
+        "trigger": "no_first_person_action",
+        "prompt": "What specific approach did you personally take to unblock your teammate while letting them keep ownership?",
+        "simpler_prompt": "What did you personally do when helping them?",
+        "clarification": "Describe the exact pairing or teaching step you used."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_first_person_action",
+          "cue_label": "your personal action",
+          "prompt": "What specific approach did you personally take to unblock your teammate while letting them keep ownership?"
+        },
+        "by_pace": {
+          "guided": "How did you realize they were stuck before it was too late?",
+          "standard": "How did you make sure they still felt respected and owned the solution?",
+          "challenging": "What if you tried pairing and they still lacked time or motivation right before delivery?"
+        },
+        "bar_raiser_probe": "Why does silently rewriting a teammate's code hurt the team in the long run?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "My teammate couldn't finish their module, so I stayed up and coded their part myself so our grade wouldn't drop.",
+          "callouts": [
+            "Creates resentment and single-point bottleneck",
+            "Teammate learns nothing and fails in viva defense"
+          ]
+        },
+        "average": {
+          "transcript": "My teammate was stuck on Git merge conflicts, so I sat with them and showed them how to resolve the conflicts and push their branch.",
+          "callouts": [
+            "Helpful and collaborative",
+            "Could show stronger structure—diagnosing the gap and letting them drive the keyboard"
+          ]
+        },
+        "strong": {
+          "transcript": "During our lab project, a teammate kept missing commits because SQLite foreign-key errors and Git rebases were overwhelming them. Instead of rewriting their branch, I sat down for 30 minutes, let them drive the keyboard while we walked through one failing query and a clean branch workflow, and wrote a 5-line cheat sheet in our README. They finished their remaining two endpoints independently and defended them confidently in the viva.",
+          "callouts": [
+            "Spots root blocker empathetically",
+            "Lets peer drive the keyboard (teaches to fish)",
+            "Leaves lasting team documentation and real outcome"
+          ]
+        }
+      },
+      "simpler_prompt": "Describe a time you helped a struggling teammate without just taking over their work.",
+      "clarification": "Show patience, pairing, and teaching someone to own their part rather than doing it for them.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.professional"
+      ],
+      "learning_outcome": "Unblock a struggling teammate empathetically while building their autonomy."
+    },
+    {
+      "id": "testing-support-role-stance",
+      "tier": "medium",
+      "topic": "Flexibility vs. Role Clarity",
+      "prompt": "In campus placements, HR sometimes asks: 'What if we assign you to QA/testing or production support instead of pure development?' How do you respond?",
+      "followup": {
+        "prompt": "How do you express your genuine career goal without closing the door disrespectfully?",
+        "prompts": {
+          "guided": "What value can a new grad learn from working close to test automation or production systems?",
+          "standard": "How do you express your genuine career goal without closing the door disrespectfully?",
+          "challenging": "If you did spend 6 months in test automation or reliability, what measurable impact would you aim to build?"
+        },
+        "simpler_prompt": "How do you stay honest about wanting development while still sounding collaborative?",
+        "clarification": "Respect the role, state your strength, and tie both to learning the codebase."
+      },
+      "contextual_followup": {
+        "trigger": "no_reasoning_marker",
+        "prompt": "Why would you approach that assignment that way—connecting both your genuine strengths and the team's needs?",
+        "simpler_prompt": "Explain the reasoning behind your answer clearly.",
+        "clarification": "Balance honesty about your skills with openness to real engineering needs."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reasoning_marker",
+          "cue_label": "your reasoning or trade-off",
+          "prompt": "Why would you approach that assignment that way—connecting both your genuine strengths and the team's needs?"
+        },
+        "by_pace": {
+          "guided": "What value can a new grad learn from working close to test automation or production systems?",
+          "standard": "How do you express your genuine career goal without closing the door disrespectfully?",
+          "challenging": "If you did spend 6 months in test automation or reliability, what measurable impact would you aim to build?"
+        },
+        "bar_raiser_probe": "Why do hiring managers dislike both extremes—'No, I refuse testing' and 'I'll blindly do anything you say'?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I am completely fine with anything, sir—testing, support, data entry, whatever the company gives me I will do happily.",
+          "callouts": [
+            "Sounds unfocused and desperate rather than genuinely passionate about engineering",
+            "Raises doubt about retention"
+          ]
+        },
+        "average": {
+          "transcript": "I prefer software development because I enjoy building features, though I understand testing is important too and would help where needed.",
+          "callouts": [
+            "Polite and honest",
+            "Could show stronger engineering appreciation for test automation/observability"
+          ]
+        },
+        "strong": {
+          "transcript": "My strongest interest and track record are in backend development, so my goal is to contribute on the build side. At the same time, I don't view testing or reliability as second-class—writing automated test suites and triaging real production bugs are some of the fastest ways to understand a large codebase deeply. If the team needed me there initially to stabilize a release while growing into feature ownership, I'd treat it seriously and automate repetitive checks.",
+          "callouts": [
+            "Honest about core career goal without entitlement",
+            "Shows real respect for QA/SRE craft",
+            "Signals builder mindset even inside non-feature assignments"
+          ]
+        }
+      },
+      "simpler_prompt": "How do you answer honestly if an interviewer asks whether you're okay with testing or support instead of development?",
+      "clarification": "State your honest interest in development while showing respect for quality/reliability engineering—never sound arrogant or desperate.",
+      "skill_ids": [
+        "communication.professional",
+        "communication.confidence"
+      ],
+      "learning_outcome": "Navigate a tricky placement role-flexibility question with honesty and maturity."
+    },
+    {
+      "id": "explaining-gap-or-dip",
+      "tier": "medium",
+      "topic": "Owning a Gap or Grade Dip",
+      "prompt": "Suppose an interviewer asks directly about a drop year, a semester dip, or a weak spot on your transcript. How do you address it cleanly?",
+      "followup": {
+        "prompt": "What concrete recent evidence proves that past dip does not define your current output?",
+        "prompts": {
+          "guided": "How do you keep the explanation under 30 seconds instead of over-explaining?",
+          "standard": "What concrete recent evidence proves that past dip does not define your current output?",
+          "challenging": "What if the interviewer pushes back skeptically: 'How do I know your consistency won't dip again here?'"
+        },
+        "simpler_prompt": "What current proof point closes the topic cleanly?",
+        "clarification": "Point to recent CGPA, consistent commits, or shipped projects."
+      },
+      "contextual_followup": {
+        "trigger": "no_evidence_marker",
+        "prompt": "What concrete, verifiable proof since that period demonstrates your current consistency and discipline?",
+        "simpler_prompt": "Point to a specific recent result that proves you've leveled up.",
+        "clarification": "Anchor the close in recent grades, shipped projects, or steady habits."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_evidence_marker",
+          "cue_label": "a test, observation, or result",
+          "prompt": "What concrete, verifiable proof since that period demonstrates your current consistency and discipline?"
+        },
+        "by_pace": {
+          "guided": "How do you keep the explanation under 30 seconds instead of over-explaining?",
+          "standard": "What concrete recent evidence proves that past dip does not define your current output?",
+          "challenging": "What if the interviewer pushes back skeptically: 'How do I know your consistency won't dip again here?'"
+        },
+        "bar_raiser_probe": "Why does blaming professors, bad luck, or 'the exam was unfair' instantly turn a minor dip into a rejection?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Actually my JEE rank was low because the exam paper was tough that shift and I had some family distractions, so I took a drop year.",
+          "callouts": [
+            "Externalizes blame and sounds defensive",
+            "Ends on a weak note with zero proof of growth"
+          ]
+        },
+        "average": {
+          "transcript": "I took a drop year to prepare for JEE; it didn't go as high as I hoped, so I joined B.Tech CSE and have been working hard since then.",
+          "callouts": [
+            "Honest and calm",
+            "Missing concrete proof of what that year built and current verified output"
+          ]
+        },
+        "strong": {
+          "transcript": "I took one focused drop year after Class 12 to target engineering entrances. While my percentile wasn't my dream cutoff, that year forced me to build strict self-study discipline—which directly carried into maintaining an 8.67 CGPA in first year and shipping multiple tested software projects in my second year. I measure consistency by output, and my GitHub and academic record show steady upward momentum.",
+          "callouts": [
+            "Factual, zero-excuse opening under 30s",
+            "Reframes setback into real discipline gained",
+            "Closes with concrete verifiable proof"
+          ]
+        }
+      },
+      "simpler_prompt": "How do you explain a drop year or a lower-scoring semester without sounding defensive?",
+      "clarification": "Use 3 short beats: factual cause (zero excuses) -> what changed -> verifiable recent proof.",
+      "skill_ids": [
+        "communication.confidence",
+        "interview.hr-behavioural"
+      ],
+      "learning_outcome": "Address a resume gap or academic dip factually with zero defensiveness and recent proof."
+    },
+    {
+      "id": "disagree-with-manager",
+      "tier": "bar_raiser",
+      "topic": "Disagree and Commit",
+      "prompt": "Tell me about a time—or realistic scenario—where a senior or manager chose a technical approach you believed was risky. How did you handle it?",
+      "followup": {
+        "prompt": "What if your manager hears your risk, explains a business deadline you didn't see, and still says ship it?",
+        "prompts": {
+          "guided": "How do you raise your concern without making your lead feel attacked in front of the team?",
+          "standard": "What if your manager hears your risk, explains a business deadline you didn't see, and still says ship it?",
+          "challenging": "Where is your ethical or safety red line where you would escalate rather than just 'disagree and commit'?"
+        },
+        "simpler_prompt": "How do you support the decision once the final call is made?",
+        "clarification": "Commit wholeheartedly while monitoring the specific risk you flagged."
+      },
+      "contextual_followup": {
+        "trigger": "no_reasoning_marker",
+        "prompt": "Explain the reasoning behind how you raise the risk AND why you commit afterward.",
+        "simpler_prompt": "Why do you raise concerns privately with data, and when do you commit?",
+        "clarification": "Balance constructive candor with team alignment."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reasoning_marker",
+          "cue_label": "your reasoning or trade-off",
+          "prompt": "Explain the reasoning behind how you raise the risk AND why you commit afterward."
+        },
+        "by_pace": {
+          "guided": "How do you raise your concern without making your lead feel attacked in front of the team?",
+          "standard": "What if your manager hears your risk, explains a business deadline you didn't see, and still says ship it?",
+          "challenging": "Where is your ethical or safety red line where you would escalate rather than just 'disagree and commit'?"
+        },
+        "bar_raiser_probe": "How do you avoid saying 'I told you so' if the exact risk you warned about actually happens two weeks later?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "The manager has more experience, so I would just follow their instructions quietly without arguing.",
+          "callouts": [
+            "Passive compliance—hides real technical risks from the team",
+            "Fails senior-level ownership bar"
+          ]
+        },
+        "average": {
+          "transcript": "I would politely tell my manager my concern and suggest an alternative, and if they still prefer their plan I would follow it.",
+          "callouts": [
+            "Respectful and balanced",
+            "Missing concrete evidence framing, risk mitigation, and safety red-line awareness"
+          ]
+        },
+        "strong": {
+          "transcript": "I'd raise the concern privately—never as a public gotcha—framed around concrete impact rather than preference: 'Shipping without an index on this table will likely spike query latency past 2 seconds at 10k rows; here's a 15-minute fix or a monitoring alert we can pair with it.' If my lead still chooses speed for a launch deadline, I commit 100% without dragging my feet and add a lightweight metric so we spot trouble early—drawing a hard escalation line only on security, data-loss, or compliance violations.",
+          "callouts": [
+            "Private, evidence-based pushback with a concrete option",
+            "Full execution commitment + proactive risk instrumentation",
+            "Clear ethical/safety red line"
+          ]
+        }
+      },
+      "simpler_prompt": "What do you do when your manager or lead makes a technical decision you think has a serious risk?",
+      "clarification": "Show respectful private pushback backed by evidence, followed by full commitment once decided.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.professional"
+      ],
+      "learning_outcome": "Practice constructive, data-backed pushback paired with mature disagree-and-commit execution."
+    },
+    {
+      "id": "owning-production-mistake",
+      "tier": "bar_raiser",
+      "topic": "High-Stakes Ownership",
+      "prompt": "Imagine you accidentally merged a bug on Friday afternoon that breaks checkout or login for real users. Walk through your exact communication and actions.",
+      "followup": {
+        "prompt": "Why is hiding the mistake for 30 minutes while trying to patch it silently so dangerous?",
+        "prompts": {
+          "guided": "Who do you tell first, and what exact three facts go into that first message?",
+          "standard": "Why is hiding the mistake for 30 minutes while trying to patch it silently so dangerous?",
+          "challenging": "How do you follow up on Monday so the team's engineering system gets stronger—not just 'be more careful'?"
+        },
+        "simpler_prompt": "What goes into your first message to your team?",
+        "clarification": "State impact, mitigation step, and ETA—without excuses."
+      },
+      "contextual_followup": {
+        "trigger": "no_sequence_marker",
+        "prompt": "Walk through your exact order of actions—first 2 minutes, next 15 minutes, and Monday follow-up.",
+        "simpler_prompt": "List your actions in chronological order.",
+        "clarification": "Focus on Revert/Mitigate -> Communicate transparently -> Prevent structurally."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_sequence_marker",
+          "cue_label": "the sequence of steps",
+          "prompt": "Walk through your exact order of actions—first 2 minutes, next 15 minutes, and Monday follow-up."
+        },
+        "by_pace": {
+          "guided": "Who do you tell first, and what exact three facts go into that first message?",
+          "standard": "Why is hiding the mistake for 30 minutes while trying to patch it silently so dangerous?",
+          "challenging": "How do you follow up on Monday so the team's engineering system gets stronger—not just 'be more careful'?"
+        },
+        "bar_raiser_probe": "What makes a postmortem genuinely blameless while still holding high engineering standards?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I would quickly try to fix the bug on my laptop and push a new commit before anyone noticed it was my fault.",
+          "callouts": [
+            "Trying to hide an outage is an immediate bar-raiser red flag",
+            "Risks compounding the failure during panic"
+          ]
+        },
+        "average": {
+          "transcript": "I'd immediately inform my team lead on Slack that my commit broke login, revert the commit to restore service, and then fix it properly with tests.",
+          "callouts": [
+            "Honest and fast rollback instinct",
+            "Could sharpen exact communication format and systemic CI prevention"
+          ]
+        },
+        "strong": {
+          "transcript": "First, stop the bleeding before ego: confirm my commit correlates with the errors and initiate an immediate revert to restore users. Second, post a crisp, blame-free alert in the incident channel within two minutes: what broke, my commit caused it, revert is in flight, and ETA to verify. Third, once green, diagnose why CI didn't catch it—add a regression test and pre-merge check in a blameless postmortem so no engineer can repeat that class of failure.",
+          "callouts": [
+            "Zero cover-up—fast user-first revert",
+            "Crisp 3-part incident message",
+            "Converts individual slip into permanent team-wide guardrail"
+          ]
+        }
+      },
+      "simpler_prompt": "If your own commit broke a live feature for real users, what do you do and say first?",
+      "clarification": "Prioritize user recovery, fast transparent escalation, zero cover-up, and systemic prevention.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.confidence"
+      ],
+      "learning_outcome": "Respond to a self-caused production failure with transparent ownership and systemic prevention."
+    },
+    {
+      "id": "pushing-back-unrealistic-scope",
+      "tier": "bar_raiser",
+      "topic": "Negotiating Unrealistic Deadlines",
+      "prompt": "A mentor, client, or PM asks you to add three large features 48 hours before a major launch. How do you push back constructively?",
+      "followup": {
+        "prompt": "What exact phrasing turns a confrontational 'No' into a collaborative 'Here are our two best options'?",
+        "prompts": {
+          "guided": "How do you estimate quickly what actually fits safely in 48 hours?",
+          "standard": "What exact phrasing turns a confrontational 'No' into a collaborative 'Here are our two best options'?",
+          "challenging": "How do you protect automated testing and reliability time when someone says 'just skip tests this once'?"
+        },
+        "simpler_prompt": "How do you present clear options instead of just saying no?",
+        "clarification": "Offer Option A (1 critical feature tested) vs. Option B (all 3 with a shifted date)."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "Spell out the exact scope-vs-timeline-vs-reliability trade-off you would present to the stakeholder.",
+        "simpler_prompt": "State the clear trade-off between adding features and keeping the release stable.",
+        "clarification": "Give the stakeholder two concrete, honest choices."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "Spell out the exact scope-vs-timeline-vs-reliability trade-off you would present to the stakeholder."
+        },
+        "by_pace": {
+          "guided": "How do you estimate quickly what actually fits safely in 48 hours?",
+          "standard": "What exact phrasing turns a confrontational 'No' into a collaborative 'Here are our two best options'?",
+          "challenging": "How do you protect automated testing and reliability time when someone says 'just skip tests this once'?"
+        },
+        "bar_raiser_probe": "Tell me about a real time you had to negotiate scope or expectations and how the other person reacted."
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "If the manager is asking for it, I'd say okay and try to code all three features overnight so they're happy.",
+          "callouts": [
+            "Sets up a guaranteed broken release and erodes trust",
+            "Fails to surface real risk"
+          ]
+        },
+        "average": {
+          "transcript": "I would explain that 48 hours isn't enough for all three features and suggest doing only the most important one first.",
+          "callouts": [
+            "Honest and sensible",
+            "Stronger if framed with explicit options, testing protection, and follow-up date"
+          ]
+        },
+        "strong": {
+          "transcript": "Rather than a flat 'no' or a reckless 'yes', I'd break down the effort and present two concrete options: 'With 48 hours left, adding all three unverified puts our existing demo flows at risk. Option A: we ship the single highest-impact feature cleanly with full regression checks on schedule, and queue the other two for Tuesday. Option B: we include all three and move launch by four days.' Framing clear trade-offs respects the stakeholder's authority while protecting release quality.",
+          "callouts": [
+            "Avoids both defensive 'no' and dishonest 'yes'",
+            "Offers clear Option A / Option B trade-offs",
+            "Protects core stability and verification"
+          ]
+        }
+      },
+      "simpler_prompt": "How do you respond if someone asks for three big new features two days before a deadline?",
+      "clarification": "Avoid flat 'No' OR naive 'Yes'—present clear options with explicit scope/quality trade-offs.",
+      "skill_ids": [
+        "communication.professional",
+        "interview.hr-behavioural"
+      ],
+      "learning_outcome": "Negotiate unrealistic scope calmly using explicit option-and-trade-off framing."
+    },
+    {
+      "id": "high-ambiguity-first-principles",
+      "tier": "bar_raiser",
+      "topic": "Operating in High Ambiguity",
+      "prompt": "Tell me about a time you were given a vague, open-ended goal with no step-by-step instructions. How did you create structure?",
+      "followup": {
+        "prompt": "How did you prevent yourself from building the wrong thing for two weeks in isolation?",
+        "prompts": {
+          "guided": "What assumptions did you validate first before building the full solution?",
+          "standard": "How did you prevent yourself from building the wrong thing for two weeks in isolation?",
+          "challenging": "What signal told you it was time to stop researching and start shipping?"
+        },
+        "simpler_prompt": "How did you turn a vague idea into concrete next steps?",
+        "clarification": "Mention defining constraints, prototyping early, and checking feedback."
+      },
+      "contextual_followup": {
+        "trigger": "no_sequence_marker",
+        "prompt": "Walk through how you turned ambiguity into execution step by step—discover, scope, prototype, validate.",
+        "simpler_prompt": "Trace your steps in order from vague goal to working result.",
+        "clarification": "Show how you reduced uncertainty early."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_sequence_marker",
+          "cue_label": "the sequence of steps",
+          "prompt": "Walk through how you turned ambiguity into execution step by step—discover, scope, prototype, validate."
+        },
+        "by_pace": {
+          "guided": "What assumptions did you validate first before building the full solution?",
+          "standard": "How did you prevent yourself from building the wrong thing for two weeks in isolation?",
+          "challenging": "What signal told you it was time to stop researching and start shipping?"
+        },
+        "bar_raiser_probe": "How do you handle discovering halfway through that your initial assumption about user needs was wrong?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I waited for clearer requirements from my professor because I didn't want to waste time building the wrong thing.",
+          "callouts": [
+            "Blocks completely when specs aren't spoon-fed",
+            "Weak fit for fast-moving product teams"
+          ]
+        },
+        "average": {
+          "transcript": "When building our open-ended project, I wrote down the main user stories, picked a simple stack, and built the MVP first before adding extra screens.",
+          "callouts": [
+            "Good bias to action",
+            "Missing explicit assumption validation and early user/mentor feedback loop"
+          ]
+        },
+        "strong": {
+          "transcript": "When starting Prepped with just a broad goal—'help tier-2/3 college students speak better in interviews'—there was no spec. First, I mapped the exact failure modes students hit (text-only prep, freezing on follow-ups, forgetting phrases) and wrote clear non-goals like no fake numeric fluency scores. Next, I built a minimal end-to-end vertical slice in week one and tested it with real prompts to validate pacing and voice fallbacks before expanding into studios and spaced repetition.",
+          "callouts": [
+            "Turns vague brief into sharp constraints + explicit non-goals",
+            "Validates early with a thin vertical slice",
+            "Strong product + engineering ownership"
+          ]
+        }
+      },
+      "simpler_prompt": "Describe a time you had a very vague problem with no clear instructions and had to figure out the plan yourself.",
+      "clarification": "Show how you gathered context, defined measurable success criteria, shipped a small vertical slice, and got early feedback.",
+      "skill_ids": [
+        "interview.hr-behavioural",
+        "communication.professional"
+      ],
+      "learning_outcome": "Convert ambiguous goals into structured milestones and fast validation loops."
+    },
+    {
+      "id": "ethical-metric-pressure",
+      "tier": "bar_raiser",
+      "topic": "Integrity & Honest Metrics",
+      "prompt": "Suppose a teammate suggests exaggerating user numbers, faking a benchmark, or hiding a known bug before an important demo or placement review. How do you respond?",
+      "followup": {
+        "prompt": "How can you present an honest limitation during a demo so it actually increases evaluator trust?",
+        "prompts": {
+          "guided": "How do you address your teammate calmly without lecturing them?",
+          "standard": "How can you present an honest limitation during a demo so it actually increases evaluator trust?",
+          "challenging": "Why do fake metrics ('99.8% accuracy', '10,000 users') almost always backfire in technical interviews?"
+        },
+        "simpler_prompt": "How would you handle the known bug honestly before the demo?",
+        "clarification": "Fix if small, scope/guardrail if risky, and state the boundary transparently."
+      },
+      "contextual_followup": {
+        "trigger": "no_reasoning_marker",
+        "prompt": "Explain both the practical and trust reasons why honest scope and real numbers beat inflated claims.",
+        "simpler_prompt": "Why is disclosing a real limitation better than faking a metric?",
+        "clarification": "Connect honesty directly to technical credibility under follow-up questions."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reasoning_marker",
+          "cue_label": "your reasoning or trade-off",
+          "prompt": "Explain both the practical and trust reasons why honest scope and real numbers beat inflated claims."
+        },
+        "by_pace": {
+          "guided": "How do you address your teammate calmly without lecturing them?",
+          "standard": "How can you present an honest limitation during a demo so it actually increases evaluator trust?",
+          "challenging": "Why do fake metrics ('99.8% accuracy', '10,000 users') almost always backfire in technical interviews?"
+        },
+        "bar_raiser_probe": "Give a real example of an honest limitation you disclosed in a project or presentation and how reviewers responded."
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Of course I would never lie; honesty is the best policy and I always follow ethics.",
+          "callouts": [
+            "Preachy slogan with zero practical handling of the teammate or the demo",
+            "Sounds rehearsed"
+          ]
+        },
+        "average": {
+          "transcript": "I'd tell my teammate not to fake numbers because interviewers easily catch it when they ask follow-up questions, and instead show real test results.",
+          "callouts": [
+            "Practical and clear reasoning",
+            "Could include how you actually de-risk the demo cleanly"
+          ]
+        },
+        "strong": {
+          "transcript": "I'd push back calmly on practical grounds: one follow-up question from a sharp panelist collapses inflated numbers immediately and destroys trust in the real work we actually built. Instead, I'd reproduce the bug right away—if we can fix or guard it safely before demo, great; if not, I'd document it as a known v1 boundary alongside our real local benchmarks and test counts. In my experience, owning one clear limitation with a concrete next step earns far more respect than pretending a student build is flawless.",
+          "callouts": [
+            "Calm, non-preachy pushback grounded in engineering reality",
+            "Pairs integrity with immediate practical triage",
+            "Turns honest limitation into credibility"
+          ]
+        }
+      },
+      "simpler_prompt": "What would you do if a teammate wanted to fake metrics or hide a known bug right before an important demo?",
+      "clarification": "Be grounded and practical—show why honesty protects credibility and how you fix or disclose cleanly.",
+      "skill_ids": [
+        "communication.confidence",
+        "communication.professional"
+      ],
+      "learning_outcome": "Uphold technical honesty and frame genuine limitations constructively under pressure."
+    },
+    {
+      "id": "differentiation-over-higher-cgpa",
+      "tier": "bar_raiser",
+      "topic": "Standing Out Without Putting Others Down",
+      "prompt": "We have ten candidates today with higher CGPAs or bigger college brand names. Why should we hire you?",
+      "followup": {
+        "prompt": "How do you prove you have strong CS fundamentals—not just web-app tinkering?",
+        "prompts": {
+          "guided": "What concrete evidence on your GitHub or projects proves you can contribute early?",
+          "standard": "How do you prove you have strong CS fundamentals—not just web-app tinkering?",
+          "challenging": "If we put you in a tough onboarding sprint on week one, what habits make you ramp faster than average?"
+        },
+        "simpler_prompt": "What verifiable proof sets your work apart?",
+        "clarification": "Point to shipped end-to-end systems, automated tests, and ownership."
+      },
+      "contextual_followup": {
+        "trigger": "no_evidence_marker",
+        "prompt": "Anchor your answer in two concrete, verifiable artifacts rather than self-praise.",
+        "simpler_prompt": "Point to two real results or artifacts that back up your claim.",
+        "clarification": "Name shipped code, tests, debugging depth, or consistent output."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_evidence_marker",
+          "cue_label": "a test, observation, or result",
+          "prompt": "Anchor your answer in two concrete, verifiable artifacts rather than self-praise."
+        },
+        "by_pace": {
+          "guided": "What concrete evidence on your GitHub or projects proves you can contribute early?",
+          "standard": "How do you prove you have strong CS fundamentals—not just web-app tinkering?",
+          "challenging": "If we put you in a tough onboarding sprint on week one, what habits make you ramp faster than average?"
+        },
+        "bar_raiser_probe": "What is one area where a candidate with deeper theoretical prep might currently beat you, and how are you closing that gap?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "CGPA is just a number and college doesn't matter; practical skills matter more, and I am much more hardworking than toppers.",
+          "callouts": [
+            "Defensive and dismissive of others—instant culture-fit red flag",
+            "Zero actual proof of practical skills"
+          ]
+        },
+        "average": {
+          "transcript": "I respect strong academics, and I also have an 8.6+ CGPA, plus I've built real full-stack projects and practiced DSA consistently.",
+          "callouts": [
+            "Respectful and confident",
+            "Could sharpen concrete proof of production-minded habits"
+          ]
+        },
+        "strong": {
+          "transcript": "I respect strong grades—in fact, maintaining an 8.67 CGPA matters to me too. Where I aim to stand out is production-minded execution: I don't stop at toy demos. I build end-to-end systems like Prepped with clean SQLite migrations, offline voice failure handling, and 100+ automated tests, and I document my trade-offs openly. That means I come in already comfortable reading messy logs, writing tests, and owning features end-to-end rather than waiting for hand-holding.",
+          "callouts": [
+            "Zero defensiveness or putting others down",
+            "Backs claim with concrete systems-engineering artifacts",
+            "Directly connects habits to lower onboarding cost for the employer"
+          ]
+        }
+      },
+      "simpler_prompt": "Why should a team bet on you alongside candidates with higher grades or tier-1 college tags?",
+      "clarification": "Never belittle other candidates—stay calm and present verifiable builder proof, reliability, and hunger.",
+      "skill_ids": [
+        "communication.confidence",
+        "interview.hr-behavioural"
+      ],
+      "learning_outcome": "Differentiate calmly through verifiable engineering artifacts without disparaging peers."
+    },
+    {
+      "id": "stress-ai-built-project-pushback",
+      "tier": "bar_raiser",
+      "topic": "Composure Under Stress Interviewing",
+      "prompt": "Stress prompt: 'Honestly, your resume looks like standard student projects—why shouldn't I think you'll struggle in a real production codebase?'",
+      "followup": {
+        "prompt": "Which habits from your current work directly bridge that gap?",
+        "prompts": {
+          "guided": "What is genuinely different between a college project and a multi-engineer production service?",
+          "standard": "Which habits from your current work directly bridge that gap?",
+          "challenging": "How do you plan to verify your code safely in an unfamiliar 500,000-line codebase during month one?"
+        },
+        "simpler_prompt": "What habits prove you can adapt to a real production codebase?",
+        "clarification": "Mention reading existing code, writing small PRs, tests, and asking sharp questions."
+      },
+      "contextual_followup": {
+        "trigger": "no_evidence_marker",
+        "prompt": "Name two specific production-like practices you already apply today—tests, CI, migrations, or code reviews.",
+        "simpler_prompt": "Give two concrete examples of engineering rigor from your own work.",
+        "clarification": "Stay calm and factual—let real evidence answer the skepticism."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_evidence_marker",
+          "cue_label": "a test, observation, or result",
+          "prompt": "Name two specific production-like practices you already apply today—tests, CI, migrations, or code reviews."
+        },
+        "by_pace": {
+          "guided": "What is genuinely different between a college project and a multi-engineer production service?",
+          "standard": "Which habits from your current work directly bridge that gap?",
+          "challenging": "How do you plan to verify your code safely in an unfamiliar 500,000-line codebase during month one?"
+        },
+        "bar_raiser_probe": "If your first PR at our company receives 18 review comments, how do you respond?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Sir, my projects are definitely not standard—I worked very hard on them and they are production ready!",
+          "callouts": [
+            "Reactive and overclaims 'production ready' for a student app",
+            "Fails the composure test"
+          ]
+        },
+        "average": {
+          "transcript": "I understand college projects are smaller than company systems, but I'm a fast learner and have practiced Git, APIs, and databases so I can adapt.",
+          "callouts": [
+            "Composed and humble",
+            "Needs sharper proof of engineering habits that transfer to large codebases"
+          ]
+        },
+        "strong": {
+          "transcript": "That's a fair challenge—no student repo matches the scale or legacy complexity of a real production system, and I expect a real learning curve in month one. What gives me confidence I'll close that gap fast is the discipline I already practice: writing isolated tests before refactoring, enforcing schema backward compatibility, diagnosing bugs from logs rather than guessing, and keeping PRs small and reviewable. I'm ready to read code carefully, absorb review feedback fast, and earn trust one reliable PR at a time.",
+          "callouts": [
+            "Rock-solid composure under blunt challenge",
+            "Honest about the real campus-to-production gap",
+            "Proves concrete transferable habits (tests, logs, small PRs, low ego)"
+          ]
+        }
+      },
+      "simpler_prompt": "How do you stay composed if an interviewer challenges your readiness directly in a stress round?",
+      "clarification": "Do not get defensive or shrink—validate the gap between campus and production, then prove your readiness habits.",
+      "skill_ids": [
+        "communication.confidence",
+        "interview.hr-behavioural"
+      ],
+      "learning_outcome": "Maintain composure under blunt stress questioning and respond with grounded engineering rigor."
+    },
+    {
+      "id": "first-90-days-impact-plan",
+      "tier": "bar_raiser",
+      "topic": "90-Day Ownership Mindset",
+      "prompt": "If you join our engineering team next month, what does a genuinely strong first 90 days look like to you?",
+      "followup": {
+        "prompt": "How would you measure at day 90 whether you've actually been helpful to your team?",
+        "prompts": {
+          "guided": "What is the smartest thing to do in your first 2 weeks before proposing big architectural changes?",
+          "standard": "How would you measure at day 90 whether you've actually been helpful to your team?",
+          "challenging": "What mistake do eager new grads often make in their first 30 days that slows teams down?"
+        },
+        "simpler_prompt": "Break your first 90 days into three simple phases.",
+        "clarification": "Use Days 1–30 (learn & ship small), Days 31–60 (own a feature), Days 61–90 (autonomous & improving docs/tests)."
+      },
+      "contextual_followup": {
+        "trigger": "no_sequence_marker",
+        "prompt": "Structure your plan cleanly across Days 1–30, Days 31–60, and Days 61–90 with one concrete milestone in each.",
+        "simpler_prompt": "Outline clear milestones for month 1, month 2, and month 3.",
+        "clarification": "Show progressive autonomy without overpromising."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_sequence_marker",
+          "cue_label": "the sequence of steps",
+          "prompt": "Structure your plan cleanly across Days 1–30, Days 31–60, and Days 61–90 with one concrete milestone in each."
+        },
+        "by_pace": {
+          "guided": "What is the smartest thing to do in your first 2 weeks before proposing big architectural changes?",
+          "standard": "How would you measure at day 90 whether you've actually been helpful to your team?",
+          "challenging": "What mistake do eager new grads often make in their first 30 days that slows teams down?"
+        },
+        "bar_raiser_probe": "What questions would you ask your manager on Day 1 to make sure your 90-day priorities match theirs?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "In the first 90 days I will learn the codebase, work hard on assigned tasks, and try to become one of the top performers.",
+          "callouts": [
+            "Vague platitudes with no concrete onboarding structure",
+            "Doesn't show how real engineering teams ramp new grads"
+          ]
+        },
+        "average": {
+          "transcript": "In the first month I'd set up the repo and fix small bugs, in month two build a small feature, and by month three work more independently.",
+          "callouts": [
+            "Realistic progression",
+            "Could include onboarding docs, observability, and alignment check-ins with manager"
+          ]
+        },
+        "strong": {
+          "transcript": "Days 1–30: get local setup and tests running cleanly, read core service flows and recent PRs, fix 3–4 small bugs or flaky tests, and update any stale onboarding docs I hit. Days 31–60: own a scoped feature end-to-end—design note, implementation, tests, and observability—incorporating review feedback quickly. Days 61–90: handle on-call or triage shadowing with minimal hand-holding, spot one recurring friction point to automate, and calibrate next-quarter goals with my manager.",
+          "callouts": [
+            "Crisp, grounded 30-60-90 milestones",
+            "Fixes onboarding docs—high-signal junior habit",
+            "Shows realistic ramp from small PRs to end-to-end feature ownership"
+          ]
+        }
+      },
+      "simpler_prompt": "What would you focus on in your first 30, 60, and 90 days as a new engineer on this team?",
+      "clarification": "Show realistic ramp-up: listen & ship small fixes (30d) -> own scoped features (60d) -> improve team docs/reliability (90d).",
+      "skill_ids": [
+        "communication.professional",
+        "interview.hr-behavioural"
+      ],
+      "learning_outcome": "Articulate a realistic, high-ownership 30-60-90 onboarding roadmap."
+    }
+  ],
+  "skill_ids": [
+    "interview.hr-behavioural",
+    "communication.professional",
+    "communication.confidence"
+  ],
+  "learning_outcomes": [
+    "Choose a truthful example relevant to a behavioural prompt",
+    "Explain personal actions and how they affected the shared task",
+    "Reflect on learning without inventing outcomes or claiming credit for others' work"
+  ],
+  "source_ids": [],
+  "content_review": {
+    "status": "ai_assisted_editorial_review",
+    "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+    "reviewed_on": "2026-11-20",
+    "human_review_required": true,
+    "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+    "scope": "Studio outcomes, question sequence, primary prompts, difficulty variants, contextual follow-ups, and non-assessment boundaries."
+  },
+  "bank_question_count": 26,
+  "tier_counts": {
+    "easy": 8,
+    "medium": 10,
+    "bar_raiser": 8
+  }
+}

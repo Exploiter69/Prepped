@@ -1,0 +1,397 @@
+[
+  {
+    "id": "structured-project-summary",
+    "version": "1.0.0",
+    "track_id": "project-communication",
+    "title": "Structure a project summary",
+    "summary": "Explain what problem a project addresses, what you built, and who it is for.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.project-summary"
+    ],
+    "prerequisites": [],
+    "learning_outcomes": [
+      "State the problem in one sentence",
+      "Describe a concrete feature or approach",
+      "Identify the intended users"
+    ],
+    "introduction": "A useful project summary gives the listener a map: the problem, your approach, and the people the work is intended to help. Avoid claiming impact that you have not measured.",
+    "example": {
+      "label": "Example",
+      "before": "It is an app with many useful features.",
+      "after": "The app brings campus notices and student discussions into one place so students can find updates more easily.",
+      "explanation": "The revised example names the product's purpose and intended users without claiming a measured outcome."
+    },
+    "exercises": [
+      {
+        "id": "summary-problem",
+        "type": "choice",
+        "prompt": "Which opening gives the clearest problem statement?",
+        "options": [
+          {
+            "id": "a",
+            "label": "My project is very innovative and useful."
+          },
+          {
+            "id": "b",
+            "label": "Students may need to check several channels to find campus updates."
+          },
+          {
+            "id": "c",
+            "label": "I used Python and SQLite."
+          }
+        ],
+        "answer": "b",
+        "explanation": "It describes a concrete user problem. Technologies belong in the approach, not the problem statement.",
+        "learning_outcome": "Select the option that best addresses: Which opening gives the clearest problem statement?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.project-summary"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "summary-order",
+        "type": "ordering",
+        "prompt": "Arrange these parts into a useful project-summary sequence.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "The problem users face"
+          },
+          {
+            "id": "b",
+            "label": "The approach or feature I built"
+          },
+          {
+            "id": "c",
+            "label": "Who the project is intended for"
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "Start with the problem, explain the approach, then identify the intended users.",
+        "learning_outcome": "Arrange the parts to produce a clear response for: Arrange these parts into a useful project-summary sequence.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.project-summary"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "summary-practice",
+        "type": "reflection",
+        "prompt": "Write a three-part project summary: problem, what you built, and intended users.",
+        "placeholder": "The problem is… I built… It is intended for…",
+        "guidance": "Use only facts you can support. If you have not measured an outcome, describe the intended benefit rather than claiming success.",
+        "learning_outcome": "Reflect on your own response to: Write a three-part project summary: problem, what you built, and intended users.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.project-summary"
+        ],
+        "source_ids": []
+      }
+    ],
+    "level_id": "foundation",
+    "unit_id": "project-structure",
+    "source_ids": [],
+    "completion_condition": "Complete the objective sequence task and write a project summary using only claims you can support.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+      "reviewed_on": "2026-11-20",
+      "human_review_required": true,
+      "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+      "scope": "Lesson explanation, worked example, sequence, exercise prompts, answer keys or self-review guidance, and accessibility alternatives."
+    }
+  },
+  {
+    "id": "project-personal-ownership",
+    "version": "1.0.0",
+    "track_id": "project-communication",
+    "unit_id": "project-structure",
+    "level_id": "developing",
+    "title": "Separate your role from the team's work",
+    "summary": "State your personal contribution clearly with 'I built / implemented / tested' while giving fair team credit.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "communication.project-summary",
+      "interview.project-explanation"
+    ],
+    "prerequisites": [
+      "structured-project-summary"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot vague 'we' statements that hide individual work",
+      "Credit teammates briefly before zooming into your own component",
+      "Write a truthful 3-sentence ownership statement"
+    ],
+    "method_tag": "Pushed Output + Evidence Framing",
+    "method_note": "Forces active role delineation (Swain, 2005) so learners stop defaulting to vague 'we' narratives.",
+    "introduction": "In group college projects, saying only 'we built the whole platform' forces interviewers to guess whether you wrote the code or only made slides. A strong answer gives one line of team context, then switches cleanly to 'I personally built…'.",
+    "example": {
+      "label": "Worked example",
+      "before": "We built an AI wellness app with a team of three and we did the backend and UI.",
+      "after": "Our team of three built a study wellness app. While my teammates handled UI design and audio prompts, I built the OpenCV drowsiness-detection module and wrote its calibration tests.",
+      "explanation": "One short clause credits teammates cleanly, and the main clause isolates exact personal ownership."
+    },
+    "exercises": [
+      {
+        "id": "ppo-1",
+        "type": "choice",
+        "prompt": "Which answer makes the candidate's personal engineering ownership unmistakable?",
+        "options": [
+          {
+            "id": "a",
+            "label": "We made a campus PWA with Cloudflare Workers and D1."
+          },
+          {
+            "id": "b",
+            "label": "In a two-person team, I designed the D1 schema and built the attendance calculator API."
+          },
+          {
+            "id": "c",
+            "label": "Everyone helped with everything on the project."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Naming the exact boundary ('D1 schema and attendance calculator API') lets the interviewer ask concrete follow-ups.",
+        "learning_outcome": "Select the clearest option for: Which answer makes the candidate's personal engineering ownership unmistakable?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.project-summary",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "ppo-order",
+        "type": "ordering",
+        "prompt": "Order these parts into a balanced team-to-individual ownership statement.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "Our three-member team built a local interview coach."
+          },
+          {
+            "id": "b",
+            "label": "My teammates focused on scenario writing and visual layout."
+          },
+          {
+            "id": "c",
+            "label": "I implemented the SQLite persistence layer and automated backup tests."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "Team goal -> Teammate boundary -> Your concrete artifacts.",
+        "learning_outcome": "Arrange parts into a coherent structure: Order these parts into a balanced team-to-individual ownership statement.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.project-summary",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "ownership-faded-cloze",
+        "type": "cloze_completion",
+        "prompt": "Worked-example fading: separate your personal ownership from team context.",
+        "template": "While the team planned the UI, I personally ___ the SQLite API and ___ automated tests.",
+        "answer": [
+          "built",
+          "wrote"
+        ],
+        "explanation": "Following a brief team frame with 'I personally built/wrote...' makes individual ownership unmistakable.",
+        "learning_outcome": "Complete a faded personal-ownership engineering statement.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.project-summary",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "ppo-write",
+        "type": "short_response",
+        "prompt": "Rewrite your role in a real group or solo project in 2–3 sentences, naming at least two concrete artifacts you personally built or tested.",
+        "placeholder": "In my project…, I personally built… and verified…",
+        "guidance": "Check that every verb in your second sentence has 'I' as the subject and names a real module, query, script, or test. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Rewrite your role in a real group or solo project in 2–3 sentences, naming at least two concrete artifacts you personally built or tested.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.project-summary",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "roediger-karpicke-2006"
+        ],
+        "example_to_compare": "In our second-semester project SentiFlow, my teammates designed the UI and audio module, while I implemented the OpenCV drowsiness-detection script and tested it under low-light webcam conditions."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "project-architecture-walkthrough",
+    "version": "1.0.0",
+    "track_id": "project-communication",
+    "unit_id": "project-structure",
+    "level_id": "developing",
+    "title": "Explain architecture in three clear layers",
+    "summary": "Walk an interviewer through how data moves from user input to core logic/storage and back out.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "communication.project-summary",
+      "interview.project-explanation"
+    ],
+    "prerequisites": [
+      "project-personal-ownership"
+    ],
+    "source_ids": [
+      "dunlosky-2013-techniques",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Avoid listing disconnected buzzwords without flow",
+      "Trace one real user request end-to-end across 3 layers",
+      "Deliver a clean 45-second architecture walkthrough"
+    ],
+    "method_tag": "Self-Explanation Sequencing",
+    "method_note": "Applies Dunlosky et al.'s (2013) self-explanation principle: narrating causal data flow exposes gaps better than memorizing tech stacks.",
+    "introduction": "Weak project explanations list technologies alphabetically ('HTML, CSS, Python, SQLite'). Strong explanations trace ONE real user request end-to-end: (1) Client/Input -> (2) Server/Processing -> (3) Storage/Output.",
+    "example": {
+      "label": "Worked example",
+      "before": "My project uses FastAPI, SQLite, JavaScript, JSON, and Vosk.",
+      "after": "When a learner stops recording, the browser sends the audio blob to a FastAPI endpoint. FastAPI decodes it in memory with ffmpeg, passes PCM audio to Vosk for transcription, and returns editable text—without writing raw audio to disk.",
+      "explanation": "Tracing one real request shows *why* each technology exists and how pieces connect."
+    },
+    "exercises": [
+      {
+        "id": "paw-1",
+        "type": "choice",
+        "prompt": "Which architecture summary actually explains how the system works?",
+        "options": [
+          {
+            "id": "a",
+            "label": "We used Python, SQLite, REST, JSON, and Playwright."
+          },
+          {
+            "id": "b",
+            "label": "The browser submits form JSON to FastAPI, which validates fields with Pydantic, saves rows transactionally in SQLite, and returns the updated state."
+          },
+          {
+            "id": "c",
+            "label": "It is a very modern and scalable full-stack application."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Tracing a single request from input to validation, storage, and response proves real system understanding.",
+        "learning_outcome": "Select the clearest option for: Which architecture summary actually explains how the system works?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.project-summary",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "paw-order",
+        "type": "ordering",
+        "prompt": "Put this end-to-end request walkthrough into logical execution order.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "The client sends a POST request with the learner's answer."
+          },
+          {
+            "id": "b",
+            "label": "FastAPI validates length limits and question order."
+          },
+          {
+            "id": "c",
+            "label": "SQLite inserts the answer inside a transaction."
+          },
+          {
+            "id": "d",
+            "label": "The API returns the next prompt or completed feedback report."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "explanation": "Follow the exact lifecycle of a single request: Input -> Validation -> Persistence -> Response.",
+        "learning_outcome": "Arrange parts into a coherent structure: Put this end-to-end request walkthrough into logical execution order.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.project-summary",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "paw-trace",
+        "type": "short_response",
+        "prompt": "Trace ONE core user action in your own project in 3–4 sentences (Input -> Processing -> Storage/Response).",
+        "placeholder": "When a user…, the frontend sends… The backend… Finally,…",
+        "guidance": "Keep it concrete: mention what enters the system, what transforms or validates it, and what comes back. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Trace ONE core user action in your own project in 3–4 sentences (Input -> Processing -> Storage/Response).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.project-summary",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "swain-output-hypothesis"
+        ],
+        "example_to_compare": "When a student requests a backup, the browser calls /api/data/export. FastAPI reads all user tables from SQLite, verifies row limits, and streams a downloadable JSON file with no-store headers."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  }
+]

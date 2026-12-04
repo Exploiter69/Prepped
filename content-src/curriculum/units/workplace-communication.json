@@ -1,0 +1,388 @@
+[
+  {
+    "id": "workplace-daily-standup",
+    "version": "1.0.0",
+    "track_id": "project-communication",
+    "unit_id": "workplace-communication",
+    "level_id": "foundation",
+    "title": "Give a crisp 45-second daily standup",
+    "summary": "Deliver clear engineering status updates using Completed, Next, and Blocker without rambling.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity"
+    ],
+    "prerequisites": [
+      "structured-project-summary"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011"
+    ],
+    "learning_outcomes": [
+      "Structure a standup into Done, Next, and Blocker",
+      "Flag a blocker early with what you already tried",
+      "Keep routine updates under 45 seconds"
+    ],
+    "method_tag": "Workplace Task Simulation",
+    "method_note": "Applies Nation's Meaning-Focused Output to the single most common daily workplace speaking task for junior engineers.",
+    "introduction": "On day one of an internship or full-time engineering job, your first daily speaking habit is the team standup. Great standups skip play-by-play stories ('first I opened VS Code…') and focus strictly on outcomes, next deliverable, and concrete blockers.",
+    "example": {
+      "label": "Worked example",
+      "before": "Yesterday I spent four hours reading docs and fighting some weird import error and I'm still kind of stuck.",
+      "after": "Yesterday I finished the profile API tests. Today I'm wiring the backup restore validation. One blocker: SQLite WAL permissions fail in our CI container—I tested chmod 600 locally and would appreciate 5 minutes after standup to check the runner config.",
+      "explanation": "Concise Done -> Next -> Specific Blocker (plus what you already tried) respects everyone's time."
+    },
+    "exercises": [
+      {
+        "id": "wds-1",
+        "type": "choice",
+        "prompt": "Which standup blocker is most helpful to your engineering lead?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Everything is broken and nothing works."
+          },
+          {
+            "id": "b",
+            "label": "I'm blocked on CORS headers for the local preview; I checked the FastAPI middleware logs and need a quick review after standup."
+          },
+          {
+            "id": "c",
+            "label": "No blockers! (even though you have been stuck for two days)"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Naming the exact issue, what you already checked, and a quick follow-up request solves blockers fast.",
+        "learning_outcome": "Select the clearest option for: Which standup blocker is most helpful to your engineering lead?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011"
+        ]
+      },
+      {
+        "id": "wds-order",
+        "type": "ordering",
+        "prompt": "Arrange this standup update in the standard crisp sequence.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "Done: Merged the TTS speed parameter and updated voice route tests."
+          },
+          {
+            "id": "b",
+            "label": "Next: Wiring the speed slider into the Profile preferences panel."
+          },
+          {
+            "id": "c",
+            "label": "Blocker: None right now; ready for review by 4 PM."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "Done -> Next -> Blocker keeps standups predictable and under 45 seconds.",
+        "learning_outcome": "Arrange parts into a coherent structure: Arrange this standup update in the standard crisp sequence.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011"
+        ]
+      },
+      {
+        "id": "wds-write",
+        "type": "short_response",
+        "prompt": "Write a realistic 3-sentence standup update based on your actual coursework or project work today (Done, Next, Blocker).",
+        "placeholder": "Yesterday I… Today I'm… Blocker:…",
+        "guidance": "Time yourself reading it aloud—aim for 25 to 45 seconds. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Write a realistic 3-sentence standup update based on your actual coursework or project work today (Done, Next, Blocker).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011"
+        ],
+        "example_to_compare": "Yesterday I finished the linked-list insertion lab and tested edge cases for empty lists. Today I'm implementing binary search tree traversal for the practical exam. No blockers right now."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "workplace-code-review-talk",
+    "version": "1.0.0",
+    "track_id": "project-communication",
+    "unit_id": "workplace-communication",
+    "level_id": "developing",
+    "title": "Discuss code reviews constructively",
+    "summary": "Give specific, non-personal code feedback and respond calmly when your own code is critiqued.",
+    "estimated_minutes": 6,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity"
+    ],
+    "prerequisites": [
+      "workplace-daily-standup"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Focus review comments on the code and risk, never the person",
+      "Ask curious questions ('What happens if…?') instead of issuing blunt commands",
+      "Respond professionally to feedback on your own pull request"
+    ],
+    "method_tag": "Pragmatic Output Practice",
+    "method_note": "Develops professional pragmatics and constructive tone through realistic pull-request dialogue prompts.",
+    "introduction": "Junior engineers often either sound overly blunt ('This code is wrong') or get defensive when receiving review comments. Constructive review language separates the *author* from the *artifact* and explains the concrete risk.",
+    "example": {
+      "label": "Worked example",
+      "before": "You wrote this query wrong and it will break production.",
+      "after": "Could we parameterise this SQL query? Right now string interpolation could risk injection if the filter ever accepts free text.",
+      "explanation": "Focusing on the code ('this query'), explaining the risk, and offering a concrete suggestion keeps teams collaborative."
+    },
+    "exercises": [
+      {
+        "id": "wcr-give",
+        "type": "choice",
+        "prompt": "Which code review comment is clearest and most constructive?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Why did you write this so messily?"
+          },
+          {
+            "id": "b",
+            "label": "Consider checking for an empty list before indexing `items[0]` here—otherwise a new learner with zero cards hits a TypeError."
+          },
+          {
+            "id": "c",
+            "label": "Fix line 42."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Names the exact line/condition, explains the failure mode, and suggests the concrete guard.",
+        "learning_outcome": "Select the clearest option for: Which code review comment is clearest and most constructive?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "wcr-receive",
+        "type": "choice",
+        "prompt": "A senior reviewer points out a race condition in your pull request. What is the best response?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Good catch—I missed that case when navigation interrupts recording. I'll add a generation guard and a regression test."
+          },
+          {
+            "id": "b",
+            "label": "It works on my machine so it doesn't matter."
+          },
+          {
+            "id": "c",
+            "label": "Sorry, I'm terrible at JavaScript."
+          }
+        ],
+        "answer": "a",
+        "explanation": "Acknowledge the technical catch objectively, state the fix, and skip self-deprecation or defensiveness.",
+        "learning_outcome": "Select the clearest option for: A senior reviewer points out a race condition in your pull request. What is the best response?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "wcr-write",
+        "type": "short_response",
+        "prompt": "Write a polite, specific code-review comment asking a teammate to avoid storing an API key inside frontend JavaScript.",
+        "placeholder": "One security suggestion here:…",
+        "guidance": "Explain *why* it matters (keys in frontend JS are exposed to anyone inspecting the browser) and suggest moving it server-side. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Write a polite, specific code-review comment asking a teammate to avoid storing an API key inside frontend JavaScript.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "nation-four-strands"
+        ],
+        "example_to_compare": "One security note here: keeping the API key in frontend JS exposes it in browser dev tools. Could we move the provider call behind a FastAPI route and read the key from a server-side environment variable instead?"
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "workplace-written-to-spoken",
+    "version": "1.0.0",
+    "track_id": "project-communication",
+    "unit_id": "workplace-communication",
+    "level_id": "developing",
+    "title": "Turn technical notes into spoken briefings",
+    "summary": "Convert dense PR descriptions, bug reports, or emails into clear 30-second verbal summaries.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity"
+    ],
+    "prerequisites": [
+      "workplace-code-review-talk"
+    ],
+    "source_ids": [
+      "roediger-karpicke-2006",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Lead with the headline decision or outcome first (bottom line up front)",
+      "Avoid reading code symbols or long paragraphs verbatim aloud",
+      "Summarise a technical ticket cleanly in three spoken beats"
+    ],
+    "method_tag": "Synthesis & Transfer",
+    "method_note": "Practises cross-modal transfer (reading technical notes -> generating crisp BLUF spoken summaries).",
+    "introduction": "Written engineering notes often build up from background details to a conclusion at the bottom. In spoken meetings, flip the order: **Bottom Line Up Front (BLUF)** — state the decision or status first, then give the 1–2 supporting facts.",
+    "example": {
+      "label": "Worked example",
+      "before": "Reading a 12-line bug ticket word-for-word in a meeting.",
+      "after": "The short version: backup restore failed on v3 files due to three new columns. The fix is merged and tested, so existing learners can upgrade safely.",
+      "explanation": "Leading with the headline lets busy teammates immediately know whether action is needed."
+    },
+    "exercises": [
+      {
+        "id": "wws-bluf",
+        "type": "choice",
+        "prompt": "Which spoken opening follows Bottom Line Up Front (BLUF) for a release check-in?",
+        "options": [
+          {
+            "id": "a",
+            "label": "So on Tuesday I started looking at GitHub Actions, and then on Wednesday I checked Python 3.11…"
+          },
+          {
+            "id": "b",
+            "label": "The release branch is green—all 230 tests pass, and one optional manual check remains on Safari."
+          },
+          {
+            "id": "c",
+            "label": "Let me read the entire changelog from line 1."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Headline status first ('green, 230 tests pass'), then the single remaining nuance.",
+        "learning_outcome": "Select the clearest option for: Which spoken opening follows Bottom Line Up Front (BLUF) for a release check-in?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "wws-order",
+        "type": "ordering",
+        "prompt": "Arrange this spoken briefing in BLUF order.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "Headline: We can ship the dark theme today with zero schema risk."
+          },
+          {
+            "id": "b",
+            "label": "Detail: Preferences persist in a small additive table, and legacy v3/v4 restores still pass."
+          },
+          {
+            "id": "c",
+            "label": "Next step: Please pull the branch and do a 2-minute visual check before merge."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "Headline -> Key Evidence -> Clear Ask.",
+        "learning_outcome": "Arrange parts into a coherent structure: Arrange this spoken briefing in BLUF order.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "wws-produce",
+        "type": "short_response",
+        "prompt": "Convert this dense note into a 2-sentence spoken BLUF update: 'We ran pytest after adding speaking analytics and found two innerHTML calls flagged by test_release_hardening. Replaced them with createElement and textContent. Now 230/230 tests pass.'",
+        "placeholder": "Quick update:…",
+        "guidance": "Start with the headline ('All 230 tests are passing now…') and mention the fix cleanly in plain English. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Convert this dense note into a 2-sentence spoken BLUF update: 'We ran pytest after adding speaking analytics and found two innerHTML calls flagged by test_release_hardening. Replaced them with createElement and textContent. Now 230/230 tests pass.'",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "nation-four-strands"
+        ],
+        "example_to_compare": "Quick update: all 230 checks are green now. Our security test caught two innerHTML calls in the comparison view, and replacing them with safe DOM nodes resolved it."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  }
+]

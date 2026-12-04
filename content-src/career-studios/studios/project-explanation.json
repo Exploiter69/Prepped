@@ -1,0 +1,1758 @@
+{
+  "id": "project-explanation",
+  "title": "Project Explanation Studio",
+  "category": "Project interview",
+  "description": "Explain a project clearly, distinguish your own contribution, discuss technical decisions, and describe evidence and limitations.",
+  "estimated_minutes": 12,
+  "question_count": 4,
+  "skills": [
+    "Project framing",
+    "Personal contribution",
+    "Technical decisions",
+    "Testing and evidence",
+    "Reflection"
+  ],
+  "questions": [
+    {
+      "id": "project-overview",
+      "prompt": "Choose one project. What problem does it address, who is it for, and what does it do?",
+      "followup": {
+        "prompt": "What is one concrete user journey that shows the problem and how your project addresses it?",
+        "prompts": {
+          "guided": "What problem were you trying to solve? Who experiences it, and what does your project help them do?",
+          "standard": "What is one concrete user journey that shows the problem and how your project addresses it?",
+          "challenging": "What evidence supports the problem being worth solving, and what alternative solution did you reject?"
+        },
+        "simpler_prompt": "Describe one user journey. What does the user do, and how does your project help?",
+        "clarification": "Start with the user's first step, then explain what your project changes for them."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Can you walk me through one specific user journey, from the user's problem to what they do in your project?",
+        "simpler_prompt": "Describe one user journey. What does the user do, and how does your project help?",
+        "clarification": "Start with the user's first step, then explain what your project changes for them."
+      },
+      "simpler_prompt": "What problem does your project solve? Who uses it? What can they do with it?",
+      "clarification": "Think of one person who uses the project. What do they need, and how does your project help?",
+      "skill_ids": [
+        "communication.project-summary"
+      ],
+      "learning_outcome": "State the project's problem, intended users, and main capability.",
+      "tier": "easy",
+      "topic": "Problem & Scope",
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Can you walk me through one specific user journey, from the user's problem to what they do in your project?"
+        },
+        "by_pace": {
+          "guided": "What problem were you trying to solve? Who experiences it, and what does your project help them do?",
+          "standard": "What is one concrete user journey that shows the problem and how your project addresses it?",
+          "challenging": "What evidence supports the problem being worth solving, and what alternative solution did you reject?"
+        },
+        "bar_raiser_probe": "What evidence proved users actually cared about this problem, and what existing alternative did they stop using?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "We built a full-stack web application using React, Node, and MongoDB that helps students with college work and has login and dashboard features.",
+          "callouts": [
+            "Opens with buzzword stack instead of user problem",
+            "Hides behind 'we' and never names a concrete workflow"
+          ]
+        },
+        "average": {
+          "transcript": "Our project is a campus notice and placement tracker for B.Tech students. It puts announcements, deadlines, and attendance tools in one dashboard so students don't miss updates.",
+          "callouts": [
+            "Clear user and problem statement",
+            "Missing personal ownership and concrete proof of how it improves the workflow"
+          ]
+        },
+        "strong": {
+          "transcript": "Campus notices at my college were scattered across six WhatsApp groups, so students routinely missed lab deadlines. I built a local-first web companion for 300+ peers that parses announcements into a searchable timeline with exam countdowns, cutting notice lookup from scrolling 200 messages to one 3-second search.",
+          "callouts": [
+            "Leads with sharp user pain instead of tech buzzwords",
+            "Clear personal ownership ('I built')",
+            "Concrete before-to-after workflow proof and crisp close"
+          ]
+        }
+      }
+    },
+    {
+      "id": "personal-contribution",
+      "prompt": "What did you personally design, build, or verify? Be clear about your own work versus the team's work.",
+      "followup": {
+        "prompt": "Pick one part you personally implemented. What did you change, and how can someone verify it?",
+        "prompts": {
+          "guided": "Which part did you personally work on? What did you do first, and what changed?",
+          "standard": "Pick one part you personally implemented. What did you change, and how can someone verify it?",
+          "challenging": "What was the hardest engineering decision in your contribution, and how would you defend it in a code review?"
+        },
+        "simpler_prompt": "What part did you build yourself? How could someone check that it works?",
+        "clarification": "Name your own change and one file, feature, test, or result that could verify it."
+      },
+      "contextual_followup": {
+        "trigger": "no_first_person_action",
+        "prompt": "Which exact change did you personally make, and what file, feature, or test would let someone verify it?",
+        "simpler_prompt": "What change did you make yourself? How could someone check it?",
+        "clarification": "Name your own change and one file, feature, test, or result that could verify it."
+      },
+      "simpler_prompt": "What work did you do yourself? What did you build, design, or test?",
+      "clarification": "Separate your own work from the team's work. Name one thing you personally changed.",
+      "skill_ids": [
+        "interview.project-explanation"
+      ],
+      "learning_outcome": "Identify one specific contribution and how it can be verified.",
+      "tier": "easy",
+      "topic": "Personal Ownership",
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_first_person_action",
+          "cue_label": "your personal action",
+          "prompt": "Which exact change did you personally make, and what file, feature, or test would let someone verify it?"
+        },
+        "by_pace": {
+          "guided": "Which part did you personally work on? What did you do first, and what changed?",
+          "standard": "Pick one part you personally implemented. What did you change, and how can someone verify it?",
+          "challenging": "What was the hardest engineering decision in your contribution, and how would you defend it in a code review?"
+        },
+        "bar_raiser_probe": "If I open git blame on your repository right now, which two files show your cleanest engineering work and why?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I worked on the backend and frontend along with my three teammates, and we all contributed to coding, testing, and making the final PPT.",
+          "callouts": [
+            "Zero boundary between personal work and team work",
+            "No verifiable file, endpoint, or test mentioned"
+          ]
+        },
+        "average": {
+          "transcript": "In our three-person team, I handled the backend APIs and SQLite database while my teammates worked on the UI screens and slides.",
+          "callouts": [
+            "Separates broad module ownership",
+            "Still too high-level—doesn't name a specific component or verification proof"
+          ]
+        },
+        "strong": {
+          "transcript": "While my teammate owned the frontend styling, I personally designed the SQLite schema, wrote the FastAPI spaced-repetition endpoints in memory.py, and added 18 pytest cases covering duplicate detection and schema migrations—so any reviewer can verify my exact commits and passing test suite.",
+          "callouts": [
+            "Explicitly separates teammate vs. personal ownership",
+            "Names concrete modules and exact engineering artifacts",
+            "Anchors ownership in repeatable verification tests"
+          ]
+        }
+      }
+    },
+    {
+      "id": "technical-decision",
+      "prompt": "Describe one important technical decision. What alternatives or constraints did you consider?",
+      "followup": {
+        "prompt": "If the main constraint changed, what would you reconsider and why?",
+        "prompts": {
+          "guided": "What options did you have, and what made you choose this one?",
+          "standard": "If the main constraint changed, what would you reconsider and why?",
+          "challenging": "What failure mode or scale limit could invalidate this choice, and how would you test that?"
+        },
+        "simpler_prompt": "What made you choose this option instead of another one?",
+        "clarification": "Think about one constraint, such as time, complexity, reliability, or resources."
+      },
+      "contextual_followup": {
+        "trigger": "no_reasoning_marker",
+        "prompt": "What constraint or trade-off led you to choose this option over the alternative?",
+        "simpler_prompt": "What made you choose this option instead of another one?",
+        "clarification": "Think about one constraint, such as time, complexity, reliability, or resources."
+      },
+      "simpler_prompt": "What technical choice did you make? What other options did you consider?",
+      "clarification": "Name the choice, one alternative, and the main reason for choosing it.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Explain one design choice, alternative, and relevant constraint.",
+      "tier": "medium",
+      "topic": "Technical Trade-Offs",
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reasoning_marker",
+          "cue_label": "your reasoning or trade-off",
+          "prompt": "What constraint or trade-off led you to choose this option over the alternative?"
+        },
+        "by_pace": {
+          "guided": "What options did you have, and what made you choose this one?",
+          "standard": "If the main constraint changed, what would you reconsider and why?",
+          "challenging": "What failure mode or scale limit could invalidate this choice, and how would you test that?"
+        },
+        "bar_raiser_probe": "If traffic jumped 50x tomorrow, which exact assumption behind that decision breaks first, and what is your migration path?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "We used SQLite because it was easy to set up and we already knew basic SQL from our semester DBMS lab.",
+          "callouts": [
+            "Justifies choice with 'it was easy' rather than engineering constraints",
+            "Names zero rejected alternatives or downsides"
+          ]
+        },
+        "average": {
+          "transcript": "We considered MongoDB and SQLite, and picked SQLite because our data was relational and it didn't need a separate database server.",
+          "callouts": [
+            "Mentions one alternative and a sensible reason",
+            "Misses the honest limitation and when you would reconsider it"
+          ]
+        },
+        "strong": {
+          "transcript": "I considered PostgreSQL and MongoDB, but chose embedded SQLite in WAL mode because zero-setup offline portability mattered more than multi-node concurrent writes. The trade-off is single-writer concurrency; if we moved to a multi-tenant cloud deployment, I'd swap the connection layer to Postgres using the same parameterized SQL.",
+          "callouts": [
+            "Explicitly names rejected alternatives",
+            "Ties architecture directly to product constraints",
+            "States honest limitation plus concrete evolution path"
+          ]
+        }
+      }
+    },
+    {
+      "id": "testing-limitations",
+      "prompt": "How did you test the project, what evidence do you have, and what remains incomplete?",
+      "followup": {
+        "prompt": "Tell me about one failure or limitation you found. How did you investigate it, and what would you do next?",
+        "prompts": {
+          "guided": "What did you test, what happened, and what is still not checked?",
+          "standard": "Tell me about one failure or limitation you found. How did you investigate it, and what would you do next?",
+          "challenging": "Which result is strongest evidence that it works, what does that evidence not prove, and what experiment comes next?"
+        },
+        "simpler_prompt": "Describe one problem or limitation you found. How did you investigate it?",
+        "clarification": "Explain what happened, what evidence you checked, and what you would try next."
+      },
+      "contextual_followup": {
+        "trigger": "no_evidence_marker",
+        "prompt": "What specific test or observation supports your claim, and what does that evidence still not prove?",
+        "simpler_prompt": "What test or observation supports your answer? What does it not prove?",
+        "clarification": "Explain what happened, what evidence you checked, and what you would try next."
+      },
+      "simpler_prompt": "How did you test the project? What did the tests show? What still needs work?",
+      "clarification": "Name one test or observation, its result, and one thing it does not prove.",
+      "skill_ids": [
+        "communication.clarity",
+        "interview.readiness"
+      ],
+      "learning_outcome": "Name a test or observation and state what it does not prove.",
+      "tier": "medium",
+      "topic": "Verification & Limits",
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_evidence_marker",
+          "cue_label": "a test, observation, or result",
+          "prompt": "What specific test or observation supports your claim, and what does that evidence still not prove?"
+        },
+        "by_pace": {
+          "guided": "What did you test, what happened, and what is still not checked?",
+          "standard": "Tell me about one failure or limitation you found. How did you investigate it, and what would you do next?",
+          "challenging": "Which result is strongest evidence that it works, what does that evidence not prove, and what experiment comes next?"
+        },
+        "bar_raiser_probe": "What is the highest-risk failure mode your current tests still do not catch, and how would you write a test for it?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "We tested all the pages manually before the demo, clicked every button, and everything worked properly without any errors.",
+          "callouts": [
+            "Relies solely on casual manual clicking",
+            "Claims 'no errors' and hides real limitations"
+          ]
+        },
+        "average": {
+          "transcript": "I wrote unit tests for the main API routes and tested edge cases like empty inputs. One limitation is that we haven't done load testing yet.",
+          "callouts": [
+            "Mentions automated tests and one honest gap",
+            "Doesn't state what the tests proved versus what remains unverified"
+          ]
+        },
+        "strong": {
+          "transcript": "I verified the backend with 45 automated pytest cases covering CRUD, duplicate rejection, and legacy schema migration, plus Playwright checks for the core flows. What those tests don't prove yet is multi-user contention under load or noisy-room mic accuracy, so my next step is adding a locust load test and audio-noise fixture suite.",
+          "callouts": [
+            "Names specific automated verification layers",
+            "Clearly separates what evidence proves vs. does not prove",
+            "Closes with concrete next engineering experiment"
+          ]
+        }
+      }
+    },
+    {
+      "id": "data-flow-walkthrough",
+      "tier": "easy",
+      "topic": "End-to-End Data Flow",
+      "prompt": "Trace one core user action in your project from the browser click all the way to storage and back.",
+      "followup": {
+        "prompt": "Where could that request fail along the path, and how does your UI show that failure cleanly?",
+        "prompts": {
+          "guided": "What does the user click first, what route receives it, and what gets saved?",
+          "standard": "Where could that request fail along the path, and how does your UI show that failure cleanly?",
+          "challenging": "Which hop in that trace adds the most latency today, and how did you measure it?"
+        },
+        "simpler_prompt": "Where could that step fail, and what does the user see?",
+        "clarification": "Name one validation, network, or database failure along the path."
+      },
+      "contextual_followup": {
+        "trigger": "no_sequence_marker",
+        "prompt": "Can you trace the exact sequence step-by-step—from UI event, through the API route, into storage, and back to the UI?",
+        "simpler_prompt": "Walk through the steps in order from click to database and back.",
+        "clarification": "Use First, Next, Then, Finally to keep the flow easy to follow."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_sequence_marker",
+          "cue_label": "the sequence of steps",
+          "prompt": "Can you trace the exact sequence step-by-step—from UI event, through the API route, into storage, and back to the UI?"
+        },
+        "by_pace": {
+          "guided": "What does the user click first, what route receives it, and what gets saved?",
+          "standard": "Where could that request fail along the path, and how does your UI show that failure cleanly?",
+          "challenging": "Which hop in that trace adds the most latency today, and how did you measure it?"
+        },
+        "bar_raiser_probe": "If the browser retries that exact POST request after a flaky Wi-Fi timeout, what prevents duplicate records?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "The user clicks save on the frontend, it hits our backend server, stores it in the database, and refreshes the page.",
+          "callouts": [
+            "Skips validation, serialization, and error paths",
+            "Too vague to prove real codebase familiarity"
+          ]
+        },
+        "average": {
+          "transcript": "When the user submits a card, the frontend sends a POST JSON request to /api/memory/items, FastAPI saves it to SQLite, and returns the created item so the JS updates the list.",
+          "callouts": [
+            "Clear high-level path with real route name",
+            "Doesn't mention validation, duplicate guards, or failure handling"
+          ]
+        },
+        "strong": {
+          "transcript": "First, submitting the form dispatches a JSON POST to /api/memory/items. Next, Pydantic trims and validates field lengths while the handler normalizes the front text to check for duplicates in SQLite. Then it inserts the row inside a transaction and returns HTTP 201 with the scheduled item; finally, the UI re-renders the queue or surfaces an inline 409 conflict without clearing the user's draft.",
+          "callouts": [
+            "Crisp sequential trace (First -> Next -> Then -> Finally)",
+            "Names validation, duplicate guard, status code, and UI state update",
+            "Demonstrates end-to-end ownership"
+          ]
+        }
+      },
+      "simpler_prompt": "Walk through one button click in your project: what happens from the UI to the backend and database?",
+      "clarification": "Pick one real action (like saving a form or submitting a query) and walk step-by-step in order.",
+      "skill_ids": [
+        "communication.project-summary",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Trace a single request sequentially from client action through backend validation, persistence, and response."
+    },
+    {
+      "id": "tech-stack-fit",
+      "tier": "easy",
+      "topic": "Stack Justification",
+      "prompt": "Why did you choose your primary language and framework for this project instead of a popular alternative?",
+      "followup": {
+        "prompt": "What friction did this framework create that the alternative might have avoided?",
+        "prompts": {
+          "guided": "What made this framework a practical fit for your project's goal?",
+          "standard": "What friction did this framework create that the alternative might have avoided?",
+          "challenging": "If you were starting over for a 10-engineer team, would you keep the same stack or switch—and why?"
+        },
+        "simpler_prompt": "What downside did you hit with your chosen framework?",
+        "clarification": "Name one limitation or friction point you actually experienced."
+      },
+      "contextual_followup": {
+        "trigger": "no_reasoning_marker",
+        "prompt": "What concrete project requirement or trade-off made you pick this stack over the alternative?",
+        "simpler_prompt": "Why did this stack fit better than the other option?",
+        "clarification": "Connect your choice using 'because' to a real constraint."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reasoning_marker",
+          "cue_label": "your reasoning or trade-off",
+          "prompt": "What concrete project requirement or trade-off made you pick this stack over the alternative?"
+        },
+        "by_pace": {
+          "guided": "What made this framework a practical fit for your project's goal?",
+          "standard": "What friction did this framework create that the alternative might have avoided?",
+          "challenging": "If you were starting over for a 10-engineer team, would you keep the same stack or switch—and why?"
+        },
+        "bar_raiser_probe": "Which part of your framework would be hardest to replace if you had to migrate away from it?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I used Python and FastAPI because Python is trending right now and everyone uses it for AI projects.",
+          "callouts": [
+            "Relies on hype instead of technical fit",
+            "No comparison with alternatives or trade-offs"
+          ]
+        },
+        "average": {
+          "transcript": "I picked FastAPI over Flask because FastAPI has built-in Pydantic validation and async support, which made writing API routes faster.",
+          "callouts": [
+            "Valid technical reasons",
+            "No mention of project-specific fit or downsides"
+          ]
+        },
+        "strong": {
+          "transcript": "I chose FastAPI over Node/Express because our local speech-to-text and TTS wrappers already lived in Python, avoiding an extra IPC bridge. FastAPI gave me automatic Pydantic schema validation at the API boundary. The trade-off is Python's single-process GIL for CPU-bound work, which I handle by isolating blocking voice calls outside the event loop.",
+          "callouts": [
+            "Ties stack directly to ecosystem/architecture constraint",
+            "Names rejected alternative (Node/Express)",
+            "Calls out GIL trade-off and mitigation cleanly"
+          ]
+        }
+      },
+      "simpler_prompt": "Why did you pick your main language and framework instead of another option?",
+      "clarification": "Connect the stack choice to a real requirement (speed, ecosystem, local runtime, or team skill).",
+      "skill_ids": [
+        "interview.project-explanation",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Justify a stack choice using project constraints and an honest trade-off."
+    },
+    {
+      "id": "api-contract-design",
+      "tier": "easy",
+      "topic": "API & Interface Design",
+      "prompt": "How did you structure your API endpoints, status codes, and error responses so the frontend stays predictable?",
+      "followup": {
+        "prompt": "How do you evolve an endpoint response without breaking older clients or saved views?",
+        "prompts": {
+          "guided": "Pick one endpoint and describe its request body and success response.",
+          "standard": "How do you evolve an endpoint response without breaking older clients or saved views?",
+          "challenging": "When would you return 400 vs. 409 vs. 422, and how did you enforce that consistently?"
+        },
+        "simpler_prompt": "How did you keep error responses consistent across endpoints?",
+        "clarification": "Name two HTTP status codes you used and what each signals."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Can you give one concrete endpoint example showing its input validation, success status code, and error response?",
+        "simpler_prompt": "Give one real API route and its status codes.",
+        "clarification": "Name the path, HTTP method, and one error case."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Can you give one concrete endpoint example showing its input validation, success status code, and error response?"
+        },
+        "by_pace": {
+          "guided": "Pick one endpoint and describe its request body and success response.",
+          "standard": "How do you evolve an endpoint response without breaking older clients or saved views?",
+          "challenging": "When would you return 400 vs. 409 vs. 422, and how did you enforce that consistently?"
+        },
+        "bar_raiser_probe": "What happens in your frontend if an endpoint unexpectedly returns non-JSON HTML (like a 502 proxy error)?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I made GET and POST APIs that return JSON, and if something fails it sends an error message.",
+          "callouts": [
+            "Generic answer with no concrete route or status codes",
+            "No validation or conflict handling mentioned"
+          ]
+        },
+        "average": {
+          "transcript": "I used REST routes like POST /api/memory/items returning 201 on create and 404 when an item isn't found, with FastAPI returning a detail field for errors.",
+          "callouts": [
+            "Good REST basics with real route",
+            "Doesn't show how the client handles validation/conflicts gracefully"
+          ]
+        },
+        "strong": {
+          "transcript": "I grouped routes by resource—for example, POST /api/memory/items returns 201 on creation, 422 via Pydantic for blank or oversized fields, and 409 with the existing_id on duplicates. On the frontend, a shared request helper parses error details safely with a fallback so the UI can open the existing item on 409 instead of showing a generic crash toast.",
+          "callouts": [
+            "Concrete route with exact HTTP semantics (201/409/422)",
+            "Shows thoughtful client-server error contract",
+            "Demonstrates real UX payoff from clean API design"
+          ]
+        }
+      },
+      "simpler_prompt": "How did you design your API routes and error messages for the frontend?",
+      "clarification": "Give one concrete route, HTTP status code, and error format from your project.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Explain an API contract with concrete HTTP semantics and error-handling behavior."
+    },
+    {
+      "id": "local-setup-onboarding",
+      "tier": "easy",
+      "topic": "Reproducibility & Setup",
+      "prompt": "If another engineer clones your repo today, how fast can they run it and verify it works?",
+      "followup": {
+        "prompt": "What hidden machine dependency broke when you ran it on a clean environment, and how did you fix it?",
+        "prompts": {
+          "guided": "What steps does a new developer take to start the app locally?",
+          "standard": "What hidden machine dependency broke when you ran it on a clean environment, and how did you fix it?",
+          "challenging": "How do you prevent secrets, local DB files, or platform-specific paths from leaking into git?"
+        },
+        "simpler_prompt": "What setup issue could trip up a new teammate?",
+        "clarification": "Think about virtual environments, env vars, database init, or OS differences."
+      },
+      "contextual_followup": {
+        "trigger": "no_evidence_marker",
+        "prompt": "How did you verify that a clean checkout actually installs and passes tests without hidden local state?",
+        "simpler_prompt": "How did you test your setup instructions on a clean environment?",
+        "clarification": "Mention a script, CI workflow, or fresh-env test."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_evidence_marker",
+          "cue_label": "a test, observation, or result",
+          "prompt": "How did you verify that a clean checkout actually installs and passes tests without hidden local state?"
+        },
+        "by_pace": {
+          "guided": "What steps does a new developer take to start the app locally?",
+          "standard": "What hidden machine dependency broke when you ran it on a clean environment, and how did you fix it?",
+          "challenging": "How do you prevent secrets, local DB files, or platform-specific paths from leaking into git?"
+        },
+        "bar_raiser_probe": "If an optional binary dependency like ffmpeg or a voice model is missing on a user's laptop, what happens on startup?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "They just clone it from GitHub, install the packages, and run python main.py to open it on localhost.",
+          "callouts": [
+            "Skips dependency pinning, DB bootstrap, and verification",
+            "No proof it works outside the author's laptop"
+          ]
+        },
+        "average": {
+          "transcript": "We have a README, a .env.example file, and a pyproject.toml. After creating a venv and installing dependencies, you run uvicorn and the SQLite database auto-creates.",
+          "callouts": [
+            "Covers core reproducibility artifacts",
+            "Doesn't mention automated smoke check or graceful degradation"
+          ]
+        },
+        "strong": {
+          "transcript": "I wrapped setup and verification into a single bash script plus a GitHub Actions workflow so a clean checkout runs in under two minutes: create venv, install from pyproject.toml, auto-initialize the SQLite schema on boot, and run `prepped.sh verify` to execute the test suite and content linter. Optional voice models degrade gracefully to text mode so missing binaries never crash startup.",
+          "callouts": [
+            "Single reproducible path verified by CI",
+            "Explicit auto-bootstrap + verification command",
+            "Thoughtful graceful degradation for optional dependencies"
+          ]
+        }
+      },
+      "simpler_prompt": "How easy is it for someone else to clone and run your project from scratch?",
+      "clarification": "Describe your setup steps, environment config, and any verification script.",
+      "skill_ids": [
+        "communication.project-summary",
+        "interview.readiness"
+      ],
+      "learning_outcome": "Explain reproducible local onboarding and clean-environment verification."
+    },
+    {
+      "id": "demo-non-technical",
+      "tier": "easy",
+      "topic": "Non-Technical Pitch",
+      "prompt": "Explain your flagship project in 45 seconds to a hiring manager or recruiter who does not write code.",
+      "followup": {
+        "prompt": "If that recruiter asks why students wouldn't just use ChatGPT instead, how do you answer calmly?",
+        "prompts": {
+          "guided": "What everyday frustration does your user notice disappearing?",
+          "standard": "If that recruiter asks why students wouldn't just use ChatGPT instead, how do you answer calmly?",
+          "challenging": "How would you describe the measurable value of your project to a college principal deciding whether to pilot it?"
+        },
+        "simpler_prompt": "Why would a student choose your project over a generic tool?",
+        "clarification": "Focus on one clear difference a non-technical buyer immediately understands."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Can you describe one concrete moment of a real user getting value from your project, without using coding jargon?",
+        "simpler_prompt": "Give one simple user story without technical terms.",
+        "clarification": "Picture a student 10 minutes before an interview—what do they do in your app?"
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Can you describe one concrete moment of a real user getting value from your project, without using coding jargon?"
+        },
+        "by_pace": {
+          "guided": "What everyday frustration does your user notice disappearing?",
+          "standard": "If that recruiter asks why students wouldn't just use ChatGPT instead, how do you answer calmly?",
+          "challenging": "How would you describe the measurable value of your project to a college principal deciding whether to pilot it?"
+        },
+        "bar_raiser_probe": "If a recruiter interrupts after 20 seconds and asks 'So what makes yours different?', give a 1-sentence answer."
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "It's a FastAPI and SQLite PWA using FSRS-6 spaced repetition and Vosk offline speech recognition with a vanilla JS frontend.",
+          "callouts": [
+            "Pure jargon—non-technical listener tunes out in 5 seconds",
+            "Never states who benefits or why"
+          ]
+        },
+        "average": {
+          "transcript": "I built an interview practice app for college students where they can speak answers out loud, get tips on what to improve, and save phrases to revise later.",
+          "callouts": [
+            "Clear and jargon-free",
+            "Missing a vivid user moment and why existing tools fall short"
+          ]
+        },
+        "strong": {
+          "transcript": "Most college students freeze in interviews because they read answers silently instead of practicing aloud. I built an offline practice coach that asks real placement questions, listens to their spoken answer, flags vague phrasing like missing personal ownership, and schedules short daily revision before campus drives—so students walk into interviews already sounding clear and rehearsed.",
+          "callouts": [
+            "Zero technical jargon",
+            "Opens with relatable human problem",
+            "Concrete workflow and clear payoff in under 40 seconds"
+          ]
+        }
+      },
+      "simpler_prompt": "How would you explain your project to a non-technical recruiter in under a minute?",
+      "clarification": "Focus on who uses it, what pain it removes, and what outcome they notice—skip framework names.",
+      "skill_ids": [
+        "communication.project-summary",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Translate technical work into plain user value without jargon."
+    },
+    {
+      "id": "hardest-feature-built",
+      "tier": "easy",
+      "topic": "Hardest Feature Built",
+      "prompt": "Which single feature in your project took the longest to get right, and why was it trickier than expected?",
+      "followup": {
+        "prompt": "How did you break that feature down to verify each edge case systematically?",
+        "prompts": {
+          "guided": "What looked simple at first but turned out to have hidden edge cases?",
+          "standard": "How did you break that feature down to verify each edge case systematically?",
+          "challenging": "If you had to re-implement that feature cleanly from scratch today, what would you design differently first?"
+        },
+        "simpler_prompt": "How did you know the edge cases were actually fixed?",
+        "clarification": "Point to one concrete test or failure scenario you reproduced."
+      },
+      "contextual_followup": {
+        "trigger": "no_first_person_action",
+        "prompt": "What exact steps did you personally take to isolate and solve the tricky edge cases in that feature?",
+        "simpler_prompt": "What did you personally build or change to handle the tricky cases?",
+        "clarification": "Use 'I' statements for the debugging or design step you owned."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_first_person_action",
+          "cue_label": "your personal action",
+          "prompt": "What exact steps did you personally take to isolate and solve the tricky edge cases in that feature?"
+        },
+        "by_pace": {
+          "guided": "What looked simple at first but turned out to have hidden edge cases?",
+          "standard": "How did you break that feature down to verify each edge case systematically?",
+          "challenging": "If you had to re-implement that feature cleanly from scratch today, what would you design differently first?"
+        },
+        "bar_raiser_probe": "What trade-off did you accept to ship that feature reliably without making the code overly complex?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "The hardest part was building the login page and connecting the frontend to the backend because CORS gave errors.",
+          "callouts": [
+            "Trivial boilerplate problem framed as hardest engineering challenge",
+            "No depth on edge cases or verification"
+          ]
+        },
+        "average": {
+          "transcript": "The hardest feature was voice recording in the browser because switching tabs while recording caused overlapping audio streams. I added cleanup handlers when views change.",
+          "callouts": [
+            "Real engineering edge case",
+            "Could be sharper on exact mechanism and test proof"
+          ]
+        },
+        "strong": {
+          "transcript": "The trickiest feature I built was cancellable browser voice recording and transcription. The happy path took an hour, but users switching views mid-recording or double-clicking Record leaked active mic streams and appended stale transcripts to the next question. I introduced a monotonic request-ID guard with AbortController cancellation and verified clean teardown on view switches and pagehide events.",
+          "callouts": [
+            "Separates happy path from real engineering difficulty",
+            "Names exact concurrency/state mechanism (request ID + AbortController)",
+            "Clear ownership and verification"
+          ]
+        }
+      },
+      "simpler_prompt": "What was the hardest feature you built in this project, and what made it tricky?",
+      "clarification": "Focus on one real edge case or technical snag rather than the easiest happy path.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "interview.readiness"
+      ],
+      "learning_outcome": "Explain a non-trivial feature, its hidden edge cases, and personal verification."
+    },
+    {
+      "id": "schema-modeling-choice",
+      "tier": "medium",
+      "topic": "Database Schema Design",
+      "prompt": "Walk me through a key database schema or data-modeling choice you made in your project and why.",
+      "followup": {
+        "prompt": "What query pattern drove your indexing or primary-key choice, and what write trade-off did it add?",
+        "prompts": {
+          "guided": "What tables or fields are involved, and how do they connect?",
+          "standard": "What query pattern drove your indexing or primary-key choice, and what write trade-off did it add?",
+          "challenging": "How does your schema safely handle evolving requirements without breaking existing stored rows?"
+        },
+        "simpler_prompt": "Which query did your schema optimize for?",
+        "clarification": "Name the most frequent read query and how the schema supports it."
+      },
+      "contextual_followup": {
+        "trigger": "no_reasoning_marker",
+        "prompt": "Why did you structure those tables or columns that way instead of an alternative layout?",
+        "simpler_prompt": "What constraint made you choose this schema structure?",
+        "clarification": "Explain the trade-off between consistency, query speed, and simplicity."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reasoning_marker",
+          "cue_label": "your reasoning or trade-off",
+          "prompt": "Why did you structure those tables or columns that way instead of an alternative layout?"
+        },
+        "by_pace": {
+          "guided": "What tables or fields are involved, and how do they connect?",
+          "standard": "What query pattern drove your indexing or primary-key choice, and what write trade-off did it add?",
+          "challenging": "How does your schema safely handle evolving requirements without breaking existing stored rows?"
+        },
+        "bar_raiser_probe": "Show how you would migrate that table safely if a new NOT NULL column were required in production."
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "We created tables for users, sessions, and items with IDs and timestamps, and saved everything in SQLite.",
+          "callouts": [
+            "Describes generic tables without a single design decision",
+            "Zero mention of constraints, keys, or query patterns"
+          ]
+        },
+        "average": {
+          "transcript": "I separated career_sessions and career_turns with a foreign key and ON DELETE CASCADE, and added an index on session_id and turn_index so loading turns stays fast.",
+          "callouts": [
+            "Solid relational modeling and indexing",
+            "Doesn't explain snapshot preservation or trade-offs"
+          ]
+        },
+        "strong": {
+          "transcript": "I split career_sessions and career_turns with a foreign key on session_id plus a composite unique index on (session_id, turn_index) to guarantee turn ordering and fast ordered reads. I deliberately stored a snapshot of studio_json on each session row—trading a few kilobytes of duplication so future curriculum edits never corrupt an in-progress interview or historical review.",
+          "callouts": [
+            "Concrete relational constraint + composite index",
+            "Explains intentional denormalization (session snapshot) with clear reason",
+            "Explicitly states the storage-vs-integrity trade-off"
+          ]
+        }
+      },
+      "simpler_prompt": "Explain one database table or data structure decision you made in your project.",
+      "clarification": "Mention relationships, keys, indexes, or why you normalized or denormalized a field.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Defend a concrete schema design using query patterns and migration safety."
+    },
+    {
+      "id": "debugging-root-cause",
+      "tier": "medium",
+      "topic": "Methodical Root-Cause Debugging",
+      "prompt": "Tell me about a stubborn bug in your project where your first guess was wrong. How did you find the real root cause?",
+      "followup": {
+        "prompt": "What regression check did you add afterward so the same class of bug cannot silently return?",
+        "prompts": {
+          "guided": "What made you suspect your first hypothesis, and what disproved it?",
+          "standard": "What regression check did you add afterward so the same class of bug cannot silently return?",
+          "challenging": "How long did it take to isolate, and what diagnostic signal would have cut that time in half?"
+        },
+        "simpler_prompt": "How did you prove your fix solved the real root cause?",
+        "clarification": "Point to a log, failing test, or minimal reproduction."
+      },
+      "contextual_followup": {
+        "trigger": "no_evidence_marker",
+        "prompt": "What concrete log, stack trace, or reproduction test proved the actual root cause instead of guessing?",
+        "simpler_prompt": "What evidence showed you what was really going wrong?",
+        "clarification": "Name the exact check or output that revealed the bug."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_evidence_marker",
+          "cue_label": "a test, observation, or result",
+          "prompt": "What concrete log, stack trace, or reproduction test proved the actual root cause instead of guessing?"
+        },
+        "by_pace": {
+          "guided": "What made you suspect your first hypothesis, and what disproved it?",
+          "standard": "What regression check did you add afterward so the same class of bug cannot silently return?",
+          "challenging": "How long did it take to isolate, and what diagnostic signal would have cut that time in half?"
+        },
+        "bar_raiser_probe": "How do you decide when to stop patching symptoms and refactor the underlying state machine?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Once my API wasn't returning data, so I restarted the server and changed a few lines until it started working.",
+          "callouts": [
+            "Trial-and-error guessing with no root cause",
+            "No regression test or learning"
+          ]
+        },
+        "average": {
+          "transcript": "I had a bug where reviews showed the wrong due date. I first thought the FSRS math was wrong, then checked the database and realized naive timestamps weren't tagged UTC, so I fixed the timezone helper.",
+          "callouts": [
+            "Shows wrong first guess and real root cause",
+            "Missing reproduction test and prevention step"
+          ]
+        },
+        "strong": {
+          "transcript": "When cards kept appearing due right after review, I initially suspected the FSRS stability formula. Logging raw SQLite values disproved that: intervals were right, but legacy timestamps lacked a UTC offset so ISO string comparisons sorted inconsistently against '+00:00'. I normalized all timestamps to timezone-aware UTC in _parse_iso() and added a unit test using legacy pre-migration rows so it cannot regress.",
+          "callouts": [
+            "Clear Symptom -> Disproved Hypothesis -> Evidence -> Root Cause arc",
+            "Specific technical detail (timezone-naive ISO string comparison)",
+            "Locks in fix with targeted regression test"
+          ]
+        }
+      },
+      "simpler_prompt": "Describe a tricky bug where your first assumption turned out wrong, and how you tracked it down.",
+      "clarification": "Walk through Symptom -> Wrong hypothesis -> Diagnostic evidence -> Root cause -> Fix.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "interview.readiness"
+      ],
+      "learning_outcome": "Demonstrate hypothesis-driven debugging backed by evidence and regression prevention."
+    },
+    {
+      "id": "error-handling-fallback",
+      "tier": "medium",
+      "topic": "Resilience & Fallbacks",
+      "prompt": "How does your project behave when an external API, local model, or network call fails mid-flow?",
+      "followup": {
+        "prompt": "How do you avoid swallowing errors silently while still keeping error messages helpful and safe for users?",
+        "prompts": {
+          "guided": "Pick one dependency that can fail—how does your code detect and handle it?",
+          "standard": "How do you avoid swallowing errors silently while still keeping error messages helpful and safe for users?",
+          "challenging": "What happens if a dependency hangs for 30 seconds instead of failing immediately?"
+        },
+        "simpler_prompt": "How do you handle timeouts or unresponsive dependencies?",
+        "clarification": "Mention timeouts, abort signals, or fallback UI modes."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Give one concrete failure scenario in your project and trace exactly what the backend and UI do when it happens.",
+        "simpler_prompt": "Give one real example of a dependency failing in your app.",
+        "clarification": "Describe both the backend response and the user-visible fallback."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Give one concrete failure scenario in your project and trace exactly what the backend and UI do when it happens."
+        },
+        "by_pace": {
+          "guided": "Pick one dependency that can fail—how does your code detect and handle it?",
+          "standard": "How do you avoid swallowing errors silently while still keeping error messages helpful and safe for users?",
+          "challenging": "What happens if a dependency hangs for 30 seconds instead of failing immediately?"
+        },
+        "bar_raiser_probe": "How do you test failure paths locally when the dependency normally succeeds?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "We put try-catch blocks around our API calls and show 'Something went wrong' if there's an error.",
+          "callouts": [
+            "Generic catch-all hides real cause and gives user zero recovery path",
+            "No fallback or timeout strategy"
+          ]
+        },
+        "average": {
+          "transcript": "If the speech-to-text service isn't installed, the frontend checks /api/voice/status and tells the user to type their answer instead.",
+          "callouts": [
+            "Good graceful degradation example",
+            "Doesn't cover mid-request failures, timeouts, or preserving unsaved user input"
+          ]
+        },
+        "strong": {
+          "transcript": "In our Career Studio, local TTS or STT can be missing or slow. First, we probe /api/voice/status up front and keep typed input always enabled. If transcription fails mid-session or aborts on view change, we catch the exact HTTP error detail, preserve anything already typed in the textarea, re-enable the record button in a finally block, and surface a plain recovery message—verified with mocked failure tests in test_voice.py.",
+          "callouts": [
+            "Proactive capability check + mid-flight failure recovery",
+            "Protects user draft state and button lock state",
+            "Backed by automated failure-mode tests"
+          ]
+        }
+      },
+      "simpler_prompt": "What happens in your project when a dependency fails or times out?",
+      "clarification": "Name one concrete failure path and what the user experiences instead of a crash.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Describe graceful degradation, bounded timeouts, and safe user-facing error handling."
+    },
+    {
+      "id": "state-caching-invalidation",
+      "tier": "medium",
+      "topic": "State & Caching Trade-Offs",
+      "prompt": "Where do you hold client or server state in your project, and how do you keep it from going stale?",
+      "followup": {
+        "prompt": "Have you hit a stale-UI bug after an update or delete, and how did you fix it?",
+        "prompts": {
+          "guided": "What is the single source of truth for your main data?",
+          "standard": "Have you hit a stale-UI bug after an update or delete, and how did you fix it?",
+          "challenging": "If two browser tabs mutate the same local state concurrently, what breaks and how would you harden it?"
+        },
+        "simpler_prompt": "What happens if cached data goes out of sync with the database?",
+        "clarification": "Describe how you refresh or invalidate cached state after a write."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "What trade-off did you make between keeping state fast in memory versus re-fetching fresh state from storage?",
+        "simpler_prompt": "What is the downside of your current state or caching approach?",
+        "clarification": "Compare instant optimistic updates vs. server re-fetch consistency."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "What trade-off did you make between keeping state fast in memory versus re-fetching fresh state from storage?"
+        },
+        "by_pace": {
+          "guided": "What is the single source of truth for your main data?",
+          "standard": "Have you hit a stale-UI bug after an update or delete, and how did you fix it?",
+          "challenging": "If two browser tabs mutate the same local state concurrently, what breaks and how would you harden it?"
+        },
+        "bar_raiser_probe": "When would you introduce an in-memory LRU cache or Redis layer, and what invalidation strategy would you pair with it?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "We store everything in JavaScript variables and localStorage so it loads fast.",
+          "callouts": [
+            "No single source of truth—client state easily drifts from server",
+            "Zero invalidation strategy"
+          ]
+        },
+        "average": {
+          "transcript": "SQLite is our source of truth; after any create, edit, or review action in Memory, the frontend calls load() to re-fetch items, queue, and stats together.",
+          "callouts": [
+            "Clean server-authoritative pattern",
+            "Doesn't discuss the latency/payload trade-off or partial refresh option"
+          ]
+        },
+        "strong": {
+          "transcript": "SQLite is the strict source of truth for review schedules, while lightweight UI preferences like pinned project notes live in localStorage. After any mutation—install, review, or delete—the client re-fetches /items, /review/queue, and /stats in parallel via Promise.all so counts never drift. The trade-off is extra local HTTP round-trips on large decks, which is negligible on localhost (<5ms) and far safer than duplicating FSRS math in JS; if decks grew past 5,000 cards, I'd switch to paginated delta updates.",
+          "callouts": [
+            "Clear boundary between authoritative DB state and ephemeral browser state",
+            "Explains why re-fetch beats client-side math drift",
+            "Quantifies trade-off and names scale-up trigger"
+          ]
+        }
+      },
+      "simpler_prompt": "How do you manage state or caching in your project so users don't see outdated data?",
+      "clarification": "Explain one source of truth, where it is cached, and when it gets refreshed or invalidated.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Explain state ownership, cache freshness, and consistency trade-offs."
+    },
+    {
+      "id": "security-validation-boundary",
+      "tier": "medium",
+      "topic": "Security & Input Boundaries",
+      "prompt": "What security or privacy boundaries did you design into your project—even for a student or local app?",
+      "followup": {
+        "prompt": "If a malicious user uploads a crafted JSON backup or pasted script tag, how does your app stay safe?",
+        "prompts": {
+          "guided": "What untrusted inputs enter your app, and how are they validated?",
+          "standard": "If a malicious user uploads a crafted JSON backup or pasted script tag, how does your app stay safe?",
+          "challenging": "What security risk still exists in your current threat model that you would fix before public multi-user launch?"
+        },
+        "simpler_prompt": "What security step would you add before exposing this app publicly?",
+        "clarification": "Think about authentication, rate limits, CSRF, or secret management."
+      },
+      "contextual_followup": {
+        "trigger": "no_evidence_marker",
+        "prompt": "Which concrete security control in your codebase can you point to—and how did you test it?",
+        "simpler_prompt": "Name one concrete security check you implemented and tested.",
+        "clarification": "Mention parameterized queries, DOM textContent vs innerHTML, or PII redaction tests."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_evidence_marker",
+          "cue_label": "a test, observation, or result",
+          "prompt": "Which concrete security control in your codebase can you point to—and how did you test it?"
+        },
+        "by_pace": {
+          "guided": "What untrusted inputs enter your app, and how are they validated?",
+          "standard": "If a malicious user uploads a crafted JSON backup or pasted script tag, how does your app stay safe?",
+          "challenging": "What security risk still exists in your current threat model that you would fix before public multi-user launch?"
+        },
+        "bar_raiser_probe": "Why is avoiding innerHTML with user strings more reliable than trying to regex-strip <script> tags?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Since our app runs locally on localhost, security isn't really a concern yet, though we didn't hardcode passwords.",
+          "callouts": [
+            "Dismisses security hygiene because it's local",
+            "Misses XSS, SQL injection, and backup import validation"
+          ]
+        },
+        "average": {
+          "transcript": "I used parameterized SQL queries in SQLite, Pydantic models for request validation, and textContent instead of innerHTML so user inputs can't execute scripts.",
+          "callouts": [
+            "Three strong concrete practices",
+            "Doesn't cover backup/import sanitization or what's still missing for multi-user deployment"
+          ]
+        },
+        "strong": {
+          "transcript": "Even on a local-first app, I enforced defense-in-depth at three boundaries: Pydantic length and enum validation on every API payload, strictly parameterized SQLite queries, and DOM textContent rendering (no raw innerHTML) to eliminate XSS. For mentor exports, I built a regex PII stripper verified by test_phase3_studios.py to mask emails, phones, and roll numbers. Before public cloud hosting, I would add HttpOnly session auth, CSRF protection, and per-IP rate limiting.",
+          "callouts": [
+            "Concrete layered controls (API, SQL, DOM, PII)",
+            "Ties controls to real automated test coverage",
+            "Honest threat-model boundary for future cloud deployment"
+          ]
+        }
+      },
+      "simpler_prompt": "How did you protect user data and validate inputs in your project?",
+      "clarification": "Name concrete defenses: input bounds, parameterized SQL, XSS avoidance, or PII stripping.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "interview.readiness"
+      ],
+      "learning_outcome": "Identify concrete input, storage, and rendering security boundaries and remaining gaps."
+    },
+    {
+      "id": "third-party-tradeoff",
+      "tier": "medium",
+      "topic": "Build vs. Buy Trade-Off",
+      "prompt": "Describe one part of your project you chose to build yourself versus one part where you relied on a library or service.",
+      "followup": {
+        "prompt": "Where did a third-party dependency surprise you with version breaks, size bloat, or missing features?",
+        "prompts": {
+          "guided": "Why was writing that piece yourself worth the effort?",
+          "standard": "Where did a third-party dependency surprise you with version breaks, size bloat, or missing features?",
+          "challenging": "How do you evaluate whether a dependency is safe to pull into a production codebase?"
+        },
+        "simpler_prompt": "What downside did relying on that external library bring?",
+        "clarification": "Think about bundle size, binary wheels, maintenance risk, or vendor lock-in."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "What trade-off drove your build-vs-buy decision—what did you gain and what cost did you accept?",
+        "simpler_prompt": "What was the trade-off of building it yourself versus using a package?",
+        "clarification": "Contrast control and zero dependencies against maintenance effort."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "What trade-off drove your build-vs-buy decision—what did you gain and what cost did you accept?"
+        },
+        "by_pace": {
+          "guided": "Why was writing that piece yourself worth the effort?",
+          "standard": "Where did a third-party dependency surprise you with version breaks, size bloat, or missing features?",
+          "challenging": "How do you evaluate whether a dependency is safe to pull into a production codebase?"
+        },
+        "bar_raiser_probe": "If that third-party library were abandoned tomorrow, how isolated is it inside your codebase?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I used libraries wherever possible because why reinvent the wheel when pip install does it in two seconds?",
+          "callouts": [
+            "Uncritical dependency sprawl",
+            "Shows zero awareness of maintenance, bloat, or isolation"
+          ]
+        },
+        "average": {
+          "transcript": "I used FastAPI for routing and Vosk for speech recognition because building those from scratch isn't practical, while I wrote the FSRS-6 scheduler myself in pure Python.",
+          "callouts": [
+            "Good concrete contrast",
+            "Needs sharper reasoning on why pure Python FSRS paid off and how Vosk is isolated"
+          ]
+        },
+        "strong": {
+          "transcript": "I deliberately wrote the FSRS-6 spaced-repetition scheduler (~100 lines of pure Python) myself instead of pulling an external package so I could add our Placement Date Cap, deterministic fuzzing, and easy-day rules without fighting library internals. Conversely, I delegated speech-to-text to Vosk/Whisper behind a clean adapter interface in voice/stt.py—accepting binary packaging weight while keeping the rest of the app decoupled from any single vendor.",
+          "callouts": [
+            "Smart boundary: core differentiating logic built in-house, heavy commodity ML delegated",
+            "Explicitly highlights adapter isolation",
+            "Clear trade-off reasoning"
+          ]
+        }
+      },
+      "simpler_prompt": "Give one example of something you built yourself and one thing you used a library for—and why.",
+      "clarification": "Compare control, learning value, maintenance cost, and edge-case complexity.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Reason pragmatically about build-vs-buy boundaries and dependency isolation."
+    },
+    {
+      "id": "scope-cut-deadline",
+      "tier": "medium",
+      "topic": "Scope Management Under Deadline",
+      "prompt": "Tell me about a time during your project when you had to cut scope or simplify a design to ship on time.",
+      "followup": {
+        "prompt": "Looking back, was cutting that feature the right call, or did it create tech debt later?",
+        "prompts": {
+          "guided": "How did you decide which features were must-have versus nice-to-have?",
+          "standard": "Looking back, was cutting that feature the right call, or did it create tech debt later?",
+          "challenging": "How did you communicate that scope trade-off to teammates or faculty reviewers without losing confidence?"
+        },
+        "simpler_prompt": "What did you protect even when time ran short?",
+        "clarification": "Mention core user flow, tests, or stability over extra half-baked features."
+      },
+      "contextual_followup": {
+        "trigger": "no_reasoning_marker",
+        "prompt": "What criteria did you use to decide what to keep in v1 and what to defer to v2?",
+        "simpler_prompt": "Why did you cut that specific feature instead of something else?",
+        "clarification": "Connect the decision to user impact and integration risk."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reasoning_marker",
+          "cue_label": "your reasoning or trade-off",
+          "prompt": "What criteria did you use to decide what to keep in v1 and what to defer to v2?"
+        },
+        "by_pace": {
+          "guided": "How did you decide which features were must-have versus nice-to-have?",
+          "standard": "Looking back, was cutting that feature the right call, or did it create tech debt later?",
+          "challenging": "How did you communicate that scope trade-off to teammates or faculty reviewers without losing confidence?"
+        },
+        "bar_raiser_probe": "What warning sign tells you three days early that a feature needs to be descoped before it wrecks the release?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "We didn't really cut anything; we just pulled two all-nighters before the submission and squeezed everything in.",
+          "callouts": [
+            "Glamorizes last-minute crunch over engineering judgment",
+            "Signals poor estimation and fragile code"
+          ]
+        },
+        "average": {
+          "transcript": "Before our college demo, we dropped real-time multiplayer sync because WebSockets had bugs, and focused on making the single-user offline mode work cleanly.",
+          "callouts": [
+            "Sensible prioritization",
+            "Missing proactive timeline, stakeholder communication, and verification result"
+          ]
+        },
+        "strong": {
+          "transcript": "Four days before our semester review, live peer-sync over WebSockets was still dropping reconnects. I audited our rubric and saw that reliable offline practice and review accounted for 90% of user value, so I proposed freezing peer-sync into a clean JSON export/import handshake for v1 and using the remaining 48 hours to harden tests and UI polish. We shipped on time with zero demo crashes, and added peer packs cleanly in the next phase.",
+          "callouts": [
+            "Early risk detection (4 days out, not midnight before)",
+            "Replaced risky scope with lightweight working alternative",
+            "Delivered crash-free demo and preserved future path"
+          ]
+        }
+      },
+      "simpler_prompt": "When did you have to cut or defer a feature in your project to hit a deadline?",
+      "clarification": "Explain the deadline pressure, what you kept vs. deferred, and how you protected quality.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "interview.readiness"
+      ],
+      "learning_outcome": "Demonstrate pragmatic prioritization and clean scope cutting under real constraints."
+    },
+    {
+      "id": "code-review-feedback-change",
+      "tier": "medium",
+      "topic": "Responding to Technical Review",
+      "prompt": "Describe a piece of code or architecture in your project that you refactored after getting critical feedback or spotting a design flaw.",
+      "followup": {
+        "prompt": "How did you make sure your refactor didn't accidentally break working behavior?",
+        "prompts": {
+          "guided": "What smell or pain point made you decide to refactor?",
+          "standard": "How did you make sure your refactor didn't accidentally break working behavior?",
+          "challenging": "How do you balance paying down technical debt against shipping new user-facing features?"
+        },
+        "simpler_prompt": "How did you verify the refactored version behaved identically?",
+        "clarification": "Mention existing tests, incremental commits, or diff checks."
+      },
+      "contextual_followup": {
+        "trigger": "no_evidence_marker",
+        "prompt": "How did you verify that your refactor actually improved maintainability without breaking existing features?",
+        "simpler_prompt": "How did you check that nothing broke during the refactor?",
+        "clarification": "Name the test suite, benchmark, or concrete before/after metric."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_evidence_marker",
+          "cue_label": "a test, observation, or result",
+          "prompt": "How did you verify that your refactor actually improved maintainability without breaking existing features?"
+        },
+        "by_pace": {
+          "guided": "What smell or pain point made you decide to refactor?",
+          "standard": "How did you make sure your refactor didn't accidentally break working behavior?",
+          "challenging": "How do you balance paying down technical debt against shipping new user-facing features?"
+        },
+        "bar_raiser_probe": "What makes a refactor unsafe to mix into the same commit as a new feature?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I cleaned up variable names and formatted the code with Prettier before pushing to GitHub.",
+          "callouts": [
+            "Cosmetic formatting instead of real architectural refactoring",
+            "No problem solved or verification"
+          ]
+        },
+        "average": {
+          "transcript": "I originally put all starter flashcard decks inline inside memory.py, which got messy as we added more decks, so I moved them to starter_decks.py and imported them.",
+          "callouts": [
+            "Real structural improvement",
+            "Could better highlight safety checks and impact"
+          ]
+        },
+        "strong": {
+          "transcript": "Initially I hardcoded all starter decks inside memory.py alongside the FSRS-6 scheduler and FastAPI routes, making every content edit risk touching scheduling logic. I extracted the catalog into prepped/starter_decks.py while preserving the exact STARTER_DECKS export and route contract, then ran the full memory and schema-migration pytest suite to verify zero behavioral regressions. Now adding 250+ cards doesn't clutter core scheduler code.",
+          "callouts": [
+            "Clear coupling pain before refactor",
+            "Preserved backward-compatible contract",
+            "Verified zero regressions with automated suite"
+          ]
+        }
+      },
+      "simpler_prompt": "Tell me about a part of your project you refactored because the first version wasn't clean enough.",
+      "clarification": "Explain what the original code looked like, what problem it caused, and what improved after refactoring.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Show disciplined refactoring guided by concrete pain and protected by tests."
+    },
+    {
+      "id": "scale-10x-bottleneck",
+      "tier": "bar_raiser",
+      "topic": "10x–100x Scale Bottlenecks",
+      "prompt": "Suppose your project grows from 50 local users to 50,000 concurrent college students across India. What breaks first, second, and third?",
+      "followup": {
+        "prompt": "Why would you tackle those bottlenecks in that exact order rather than jumping straight to microservices?",
+        "prompts": {
+          "guided": "Which single component would saturate first under 1,000 simultaneous requests?",
+          "standard": "Why would you tackle those bottlenecks in that exact order rather than jumping straight to microservices?",
+          "challenging": "Walk through your exact read/write QPS estimate and how you'd isolate heavy audio transcription from core API latency."
+        },
+        "simpler_prompt": "What breaks first under heavy concurrent traffic?",
+        "clarification": "Think about single-writer DB locks, blocking CPU jobs, and uncached reads."
+      },
+      "contextual_followup": {
+        "trigger": "no_reasoning_marker",
+        "prompt": "Why would that specific component saturate first, and what concrete metric would prove it?",
+        "simpler_prompt": "Explain why that bottleneck hits first before the others.",
+        "clarification": "Tie each bottleneck to a resource: DB write locks, CPU/memory, or network I/O."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reasoning_marker",
+          "cue_label": "your reasoning or trade-off",
+          "prompt": "Why would that specific component saturate first, and what concrete metric would prove it?"
+        },
+        "by_pace": {
+          "guided": "Which single component would saturate first under 1,000 simultaneous requests?",
+          "standard": "Why would you tackle those bottlenecks in that exact order rather than jumping straight to microservices?",
+          "challenging": "Walk through your exact read/write QPS estimate and how you'd isolate heavy audio transcription from core API latency."
+        },
+        "bar_raiser_probe": "How would you prevent a burst of 2,000 students submitting voice answers at 9:00 AM during a campus lab from taking down the API?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I would deploy it on AWS with Kubernetes, microservices, Kafka, and Redis so it automatically scales to millions of users.",
+          "callouts": [
+            "Buzzword soup with zero bottleneck diagnosis",
+            "Doesn't explain what actually breaks in the current codebase"
+          ]
+        },
+        "average": {
+          "transcript": "SQLite would lock under concurrent writes, so I'd move to PostgreSQL, put static assets on a CDN, and run multiple backend servers behind a load balancer.",
+          "callouts": [
+            "Correct high-level direction",
+            "Misses blocking voice compute bottleneck and ordered bottleneck reasoning"
+          ]
+        },
+        "strong": {
+          "transcript": "First to break would be synchronous CPU-heavy voice transcription (STT/TTS) starving FastAPI workers—I'd decouple audio jobs onto a bounded worker queue with backpressure and offload TTS audio clips to CDN-cached object storage. Second, SQLite's single-writer lock would stall concurrent review writes—I'd migrate to PostgreSQL with connection pooling (PgBouncer) and read replicas for catalog fetches. Third, static assets and campus packs would move behind Cloudflare CDN so origin servers only handle dynamic mutations.",
+          "callouts": [
+            "Ranks real codebase bottlenecks in exact saturation order",
+            "Decouples compute-heavy voice jobs before DB/CDN",
+            "Pragmatic modular scaling without premature microservices"
+          ]
+        }
+      },
+      "simpler_prompt": "If 50,000 students used your project at once, what parts would break first and how would you redesign them?",
+      "clarification": "Rank bottlenecks in order (database writes, CPU/voice workers, static delivery) instead of throwing random cloud buzzwords.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "interview.readiness"
+      ],
+      "learning_outcome": "Diagnose ordered scaling bottlenecks and propose staged architectural fixes."
+    },
+    {
+      "id": "zero-downtime-migration",
+      "tier": "bar_raiser",
+      "topic": "Schema Evolution & Rollback",
+      "prompt": "You need to split a busy column or change a core table schema in your project without breaking live users or losing old backups. How do you roll it out safely?",
+      "followup": {
+        "prompt": "What happens if you have to roll back the application binary 10 minutes after the migration runs?",
+        "prompts": {
+          "guided": "How do you ensure old user backups still import after a schema change?",
+          "standard": "What happens if you have to roll back the application binary 10 minutes after the migration runs?",
+          "challenging": "Walk through an expand-and-contract migration across two deployments with zero lock-induced downtime."
+        },
+        "simpler_prompt": "How would you avoid breaking users if the new release has to be rolled back?",
+        "clarification": "Explain why additive changes come before dropping old columns."
+      },
+      "contextual_followup": {
+        "trigger": "no_sequence_marker",
+        "prompt": "Walk through the exact phased rollout sequence—step 1, step 2, step 3—so both old and new code work during deployment.",
+        "simpler_prompt": "Describe the rollout steps in order.",
+        "clarification": "Use Expand -> Dual-write/Backfill -> Switch reads -> Contract."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_sequence_marker",
+          "cue_label": "the sequence of steps",
+          "prompt": "Walk through the exact phased rollout sequence—step 1, step 2, step 3—so both old and new code work during deployment."
+        },
+        "by_pace": {
+          "guided": "How do you ensure old user backups still import after a schema change?",
+          "standard": "What happens if you have to roll back the application binary 10 minutes after the migration runs?",
+          "challenging": "Walk through an expand-and-contract migration across two deployments with zero lock-induced downtime."
+        },
+        "bar_raiser_probe": "Why can running `ALTER TABLE ADD COLUMN ... DEFAULT ...` lock a large production table on older DB engines, and how do you avoid it?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I'd take the server down for a few minutes, run ALTER TABLE, update the code, and restart it.",
+          "callouts": [
+            "Requires downtime and breaks rollback safety",
+            "Ignores legacy backups and dual-version windows"
+          ]
+        },
+        "average": {
+          "transcript": "I always make additive migrations—adding nullable columns with defaults—so older rows keep working without losing data.",
+          "callouts": [
+            "Good additive habit (matches SQLite local upgrades)",
+            "Doesn't cover multi-step column renames/splits or rollback windows"
+          ]
+        },
+        "strong": {
+          "transcript": "I use an expand-and-contract sequence. First, deploy an additive migration adding the new column nullable with safe defaults while keeping the old column intact. Second, ship app code that dual-writes both columns and reads new-with-fallback-to-old, then run a throttled backfill in small batches so table locks don't spike latency. Third, once verified and past the rollback window, drop the legacy column in a separate cleanup release—verified against legacy backup fixtures.",
+          "callouts": [
+            "Textbook expand-and-contract sequence",
+            "Protects instant binary rollback during deployment",
+            "Avoids long locks via batched backfill"
+          ]
+        }
+      },
+      "simpler_prompt": "How would you change a database table safely without downtime or breaking existing user data?",
+      "clarification": "Think about expand-and-contract migrations, backward-compatible reads, and rollback safety.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Design a safe expand-and-contract schema migration with rollback compatibility."
+    },
+    {
+      "id": "concurrency-race-defense",
+      "tier": "bar_raiser",
+      "topic": "Concurrency & Race Conditions",
+      "prompt": "Identify a real race condition that could happen in your project under concurrent requests or rapid user clicks, and explain how you prevent it.",
+      "followup": {
+        "prompt": "How do you enforce correctness at the database layer rather than relying only on disabling a frontend button?",
+        "prompts": {
+          "guided": "What happens if a user double-clicks Submit twice within 100 milliseconds?",
+          "standard": "How do you enforce correctness at the database layer rather than relying only on disabling a frontend button?",
+          "challenging": "Compare optimistic locking (version column) vs. unique constraints vs. serialized transactions for your exact case."
+        },
+        "simpler_prompt": "Why isn't disabling the UI button enough to stop race conditions?",
+        "clarification": "Think about retries, multiple tabs, or direct API calls."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "What trade-off exists between enforcing uniqueness at the database layer versus using an in-memory lock in your server?",
+        "simpler_prompt": "Compare fixing the race in Python memory vs. in the database.",
+        "clarification": "Think about multi-worker servers and error handling on conflict."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "What trade-off exists between enforcing uniqueness at the database layer versus using an in-memory lock in your server?"
+        },
+        "by_pace": {
+          "guided": "What happens if a user double-clicks Submit twice within 100 milliseconds?",
+          "standard": "How do you enforce correctness at the database layer rather than relying only on disabling a frontend button?",
+          "challenging": "Compare optimistic locking (version column) vs. unique constraints vs. serialized transactions for your exact case."
+        },
+        "bar_raiser_probe": "Why does an in-process `threading.Lock()` fail silently as soon as you run 4 Uvicorn workers?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "We disable the submit button after clicking it so the user can't click twice and cause a race condition.",
+          "callouts": [
+            "Client-only guard—easily bypassed by retries, network replays, or two tabs",
+            "No server or DB invariant"
+          ]
+        },
+        "average": {
+          "transcript": "In career_turns, we put a UNIQUE(session_id, turn_index) constraint in SQLite so two simultaneous answer submissions can't corrupt the turn order.",
+          "callouts": [
+            "Strong database-level invariant",
+            "Should also explain how the app catches the constraint conflict cleanly"
+          ]
+        },
+        "strong": {
+          "transcript": "A real race happens if a user double-submits an interview turn or retries after a slow response. Disabling the UI button reduces accidental clicks, but never guarantees safety across retries or multiple tabs—and an in-memory Python lock breaks under multi-worker deployment. Instead, I enforce UNIQUE(session_id, turn_index) and normalized duplicate checks inside SQLite transactions, then catch integrity conflicts to return a deterministic HTTP 409 rather than corrupting turn order or crashing with 500.",
+          "callouts": [
+            "Identifies real race and explains why UI/in-memory locks are insufficient",
+            "Pushes invariant down to transactional DB constraint",
+            "Translates DB conflict into clean 409 API response"
+          ]
+        }
+      },
+      "simpler_prompt": "Where could two actions happening at the same time cause a bug in your project, and how do you stop it?",
+      "clarification": "Look at duplicate submissions, review counters, audio recording toggles, or concurrent file writes.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "interview.readiness"
+      ],
+      "learning_outcome": "Spot a concrete race condition and enforce atomicity at the right layer."
+    },
+    {
+      "id": "latency-profiling-evidence",
+      "tier": "bar_raiser",
+      "topic": "Performance Profiling",
+      "prompt": "If users report that one screen or endpoint in your project feels sluggish, walk through how you profile it before touching a single line of code.",
+      "followup": {
+        "prompt": "Give a concrete example of an optimization that looks clever on paper but doesn't move the real bottleneck.",
+        "prompts": {
+          "guided": "Which tools would you open first to see whether the delay is frontend, network, or database?",
+          "standard": "Give a concrete example of an optimization that looks clever on paper but doesn't move the real bottleneck.",
+          "challenging": "How do you ensure a performance fix actually improved p95 latency and didn't regress memory or correctness?"
+        },
+        "simpler_prompt": "How would you prove the fix actually made it faster?",
+        "clarification": "State a before-and-after measurement method."
+      },
+      "contextual_followup": {
+        "trigger": "no_evidence_marker",
+        "prompt": "What specific measurement—timing breakdown, EXPLAIN query plan, or browser trace—would you collect before and after optimizing?",
+        "simpler_prompt": "What numbers would you measure before changing any code?",
+        "clarification": "Name two concrete profiling signals."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_evidence_marker",
+          "cue_label": "a test, observation, or result",
+          "prompt": "What specific measurement—timing breakdown, EXPLAIN query plan, or browser trace—would you collect before and after optimizing?"
+        },
+        "by_pace": {
+          "guided": "Which tools would you open first to see whether the delay is frontend, network, or database?",
+          "standard": "Give a concrete example of an optimization that looks clever on paper but doesn't move the real bottleneck.",
+          "challenging": "How do you ensure a performance fix actually improved p95 latency and didn't regress memory or correctness?"
+        },
+        "bar_raiser_probe": "Why is optimizing a function that takes 3% of total request time a waste of engineering effort (Amdahl's Law)?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I'd add caching and rewrite the loops to be faster, then check if the page feels quicker.",
+          "callouts": [
+            "Guesses blindly without profiling",
+            "No quantitative before/after verification"
+          ]
+        },
+        "average": {
+          "transcript": "I'd open Chrome DevTools Network tab to check API response time, then inspect slow SQL queries with EXPLAIN QUERY PLAN and add an index if there's a full table scan.",
+          "callouts": [
+            "Solid tool choices",
+            "Misses frontend main-thread profiling, baseline capture, and p95 verification"
+          ]
+        },
+        "strong": {
+          "transcript": "First, I measure before guessing: I split end-to-end latency in browser DevTools between network transfer, backend server timing, and DOM paint. If backend time dominates, I profile route stages with cProfile and inspect SQLite with EXPLAIN QUERY PLAN to spot full scans or N+1 loops. Only after pinpointing the top bottleneck—say an unindexed sort or synchronous voice load—do I patch it, then re-benchmark p50/p95 across 100 runs alongside the test suite to verify the gain without regressions.",
+          "callouts": [
+            "Strict measure-before-optimizing discipline",
+            "Isolates network vs. API vs. DB vs. DOM layers",
+            "Verifies p50/p95 improvement and functional correctness"
+          ]
+        }
+      },
+      "simpler_prompt": "How would you investigate and fix a slow screen or slow endpoint in your project?",
+      "clarification": "Measure first: separate network, backend query, CPU/serialization, and browser render time.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Apply disciplined measure-first profiling across client, API, and database layers."
+    },
+    {
+      "id": "offline-sync-conflict",
+      "tier": "bar_raiser",
+      "topic": "Local-First & Sync Conflicts",
+      "prompt": "Your app works offline on a student's laptop and later syncs or imports a backup from another device. How do you handle conflicting edits without losing progress?",
+      "followup": {
+        "prompt": "Why are append-only review events easier to merge safely than overwriting mutable counter columns?",
+        "prompts": {
+          "guided": "What breaks if you simply overwrite Device A's database with Device B's file?",
+          "standard": "Why are append-only review events easier to merge safely than overwriting mutable counter columns?",
+          "challenging": "Design a lightweight conflict-resolution rule for flashcard schedules edited offline on both phone and laptop."
+        },
+        "simpler_prompt": "How would you merge review logs from two devices safely?",
+        "clarification": "Think about UUIDs per review event and deduplicating on import."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "What trade-off exists between simple Last-Write-Wins merging versus replaying append-only review events?",
+        "simpler_prompt": "Compare overwriting with the latest timestamp versus merging event logs.",
+        "clarification": "Consider clock skew vs. implementation complexity."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "What trade-off exists between simple Last-Write-Wins merging versus replaying append-only review events?"
+        },
+        "by_pace": {
+          "guided": "What breaks if you simply overwrite Device A's database with Device B's file?",
+          "standard": "Why are append-only review events easier to merge safely than overwriting mutable counter columns?",
+          "challenging": "Design a lightweight conflict-resolution rule for flashcard schedules edited offline on both phone and laptop."
+        },
+        "bar_raiser_probe": "What happens if two offline devices have system clocks off by 10 minutes and you rely on wall-clock timestamps?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I'd compare the updated_at timestamp of both databases and keep whichever file is newer.",
+          "callouts": [
+            "Silently wipes out all progress made on the older device",
+            "Vulnerable to clock skew"
+          ]
+        },
+        "average": {
+          "transcript": "I'd export JSON with UUIDs for each card and review event, skip duplicate IDs during import, and merge both sets together.",
+          "callouts": [
+            "Smart UUID deduplication for append-only records",
+            "Doesn't address conflicting edits to the same card text or schedule state"
+          ]
+        },
+        "strong": {
+          "transcript": "Overwriting the database loses one device's work, and naive Last-Write-Wins breaks under device clock skew. I separate immutable events from mutable fields: review logs carry client-generated UUIDs so merging is an idempotent set union, after which FSRS stability can be recomputed deterministically from the combined history. For conflicting edits to the same card's text, I keep the newer revision and surface a lightweight conflict copy rather than silently discarding text—trading minor merge complexity for zero data loss.",
+          "callouts": [
+            "Separates append-only event union from mutable state conflicts",
+            "Calls out clock-skew pitfall",
+            "Guarantees zero silent data loss"
+          ]
+        }
+      },
+      "simpler_prompt": "If a user practices offline on two devices and merges their data later, how do you prevent losing progress?",
+      "clarification": "Think about immutable event logs vs. last-write-wins, unique IDs, and idempotent merges.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "interview.readiness"
+      ],
+      "learning_outcome": "Design conflict-safe local-first data synchronization with clear trade-offs."
+    },
+    {
+      "id": "observability-incident-debug",
+      "tier": "bar_raiser",
+      "topic": "Production Incident Triage",
+      "prompt": "Imagine 20% of users suddenly hit HTTP 500 errors on your project right before a college placement drive. Walk through your first 10 minutes of triage.",
+      "followup": {
+        "prompt": "When do you roll back immediately versus debug forward in production?",
+        "prompts": {
+          "guided": "What is the very first thing you check—code changes, error logs, or server resources?",
+          "standard": "When do you roll back immediately versus debug forward in production?",
+          "challenging": "What three telemetry signals (metrics/logs/traces) would you want already wired up so triage takes 2 minutes instead of 20?"
+        },
+        "simpler_prompt": "How do you decide whether to roll back right away?",
+        "clarification": "Check whether a recent deploy or config change lines up with the error spike."
+      },
+      "contextual_followup": {
+        "trigger": "no_sequence_marker",
+        "prompt": "Put your triage steps in strict chronological order—what do you check at minute 1, minute 3, and minute 5?",
+        "simpler_prompt": "Walk through your triage steps in order.",
+        "clarification": "Start with blast radius and recent deploys, then mitigation, then root cause."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_sequence_marker",
+          "cue_label": "the sequence of steps",
+          "prompt": "Put your triage steps in strict chronological order—what do you check at minute 1, minute 3, and minute 5?"
+        },
+        "by_pace": {
+          "guided": "What is the very first thing you check—code changes, error logs, or server resources?",
+          "standard": "When do you roll back immediately versus debug forward in production?",
+          "challenging": "What three telemetry signals (metrics/logs/traces) would you want already wired up so triage takes 2 minutes instead of 20?"
+        },
+        "bar_raiser_probe": "After service is restored, what goes into a blameless postmortem so the exact incident doesn't repeat next month?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I would SSH into the server, look through the code to find the bug, fix it quickly, and restart the server.",
+          "callouts": [
+            "Edits live production blindly before checking scope or rolling back",
+            "High risk of making the outage worse"
+          ]
+        },
+        "average": {
+          "transcript": "First I'd check the server logs to see which endpoint and stack trace is throwing 500s, check if we deployed recently, and roll back if a new commit caused it.",
+          "callouts": [
+            "Good instincts on logs and rollback",
+            "Misses resource saturation checks (disk/pool) and stakeholder communication"
+          ]
+        },
+        "strong": {
+          "transcript": "Minute 1: check health metrics and error logs to scope blast radius—is it one endpoint (like /voice/transcribe) or the entire app, and did a deploy land right before the spike? Minute 3: if correlated with a release, roll back immediately to stop user impact before deep debugging; if no deploy occurred, check saturation signals—disk full, DB lock timeouts, or OOM kills. Minute 5: post a short status update to the placement coordinator, capture failing request IDs, and fix forward behind a regression test before writing a blameless postmortem.",
+          "callouts": [
+            "Clear Mitigate-First -> Diagnose-Second discipline",
+            "Checks both recent deploys AND resource exhaustion",
+            "Includes user communication and postmortem follow-through"
+          ]
+        }
+      },
+      "simpler_prompt": "If 1 in 5 requests suddenly started failing with 500 errors during a live campus test, what do you do in the first 10 minutes?",
+      "clarification": "Prioritize: detect scope, stop the bleeding (rollback/flag), inspect structured logs, isolate root cause.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "interview.readiness"
+      ],
+      "learning_outcome": "Execute calm, ordered incident triage separating mitigation from root-cause analysis."
+    },
+    {
+      "id": "architecture-rewrite-hindsight",
+      "tier": "bar_raiser",
+      "topic": "Architectural Hindsight",
+      "prompt": "If you had two focused weeks to re-architect one part of your project from scratch with everything you know today, what would you redesign and why?",
+      "followup": {
+        "prompt": "How would you refactor toward that cleaner architecture incrementally without pausing feature work for two weeks?",
+        "prompts": {
+          "guided": "What early shortcut seemed harmless in week 1 but started slowing you down later?",
+          "standard": "How would you refactor toward that cleaner architecture incrementally without pausing feature work for two weeks?",
+          "challenging": "What concrete metric (file cohesion, test runtime, build latency, or merge conflict rate) would prove the redesign paid off?"
+        },
+        "simpler_prompt": "How could you move toward that design in small safe steps?",
+        "clarification": "Describe extracting one boundary at a time behind passing tests."
+      },
+      "contextual_followup": {
+        "trigger": "no_reflection_marker",
+        "prompt": "What specific architectural lesson from building this version would you apply on day one of your next project?",
+        "simpler_prompt": "What lesson would you carry into your next project?",
+        "clarification": "Connect the flaw directly to a concrete engineering habit."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reflection_marker",
+          "cue_label": "a lesson or reflection",
+          "prompt": "What specific architectural lesson from building this version would you apply on day one of your next project?"
+        },
+        "by_pace": {
+          "guided": "What early shortcut seemed harmless in week 1 but started slowing you down later?",
+          "standard": "How would you refactor toward that cleaner architecture incrementally without pausing feature work for two weeks?",
+          "challenging": "What concrete metric (file cohesion, test runtime, build latency, or merge conflict rate) would prove the redesign paid off?"
+        },
+        "bar_raiser_probe": "How do you tell the difference between healthy pragmatism in v1 versus premature over-engineering?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Honestly I'm pretty happy with the architecture; maybe I'd add dark mode polish or a few more animations.",
+          "callouts": [
+            "Superficial answer—misses chance to show architectural judgment",
+            "Implies inability to critique own code"
+          ]
+        },
+        "average": {
+          "transcript": "I would split our huge curriculum.v1.json and realworld.py files into smaller modules because right now they are thousands of lines long and hard to edit.",
+          "callouts": [
+            "Spotted a real maintainability bottleneck",
+            "Missing incremental migration plan and concrete payoff"
+          ]
+        },
+        "strong": {
+          "transcript": "I would redesign how we author and load curriculum and career content. In v1, keeping everything in one 7,000-line JSON file shipped fast, but now any review or contribution risks messy merge conflicts and bloated diffs. Rather than a risky big-bang rewrite, I'd introduce a modular content-src/ directory split by unit and studio, compiled by a deterministic build script into the existing v1 JSON contract—verified by our content linter. My takeaway for future builds is to define clean authoring boundaries before content scales past 50 items.",
+          "callouts": [
+            "Pinpoints real structural debt (monolithic authoring file)",
+            "Incremental strangler-style build step preserving existing runtime contract",
+            "Strong forward-looking engineering reflection"
+          ]
+        }
+      },
+      "simpler_prompt": "What is the one part of your project you would redesign differently if you started over today?",
+      "clarification": "Pick a real structural bottleneck in your codebase—not 'I'd make the UI prettier.'",
+      "skill_ids": [
+        "interview.project-explanation",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Critique own architecture candidly and propose an incremental improvement path."
+    },
+    {
+      "id": "ai-prototype-vs-engineering",
+      "tier": "bar_raiser",
+      "topic": "Defending Depth Against 'AI Built It'",
+      "prompt": "An interviewer says: 'AI coding tools can generate a CRUD web app like this in an afternoon—what real engineering did you actually have to do?'",
+      "followup": {
+        "prompt": "Pick one generated or early prototype piece that broke under real usage—how did you diagnose and fix it?",
+        "prompts": {
+          "guided": "Which two non-obvious problems in your project required real systems thinking beyond boilerplate generation?",
+          "standard": "Pick one generated or early prototype piece that broke under real usage—how did you diagnose and fix it?",
+          "challenging": "Explain one invariant or failure mode in your codebase that you can whiteboard right now without looking at code."
+        },
+        "simpler_prompt": "Name one hard problem in your project that boilerplate code doesn't solve.",
+        "clarification": "Think about schema migrations, audio race conditions, deterministic scheduling, or test design."
+      },
+      "contextual_followup": {
+        "trigger": "no_evidence_marker",
+        "prompt": "Point to one concrete engineering artifact—an invariant, migration edge case, or benchmark—that proves real ownership.",
+        "simpler_prompt": "Name one specific engineering test or edge case you solved yourself.",
+        "clarification": "Anchor your answer in verifiable behavior, not defensive claims."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_evidence_marker",
+          "cue_label": "a test, observation, or result",
+          "prompt": "Point to one concrete engineering artifact—an invariant, migration edge case, or benchmark—that proves real ownership."
+        },
+        "by_pace": {
+          "guided": "Which two non-obvious problems in your project required real systems thinking beyond boilerplate generation?",
+          "standard": "Pick one generated or early prototype piece that broke under real usage—how did you diagnose and fix it?",
+          "challenging": "Explain one invariant or failure mode in your codebase that you can whiteboard right now without looking at code."
+        },
+        "bar_raiser_probe": "If I ask you to modify your scheduler or query logic live right now without AI, what file and function do you open first?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "No, I actually wrote everything myself and didn't copy-paste from ChatGPT; it took me two months to build.",
+          "callouts": [
+            "Defensive tone with zero technical substance",
+            "Doesn't demonstrate engineering depth"
+          ]
+        },
+        "average": {
+          "transcript": "AI can generate basic pages fast, sure, but I had to connect all the pieces together, fix bugs, and make sure the database and voice features actually worked locally.",
+          "callouts": [
+            "Calm tone",
+            "Too vague—needs specific engineering problems you personally owned"
+          ]
+        },
+        "strong": {
+          "transcript": "Fair point—scaffolding CRUD endpoints takes an hour. The real engineering was everything that breaks after the prototype: writing additive SQLite migrations that preserve v5 backups on v7 restores, preventing browser mic leaks with request-ID guards during rapid tab switches, tuning deterministic FSRS-6 scheduling with target-date caps, and validating the whole bundle with 100+ automated API and Playwright tests. I'm happy to open any module and trace or modify it live.",
+          "callouts": [
+            "Zero defensiveness—validates the kernel of truth calmly",
+            "Names 3–4 deep systems problems boilerplate misses",
+            "Invites live code walkthrough as ultimate proof"
+          ]
+        }
+      },
+      "simpler_prompt": "How do you respond if an interviewer suggests AI could have generated your project in a few hours?",
+      "clarification": "Stay calm, acknowledge where scaffolding is fast, and point to real systems/edge-case work you engineered.",
+      "skill_ids": [
+        "interview.project-explanation",
+        "interview.readiness"
+      ],
+      "learning_outcome": "Respond composedly to skepticism with concrete systems depth and verifiable ownership."
+    }
+  ],
+  "skill_ids": [
+    "communication.project-summary",
+    "communication.clarity",
+    "interview.project-explanation",
+    "interview.readiness"
+  ],
+  "learning_outcomes": [
+    "Describe the problem, intended user, and purpose of a project",
+    "Distinguish personal contribution from team work",
+    "Explain a technical decision and its trade-off",
+    "Describe test evidence and one remaining limitation"
+  ],
+  "source_ids": [],
+  "content_review": {
+    "status": "ai_assisted_editorial_review",
+    "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+    "reviewed_on": "2026-11-20",
+    "human_review_required": true,
+    "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+    "scope": "Studio outcomes, question sequence, primary prompts, difficulty variants, contextual follow-ups, and non-assessment boundaries."
+  },
+  "bank_question_count": 26,
+  "tier_counts": {
+    "easy": 8,
+    "medium": 10,
+    "bar_raiser": 8
+  }
+}

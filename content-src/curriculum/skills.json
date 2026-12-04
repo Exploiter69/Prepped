@@ -1,0 +1,200 @@
+[
+  {
+    "id": "english.sentence-structure",
+    "title": "Sentence structure",
+    "description": "Build clear, complete sentences and arrange ideas in a useful order.",
+    "outcomes": [
+      "Identify a complete sentence",
+      "Arrange words into a clear sentence",
+      "Write one focused sentence"
+    ],
+    "category": "english",
+    "status": "active"
+  },
+  {
+    "id": "english.grammar-in-context",
+    "title": "Grammar in context",
+    "description": "Choose grammatical forms that fit the meaning and context.",
+    "outcomes": [
+      "Recognise context-appropriate verb forms",
+      "Choose articles and prepositions in a sentence",
+      "Review a sentence for meaning"
+    ],
+    "category": "english",
+    "prerequisites": [
+      "english.sentence-structure"
+    ],
+    "status": "active"
+  },
+  {
+    "id": "english.vocabulary-context",
+    "title": "Vocabulary in context",
+    "description": "Choose precise words and phrases for a specific situation.",
+    "outcomes": [
+      "Use a word from context clues",
+      "Distinguish general and precise wording"
+    ],
+    "category": "english",
+    "status": "active"
+  },
+  {
+    "id": "communication.project-summary",
+    "title": "Project summary",
+    "description": "Explain a project through its problem, approach, and intended users.",
+    "outcomes": [
+      "State the problem",
+      "Describe the implemented approach",
+      "Identify who the work is for"
+    ],
+    "category": "communication",
+    "status": "active",
+    "studio_ids": [
+      "project-explanation"
+    ]
+  },
+  {
+    "id": "communication.clarity",
+    "title": "Clarity and specificity",
+    "description": "Make explanations concrete, concise, and easy to follow.",
+    "outcomes": [
+      "Replace vague claims with specific details",
+      "Organise an explanation",
+      "Separate verified results from intended outcomes"
+    ],
+    "category": "communication",
+    "status": "active",
+    "prerequisites": [
+      "communication.project-summary"
+    ],
+    "studio_ids": [
+      "project-explanation",
+      "technical-fundamentals"
+    ]
+  },
+  {
+    "id": "interview.project-explanation",
+    "title": "Project explanation",
+    "description": "Practise explaining technical work in placement conversations.",
+    "outcomes": [
+      "Explain a technical project",
+      "Describe personal contribution"
+    ],
+    "category": "interview",
+    "status": "active",
+    "prerequisites": [
+      "communication.project-summary"
+    ],
+    "studio_ids": [
+      "project-explanation"
+    ]
+  },
+  {
+    "id": "english.fluency",
+    "title": "English fluency",
+    "description": "Express ideas in connected, understandable spoken or written language.",
+    "outcomes": [
+      "Give a short connected response with a clear beginning and ending",
+      "Retell a short update in the learner's own words",
+      "Describe a process and give a supported opinion"
+    ],
+    "category": "english",
+    "status": "active"
+  },
+  {
+    "id": "english.listening",
+    "title": "Listening comprehension",
+    "description": "Identify key information in short spoken messages.",
+    "outcomes": [
+      "Identify a key detail from a spoken message"
+    ],
+    "category": "english",
+    "status": "active"
+  },
+  {
+    "id": "english.pronunciation",
+    "title": "Pronunciation and sound awareness",
+    "description": "Listen to and practise speech sounds with self-review.",
+    "outcomes": [
+      "Listen to a clear model phrase",
+      "Repeat at a comfortable pace",
+      "Use a private self-review checklist without an accuracy score"
+    ],
+    "category": "english",
+    "status": "active"
+  },
+  {
+    "id": "communication.confidence",
+    "title": "Communication confidence",
+    "description": "Build familiarity through private, repeatable low-pressure practice.",
+    "outcomes": [
+      "Complete private, repeatable speaking practice",
+      "Choose one aspect to practise again without receiving a confidence score"
+    ],
+    "category": "communication",
+    "status": "active",
+    "studio_ids": [
+      "hr-behavioural"
+    ]
+  },
+  {
+    "id": "communication.professional",
+    "title": "Professional communication",
+    "description": "Communicate clearly and appropriately in study and work contexts.",
+    "outcomes": [
+      "Give a concise study or project update",
+      "Ask and answer a relevant follow-up question",
+      "Use clear, appropriate wording in a team context"
+    ],
+    "category": "communication",
+    "status": "active",
+    "studio_ids": [
+      "hr-behavioural"
+    ]
+  },
+  {
+    "id": "interview.readiness",
+    "title": "Interview readiness",
+    "description": "Explain experience and respond to structured interview prompts.",
+    "outcomes": [
+      "Structure a project explanation"
+    ],
+    "category": "interview",
+    "status": "active",
+    "prerequisites": [
+      "communication.project-summary"
+    ],
+    "studio_ids": [
+      "project-explanation"
+    ]
+  },
+  {
+    "id": "interview.hr-behavioural",
+    "title": "HR and behavioural interviews",
+    "description": "Prepare specific examples for common behavioural prompts.",
+    "outcomes": [
+      "Describe a truthful example of teamwork or a challenge",
+      "Explain personal actions and relevant context",
+      "Reflect on a lesson or next step without inventing outcomes"
+    ],
+    "category": "interview",
+    "status": "active",
+    "studio_ids": [
+      "hr-behavioural"
+    ]
+  },
+  {
+    "id": "interview.technical",
+    "title": "Technical interviews",
+    "description": "Explain technical concepts, design choices, and trade-offs.",
+    "outcomes": [
+      "Explain a core CS concept in clear language",
+      "Use a concrete example to illustrate a concept",
+      "Discuss a trade-off or limitation without overstating certainty"
+    ],
+    "category": "interview",
+    "status": "active",
+    "studio_ids": [
+      "technical-fundamentals"
+    ]
+  }
+]

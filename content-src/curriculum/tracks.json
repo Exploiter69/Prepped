@@ -1,0 +1,172 @@
+[
+  {
+    "id": "english-foundations",
+    "title": "English foundations",
+    "description": "A practical English path covering clear sentences, grammar, useful vocabulary, listening, structured speaking, and private listen-and-repeat practice.",
+    "goal": "english_fluency",
+    "skill_ids": [
+      "english.sentence-structure",
+      "english.grammar-in-context",
+      "english.vocabulary-context",
+      "english.fluency",
+      "english.listening",
+      "english.pronunciation",
+      "communication.confidence",
+      "communication.professional"
+    ],
+    "lesson_ids": [
+      "sentence-building",
+      "sentence-shaping",
+      "clauses-and-connectors",
+      "concise-technical-sentences",
+      "grammar-in-context",
+      "question-formation",
+      "tense-control-storytelling",
+      "conditionals-and-tradeoffs",
+      "vocabulary-in-context",
+      "phrases-for-study",
+      "action-verbs-ownership",
+      "signposting-and-transitions",
+      "listening-for-details",
+      "listening-conversations",
+      "listening-interviewer-cues",
+      "listening-active-clarification",
+      "speaking-structured",
+      "speaking-opinions",
+      "speaking-432-fluency",
+      "speaking-thinking-aloud",
+      "pronunciation-self-review",
+      "pronunciation-word-stress",
+      "pronunciation-thought-groups",
+      "pronunciation-endings-clarity"
+    ],
+    "level_id": "foundation",
+    "unit_ids": [
+      "sentence-foundations",
+      "grammar-practice",
+      "vocabulary-practice",
+      "listening-practice",
+      "speaking-practice",
+      "pronunciation-practice"
+    ],
+    "studio_ids": [],
+    "learning_outcomes": [
+      "Write and revise clear sentences for familiar study and project contexts",
+      "Identify key details and next actions in short spoken conversations",
+      "Give a short structured response and practise it privately"
+    ]
+  },
+  {
+    "id": "project-communication",
+    "title": "Project communication",
+    "description": "Practise explaining technical work with a clear structure and specific evidence.",
+    "goal": "project_communication",
+    "skill_ids": [
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "communication.professional",
+      "communication.confidence",
+      "interview.readiness"
+    ],
+    "lesson_ids": [
+      "structured-project-summary",
+      "project-personal-ownership",
+      "project-architecture-walkthrough",
+      "specific-explanations",
+      "project-tradeoffs-constraints",
+      "project-debugging-and-testing",
+      "workplace-daily-standup",
+      "workplace-code-review-talk",
+      "workplace-written-to-spoken",
+      "explaining-to-non-technical",
+      "handling-scope-and-deadlines",
+      "demo-and-viva-readiness"
+    ],
+    "level_id": "foundation",
+    "unit_ids": [
+      "project-structure",
+      "evidence-clarity",
+      "workplace-communication",
+      "engineering-persuasion"
+    ],
+    "studio_ids": [
+      "project-explanation"
+    ],
+    "learning_outcomes": [
+      "Explain a project's problem, approach, and intended users",
+      "Describe personal contribution and make claims specific",
+      "Distinguish what was tested from what remains unknown"
+    ]
+  },
+  {
+    "id": "placement-communication",
+    "title": "Placement communication",
+    "description": "Start with clear project explanations, then continue to the existing interview practice room.",
+    "goal": "placement_interviews",
+    "skill_ids": [
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "communication.professional",
+      "communication.confidence",
+      "interview.readiness",
+      "interview.hr-behavioural",
+      "interview.technical",
+      "english.fluency"
+    ],
+    "lesson_ids": [
+      "structured-project-summary",
+      "project-personal-ownership",
+      "project-architecture-walkthrough",
+      "specific-explanations",
+      "project-tradeoffs-constraints",
+      "project-debugging-and-testing",
+      "hr-tell-me-about-yourself",
+      "hr-star-storytelling",
+      "hr-conflict-and-failure",
+      "tech-complexity-and-ds",
+      "tech-databases-and-apis",
+      "tech-live-problem-narration",
+      "interview-handling-unknowns",
+      "interview-handling-followups",
+      "interview-closing-questions"
+    ],
+    "level_id": "foundation",
+    "unit_ids": [
+      "project-structure",
+      "evidence-clarity",
+      "hr-behavioural-mastery",
+      "technical-explanation",
+      "interview-fluency-drills"
+    ],
+    "studio_ids": [
+      "project-explanation",
+      "hr-behavioural",
+      "technical-fundamentals"
+    ],
+    "learning_outcomes": [
+      "Explain a project and the learner's own contribution",
+      "Respond to behavioural prompts with truthful, specific examples",
+      "Explain selected CS fundamentals with examples and trade-offs"
+    ]
+  },
+  {
+    "id": "starting-point-check",
+    "title": "Starting point check",
+    "description": "A short, low-stakes snapshot of current sentence, listening, and project-explanation responses. It does not assign a level or score.",
+    "goal": "professional_communication",
+    "level_id": "foundation",
+    "skill_ids": [],
+    "unit_ids": [
+      "starting-point-unit"
+    ],
+    "lesson_ids": [
+      "baseline-check"
+    ],
+    "studio_ids": [],
+    "learning_outcomes": [
+      "Capture a private starting snapshot of selected communication tasks without assigning a level or score"
+    ]
+  }
+]

@@ -1,0 +1,397 @@
+[
+  {
+    "id": "tech-complexity-and-ds",
+    "version": "1.0.0",
+    "track_id": "placement-communication",
+    "unit_id": "technical-explanation",
+    "level_id": "developing",
+    "title": "Explain data structures and complexity clearly",
+    "summary": "Articulate *why* a hash map, array, tree, or queue fits a problem using clear time-vs-space trade-offs.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity"
+    ],
+    "prerequisites": [
+      "specific-explanations"
+    ],
+    "source_ids": [
+      "roediger-karpicke-2006",
+      "dunlosky-2013-techniques"
+    ],
+    "learning_outcomes": [
+      "State average vs worst-case complexity plainly without reading math symbols robotically",
+      "Compare two data structures on lookup, insertion, ordering, and memory",
+      "Give one concrete software example for every data structure you explain"
+    ],
+    "method_tag": "Self-Explanation + Retrieval",
+    "method_note": "Combines active CS recall (Roediger & Karpicke, 2006) with spoken trade-off articulation.",
+    "introduction": "Knowing DSA in C++ or Python is only half the interview—the other half is explaining *why* you picked a data structure aloud. Use the 3-beat pattern: **Core strength -> Concrete example -> Space/edge-case trade-off**.",
+    "example": {
+      "label": "Worked example",
+      "before": "Hash map is O(1) so always use hash map.",
+      "after": "A hash map gives O(1) average lookup by key, which is great for caching user sessions or counting word frequencies. The trade-off is extra memory overhead and no sorted key order—so if I need range queries or sorted iteration, I reach for a balanced BST or sorted array instead.",
+      "explanation": "Clear average-case qualification, concrete example, and explicit trade-off."
+    },
+    "exercises": [
+      {
+        "id": "tds-1",
+        "type": "choice",
+        "prompt": "Which spoken explanation of hash maps vs balanced BSTs is most accurate and interview-ready?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Hash maps are always O(1) in every possible case and keep keys sorted."
+          },
+          {
+            "id": "b",
+            "label": "Hash maps offer O(1) average lookup without ordering, whereas a balanced BST gives O(log n) lookup while keeping keys sorted for range queries."
+          },
+          {
+            "id": "c",
+            "label": "Balanced trees are obsolete because hash maps exist."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Distinguishing average-case O(1) vs sorted O(log n) range support shows crisp CS fundamentals.",
+        "learning_outcome": "Select the clearest option for: Which spoken explanation of hash maps vs balanced BSTs is most accurate and interview-ready?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "dunlosky-2013-techniques"
+        ]
+      },
+      {
+        "id": "tds-order",
+        "type": "ordering",
+        "prompt": "Order this clean explanation of a Queue vs Stack.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "Core rule: A stack is Last-In-First-Out (LIFO), while a queue is First-In-First-Out (FIFO)."
+          },
+          {
+            "id": "b",
+            "label": "Example: I use a stack for undo history or DFS, and a queue for BFS or background job order."
+          },
+          {
+            "id": "c",
+            "label": "Trade-off: Using a deque or linked structure avoids O(n) front-shift costs in array-backed queues."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "Definition -> Concrete Example -> Implementation Nuance.",
+        "learning_outcome": "Arrange parts into a coherent structure: Order this clean explanation of a Queue vs Stack.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "dunlosky-2013-techniques"
+        ]
+      },
+      {
+        "id": "tds-write",
+        "type": "short_response",
+        "prompt": "In 3 plain spoken sentences, explain when you would choose a dynamic array (like C++ vector / Python list) versus a linked list, including memory cache locality.",
+        "placeholder": "I usually prefer a dynamic array when… The trade-off is…",
+        "guidance": "Mention O(1) random access and contiguous memory cache locality vs O(1) middle-node deletion when holding a pointer. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: In 3 plain spoken sentences, explain when you would choose a dynamic array (like C++ vector / Python list) versus a linked list, including memory cache locality.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "dunlosky-2013-techniques"
+        ],
+        "example_to_compare": "I default to a dynamic array when I need fast O(1) indexed lookup and iteration, because contiguous memory works well with CPU caches. A linked list only wins when you frequently insert or delete in the middle using an existing node pointer without shifting elements. Its trade-off is extra pointer memory per node and O(n) lookup."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "tech-databases-and-apis",
+    "version": "1.0.0",
+    "track_id": "placement-communication",
+    "unit_id": "technical-explanation",
+    "level_id": "developing",
+    "title": "Explain databases, indexing, and REST APIs",
+    "summary": "Speak fluently about relational integrity, indexes, HTTP status codes, and safe request handling.",
+    "estimated_minutes": 6,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity"
+    ],
+    "prerequisites": [
+      "tech-complexity-and-ds"
+    ],
+    "source_ids": [
+      "dunlosky-2013-techniques",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Explain database index read-speed vs write-cost trade-offs clearly",
+      "Describe idempotency and proper HTTP status codes (200/201/400/409/422/429)",
+      "Articulate why transactions matter for multi-step writes"
+    ],
+    "method_tag": "Applied Concept Explanation",
+    "method_note": "Connects backend theory directly to concrete HTTP and SQL mechanisms learners actually use in projects.",
+    "introduction": "Backend and full-stack placement interviews routinely probe how you design reliable APIs and databases. Clear, concrete explanations grounded in real HTTP codes and SQLite/SQL behaviour outshine vague textbook definitions.",
+    "example": {
+      "label": "Worked example",
+      "before": "Indexes make databases fast and REST uses JSON.",
+      "after": "An index speeds up SELECT lookups by avoiding full table scans, at the cost of extra disk space and slightly slower INSERT/UPDATE writes because the index must also update. For multi-step writes like restoring a backup, I wrap operations in a transaction so a failure rolls back cleanly without half-written state.",
+      "explanation": "Concrete mechanism, trade-off, and reliability reasoning in two clear sentences."
+    },
+    "exercises": [
+      {
+        "id": "tda-index",
+        "type": "choice",
+        "prompt": "Why shouldn't you blindly add a database index to every single column of a write-heavy table?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Indexes break SELECT queries."
+          },
+          {
+            "id": "b",
+            "label": "Every index consumes storage and slows down INSERT/UPDATE/DELETE operations because each index must be maintained on write."
+          },
+          {
+            "id": "c",
+            "label": "SQLite only allows one index per database."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Read speed vs write overhead and storage is the core database indexing trade-off.",
+        "learning_outcome": "Select the clearest option for: Why shouldn't you blindly add a database index to every single column of a write-heavy table?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "tda-http",
+        "type": "choice",
+        "prompt": "A client sends malformed JSON or an out-of-range field to your POST endpoint. Which status code range signals a client input error rather than a server crash?",
+        "options": [
+          {
+            "id": "a",
+            "label": "200 OK with an empty body"
+          },
+          {
+            "id": "b",
+            "label": "4xx (such as 400 Bad Request or 422 Unprocessable Entity) with a clear error message"
+          },
+          {
+            "id": "c",
+            "label": "500 Internal Server Error"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Returning 400/422 distinguishes invalid client input cleanly from unexpected 5xx server failures.",
+        "learning_outcome": "Select the clearest option for: A client sends malformed JSON or an out-of-range field to your POST endpoint. Which status code range signals a client input error rather than a server crash?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "tda-write",
+        "type": "short_response",
+        "prompt": "In 3 sentences, explain what a database transaction guarantees (ACID / rollback) using a real example like transferring money or restoring a user backup.",
+        "placeholder": "A transaction groups multiple writes so that… For example,…",
+        "guidance": "Keep it concrete: explain what happens if step 2 fails halfway through. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: In 3 sentences, explain what a database transaction guarantees (ACID / rollback) using a real example like transferring money or restoring a user backup.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "swain-output-hypothesis"
+        ],
+        "example_to_compare": "A database transaction treats a group of related writes as one atomic unit—either all succeed together or none take effect. For example, when restoring a backup, if inserting the tenth table violates a foreign key, the transaction rolls back so the learner's previous data stays intact."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "tech-live-problem-narration",
+    "version": "1.0.0",
+    "track_id": "placement-communication",
+    "unit_id": "technical-explanation",
+    "level_id": "placement-ready",
+    "title": "Narrate your thinking during coding interviews",
+    "summary": "Think aloud cleanly while solving coding or system problems: clarify constraints, state brute force, then optimise.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "interview.technical",
+      "english.fluency",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "tech-databases-and-apis"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011"
+    ],
+    "learning_outcomes": [
+      "Avoid coding in total silence for 10 minutes",
+      "Walk through Clarify -> Brute Force -> Bottleneck -> Optimise -> Edge Cases",
+      "Keep verbal narration concise while writing code"
+    ],
+    "method_tag": "Think-Aloud Proceduralization",
+    "method_note": "Operationalises Swain's verbalisation loop for live technical problem-solving interviews.",
+    "introduction": "Even strong coders fail technical rounds when they stare silently at the editor for 15 minutes. Interviewers cannot give helpful hints if they can't hear your reasoning. Use a 5-step narration script: **1. Clarify inputs & edge cases -> 2. State simple brute-force baseline -> 3. Spot bottleneck -> 4. Explain optimised approach + complexity -> 5. Dry-run an edge case**.",
+    "example": {
+      "label": "Worked example",
+      "before": "Silent typing for 12 minutes, then 'Uh, I think it works.'",
+      "after": "First, let me confirm: can the array contain negative numbers or duplicates? A brute-force nested loop takes O(n²). To avoid repeated scans, I'll store seen values in a hash map so lookup is O(1) average, bringing total time to O(n) with O(n) extra space. Let me trace an empty array and a duplicate pair.",
+      "explanation": "Structured, calm, and transparent—even if you hit a small bug, the interviewer follows every step."
+    },
+    "exercises": [
+      {
+        "id": "tlp-first",
+        "type": "choice",
+        "prompt": "Right after receiving a coding problem ('Find two numbers that sum to target'), what should you say FIRST?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Start typing a for-loop immediately without speaking."
+          },
+          {
+            "id": "b",
+            "label": "Clarify constraints (duplicates, negative numbers, sorted or unsorted, empty input) and confirm expected output."
+          },
+          {
+            "id": "c",
+            "label": "Say the problem is too easy."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Clarifying constraints takes 20 seconds and prevents solving the wrong edge cases.",
+        "learning_outcome": "Select the clearest option for: Right after receiving a coding problem ('Find two numbers that sum to target'), what should you say FIRST?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "english.fluency",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011"
+        ]
+      },
+      {
+        "id": "tlp-order",
+        "type": "ordering",
+        "prompt": "Put these live coding narration phrases into the ideal interview sequence.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "Clarify: Can the input string be empty or contain mixed case?"
+          },
+          {
+            "id": "b",
+            "label": "Baseline: A naive approach checks every pair in O(n²) time."
+          },
+          {
+            "id": "c",
+            "label": "Optimise: Using a frequency map reduces this to a single O(n) pass."
+          },
+          {
+            "id": "d",
+            "label": "Test: Let me trace an empty string and a single-character input before finishing."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "explanation": "Clarify -> Baseline -> Optimise -> Edge-Case Dry Run.",
+        "learning_outcome": "Arrange parts into a coherent structure: Put these live coding narration phrases into the ideal interview sequence.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "english.fluency",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011"
+        ]
+      },
+      {
+        "id": "tlp-write",
+        "type": "short_response",
+        "prompt": "Write a 4-sentence think-aloud narration for finding the first non-repeating character in a string (Clarify -> Brute force -> Hash-map optimisation -> Edge case).",
+        "placeholder": "First, let me check… A brute-force scan… To optimise,… Finally, I'll test…",
+        "guidance": "Practise saying it aloud while imagining typing on a whiteboard or laptop. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Write a 4-sentence think-aloud narration for finding the first non-repeating character in a string (Clarify -> Brute force -> Hash-map optimisation -> Edge case).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "english.fluency",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011"
+        ],
+        "example_to_compare": "First, let me check whether uppercase and lowercase letters count as different characters and what to return if none exists. A brute-force approach checks each character against the rest of the string in O(n²) time. Instead, I'll do two O(n) passes with a frequency map—one to count occurrences and one to return the first character with count 1. Finally, I'll dry-run an empty string and 'aabb'."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  }
+]

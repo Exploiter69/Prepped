@@ -1,0 +1,265 @@
+[
+  {
+    "id": "sentence-foundations",
+    "title": "Sentence foundations",
+    "description": "Build, expand, combine, shorten, and clarify complete sentences.",
+    "level_id": "foundation",
+    "track_ids": [
+      "english-foundations"
+    ],
+    "lesson_ids": [
+      "sentence-building",
+      "sentence-shaping",
+      "clauses-and-connectors",
+      "concise-technical-sentences"
+    ],
+    "learning_outcomes": [
+      "Build complete sentences and organise ideas clearly",
+      "Expand, combine, shorten, and clarify sentences without changing their meaning"
+    ]
+  },
+  {
+    "id": "grammar-practice",
+    "title": "Grammar in context",
+    "description": "Use verb tense, articles, prepositions, and question forms in context.",
+    "level_id": "foundation",
+    "track_ids": [
+      "english-foundations"
+    ],
+    "lesson_ids": [
+      "grammar-in-context",
+      "question-formation",
+      "tense-control-storytelling",
+      "conditionals-and-tradeoffs"
+    ],
+    "learning_outcomes": [
+      "Use common verb forms, articles, and prepositions in context",
+      "Form clear questions and review common grammar errors"
+    ]
+  },
+  {
+    "id": "vocabulary-practice",
+    "title": "Vocabulary in context",
+    "description": "Learn precise words, useful collocations, definitions, and phrases in study contexts.",
+    "level_id": "foundation",
+    "track_ids": [
+      "english-foundations"
+    ],
+    "lesson_ids": [
+      "vocabulary-in-context",
+      "phrases-for-study",
+      "action-verbs-ownership",
+      "signposting-and-transitions"
+    ],
+    "learning_outcomes": [
+      "Choose precise words and natural collocations",
+      "Understand useful phrases and create examples from personal study or project work"
+    ]
+  },
+  {
+    "id": "listening-practice",
+    "title": "Listening for details",
+    "description": "Follow short spoken updates and conversations using replay and accessible text alternatives.",
+    "level_id": "foundation",
+    "track_ids": [
+      "english-foundations"
+    ],
+    "lesson_ids": [
+      "listening-for-details",
+      "listening-conversations",
+      "listening-interviewer-cues",
+      "listening-active-clarification"
+    ],
+    "learning_outcomes": [
+      "Identify key details in short spoken updates",
+      "Follow requests, responses, and next actions in brief conversations"
+    ]
+  },
+  {
+    "id": "project-structure",
+    "title": "Project explanation structure",
+    "description": "Explain the problem, approach, and intended users.",
+    "level_id": "foundation",
+    "track_ids": [
+      "project-communication",
+      "placement-communication"
+    ],
+    "lesson_ids": [
+      "structured-project-summary",
+      "project-personal-ownership",
+      "project-architecture-walkthrough"
+    ],
+    "learning_outcomes": [
+      "Explain a project problem, approach, and intended users",
+      "Organise a concise project summary"
+    ]
+  },
+  {
+    "id": "evidence-clarity",
+    "title": "Evidence and clarity",
+    "description": "Describe implementation and evidence without overclaiming.",
+    "level_id": "developing",
+    "track_ids": [
+      "project-communication",
+      "placement-communication"
+    ],
+    "lesson_ids": [
+      "specific-explanations",
+      "project-tradeoffs-constraints",
+      "project-debugging-and-testing"
+    ],
+    "learning_outcomes": [
+      "Describe specific implementation and checks",
+      "Separate verified evidence from intended outcomes and remaining limitations"
+    ]
+  },
+  {
+    "id": "starting-point-unit",
+    "title": "Starting point snapshot",
+    "description": "Record a few current responses before choosing what to practise next.",
+    "level_id": "foundation",
+    "track_ids": [
+      "starting-point-check"
+    ],
+    "lesson_ids": [
+      "baseline-check"
+    ],
+    "learning_outcomes": [
+      "Record current sentence, listening, and project-explanation responses",
+      "Keep a repeatable baseline without assigning a proficiency level"
+    ]
+  },
+  {
+    "id": "speaking-practice",
+    "title": "Speaking with structure",
+    "description": "Practise short descriptions, explanations, retelling, opinions, and follow-up responses.",
+    "level_id": "developing",
+    "track_ids": [
+      "english-foundations"
+    ],
+    "lesson_ids": [
+      "speaking-structured",
+      "speaking-opinions",
+      "speaking-432-fluency",
+      "speaking-thinking-aloud"
+    ],
+    "learning_outcomes": [
+      "Describe, explain, and retell information in connected responses",
+      "Give an opinion with a reason and respond to follow-up questions"
+    ]
+  },
+  {
+    "id": "pronunciation-practice",
+    "title": "Listen, repeat, and self-review",
+    "description": "Practise clear model phrases at a comfortable pace and reflect on what is easy to understand. No pronunciation score is generated.",
+    "level_id": "developing",
+    "track_ids": [
+      "english-foundations"
+    ],
+    "lesson_ids": [
+      "pronunciation-self-review",
+      "pronunciation-word-stress",
+      "pronunciation-thought-groups",
+      "pronunciation-endings-clarity"
+    ],
+    "learning_outcomes": [
+      "Listen to model phrases and repeat at a comfortable pace",
+      "Choose a private self-review focus without receiving a pronunciation score"
+    ]
+  },
+  {
+    "id": "workplace-communication",
+    "title": "Workplace engineering communication",
+    "description": "Practise crisp daily standups, constructive code reviews, and turning technical notes into concise spoken briefings.",
+    "level_id": "developing",
+    "track_ids": [
+      "project-communication"
+    ],
+    "lesson_ids": [
+      "workplace-daily-standup",
+      "workplace-code-review-talk",
+      "workplace-written-to-spoken"
+    ],
+    "learning_outcomes": [
+      "Deliver structured 45-second daily standups covering Done, Next, and Blockers",
+      "Give and receive objective, code-focused pull-request feedback",
+      "Convert written engineering notes into Bottom-Line-Up-Front spoken updates"
+    ]
+  },
+  {
+    "id": "engineering-persuasion",
+    "title": "Stakeholders, scope, and live demos",
+    "description": "Explain technical ideas to non-technical listeners, negotiate tight deadlines calmly, and lead a 3-minute demo or viva.",
+    "level_id": "placement-ready",
+    "track_ids": [
+      "project-communication"
+    ],
+    "lesson_ids": [
+      "explaining-to-non-technical",
+      "handling-scope-and-deadlines",
+      "demo-and-viva-readiness"
+    ],
+    "learning_outcomes": [
+      "Translate backend and architecture trade-offs into plain user outcomes",
+      "Flag schedule risks early with tested options and a clear recommendation",
+      "Structure a 3-minute live demo and answer viva cross-questions cleanly"
+    ]
+  },
+  {
+    "id": "hr-behavioural-mastery",
+    "title": "HR & behavioural mastery",
+    "description": "Build an authentic 60-second self-introduction, 20/60/20 STAR stories, and calm answers to conflict and failure prompts.",
+    "level_id": "placement-ready",
+    "track_ids": [
+      "placement-communication"
+    ],
+    "lesson_ids": [
+      "hr-tell-me-about-yourself",
+      "hr-star-storytelling",
+      "hr-conflict-and-failure"
+    ],
+    "learning_outcomes": [
+      "Deliver a concise Present-Past-Future introduction without clichés",
+      "Structure behavioural answers with 60% focus on personal Action and real results",
+      "Discuss disagreements, mistakes, and weaknesses truthfully with growth evidence"
+    ]
+  },
+  {
+    "id": "technical-explanation",
+    "title": "Technical & CS explanation",
+    "description": "Articulate data-structure trade-offs, database/API design, and live coding reasoning clearly aloud.",
+    "level_id": "placement-ready",
+    "track_ids": [
+      "placement-communication"
+    ],
+    "lesson_ids": [
+      "tech-complexity-and-ds",
+      "tech-databases-and-apis",
+      "tech-live-problem-narration"
+    ],
+    "learning_outcomes": [
+      "Compare data structures on time, space, ordering, and real use cases",
+      "Explain indexing trade-offs, transactions, and HTTP error semantics clearly",
+      "Narrate Clarify -> Brute Force -> Optimise -> Edge Cases aloud during coding rounds"
+    ]
+  },
+  {
+    "id": "interview-fluency-drills",
+    "title": "Recovery, follow-ups, and closing",
+    "description": "Stay composed when stumped, answer deep probing concisely, and close interviews with thoughtful questions.",
+    "level_id": "placement-ready",
+    "track_ids": [
+      "placement-communication"
+    ],
+    "lesson_ids": [
+      "interview-handling-unknowns",
+      "interview-handling-followups",
+      "interview-closing-questions"
+    ],
+    "learning_outcomes": [
+      "Recover honestly when unsure without bluffing or shutting down",
+      "Answer targeted follow-up probes concisely without repeating earlier intros",
+      "Close interviews with genuine, role-tailored engineering and team questions"
+    ]
+  }
+]

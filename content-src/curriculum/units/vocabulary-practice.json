@@ -1,0 +1,613 @@
+[
+  {
+    "id": "vocabulary-in-context",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "title": "Choose useful words in context",
+    "summary": "Use context to choose precise words and common word combinations.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "english.vocabulary-context"
+    ],
+    "prerequisites": [
+      "sentence-building"
+    ],
+    "learning_outcomes": [
+      "Use context clues to choose a word",
+      "Prefer specific wording over vague wording"
+    ],
+    "introduction": "A word is useful when it fits the meaning and situation. Read the whole sentence, notice the surrounding clues, and choose wording that communicates the intended idea.",
+    "example": {
+      "label": "Example",
+      "before": "I did a big work on the app.",
+      "after": "I completed a substantial amount of work on the app.",
+      "explanation": "The revised wording uses a more natural phrase for describing effort."
+    },
+    "exercises": [
+      {
+        "id": "vocabulary-context-choice",
+        "type": "vocabulary",
+        "context": "A teammate asks what you changed in a project. You added checks that reject invalid form submissions.",
+        "prompt": "Choose the most precise verb: “I ___ input validation to the form.”",
+        "options": [
+          {
+            "id": "a",
+            "label": "implemented"
+          },
+          {
+            "id": "b",
+            "label": "made"
+          },
+          {
+            "id": "c",
+            "label": "did"
+          }
+        ],
+        "answer": "a",
+        "explanation": "“Implemented” is precise for adding a technical feature. “Made” and “did” are less specific here.",
+        "learning_outcome": "Choose the word or phrase that best fits: Choose the most precise verb: “I ___ input validation to the form.”",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.vocabulary-context"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "vocabulary-collocation",
+        "type": "vocabulary",
+        "context": "Choose the phrase that sounds natural in a project update.",
+        "prompt": "Which phrase is most natural?",
+        "options": [
+          {
+            "id": "a",
+            "label": "I made a research about the issue."
+          },
+          {
+            "id": "b",
+            "label": "I carried out research into the issue."
+          },
+          {
+            "id": "c",
+            "label": "I did researchation for the issue."
+          }
+        ],
+        "answer": "b",
+        "explanation": "“Carry out research” is a common collocation. The other options are not natural English.",
+        "learning_outcome": "Choose the word or phrase that best fits: Which phrase is most natural?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.vocabulary-context"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "vocabulary-practice",
+        "type": "reflection",
+        "prompt": "Rewrite one vague sentence about your studies or project using a more specific word.",
+        "placeholder": "Original sentence… / More specific version…",
+        "guidance": "Keep the original meaning. Choose a precise verb or noun; do not add achievements that did not happen.",
+        "learning_outcome": "Reflect on your own response to: Rewrite one vague sentence about your studies or project using a more specific word.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.vocabulary-context"
+        ],
+        "source_ids": []
+      }
+    ],
+    "level_id": "foundation",
+    "unit_id": "vocabulary-practice",
+    "source_ids": [],
+    "completion_condition": "Complete the contextual vocabulary items and write one true sentence using a selected word.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+      "reviewed_on": "2026-11-20",
+      "human_review_required": true,
+      "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+      "scope": "Lesson explanation, worked example, sequence, exercise prompts, answer keys or self-review guidance, and accessibility alternatives."
+    }
+  },
+  {
+    "id": "phrases-for-study",
+    "version": "1.1.0",
+    "track_id": "english-foundations",
+    "unit_id": "vocabulary-practice",
+    "level_id": "foundation",
+    "title": "Use useful study and project phrases",
+    "summary": "Learn collocations and practical phrases, then create an example from your own work.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "english.vocabulary-context",
+      "communication.professional"
+    ],
+    "prerequisites": [
+      "vocabulary-in-context"
+    ],
+    "learning_outcomes": [
+      "Recognise common study and project collocations",
+      "Choose phrases that fit a professional context",
+      "Create and review a learner-authored example"
+    ],
+    "introduction": "Some English words commonly appear together. Learning a phrase as a unit can make communication more natural. Notice the situation, meaning, and grammar around the phrase. Adapt examples to work you have actually done.",
+    "exercises": [
+      {
+        "id": "phrase-collocation",
+        "type": "vocabulary",
+        "context": "You are describing how you checked a software feature before sharing it.",
+        "prompt": "Choose the natural collocation: “I ___ a series of tests before the demo.”",
+        "options": [
+          {
+            "id": "a",
+            "label": "carried out"
+          },
+          {
+            "id": "b",
+            "label": "did out"
+          },
+          {
+            "id": "c",
+            "label": "made out"
+          }
+        ],
+        "answer": "a",
+        "explanation": "“Carry out tests” is a natural collocation meaning to perform tests.",
+        "learning_outcome": "Choose the word or phrase that best fits: Choose the natural collocation: “I ___ a series of tests before the demo.”",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "cambridge-carry-out",
+          "cambridge-look-into"
+        ]
+      },
+      {
+        "id": "phrase-meaning",
+        "type": "vocabulary",
+        "context": "A teammate says, “I will look into the error and update you.”",
+        "prompt": "What does “look into the error” mean here?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ignore the error"
+          },
+          {
+            "id": "b",
+            "label": "Investigate the error"
+          },
+          {
+            "id": "c",
+            "label": "Delete the error without checking"
+          }
+        ],
+        "answer": "b",
+        "explanation": "“Look into” means investigate or examine something to understand it.",
+        "learning_outcome": "Choose the word or phrase that best fits: What does “look into the error” mean here?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "cambridge-carry-out",
+          "cambridge-look-into"
+        ]
+      },
+      {
+        "id": "phrase-review",
+        "type": "vocabulary",
+        "context": "A project update says: “I carried out the test and looked into the error reported by a classmate.”",
+        "prompt": "Review both phrases. Which meaning pair is correct?",
+        "options": [
+          {
+            "id": "a",
+            "label": "“Carried out” means performed; “looked into” means investigated."
+          },
+          {
+            "id": "b",
+            "label": "“Carried out” means cancelled; “looked into” means ignored."
+          },
+          {
+            "id": "c",
+            "label": "Both phrases mean completed without checking."
+          }
+        ],
+        "answer": "a",
+        "explanation": "“Carry out” means perform or conduct. “Look into” means investigate or examine. The surrounding context helps confirm both meanings.",
+        "learning_outcome": "Choose the word or phrase that best fits: Review both phrases. Which meaning pair is correct?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "cambridge-carry-out",
+          "cambridge-look-into"
+        ]
+      },
+      {
+        "id": "phrase-own-example",
+        "type": "short_response",
+        "prompt": "Choose one phrase—“carry out a test”, “look into an issue”, or “make progress”—and write a true sentence about your studies or project.",
+        "placeholder": "I…",
+        "guidance": "Use the phrase naturally and keep the example factual. You can save a useful phrase later when the revision feature is available; this response remains part of this lesson attempt for now.",
+        "learning_outcome": "Write a concise response that addresses: Choose one phrase—“carry out a test”, “look into an issue”, or “make progress”—and write a true sentence about your studies or project.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "cambridge-carry-out",
+          "cambridge-look-into"
+        ]
+      }
+    ],
+    "example": {
+      "label": "Example",
+      "before": "I did a test before the demo.",
+      "after": "I carried out a test before the demo.",
+      "explanation": "“Carry out a test” is a natural collocation meaning to perform a test."
+    },
+    "source_ids": [
+      "cambridge-carry-out",
+      "cambridge-look-into"
+    ],
+    "completion_condition": "Complete the phrase checks and write one factual sentence using a selected phrase.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+      "reviewed_on": "2026-11-20",
+      "human_review_required": true,
+      "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+      "scope": "Lesson explanation, worked example, sequence, exercise prompts, answer keys or self-review guidance, and accessibility alternatives."
+    }
+  },
+  {
+    "id": "action-verbs-ownership",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "unit_id": "vocabulary-practice",
+    "level_id": "developing",
+    "title": "Precise action verbs for engineering work",
+    "summary": "Upgrade vague verbs like 'did', 'made', and 'handled' into exact verbs that communicate ownership.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "english.vocabulary-context",
+      "communication.professional"
+    ],
+    "prerequisites": [
+      "phrases-for-study"
+    ],
+    "source_ids": [
+      "cambridge-carry-out",
+      "nation-four-strands",
+      "cepeda-2006-spacing"
+    ],
+    "learning_outcomes": [
+      "Distinguish diagnosing, refactoring, validating, and migrating",
+      "Select accurate engineering collocations in context",
+      "Replace generic 'did/made' with truthful, exact action verbs"
+    ],
+    "method_tag": "Contextual Vocabulary + Spacing",
+    "method_note": "Teaches words in authentic technical contexts (Nation, 2007) and invites saving phrases to Prepped Memory for distributed recall (Cepeda et al., 2006).",
+    "introduction": "High-utility vocabulary is not rare literary words—it is exact everyday engineering verbs. Saying 'I diagnosed a race condition' or 'I refactored the query layer' conveys competence far more accurately than 'I did some backend fixes'.",
+    "example": {
+      "label": "Worked example",
+      "before": "I did the bug fix in the login code and made the database faster.",
+      "after": "I diagnosed the token expiry bug in login and indexed the session table to speed up lookups.",
+      "explanation": "Exact verbs ('diagnosed', 'indexed') tell the listener *how* you solved the problem."
+    },
+    "exercises": [
+      {
+        "id": "av-diagnose",
+        "type": "vocabulary",
+        "context": "A web app randomly crashed on large uploads. You inspected logs and isolated a buffer limit bug.",
+        "prompt": "Choose the most exact verb: 'I ___ the upload crash by inspecting the request size middleware.'",
+        "options": [
+          {
+            "id": "a",
+            "label": "diagnosed"
+          },
+          {
+            "id": "b",
+            "label": "did"
+          },
+          {
+            "id": "c",
+            "label": "made"
+          }
+        ],
+        "answer": "a",
+        "explanation": "'Diagnosed' means systematically identifying the root cause of a technical problem.",
+        "learning_outcome": "Choose precise wording in context: Choose the most exact verb: 'I ___ the upload crash by inspecting the request size middleware.'",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "cambridge-carry-out",
+          "nation-four-strands",
+          "cepeda-2006-spacing"
+        ]
+      },
+      {
+        "id": "av-refactor",
+        "type": "vocabulary",
+        "context": "You cleaned up messy, duplicated code without changing the app's external behaviour.",
+        "prompt": "Choose the most exact verb: 'I ___ the validation helpers to remove duplicate checks.'",
+        "options": [
+          {
+            "id": "a",
+            "label": "refactored"
+          },
+          {
+            "id": "b",
+            "label": "invented"
+          },
+          {
+            "id": "c",
+            "label": "destroyed"
+          }
+        ],
+        "answer": "a",
+        "explanation": "'Refactored' specifically means restructuring internal code for clarity without altering external behaviour.",
+        "learning_outcome": "Choose precise wording in context: Choose the most exact verb: 'I ___ the validation helpers to remove duplicate checks.'",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "cambridge-carry-out",
+          "nation-four-strands",
+          "cepeda-2006-spacing"
+        ]
+      },
+      {
+        "id": "av-benchmark",
+        "type": "vocabulary",
+        "context": "Before claiming your new query was faster, you timed both versions on 10,000 rows.",
+        "prompt": "Choose the most exact verb: 'I ___ both queries on 10,000 rows to compare execution time.'",
+        "options": [
+          {
+            "id": "a",
+            "label": "guessed"
+          },
+          {
+            "id": "b",
+            "label": "benchmarked"
+          },
+          {
+            "id": "c",
+            "label": "hoped"
+          }
+        ],
+        "answer": "b",
+        "explanation": "'Benchmarked' means measuring performance against a clear reference point.",
+        "learning_outcome": "Choose precise wording in context: Choose the most exact verb: 'I ___ both queries on 10,000 rows to compare execution time.'",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "cambridge-carry-out",
+          "nation-four-strands",
+          "cepeda-2006-spacing"
+        ]
+      },
+      {
+        "id": "av-produce",
+        "type": "short_response",
+        "prompt": "Write two sentences describing work you actually did using at least two precise verbs (e.g., implemented, diagnosed, refactored, automated, verified, migrated).",
+        "placeholder": "I diagnosed… / I implemented…",
+        "guidance": "Only claim actions you truly performed. Save your favourite verb collocations to Memory for spaced review. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Write two sentences describing work you actually did using at least two precise verbs (e.g., implemented, diagnosed, refactored, automated, verified, migrated).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "cambridge-carry-out",
+          "nation-four-strands",
+          "cepeda-2006-spacing"
+        ],
+        "example_to_compare": "I automated our content validation checks in CI and refactored the parser to surface exact line numbers."
+      }
+    ],
+    "completion_condition": "Complete all 4 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "signposting-and-transitions",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "unit_id": "vocabulary-practice",
+    "level_id": "placement-ready",
+    "title": "Signpost spoken answers for listeners",
+    "summary": "Use natural verbal signposts so interviewers always know where you are in a 60-second explanation.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "english.vocabulary-context",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "action-verbs-ownership"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dunlosky-2013-techniques"
+    ],
+    "learning_outcomes": [
+      "Open multi-part answers with a clear roadmap phrase",
+      "Signal transitions between problem, action, trade-off, and result",
+      "Close an answer cleanly instead of trailing off with 'so yeah'"
+    ],
+    "method_tag": "Discourse Scaffolding",
+    "method_note": "Builds transferable spoken transition schemas so working memory focuses on technical content instead of searching for filler words.",
+    "introduction": "Unlike a reader, a listener cannot skim backward. Brief verbal signposts ('There were two main constraints…', 'My specific role was…', 'The key trade-off was…', 'To wrap up…') act like headings in speech and eliminate awkward trailing endings.",
+    "example": {
+      "label": "Worked example",
+      "before": "So we made a bot… and also the database had issues… and I fixed SQL… so yeah, that's it.",
+      "after": "I'll cover two parts: what the bot does and my contribution. First, it automates timetable alerts. My role was designing the SQLite schema, which cut lookup failures during testing.",
+      "explanation": "Clear signposts ('I'll cover two parts', 'First', 'My role was') guide the interviewer effortlessly and end on a strong concrete fact."
+    },
+    "exercises": [
+      {
+        "id": "sp-roadmap",
+        "type": "vocabulary",
+        "context": "You are about to explain a complex system architecture in one minute.",
+        "prompt": "Which opening signpost helps the listener follow your structure?",
+        "options": [
+          {
+            "id": "a",
+            "label": "I'll walk through this in three quick parts: input, storage, and feedback."
+          },
+          {
+            "id": "b",
+            "label": "There is a lot of stuff here so let me just start anywhere."
+          },
+          {
+            "id": "c",
+            "label": "So basically, yeah, let me tell you everything."
+          }
+        ],
+        "answer": "a",
+        "explanation": "Previewing a short 2–3 part structure reduces listener cognitive load immediately.",
+        "learning_outcome": "Choose precise wording in context: Which opening signpost helps the listener follow your structure?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dunlosky-2013-techniques"
+        ]
+      },
+      {
+        "id": "sp-pivot",
+        "type": "vocabulary",
+        "context": "You just explained what your project does and now want to highlight what YOU built.",
+        "prompt": "Choose the crispest transition phrase:",
+        "options": [
+          {
+            "id": "a",
+            "label": "Focusing on my own contribution, I built the authentication endpoints."
+          },
+          {
+            "id": "b",
+            "label": "Anyways moving on randomly, authentication."
+          },
+          {
+            "id": "c",
+            "label": "And also like somehow authentication happened."
+          }
+        ],
+        "answer": "a",
+        "explanation": "'Focusing on my own contribution…' cleanly shifts from team context to personal ownership.",
+        "learning_outcome": "Choose precise wording in context: Choose the crispest transition phrase:",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dunlosky-2013-techniques"
+        ]
+      },
+      {
+        "id": "sp-close",
+        "type": "vocabulary",
+        "context": "You finished explaining your debugging process and want to stop cleanly without trailing off.",
+        "prompt": "Choose the most composed closing line:",
+        "options": [
+          {
+            "id": "a",
+            "label": "So yeah, that's pretty much it, I guess."
+          },
+          {
+            "id": "b",
+            "label": "As a result, all 25 test cases passed, and I'm happy to go deeper into any part."
+          },
+          {
+            "id": "c",
+            "label": "Okay, done, nothing else."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Ending with the outcome + an invitation to probe ('happy to go deeper') sounds confident and natural.",
+        "learning_outcome": "Choose precise wording in context: Choose the most composed closing line:",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dunlosky-2013-techniques"
+        ]
+      },
+      {
+        "id": "signpost-faded-cloze",
+        "type": "cloze_completion",
+        "prompt": "Worked-example fading: insert crisp spoken signposting transitions.",
+        "template": "___, I isolated the latency bottleneck; as a ___, query time dropped cleanly.",
+        "answer": [
+          "First",
+          "result"
+        ],
+        "explanation": "Clear signposting ('First', 'as a result') helps interviewers follow your spoken reasoning without filler words.",
+        "learning_outcome": "Complete faded signposting transitions for spoken answers.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dunlosky-2013-techniques"
+        ]
+      },
+      {
+        "id": "sp-produce",
+        "type": "short_response",
+        "prompt": "Draft a 3-sentence spoken summary of any topic using an opening signpost, a transition, and a clean closing line.",
+        "placeholder": "I'll explain this in two parts:… Focusing on… As a result,…",
+        "guidance": "Read your draft aloud once to check that the signposts sound natural, not stiff. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Draft a 3-sentence spoken summary of any topic using an opening signpost, a transition, and a clean closing line.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.vocabulary-context",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dunlosky-2013-techniques"
+        ],
+        "example_to_compare": "I'll explain my internship project in two parts: the problem and my role. Focusing on my part, I built the CSV validation script in Python. As a result, malformed uploads were caught before reaching the database."
+      }
+    ],
+    "completion_condition": "Complete all 4 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  }
+]

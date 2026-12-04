@@ -17,7 +17,8 @@ Prepped local workflow
   bash scripts/prepped.sh setup        Create .venv; install app, dev and browser-test extras
   bash scripts/prepped.sh start        Run on 127.0.0.1 (foreground; Ctrl+C to stop)
   bash scripts/prepped.sh check        Check health, readiness and voice status
-  bash scripts/prepped.sh verify       Compile, lint content, check JS/dependencies, run pytest
+  bash scripts/prepped.sh build-content Compile content-src/ into runtime JSON & lint
+  bash scripts/prepped.sh verify       Compile, check content-src drift, lint, JS/deps, pytest
   bash scripts/prepped.sh voice-setup  Explicitly install optional local voice engines/models
   bash scripts/prepped.sh help         Show this help
 
@@ -83,11 +84,17 @@ for endpoint in ("/api/health", "/api/ready", "/api/voice/status"):
         raise SystemExit(f"{endpoint}: check failed ({exc}). Is Prepped running locally?")
 PY
     ;;
+  build-content)
+    need_venv
+    cd "$ROOT"
+    "$PYTHON" scripts/build_content.py
+    ;;
   verify)
     need_venv
     cd "$ROOT"
-    "$PYTHON" -m compileall -q prepped
+    "$PYTHON" -m compileall -q prepped scripts/build_content.py
     for file in static/*.js; do node --check "$file"; done
+    "$PYTHON" scripts/build_content.py --check
     "$PYTHON" -m prepped.content_lint
     "$PYTHON" -m pip check
     "$PYTHON" -m pytest -q

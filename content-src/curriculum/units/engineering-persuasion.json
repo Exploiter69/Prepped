@@ -1,0 +1,395 @@
+[
+  {
+    "id": "explaining-to-non-technical",
+    "version": "1.0.0",
+    "track_id": "project-communication",
+    "unit_id": "engineering-persuasion",
+    "level_id": "developing",
+    "title": "Explain technical work to non-technical listeners",
+    "summary": "Translate APIs, latency, and database trade-offs into plain user outcomes for HR, managers, or clients.",
+    "estimated_minutes": 6,
+    "skill_ids": [
+      "communication.clarity",
+      "communication.professional"
+    ],
+    "prerequisites": [
+      "workplace-written-to-spoken"
+    ],
+    "source_ids": [
+      "dunlosky-2013-techniques",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Replace internal jargon with observable user benefits when needed",
+      "Use one clean everyday analogy without oversimplifying",
+      "Tailor technical depth to the listener's role"
+    ],
+    "method_tag": "Elaborative Analogies",
+    "method_note": "Uses Dunlosky's elaborative explanation method: translating technical mechanisms into plain-language models deepens mastery.",
+    "introduction": "In campus placements, your first round is often with an HR recruiter or product manager who cares about *user impact and clarity*, not low-level library flags. Explaining a technical concept plainly proves you truly understand it.",
+    "example": {
+      "label": "Worked example",
+      "before": "I configured an ASGI middleware enforcing 12 MB streaming chunk limits and Content-Security-Policy headers.",
+      "after": "I added safety limits on the server so oversized audio files cannot crash the laptop and untrusted scripts cannot run in the browser.",
+      "explanation": "Plain-language cause and user benefit make the value obvious to any listener."
+    },
+    "exercises": [
+      {
+        "id": "ent-1",
+        "type": "choice",
+        "prompt": "How would you explain 'database indexing' to a non-technical recruiter in one sentence?",
+        "options": [
+          {
+            "id": "a",
+            "label": "It's a B-tree pointer structure on disk pages reducing O(n) scans to O(log n)."
+          },
+          {
+            "id": "b",
+            "label": "It works like a book's index—instead of reading every page to find a topic, the app jumps straight to the right record."
+          },
+          {
+            "id": "c",
+            "label": "It's too technical to explain without code."
+          }
+        ],
+        "answer": "b",
+        "explanation": "A crisp, accurate analogy conveys the core mechanism immediately; you can add B-tree complexity if they ask deeper.",
+        "learning_outcome": "Select the clearest option for: How would you explain 'database indexing' to a non-technical recruiter in one sentence?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.clarity",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "ent-2",
+        "type": "choice",
+        "prompt": "How do you explain 'local-first SQLite architecture' to a college faculty panel?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Students' practice answers stay privately on their own laptop and work without internet or monthly server fees."
+          },
+          {
+            "id": "b",
+            "label": "We run PRAGMA foreign_keys=ON with WAL and 0600 file descriptors."
+          },
+          {
+            "id": "c",
+            "label": "We didn't have time to deploy to AWS."
+          }
+        ],
+        "answer": "a",
+        "explanation": "Connecting architecture to student privacy, offline reliability, and zero cost frames it as an intentional design strength.",
+        "learning_outcome": "Select the clearest option for: How do you explain 'local-first SQLite architecture' to a college faculty panel?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.clarity",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "ent-write",
+        "type": "short_response",
+        "prompt": "Pick one technical concept from your studies (e.g., caching, REST API, encryption, or Git branching) and explain it in 2 plain sentences for a non-CS listener.",
+        "placeholder": "In simple terms,…",
+        "guidance": "Check your draft for unexplained acronyms—define or replace any term a non-engineer wouldn't know. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Pick one technical concept from your studies (e.g., caching, REST API, encryption, or Git branching) and explain it in 2 plain sentences for a non-CS listener.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.clarity",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "swain-output-hypothesis"
+        ],
+        "example_to_compare": "In simple terms, caching stores the result of a frequent question in fast temporary memory so the app does not repeat the same slow work every time. It is like keeping a formula sheet on your desk instead of walking to the library for every problem."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "handling-scope-and-deadlines",
+    "version": "1.0.0",
+    "track_id": "project-communication",
+    "unit_id": "engineering-persuasion",
+    "level_id": "placement-ready",
+    "title": "Negotiate scope and flag risks early",
+    "summary": "Communicate deadline pressure professionally by presenting concrete options instead of last-minute surprises.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity"
+    ],
+    "prerequisites": [
+      "explaining-to-non-technical"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Raise schedule risks early with clear facts",
+      "Propose two concrete options (e.g., ship core now, polish second) instead of only stating a problem",
+      "State trade-offs calmly without blaming teammates"
+    ],
+    "method_tag": "Decision-Focused Communication",
+    "method_note": "Trains structured risk-and-options framing used in engineering teams and behavioural interview scenarios.",
+    "introduction": "Every real software team faces tight deadlines before exams, demos, or releases. Engineers stand out when they surface risks early using: Current Status -> Constraint -> Two Clear Options -> Recommendation.",
+    "example": {
+      "label": "Worked example",
+      "before": "Sorry, we couldn't finish the project on time because there was too much work.",
+      "after": "We have two days left before the demo. Core voice recording and feedback are tested and ready, while the PDF export needs another day. I recommend shipping the tested core for Friday's demo and adding export right after—does that work for you?",
+      "explanation": "Presenting tested progress + concrete options turns a stressful delay into a professional engineering decision."
+    },
+    "exercises": [
+      {
+        "id": "hsd-1",
+        "type": "choice",
+        "prompt": "Two days before a team demo, a new feature is still unstable. What is the strongest way to communicate this?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Hide the instability and hope nobody clicks that tab during the demo."
+          },
+          {
+            "id": "b",
+            "label": "Flag it today: explain what is stable now, what risk the new feature carries, and propose deferring the unstable part until after the demo."
+          },
+          {
+            "id": "c",
+            "label": "Blame another teammate in front of the faculty panel."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Early risk communication paired with a safe fallback protects delivery quality and builds trust.",
+        "learning_outcome": "Select the clearest option for: Two days before a team demo, a new feature is still unstable. What is the strongest way to communicate this?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "hsd-order",
+        "type": "ordering",
+        "prompt": "Order this calm scope-negotiation update.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "Status: Search and dark mode are passing all checks."
+          },
+          {
+            "id": "b",
+            "label": "Risk: Custom PDF styling still has edge-case overlap on mobile."
+          },
+          {
+            "id": "c",
+            "label": "Options: Ship clean browser Print Debrief now, or delay the release by two days."
+          },
+          {
+            "id": "d",
+            "label": "Recommendation: Ship Print Debrief today so learners get value immediately."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "explanation": "Status -> Risk -> Options -> Recommendation.",
+        "learning_outcome": "Arrange parts into a coherent structure: Order this calm scope-negotiation update.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "hsd-write",
+        "type": "short_response",
+        "prompt": "Write a 3-sentence message to a project mentor flagging a tight deadline and proposing a realistic reduced scope for Friday's demo.",
+        "placeholder": "Quick heads-up on Friday's demo:…",
+        "guidance": "Keep the tone factual, name what IS working, and propose one clear recommendation. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Write a 3-sentence message to a project mentor flagging a tight deadline and proposing a realistic reduced scope for Friday's demo.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ],
+        "example_to_compare": "Quick heads-up on Friday's demo: the core project studio, voice transcription, and debrief flow are fully tested and working. Offline PDF export still needs formatting fixes, so I recommend demoing Print Debrief on Friday and merging PDF export next week."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "demo-and-viva-readiness",
+    "version": "1.0.0",
+    "track_id": "project-communication",
+    "unit_id": "engineering-persuasion",
+    "level_id": "placement-ready",
+    "title": "Deliver a 3-minute project demo and viva",
+    "summary": "Structure a live college viva or technical demo cleanly and handle sudden faculty or panel cross-questions.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "communication.project-summary",
+      "interview.project-explanation",
+      "communication.professional"
+    ],
+    "prerequisites": [
+      "handling-scope-and-deadlines"
+    ],
+    "source_ids": [
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Open a demo with the user problem before clicking around the screen",
+      "Narrate *why* each screen matters rather than reading UI buttons aloud",
+      "Respond cleanly to viva questions about edge cases and future work"
+    ],
+    "method_tag": "Simulated Viva Transfer",
+    "method_note": "Combines listening to examiner cross-questions with concise demo narration for high-stakes viva transfer.",
+    "introduction": "During college vivas and final-round project demos, students often click silently or say 'this is the button, this is the text box'. A crisp 3-minute demo follows: 30s Problem & User -> 90s Live Flow (narrating what happens under the hood) -> 30s Testing & Limits -> 30s Questions.",
+    "example": {
+      "label": "Worked example",
+      "before": "Here is my home page, if you click here it opens a form, here is another button…",
+      "after": "Students often freeze when explaining projects aloud. Let me show one 60-second rehearsal: as I speak, the audio stays in memory, transcribes locally, and highlights concrete checklist signals—never inventing a score.",
+      "explanation": "Connecting every screen click to the problem solved and the backend mechanism keeps panels engaged."
+    },
+    "exercises": [
+      {
+        "id": "dvr-1",
+        "type": "choice",
+        "prompt": "What should you say in the FIRST 20 seconds of a live project demo?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Read every import statement in `main.py`."
+          },
+          {
+            "id": "b",
+            "label": "State who the app is for, the concrete problem it solves, and what the audience is about to see."
+          },
+          {
+            "id": "c",
+            "label": "Apologise that the UI isn't finished yet."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Setting context first gives listeners a mental hook for every screen you show next.",
+        "learning_outcome": "Select the clearest option for: What should you say in the FIRST 20 seconds of a live project demo?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.project-summary",
+          "interview.project-explanation",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dvr-viva",
+        "type": "listening",
+        "audio_text": "External examiner: Your local database looks clean, but what stops a corrupted backup file from wiping out a student's existing records?",
+        "transcript": "External examiner: Your local database looks clean, but what stops a corrupted backup file from wiping out a student's existing records?",
+        "prompt": "What is the sharpest, most truthful viva answer?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Nothing really, users just shouldn't upload bad files."
+          },
+          {
+            "id": "b",
+            "label": "Restore validates every table and foreign key inside a temporary staged SQLite database first; if any check fails, the live database is never touched."
+          },
+          {
+            "id": "c",
+            "label": "We use very advanced AI security."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Explaining the exact staged-validation mechanism directly answers the examiner's reliability question.",
+        "learning_outcome": "Identify spoken details for: What is the sharpest, most truthful viva answer?",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.project-summary",
+          "interview.project-explanation",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dvr-script",
+        "type": "short_response",
+        "prompt": "Write your 3-sentence opening hook for a live demo or viva of your best project (Problem -> What you'll show -> Key engineering highlight).",
+        "placeholder": "Today I'll demo… It solves… Under the hood,…",
+        "guidance": "Practise delivering this opening aloud twice until it takes under 30 seconds smoothly. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Write your 3-sentence opening hook for a live demo or viva of your best project (Problem -> What you'll show -> Key engineering highlight).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.project-summary",
+          "interview.project-explanation",
+          "communication.professional"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ],
+        "example_to_compare": "Today I'll demo Prepped, a local-first speaking and interview practice app for engineering students. It solves the lack of private, honest rehearsal without paid cloud subscriptions. Under the hood, FastAPI, SQLite, and local voice adapters handle practice, analytics, and spaced memory completely on-device."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  }
+]

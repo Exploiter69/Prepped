@@ -1,0 +1,1757 @@
+{
+  "id": "technical-fundamentals",
+  "title": "Technical Interview Studio",
+  "category": "Computer science fundamentals",
+  "description": "Explain core CS concepts in your own words, use examples, reason about trade-offs, and acknowledge uncertainty accurately.",
+  "estimated_minutes": 15,
+  "question_count": 4,
+  "skills": [
+    "Concept explanation",
+    "Examples",
+    "Trade-offs",
+    "Reasoning"
+  ],
+  "questions": [
+    {
+      "id": "data-structures",
+      "prompt": "Explain the difference between an array and a linked list. When might you choose each?",
+      "followup": {
+        "prompt": "What is the cost of accessing an element by index in each structure, and why?",
+        "prompts": {
+          "guided": "Can you give a small example of each structure and how you would use it?",
+          "standard": "What is the cost of accessing an element by index in each structure, and why?",
+          "challenging": "How do insertion patterns and memory locality affect the choice between these structures?"
+        },
+        "simpler_prompt": "Can you give a small example of each structure?",
+        "clarification": "Use a short list of values and describe how you would read or insert one value."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Can you illustrate both structures with a small operation and explain what happens step by step?",
+        "simpler_prompt": "Can you show a small example of each structure?",
+        "clarification": "Use a short list of values and describe how you would read or insert one value."
+      },
+      "simpler_prompt": "How are arrays and linked lists different? When would you use each?",
+      "clarification": "Compare how each structure stores items and how you access an item.",
+      "skill_ids": [
+        "interview.technical"
+      ],
+      "learning_outcome": "Compare array and linked-list representations using an operation example.",
+      "tier": "easy",
+      "topic": "Arrays vs. Linked Lists",
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Can you illustrate both structures with a small operation and explain what happens step by step?"
+        },
+        "by_pace": {
+          "guided": "Can you give a small example of each structure and how you would use it?",
+          "standard": "What is the cost of accessing an element by index in each structure, and why?",
+          "challenging": "How do insertion patterns and memory locality affect the choice between these structures?"
+        },
+        "bar_raiser_probe": "Why does a C++ std::vector often beat std::list in real benchmarks even when inserting in the middle of small-to-medium sequences?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Arrays have fixed size and linked lists are dynamic. Linked lists are better when you want to insert elements.",
+          "callouts": [
+            "Confuses static vs. dynamic arrays (std::vector resizes dynamically)",
+            "Omits memory layout, Big-O costs, and cache locality"
+          ]
+        },
+        "average": {
+          "transcript": "Arrays store elements contiguously so index lookup is O(1) while middle insertion is O(N). Linked lists scatter nodes via pointers so insertion given a node pointer is O(1), but lookup is O(N).",
+          "callouts": [
+            "Accurate Big-O comparison",
+            "Missing CPU cache locality and pointer-overhead trade-off"
+          ]
+        },
+        "strong": {
+          "transcript": "Arrays store items in contiguous memory, giving O(1) indexed lookup and strong CPU cache locality, at the cost of O(N) middle shifts and occasional O(N) resize copies. Linked lists store pointer-linked nodes so inserting or deleting at a known iterator—like an LRU cache's doubly linked list—is O(1), but random access is O(N) and pointer chasing causes cache misses. In practice I default to dynamic arrays unless I need O(1) splice/removal with stable node references.",
+          "callouts": [
+            "Covers memory layout, Big-O, and CPU cache locality",
+            "Concrete real-world example (LRU cache)",
+            "Crisp decision rule at the close"
+          ]
+        }
+      }
+    },
+    {
+      "id": "http-api",
+      "prompt": "Walk me through what happens when a browser sends an HTTP request to an API and receives a response.",
+      "followup": {
+        "prompt": "Where would you investigate first if the request returns a 500 response, and what evidence would you inspect?",
+        "prompts": {
+          "guided": "Can you describe the request and response using a simple example?",
+          "standard": "Where would you investigate first if the request returns a 500 response, and what evidence would you inspect?",
+          "challenging": "How would you distinguish a client error, server error, network failure, and timeout in an investigation?"
+        },
+        "simpler_prompt": "Can you walk through one request and response step by step?",
+        "clarification": "Name the route, the work the server does, and the response the browser receives."
+      },
+      "contextual_followup": {
+        "trigger": "no_sequence_marker",
+        "prompt": "Can you trace one request from the browser through the API and back, naming the main steps?",
+        "simpler_prompt": "Can you trace one request from the browser to the API and back?",
+        "clarification": "Name the route, the work the server does, and the response the browser receives."
+      },
+      "simpler_prompt": "What happens after a browser sends a request to an API?",
+      "clarification": "Trace the request from the browser to the server and then back to the browser.",
+      "skill_ids": [
+        "interview.technical"
+      ],
+      "learning_outcome": "Trace an HTTP request and response and interpret a common failure status.",
+      "tier": "easy",
+      "topic": "HTTP Request Lifecycle",
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_sequence_marker",
+          "cue_label": "the sequence of steps",
+          "prompt": "Can you trace one request from the browser through the API and back, naming the main steps?"
+        },
+        "by_pace": {
+          "guided": "Can you describe the request and response using a simple example?",
+          "standard": "Where would you investigate first if the request returns a 500 response, and what evidence would you inspect?",
+          "challenging": "How would you distinguish a client error, server error, network failure, and timeout in an investigation?"
+        },
+        "bar_raiser_probe": "Walk through how you tell whether a failing API call died at DNS, TCP, TLS, the reverse proxy (502/504), or inside your application handler (500)."
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "The browser sends a request to the server URL, the backend runs the code, and sends back JSON or HTML.",
+          "callouts": [
+            "Skips DNS, TCP/TLS, routing, status codes, and parsing",
+            "Too surface-level for an engineering technical round"
+          ]
+        },
+        "average": {
+          "transcript": "The browser resolves DNS, opens a TCP/HTTPS connection, sends an HTTP GET or POST with headers, the server queries the database and sends a status code like 200 with JSON, and the browser updates the DOM.",
+          "callouts": [
+            "Solid end-to-end steps",
+            "Doesn't mention connection reuse, error classes, or diagnostic signals"
+          ]
+        },
+        "strong": {
+          "transcript": "First, the browser resolves the hostname via cached or recursive DNS to an IP, establishes a TCP handshake and TLS 1.3 session (or reuses a warm keep-alive socket), and sends an HTTP request with method, path, headers, and body. Next, the reverse proxy routes it to the app handler, which validates input, queries storage, and returns a status code (2xx/4xx/5xx), headers, and JSON payload. Finally, the client parses the response—and if it returns 500, I inspect server logs by request ID first to separate app exceptions from upstream 502/504 proxy failures.",
+          "callouts": [
+            "Clean sequential wire-flow from DNS to DOM",
+            "Mentions TLS 1.3 and keep-alive reuse",
+            "Pairs explanation with diagnostic 500 vs. 502/504 distinction"
+          ]
+        }
+      }
+    },
+    {
+      "id": "database",
+      "prompt": "What is a database index? Explain the benefit and one trade-off of adding an index.",
+      "followup": {
+        "prompt": "Why might an index fail to improve a particular query, or even make writes slower?",
+        "prompts": {
+          "guided": "Can you explain what the index stores and why that helps a lookup?",
+          "standard": "Why might an index fail to improve a particular query, or even make writes slower?",
+          "challenging": "How would you use a query plan to decide whether an index is useful, and what would you measure?"
+        },
+        "simpler_prompt": "Why might an index not help a query or make writes slower?",
+        "clarification": "Think about query shape, extra storage, and the work needed when data changes."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "What cost does an index introduce, and when might that cost outweigh faster reads?",
+        "simpler_prompt": "What is one cost of using an index?",
+        "clarification": "Think about query shape, extra storage, and the work needed when data changes."
+      },
+      "simpler_prompt": "What does a database index do? What is one downside?",
+      "clarification": "Explain how an index helps a lookup and what extra work it creates.",
+      "skill_ids": [
+        "interview.technical"
+      ],
+      "learning_outcome": "Explain an index's read benefit and storage/write trade-off.",
+      "tier": "medium",
+      "topic": "Database Indexes",
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "What cost does an index introduce, and when might that cost outweigh faster reads?"
+        },
+        "by_pace": {
+          "guided": "Can you explain what the index stores and why that helps a lookup?",
+          "standard": "Why might an index fail to improve a particular query, or even make writes slower?",
+          "challenging": "How would you use a query plan to decide whether an index is useful, and what would you measure?"
+        },
+        "bar_raiser_probe": "You have a composite index on (status, created_at). Why does `WHERE created_at > ...` ignore it, while `WHERE status = 'open' AND created_at > ...` flies?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "A database index makes SQL queries much faster, so you should put indexes on columns you search often.",
+          "callouts": [
+            "Never explains how an index works (B+ tree) or any downside",
+            "Suggests blind over-indexing"
+          ]
+        },
+        "average": {
+          "transcript": "An index is usually a B+ tree storing sorted keys and pointers to rows so SELECT queries don't scan the whole table. The downside is extra disk space and slower INSERT and UPDATE operations.",
+          "callouts": [
+            "Accurate mechanism and write trade-off",
+            "Missing selectivity, leftmost-prefix caveat, and EXPLAIN verification"
+          ]
+        },
+        "strong": {
+          "transcript": "A database index—typically a B+ tree—maintains sorted keys pointing to table rows so lookups drop from an O(N) full scan to O(log N) tree traversal and fast leaf-level range scans. The trade-off is extra RAM/disk footprint and write amplification because every INSERT, DELETE, or indexed UPDATE must rebalance the index. Indexes also fail to help on low-cardinality columns or queries violating leftmost-prefix order, so I always verify actual usage with EXPLAIN ANALYZE before shipping one.",
+          "callouts": [
+            "Explains B+ tree traversal + range scans cleanly",
+            "Explicitly names RAM, disk, and write-amplification costs",
+            "Includes practical verification habit (EXPLAIN ANALYZE)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "operating-systems",
+      "prompt": "What is the difference between a process and a thread? Give a practical example.",
+      "followup": {
+        "prompt": "What kinds of problems can occur when threads share mutable data, and how can a program reduce that risk?",
+        "prompts": {
+          "guided": "Can you give an example of work that belongs to a process and work that belongs to a thread?",
+          "standard": "What kinds of problems can occur when threads share mutable data, and how can a program reduce that risk?",
+          "challenging": "Compare a lock and message passing for coordinating concurrent work. What trade-offs would guide your choice?"
+        },
+        "simpler_prompt": "Can you give a program example of a process and a thread?",
+        "clarification": "Use one application and describe which work runs together and which memory is shared."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Can you give a concrete program example showing what belongs to a process and what belongs to a thread?",
+        "simpler_prompt": "Can you show a simple example of a process and a thread?",
+        "clarification": "Use one application and describe which work runs together and which memory is shared."
+      },
+      "simpler_prompt": "How is a process different from a thread? Give an example.",
+      "clarification": "Explain what a process owns and what threads inside it share.",
+      "skill_ids": [
+        "interview.technical"
+      ],
+      "learning_outcome": "Distinguish process and thread concepts with a practical example.",
+      "tier": "easy",
+      "topic": "Processes vs. Threads",
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Can you give a concrete program example showing what belongs to a process and what belongs to a thread?"
+        },
+        "by_pace": {
+          "guided": "Can you give an example of work that belongs to a process and work that belongs to a thread?",
+          "standard": "What kinds of problems can occur when threads share mutable data, and how can a program reduce that risk?",
+          "challenging": "Compare a lock and message passing for coordinating concurrent work. What trade-offs would guide your choice?"
+        },
+        "bar_raiser_probe": "In CPython, why do CPU-bound Python threads fail to speed up across 8 cores, while I/O-bound threads still overlap cleanly?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "A process is a running program and a thread is a lightweight process inside it that runs faster.",
+          "callouts": [
+            "Textbook cliché ('lightweight process') without explaining memory isolation",
+            "No practical example or shared-state risk"
+          ]
+        },
+        "average": {
+          "transcript": "A process has its own isolated memory space, while threads inside the same process share heap memory and code but keep separate stacks. For example, a browser uses processes for tabs and threads for UI and network I/O.",
+          "callouts": [
+            "Accurate isolation distinction and strong example",
+            "Missing context-switch cost and synchronization risk"
+          ]
+        },
+        "strong": {
+          "transcript": "A process owns an isolated virtual address space, file descriptors, and OS resources, so one crashing tab in a browser doesn't wipe out the others. Threads inside a process share the heap, code, and globals while keeping private stacks and registers—for example, a web server handling concurrent requests on shared connection pools. Sharing memory makes thread context switches cheaper than process switches (no address-space/TLB flush), at the trade-off of race conditions requiring mutexes or atomics.",
+          "callouts": [
+            "Crisp shared-vs-isolated boundary",
+            "Concrete practical example (browser/web server)",
+            "Names both TLB context-switch advantage and race-condition trade-off"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hash-map-internals",
+      "tier": "easy",
+      "topic": "Hash Map Internals & Collisions",
+      "prompt": "How does a hash map achieve O(1) average lookup, what happens during hash collisions, and when can it degrade to O(N)?",
+      "followup": {
+        "prompt": "Compare separate chaining versus open addressing—how do cache locality and deletion behave in each?",
+        "prompts": {
+          "guided": "What happens when two different keys hash to the same bucket?",
+          "standard": "Compare separate chaining versus open addressing—how do cache locality and deletion behave in each?",
+          "challenging": "Why can adversarial input cause O(N^2) DoS against a naive hash map, and how do modern languages defend against it?"
+        },
+        "simpler_prompt": "When does a hash map resize, and why is insertion still O(1) amortized?",
+        "clarification": "Mention load factor threshold and doubling capacity."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "What memory and worst-case trade-offs does a hash map accept compared to a balanced BST (like std::map)?",
+        "simpler_prompt": "Compare a hash map with a balanced BST—what trade-off do you accept?",
+        "clarification": "Contrast O(1) average lookup vs. ordered traversal and worst-case O(log N)."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "What memory and worst-case trade-offs does a hash map accept compared to a balanced BST (like std::map)?"
+        },
+        "by_pace": {
+          "guided": "What happens when two different keys hash to the same bucket?",
+          "standard": "Compare separate chaining versus open addressing—how do cache locality and deletion behave in each?",
+          "challenging": "Why can adversarial input cause O(N^2) DoS against a naive hash map, and how do modern languages defend against it?"
+        },
+        "bar_raiser_probe": "Why must any mutable object used as a dictionary key be immutable (or never mutate its hash fields)?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "A hash map stores key-value pairs using a hash function so lookup is always O(1), which makes it faster than arrays.",
+          "callouts": [
+            "Claims 'always O(1)'—misses collisions and O(N) worst case",
+            "Zero explanation of buckets, load factor, or resizing"
+          ]
+        },
+        "average": {
+          "transcript": "A hash map hashes the key modulo table size to find a bucket. Collisions are handled by linked lists (chaining) or probing, and it resizes when full. Worst case is O(N) if all keys collide.",
+          "callouts": [
+            "Accurate core mechanics",
+            "Missing amortized resize reasoning, open-addressing locality, and BST contrast"
+          ]
+        },
+        "strong": {
+          "transcript": "A hash map computes a hash code, maps it to a bucket index, and resolves collisions via separate chaining (linked list or treeified buckets as in Java) or open addressing (probing contiguous slots, like Python dicts for better cache locality). Once the load factor crosses ~0.7, it doubles capacity and rehashes—keeping insertion O(1) amortized. Worst-case lookup degrades to O(N) under pathological collisions (mitigated by randomized hash seeds); compared to a balanced BST, you trade sorted order and guaranteed O(log N) worst case for O(1) average speed.",
+          "callouts": [
+            "Covers chaining vs. open addressing + cache locality",
+            "Explains load factor, amortized resize, and hash-flooding mitigation",
+            "Clean trade-off contrast vs. balanced BST"
+          ]
+        }
+      },
+      "simpler_prompt": "Explain how a hash map works under the hood, how it handles collisions, and its worst-case complexity.",
+      "clarification": "Walk through hash function -> bucket index -> collision resolution (chaining vs. open addressing) -> load factor resizing.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Explain hash-table mechanics, collision handling, resizing, and BST trade-offs."
+    },
+    {
+      "id": "oop-encapsulation-abstraction",
+      "tier": "easy",
+      "topic": "Encapsulation vs. Abstraction",
+      "prompt": "Explain the difference between encapsulation and abstraction with a concrete software example—not a textbook car analogy.",
+      "followup": {
+        "prompt": "Why is making a private field with blind public getter and setter methods NOT real encapsulation?",
+        "prompts": {
+          "guided": "Show how you would apply both concepts in a small class like a RateLimiter or StorageAdapter.",
+          "standard": "Why is making a private field with blind public getter and setter methods NOT real encapsulation?",
+          "challenging": "How does good abstraction make unit testing faster without over-engineering tiny codebases?"
+        },
+        "simpler_prompt": "Give a real code example showing both encapsulation and abstraction.",
+        "clarification": "Pick a familiar module like a bank account, cache, or speech-to-text adapter."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Can you illustrate the distinction with one real code class or API module rather than a general definition?",
+        "simpler_prompt": "Use one concrete class or module example.",
+        "clarification": "Show what is hidden (encapsulation) and what contract is exposed (abstraction)."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Can you illustrate the distinction with one real code class or API module rather than a general definition?"
+        },
+        "by_pace": {
+          "guided": "Show how you would apply both concepts in a small class like a RateLimiter or StorageAdapter.",
+          "standard": "Why is making a private field with blind public getter and setter methods NOT real encapsulation?",
+          "challenging": "How does good abstraction make unit testing faster without over-engineering tiny codebases?"
+        },
+        "bar_raiser_probe": "When does adding an extra abstraction layer hurt readability instead of helping?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Encapsulation means wrapping data in a class with private variables, and abstraction means hiding details like driving a car without knowing the engine.",
+          "callouts": [
+            "Recites memorized textbook car cliché",
+            "Leaves the line between the two concepts blurry"
+          ]
+        },
+        "average": {
+          "transcript": "Encapsulation keeps fields private so outside code can't corrupt state directly, while abstraction exposes a simple interface like a PaymentGateway with a pay() method.",
+          "callouts": [
+            "Accurate programming-grounded distinction",
+            "Could illustrate invariants and concrete maintainability payoff"
+          ]
+        },
+        "strong": {
+          "transcript": "Encapsulation protects an object's internal invariants by restricting direct mutation—for instance, keeping an FSRS card's stability private so callers must go through `apply_review(rating)` instead of setting negative stability. Abstraction hides implementation complexity behind a stable behavioral contract—for instance, a `SpeechTranscriber` interface exposing `transcribe(audio)` so the rest of the app doesn't care whether Vosk locally or Groq Whisper remotely runs underneath. The trade-off is avoiding premature abstraction until at least two real implementations or a test boundary exist.",
+          "callouts": [
+            "Uses real engineering examples instead of car clichés",
+            "Clearly separates invariant protection from contract hiding",
+            "Adds pragmatic anti-over-engineering trade-off"
+          ]
+        }
+      },
+      "simpler_prompt": "How are encapsulation and abstraction different in real code? Give a programming example.",
+      "clarification": "Tie encapsulation to protecting internal state invariants, and abstraction to hiding complexity behind a clean interface.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Distinguish encapsulation and abstraction using concrete software architecture examples."
+    },
+    {
+      "id": "sql-joins-where-having",
+      "tier": "easy",
+      "topic": "SQL Joins, WHERE & HAVING",
+      "prompt": "Explain the difference between INNER JOIN and LEFT JOIN, and why putting a filter in WHERE vs. HAVING—or WHERE vs. ON—changes results.",
+      "followup": {
+        "prompt": "What happens if you write `LEFT JOIN orders o ON u.id = o.user_id WHERE o.status = 'paid'`?",
+        "prompts": {
+          "guided": "Give a 2-table example showing one row kept by LEFT JOIN that INNER JOIN drops.",
+          "standard": "What happens if you write `LEFT JOIN orders o ON u.id = o.user_id WHERE o.status = 'paid'`?",
+          "challenging": "Why does filtering in WHERE before GROUP BY perform much better than filtering the same column in HAVING?"
+        },
+        "simpler_prompt": "Why does filtering a right-table column in WHERE break a LEFT JOIN?",
+        "clarification": "Trace what happens to NULL rows produced by unmatched left records."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Walk through a tiny 2-table example (e.g., 2 users, 1 order) showing the exact output rows.",
+        "simpler_prompt": "Show a tiny 2-table example.",
+        "clarification": "Trace one matched row and one unmatched row."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Walk through a tiny 2-table example (e.g., 2 users, 1 order) showing the exact output rows."
+        },
+        "by_pace": {
+          "guided": "Give a 2-table example showing one row kept by LEFT JOIN that INNER JOIN drops.",
+          "standard": "What happens if you write `LEFT JOIN orders o ON u.id = o.user_id WHERE o.status = 'paid'`?",
+          "challenging": "Why does filtering in WHERE before GROUP BY perform much better than filtering the same column in HAVING?"
+        },
+        "bar_raiser_probe": "When would you replace a GROUP BY query with a SQL window function (`OVER (PARTITION BY ...)`) instead?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "INNER JOIN gets common rows and LEFT JOIN gets all left rows. WHERE is for normal queries and HAVING is for GROUP BY.",
+          "callouts": [
+            "Surface-level definitions with zero example or trap awareness",
+            "Misses the classic LEFT JOIN + WHERE NULL trap"
+          ]
+        },
+        "average": {
+          "transcript": "INNER JOIN returns only users who have orders, while LEFT JOIN keeps users with zero orders and fills order columns with NULL. WHERE filters rows before grouping; HAVING filters groups after aggregates like COUNT().",
+          "callouts": [
+            "Accurate with concrete tables",
+            "Misses the WHERE-vs-ON trap and performance difference"
+          ]
+        },
+        "strong": {
+          "transcript": "Consider `users` and `orders`: INNER JOIN returns only users with matching orders, whereas LEFT JOIN keeps every user and fills unmatched order columns with NULL. A classic bug is putting `WHERE o.status = 'paid'` after a LEFT JOIN—that drops the NULL rows and silently turns it into an INNER JOIN, so the filter belongs in the `ON` clause. Similarly, `WHERE` runs before `GROUP BY` to shrink raw rows early (cheaper), while `HAVING` filters grouped aggregates like `HAVING COUNT(o.id) > 3` afterward.",
+          "callouts": [
+            "Crisp concrete example (`users` and `orders`)",
+            "Calls out the classic LEFT JOIN + WHERE NULL trap proactively",
+            "Explains execution order and performance impact"
+          ]
+        }
+      },
+      "simpler_prompt": "Compare INNER JOIN vs. LEFT JOIN, and explain WHERE vs. HAVING in SQL.",
+      "clarification": "Use a small 2-table example (like users and orders) to show exactly which rows survive.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Contrast SQL join semantics and filter-clause evaluation order accurately."
+    },
+    {
+      "id": "tcp-vs-udp",
+      "tier": "easy",
+      "topic": "TCP vs. UDP Trade-Offs",
+      "prompt": "Compare TCP and UDP—and explain why live video calls and HTTP/3 deliberately choose UDP over TCP.",
+      "followup": {
+        "prompt": "Why does TCP's strict in-order delivery actually hurt real-time voice or video calls when 1% of packets drop?",
+        "prompts": {
+          "guided": "What guarantees does TCP add on top of IP that UDP skips?",
+          "standard": "Why does TCP's strict in-order delivery actually hurt real-time voice or video calls when 1% of packets drop?",
+          "challenging": "How does QUIC (HTTP/3) get reliability and encryption over UDP without suffering TCP's head-of-line blocking?"
+        },
+        "simpler_prompt": "Why is dropping one frame better than waiting for a retransmission during a live call?",
+        "clarification": "Think about stale audio arriving 400ms late."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "What exact latency-vs-reliability trade-off separates TCP from UDP?",
+        "simpler_prompt": "Explain the trade-off between guaranteed delivery and low latency.",
+        "clarification": "Contrast file downloads/APIs with live audio/gaming."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "What exact latency-vs-reliability trade-off separates TCP from UDP?"
+        },
+        "by_pace": {
+          "guided": "What guarantees does TCP add on top of IP that UDP skips?",
+          "standard": "Why does TCP's strict in-order delivery actually hurt real-time voice or video calls when 1% of packets drop?",
+          "challenging": "How does QUIC (HTTP/3) get reliability and encryption over UDP without suffering TCP's head-of-line blocking?"
+        },
+        "bar_raiser_probe": "If an application uses UDP for a custom protocol, what two risks must the application itself now think about?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "TCP is connection-oriented and reliable, while UDP is connectionless and unreliable, so TCP is used for web and UDP for video.",
+          "callouts": [
+            "Pure textbook slogan without explaining *why* video prefers UDP",
+            "Zero mention of head-of-line blocking or QUIC"
+          ]
+        },
+        "average": {
+          "transcript": "TCP uses a 3-way handshake, sequence numbers, and retransmissions to guarantee ordered delivery. UDP skips handshakes and retries, making it faster for live video streaming and gaming where minor packet loss is okay.",
+          "callouts": [
+            "Good core contrast",
+            "Missing head-of-line blocking explanation and HTTP/3/QUIC connection"
+          ]
+        },
+        "strong": {
+          "transcript": "TCP establishes a 3-way handshake and guarantees ordered, lossless, congestion-controlled byte streams via ACKs and retransmissions—ideal for HTTP APIs, SQL traffic, and file transfers. UDP sends independent datagrams with an 8-byte header and no built-in retries. Live video, VoIP, and games choose UDP because TCP stalls all subsequent data waiting for one lost packet (head-of-line blocking), and a 300ms-late audio frame is useless anyway. Modern HTTP/3 (QUIC) also builds on UDP so independent streams recover loss separately while keeping TLS 1.3 security.",
+          "callouts": [
+            "Explains mechanism AND *why* live media rejects TCP (HoL blocking)",
+            "Connects fundamentals to modern HTTP/3 (QUIC)",
+            "Balanced trade-off framing"
+          ]
+        }
+      },
+      "simpler_prompt": "How are TCP and UDP different, and when is UDP the better choice?",
+      "clarification": "Contrast connection setup, ordering/retransmission, congestion control, and latency sensitivity.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Compare TCP and UDP protocols using concrete reliability-vs-latency trade-offs."
+    },
+    {
+      "id": "stack-vs-heap-memory",
+      "tier": "easy",
+      "topic": "Stack vs. Heap Memory",
+      "prompt": "Compare stack memory and heap memory in a running program—how are allocations managed, and what bugs happen in each?",
+      "followup": {
+        "prompt": "Why is allocating on the stack orders of magnitude faster than calling malloc/new on the heap?",
+        "prompts": {
+          "guided": "What kind of variables live on the stack versus the heap in C++ or Java?",
+          "standard": "Why is allocating on the stack orders of magnitude faster than calling malloc/new on the heap?",
+          "challenging": "Explain how C++ RAII and smart pointers eliminate most manual heap leaks without needing a stop-the-world garbage collector."
+        },
+        "simpler_prompt": "Name one classic bug on the stack and one classic bug on the heap.",
+        "clarification": "Think about unbounded recursion vs. memory leaks and dangling pointers."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Give a concrete code example of data allocated on the stack versus the heap, and one bug each can trigger.",
+        "simpler_prompt": "Give one concrete example of stack allocation and heap allocation.",
+        "clarification": "Contrast local function frames with dynamically sized objects."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Give a concrete code example of data allocated on the stack versus the heap, and one bug each can trigger."
+        },
+        "by_pace": {
+          "guided": "What kind of variables live on the stack versus the heap in C++ or Java?",
+          "standard": "Why is allocating on the stack orders of magnitude faster than calling malloc/new on the heap?",
+          "challenging": "Explain how C++ RAII and smart pointers eliminate most manual heap leaks without needing a stop-the-world garbage collector."
+        },
+        "bar_raiser_probe": "In a multithreaded process, why is a local stack variable automatically thread-safe while a heap object shared by pointer is not?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Stack is small and fast for local variables; heap is larger and used for dynamic objects with malloc or new.",
+          "callouts": [
+            "Too brief—skips lifetime, pointer bump vs. allocator overhead, and concrete bugs",
+            "No thread-isolation mention"
+          ]
+        },
+        "average": {
+          "transcript": "Each thread gets its own call stack for local variables and function frames, freed automatically on return; unbounded recursion causes stack overflow. The heap is shared across threads for dynamically sized objects, which can leak if not freed or GC'd.",
+          "callouts": [
+            "Accurate and covers thread ownership + bugs",
+            "Could explain allocator cost and RAII/GC trade-off"
+          ]
+        },
+        "strong": {
+          "transcript": "Each thread owns a private call stack managed as a LIFO region—allocating a local frame is literally one stack-pointer shift, freed deterministically when a function returns; unbounded recursion or huge local arrays trigger stack overflow. The heap is a process-wide dynamic pool for objects outliving a function call—for example, a resizable vector's backing buffer or a shared cache—requiring an allocator (or GC) and risking leaks, dangling pointers, or fragmentation. In C++, RAII via std::unique_ptr ties heap cleanup to stack scope so you get deterministic cleanup without GC pauses.",
+          "callouts": [
+            "Explains *why* stack is fast (single pointer bump)",
+            "Covers per-thread stack vs. shared heap",
+            "Names real bugs and C++ RAII vs. GC trade-off"
+          ]
+        }
+      },
+      "simpler_prompt": "What is the difference between stack and heap memory, and what common bugs occur in each?",
+      "clarification": "Contrast lifetime, allocation speed, thread sharing, and failure modes (stack overflow vs. leaks/fragmentation).",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Distinguish stack and heap allocation mechanics, lifetimes, and failure modes."
+    },
+    {
+      "id": "db-acid-isolation-levels",
+      "tier": "medium",
+      "topic": "ACID & Isolation Anomalies",
+      "prompt": "Walk through the four SQL isolation levels, the anomalies they prevent, and why most databases do NOT default to Serializable.",
+      "followup": {
+        "prompt": "Give a concrete example—like double-booking a seat or bank transfer—where Read Committed breaks.",
+        "prompts": {
+          "guided": "Define dirty read, non-repeatable read, and phantom read in plain terms.",
+          "standard": "Give a concrete example—like double-booking a seat or bank transfer—where Read Committed breaks.",
+          "challenging": "What is write skew under Snapshot Isolation (Repeatable Read), and why does only Serializable catch it?"
+        },
+        "simpler_prompt": "Why don't databases just turn Serializable on for every query by default?",
+        "clarification": "Compare correctness guarantees against lock contention and retry aborts."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "What throughput and latency trade-off forces production teams to default to Read Committed instead of Serializable?",
+        "simpler_prompt": "Explain the performance trade-off of higher isolation levels.",
+        "clarification": "Mention lock contention, serialization aborts, and retry overhead."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "What throughput and latency trade-off forces production teams to default to Read Committed instead of Serializable?"
+        },
+        "by_pace": {
+          "guided": "Define dirty read, non-repeatable read, and phantom read in plain terms.",
+          "standard": "Give a concrete example—like double-booking a seat or bank transfer—where Read Committed breaks.",
+          "challenging": "What is write skew under Snapshot Isolation (Repeatable Read), and why does only Serializable catch it?"
+        },
+        "bar_raiser_probe": "If two concurrent transactions check `balance >= 500` and deduct 500 under Read Committed, how do you fix it without making the whole DB Serializable?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "ACID stands for Atomicity, Consistency, Isolation, Durability. Isolation levels make transactions isolated so there are no bugs, and Serializable is the safest.",
+          "callouts": [
+            "Defines the acronym without answering the actual isolation-level question",
+            "Zero anomalies or trade-offs mentioned"
+          ]
+        },
+        "average": {
+          "transcript": "Read Uncommitted allows dirty reads, Read Committed stops dirty reads, Repeatable Read stops non-repeatable reads, and Serializable stops phantom reads, though Serializable is slower.",
+          "callouts": [
+            "Correct table of levels",
+            "No concrete anomaly example or explanation of *why* Serializable is slower"
+          ]
+        },
+        "strong": {
+          "transcript": "SQL defines four levels trading concurrency for strictness: Read Uncommitted allows dirty reads of uncommitted writes; Read Committed blocks dirty reads but lets a row change between two reads (non-repeatable read); Repeatable Read pins a snapshot so reread rows stay stable, though range inserts (phantoms) or write skew can still occur; Serializable runs transactions as if strictly sequential. Databases default to Read Committed (Postgres) or Repeatable Read (InnoDB) because Serializable adds predicate locking or serialization-conflict aborts requiring app retries—so for targeted hotspots like seat booking, I use Read Committed plus `SELECT ... FOR UPDATE` or an atomic `UPDATE ... WHERE balance >= 500`.",
+          "callouts": [
+            "Maps every level to its exact anomaly cleanly",
+            "Explains concrete cost of Serializable (contention + retry aborts)",
+            "Gives practical production fix (atomic conditional UPDATE / row lock)"
+          ]
+        }
+      },
+      "simpler_prompt": "Compare SQL isolation levels (Read Committed, Repeatable Read, Serializable) and the trade-off of choosing higher isolation.",
+      "clarification": "Name dirty reads, non-repeatable reads, phantom reads, and concurrency/abort cost.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Map SQL isolation levels to concrete concurrency anomalies and throughput trade-offs."
+    },
+    {
+      "id": "os-deadlock-coffman",
+      "tier": "medium",
+      "topic": "Deadlock Conditions & Prevention",
+      "prompt": "Explain the four Coffman conditions for deadlock, and describe how real backend systems actually prevent or recover from deadlocks.",
+      "followup": {
+        "prompt": "Which single Coffman condition is easiest to break in production code, and how?",
+        "prompts": {
+          "guided": "Give a minimal 2-thread, 2-lock example that deadlocks.",
+          "standard": "Which single Coffman condition is easiest to break in production code, and how?",
+          "challenging": "Why do databases choose deadlock detection + victim rollback instead of preventing deadlocks up front?"
+        },
+        "simpler_prompt": "How do you break circular wait in code?",
+        "clarification": "Think about acquiring locks in a consistent global order (e.g., sorted account IDs)."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Walk through a concrete 2-thread example (like transferring money between Account A and Account B) showing deadlock and your exact fix.",
+        "simpler_prompt": "Give a tiny 2-thread deadlock example and how you fix it.",
+        "clarification": "Show Thread 1 locking A->B while Thread 2 locks B->A."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Walk through a concrete 2-thread example (like transferring money between Account A and Account B) showing deadlock and your exact fix."
+        },
+        "by_pace": {
+          "guided": "Give a minimal 2-thread, 2-lock example that deadlocks.",
+          "standard": "Which single Coffman condition is easiest to break in production code, and how?",
+          "challenging": "Why do databases choose deadlock detection + victim rollback instead of preventing deadlocks up front?"
+        },
+        "bar_raiser_probe": "Why is Banker's algorithm almost never implemented in general-purpose OSes like Linux?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Deadlock happens when two threads wait for each other forever. You avoid it using Banker's algorithm or semaphores.",
+          "callouts": [
+            "Misses all four Coffman conditions",
+            "Names Banker's algorithm as if it's standard in real apps"
+          ]
+        },
+        "average": {
+          "transcript": "Deadlock requires mutual exclusion, hold and wait, no preemption, and circular wait. If Thread 1 locks A then B while Thread 2 locks B then A, they deadlock. Locking in sorted order prevents it.",
+          "callouts": [
+            "Accurate four conditions and example",
+            "Could add database wait-for-graph detection and timeout trade-offs"
+          ]
+        },
+        "strong": {
+          "transcript": "Deadlock occurs only when four Coffman conditions hold together: mutual exclusion, hold and wait, no preemption, and circular wait. For example, if Thread 1 transfers A->B (locking A then B) while Thread 2 transfers B->A (locking B then A), both block forever. In production code, breaking circular wait by enforcing a global lock order—always locking `min(id_a, id_b)` first—is the cleanest prevention. Where arbitrary ad-hoc queries prevent static ordering, databases like PostgreSQL run periodic wait-for-graph deadlock detection and abort one victim transaction so the app can retry cleanly.",
+          "callouts": [
+            "All four Coffman conditions + crisp A->B / B->A example",
+            "Practical production prevention (global lock ordering)",
+            "Adds DB wait-for-graph detection + victim rollback"
+          ]
+        }
+      },
+      "simpler_prompt": "What four conditions cause a deadlock, and how do real programs prevent or handle them?",
+      "clarification": "Name all four conditions and contrast textbook Banker's algorithm with practical production lock ordering and timeouts.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Explain Coffman deadlock conditions and practical prevention/detection strategies with an example."
+    },
+    {
+      "id": "os-virtual-memory-paging",
+      "tier": "medium",
+      "topic": "Virtual Memory, Paging & TLB",
+      "prompt": "How does virtual memory translate a virtual address to physical RAM, and what roles do page tables, the TLB, and page faults play?",
+      "followup": {
+        "prompt": "What happens during a minor page fault versus a major page fault?",
+        "prompts": {
+          "guided": "Why does splitting memory into fixed-size pages solve external fragmentation?",
+          "standard": "What happens during a minor page fault versus a major page fault?",
+          "challenging": "Why do 64-bit systems use 4-level page tables instead of one giant flat array per process?"
+        },
+        "simpler_prompt": "Trace what happens when the CPU accesses a virtual address.",
+        "clarification": "Start at the MMU and TLB, then fallback to page tables or a page fault."
+      },
+      "contextual_followup": {
+        "trigger": "no_sequence_marker",
+        "prompt": "Trace the exact lookup sequence from CPU virtual address through TLB, page table walk, and page fault handler.",
+        "simpler_prompt": "Walk through the address translation steps in order.",
+        "clarification": "Cover TLB hit -> TLB miss -> page fault -> physical frame."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_sequence_marker",
+          "cue_label": "the sequence of steps",
+          "prompt": "Trace the exact lookup sequence from CPU virtual address through TLB, page table walk, and page fault handler."
+        },
+        "by_pace": {
+          "guided": "Why does splitting memory into fixed-size pages solve external fragmentation?",
+          "standard": "What happens during a minor page fault versus a major page fault?",
+          "challenging": "Why do 64-bit systems use 4-level page tables instead of one giant flat array per process?"
+        },
+        "bar_raiser_probe": "What is thrashing, and why does adding more processes when CPU utilization looks low actually make thrashing worse?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Virtual memory lets programs use disk as extra RAM by swapping pages in and out when RAM gets full.",
+          "callouts": [
+            "Reduces virtual memory to swap space—misses isolation, MMU, and TLB completely",
+            "No translation trace"
+          ]
+        },
+        "average": {
+          "transcript": "The OS splits virtual memory into fixed 4KB pages mapped to physical frames in a page table. The MMU checks the TLB cache first; on a miss it walks the page table, and if the page isn't in RAM it raises a page fault to load it from disk.",
+          "callouts": [
+            "Clear, accurate end-to-end trace",
+            "Could mention multi-level page tables, minor vs. major faults, and isolation benefit"
+          ]
+        },
+        "strong": {
+          "transcript": "Virtual memory gives every process a private contiguous address space for isolation and lazy loading. When the CPU emits a virtual address, the MMU splits it into a page number and offset and checks the hardware TLB cache first (sub-nanosecond hit). On a TLB miss, it walks a sparse multi-level page table (avoiding gigabytes of flat tables per process). If the valid bit is unset, a page fault traps to the kernel: a minor fault simply wires a cached or copy-on-write page in RAM, whereas a major fault reads from disk—too many major faults trigger thrashing, where the system spends more time swapping than computing.",
+          "callouts": [
+            "Crisp sequential trace (CPU -> MMU/TLB -> multi-level table -> fault)",
+            "Explains *why* multi-level tables exist and minor vs. major faults",
+            "Connects naturally to thrashing"
+          ]
+        }
+      },
+      "simpler_prompt": "Explain virtual-to-physical address translation using page tables, the TLB, and page faults.",
+      "clarification": "Trace the MMU lookup step-by-step: virtual page number -> TLB hit/miss -> multi-level page table -> physical frame + offset.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Trace virtual-to-physical translation across MMU, TLB, multi-level page tables, and page faults."
+    },
+    {
+      "id": "cn-dns-tls-url-flow",
+      "tier": "medium",
+      "topic": "DNS, TLS 1.3 & HTTPS Handshake",
+      "prompt": "Walk through how DNS resolves a domain and how TLS 1.3 establishes an encrypted HTTPS connection before the first HTTP byte is sent.",
+      "followup": {
+        "prompt": "Why does HTTPS use asymmetric cryptography during the handshake but switch to symmetric encryption for the actual HTTP data?",
+        "prompts": {
+          "guided": "Where does the browser look before sending a DNS packet over the network?",
+          "standard": "Why does HTTPS use asymmetric cryptography during the handshake but switch to symmetric encryption for the actual HTTP data?",
+          "challenging": "What stops a man-in-the-middle on campus Wi-Fi from forging a fake certificate for your bank?"
+        },
+        "simpler_prompt": "Why does HTTPS switch from asymmetric to symmetric encryption after the handshake?",
+        "clarification": "Compare CPU cost of RSA/ECDH versus AES/ChaCha20."
+      },
+      "contextual_followup": {
+        "trigger": "no_sequence_marker",
+        "prompt": "Trace DNS resolution first, then the TLS 1.3 handshake steps in exact order.",
+        "simpler_prompt": "Walk through DNS first, then TLS handshake step by step.",
+        "clarification": "Highlight caches, recursive resolver, certificate verification, and shared session key."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_sequence_marker",
+          "cue_label": "the sequence of steps",
+          "prompt": "Trace DNS resolution first, then the TLS 1.3 handshake steps in exact order."
+        },
+        "by_pace": {
+          "guided": "Where does the browser look before sending a DNS packet over the network?",
+          "standard": "Why does HTTPS use asymmetric cryptography during the handshake but switch to symmetric encryption for the actual HTTP data?",
+          "challenging": "What stops a man-in-the-middle on campus Wi-Fi from forging a fake certificate for your bank?"
+        },
+        "bar_raiser_probe": "How does TLS 1.3 cut a full round-trip compared to TLS 1.2 (1-RTT vs 2-RTT)?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "DNS converts the domain name to an IP address, and HTTPS encrypts the data using SSL certificates so hackers can't read it.",
+          "callouts": [
+            "Too vague—zero mention of recursive/authoritative DNS or how TLS actually derives keys",
+            "Misses asymmetric-vs-symmetric distinction"
+          ]
+        },
+        "average": {
+          "transcript": "The browser checks DNS caches and asks a recursive resolver (Root -> TLD -> Authoritative) for the IP. Then after TCP connects, the server sends its TLS certificate signed by a CA, the client verifies it, and they agree on a symmetric key for encrypted HTTP.",
+          "callouts": [
+            "Accurate overview of both stages",
+            "Could name Diffie-Hellman key exchange, 1-RTT TLS 1.3, and why symmetric takes over"
+          ]
+        },
+        "strong": {
+          "transcript": "First, DNS checks browser, OS, and router caches; on a miss, the recursive resolver queries Root -> TLD (.com) -> Authoritative nameserver and caches the IP by TTL. Next, after TCP's 3-way handshake, TLS 1.3 runs in 1 RTT: the client sends supported ciphers plus an ephemeral Diffie-Hellman key share; the server replies with its key share and X.509 certificate signed by a trusted root CA in the OS trust store. Once verified, both sides derive an identical symmetric session key (AES-GCM/ChaCha20)—because symmetric crypto is orders of magnitude faster than asymmetric crypto for bulk HTTP payloads.",
+          "callouts": [
+            "Clean sequential flow across DNS + TCP + TLS 1.3",
+            "Explains CA trust chain + ephemeral Diffie-Hellman",
+            "Explicitly justifies asymmetric-for-handshake vs. symmetric-for-bulk"
+          ]
+        }
+      },
+      "simpler_prompt": "Explain how DNS lookup and the TLS/HTTPS handshake work before an HTTP request is sent.",
+      "clarification": "Separate DNS hierarchy (caches -> recursive resolver -> root/TLD/authoritative) and TLS (asymmetric auth/key-exchange -> symmetric bulk encryption).",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Trace DNS resolution hierarchy and TLS 1.3 authenticated key exchange accurately."
+    },
+    {
+      "id": "cn-auth-sessions-vs-jwt",
+      "tier": "medium",
+      "topic": "Sessions vs. JWT Authentication",
+      "prompt": "Compare server-side session cookies versus stateless JWTs for web authentication—when does each break down?",
+      "followup": {
+        "prompt": "If a user's laptop is stolen and they click 'Log out everywhere', why is that trivial with sessions but tricky with pure stateless JWTs?",
+        "prompts": {
+          "guided": "How does a server verify a session cookie versus verifying a JWT?",
+          "standard": "If a user's laptop is stolen and they click 'Log out everywhere', why is that trivial with sessions but tricky with pure stateless JWTs?",
+          "challenging": "Where should a browser store an auth token to defend against XSS versus CSRF?"
+        },
+        "simpler_prompt": "What is the main downside of stateless JWTs when a user logs out or gets banned?",
+        "clarification": "Think about the token remaining valid until its `exp` timestamp expires."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "Compare the exact operational trade-off: revocation control versus avoiding a centralized session store lookup.",
+        "simpler_prompt": "State one clear advantage and one clear downside of JWTs compared to sessions.",
+        "clarification": "Mention revocation and storage security."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "Compare the exact operational trade-off: revocation control versus avoiding a centralized session store lookup."
+        },
+        "by_pace": {
+          "guided": "How does a server verify a session cookie versus verifying a JWT?",
+          "standard": "If a user's laptop is stolen and they click 'Log out everywhere', why is that trivial with sessions but tricky with pure stateless JWTs?",
+          "challenging": "Where should a browser store an auth token to defend against XSS versus CSRF?"
+        },
+        "bar_raiser_probe": "Why is storing a long-lived JWT in `localStorage` risky, and how does a short-lived access token + rotating HttpOnly refresh token improve security?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "JWT is modern and better than sessions because it is stateless and you store it in localStorage.",
+          "callouts": [
+            "Cargo-cults JWTs as always better",
+            "Recommends `localStorage` without mentioning XSS or revocation traps"
+          ]
+        },
+        "average": {
+          "transcript": "Session cookies store a random ID in a cookie and keep user state in Redis or a DB, making logout instant. JWTs sign user claims in the token so the server doesn't query a DB, though revoking a JWT early is harder.",
+          "callouts": [
+            "Accurate core comparison",
+            "Missing HttpOnly/SameSite cookie security and practical hybrid pattern"
+          ]
+        },
+        "strong": {
+          "transcript": "Stateful sessions store an opaque random ID in an HttpOnly, Secure, SameSite cookie backed by Redis or SQL, giving tiny headers and instant revocation when a user logs out or gets banned—at the cost of a fast store lookup per request. Stateless JWTs carry signed claims verified purely via CPU cryptography, avoiding central lookups across microservices, but cannot be revoked before expiry without adding a denylist (which reintroduces state!). Never store tokens in localStorage where any XSS script can steal them; in practice I prefer HttpOnly session cookies for monolithic web apps, or short-lived JWT access tokens (5–15 min) paired with revocable HttpOnly refresh tokens.",
+          "callouts": [
+            "Sharp contrast on lookup cost vs. instant revocation",
+            "Calls out the 'JWT denylist reintroduces state' insight",
+            "Clear XSS/CSRF storage hygiene and practical rule"
+          ]
+        }
+      },
+      "simpler_prompt": "Compare session-based authentication and JWT authentication, including one key trade-off of each.",
+      "clarification": "Contrast instant logout/revocation, DB/Redis lookup cost, token size, and browser storage security (HttpOnly cookie vs. localStorage).",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Contrast stateful sessions and stateless JWTs on revocation, scaling, and XSS/CSRF security."
+    },
+    {
+      "id": "oop-polymorphism-vtable",
+      "tier": "medium",
+      "topic": "Polymorphism, Vtables & Composition",
+      "prompt": "How does runtime polymorphism work under the hood (such as C++ vtables), and why do engineers often prefer composition over deep inheritance?",
+      "followup": {
+        "prompt": "Why must a C++ base class with virtual methods have a virtual destructor?",
+        "prompts": {
+          "guided": "Explain how a base-class pointer calls the derived class's overridden method at runtime.",
+          "standard": "Why must a C++ base class with virtual methods have a virtual destructor?",
+          "challenging": "Give a real example where inheriting two classes caused awkward coupling, and show how composition fixes it."
+        },
+        "simpler_prompt": "Why can deep inheritance hierarchies become hard to maintain?",
+        "clarification": "Think about changing a parent method and accidentally breaking subclasses."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "What runtime cost or maintenance trade-off comes with virtual dispatch and inheritance compared to composition?",
+        "simpler_prompt": "Name one downside of deep inheritance and how composition solves it.",
+        "clarification": "Contrast tight parent-child coupling with swappable injected collaborators."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "What runtime cost or maintenance trade-off comes with virtual dispatch and inheritance compared to composition?"
+        },
+        "by_pace": {
+          "guided": "Explain how a base-class pointer calls the derived class's overridden method at runtime.",
+          "standard": "Why must a C++ base class with virtual methods have a virtual destructor?",
+          "challenging": "Give a real example where inheriting two classes caused awkward coupling, and show how composition fixes it."
+        },
+        "bar_raiser_probe": "What is the Liskov Substitution Principle violation in making `Square` inherit from `Rectangle`?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Polymorphism means many forms, like method overloading and overriding. Composition is having an object inside another class.",
+          "callouts": [
+            "Textbook 1-liner with zero mechanism or design reasoning",
+            "No vtable or coupling explanation"
+          ]
+        },
+        "average": {
+          "transcript": "Runtime polymorphism resolves overridden virtual methods via a vtable lookup using the object's vptr, allowing a base pointer to call derived code. Composition is preferred over deep inheritance because subclasses get tightly coupled to parent changes.",
+          "callouts": [
+            "Accurate vtable mechanics and reason for composition",
+            "Missing virtual destructor trap and concrete refactoring example"
+          ]
+        },
+        "strong": {
+          "transcript": "In C++, runtime polymorphism works via a per-class static table of function pointers (vtable) and a hidden pointer (vptr) inside each object; calling a virtual method through a base pointer adds one pointer indirection to dispatch the derived override—and requires a virtual destructor so deleting via a base pointer doesn't leak derived resources. While inheritance models strict 'is-a' contracts, deep hierarchies create fragile base-class coupling—for instance, inheriting `CachedRetryHttpClient` from `HttpClient` explodes into subclass combinations. Composition injects small swappable `Cache` and `RetryPolicy` interfaces instead, keeping behavior testable and easy to extend.",
+          "callouts": [
+            "Crisp vtable/vptr mechanics + virtual destructor catch",
+            "Concrete subclass-explosion example",
+            "Clear composition fix with testability payoff"
+          ]
+        }
+      },
+      "simpler_prompt": "Explain runtime polymorphism and why composition is often preferred over deep inheritance.",
+      "clarification": "Cover virtual dispatch mechanics, fragile base-class coupling, and a concrete example of composition.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Explain virtual dispatch mechanics and defend composition over deep inheritance with an example."
+    },
+    {
+      "id": "dsa-sliding-window-vs-prefix",
+      "tier": "medium",
+      "topic": "Sliding Window vs. Prefix Sum + Map",
+      "prompt": "Suppose you must find the longest subarray with sum equal to K. When does Sliding Window work, when does it break, and what replaces it?",
+      "followup": {
+        "prompt": "Give a tiny 4-element array containing a negative number where Sliding Window returns the wrong answer.",
+        "prompts": {
+          "guided": "Trace why moving the left pointer shrinks the sum reliably when all elements are positive.",
+          "standard": "Give a tiny 4-element array containing a negative number where Sliding Window returns the wrong answer.",
+          "challenging": "Explain how Prefix Sum + Hash Map solves the negative-number case in O(N) time and what space trade-off it accepts."
+        },
+        "simpler_prompt": "Why does a negative number break the Sliding Window pointer movement?",
+        "clarification": "Show that expanding right might decrease the sum later, so shrinking left early misses valid subarrays."
+      },
+      "contextual_followup": {
+        "trigger": "no_example_marker",
+        "prompt": "Give a tiny concrete array (like `[2, -1, 2]` or `[1, -1, 3]`) showing why Sliding Window fails and how Prefix Sum + Hash Map finds it.",
+        "simpler_prompt": "Show a small array with a negative number to prove why Sliding Window fails.",
+        "clarification": "Trace the prefix sums stored in the hash map."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_example_marker",
+          "cue_label": "a concrete example",
+          "prompt": "Give a tiny concrete array (like `[2, -1, 2]` or `[1, -1, 3]`) showing why Sliding Window fails and how Prefix Sum + Hash Map finds it."
+        },
+        "by_pace": {
+          "guided": "Trace why moving the left pointer shrinks the sum reliably when all elements are positive.",
+          "standard": "Give a tiny 4-element array containing a negative number where Sliding Window returns the wrong answer.",
+          "challenging": "Explain how Prefix Sum + Hash Map solves the negative-number case in O(N) time and what space trade-off it accepts."
+        },
+        "bar_raiser_probe": "If the problem asks for the *number* of subarrays summing to K instead of the *longest* subarray, what single change do you make in the hash map values?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I would use two pointers for subarray sum because sliding window is O(N) and faster than nested loops.",
+          "callouts": [
+            "Blindly applies sliding window without checking the non-negative constraint",
+            "Misses the core invariant completely"
+          ]
+        },
+        "average": {
+          "transcript": "Sliding window works in O(N) time and O(1) space if all numbers are non-negative. If there are negative numbers, we use prefix sums stored in a hash map instead, which takes O(N) time and O(N) space.",
+          "callouts": [
+            "Correct pattern selection and Big-O",
+            "Doesn't explain the monotonicity invariant or trace a counterexample"
+          ]
+        },
+        "strong": {
+          "transcript": "Sliding window relies on a strict monotonicity invariant: with non-negative elements, expanding `right` never decreases the sum and advancing `left` never increases it, giving O(N) time and O(1) space. As soon as negatives appear—for example `[3, -2, 3]` with `K = 4`—shrinking `left` when `sum > K` or stopping early can discard a valid longer window whose sum drops later. To handle negatives cleanly, I switch to Prefix Sum + Hash Map: store the earliest index of each cumulative sum `pref`, and check if `pref - K` exists—trading O(N) extra hash-map space to guarantee O(N) time across all integers.",
+          "callouts": [
+            "Explicitly states the monotonicity invariant",
+            "Gives concrete 3-element counterexample",
+            "Clear O(1) vs. O(N) space trade-off for Prefix Sum + Hash Map"
+          ]
+        }
+      },
+      "simpler_prompt": "When can you use Sliding Window for a subarray-sum problem, and what breaks if the array has negative numbers?",
+      "clarification": "Anchor your answer on the monotonicity invariant of the window—why shrinking left only works for non-negative numbers.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Reason explicitly about loop invariants to choose between Sliding Window and Prefix Sum + Hash Map."
+    },
+    {
+      "id": "dsa-bfs-vs-dfs-dijkstra",
+      "tier": "medium",
+      "topic": "Graph Traversal: BFS, DFS & Dijkstra",
+      "prompt": "How do you choose between BFS, DFS, and Dijkstra's algorithm on a graph problem—and when does Dijkstra silently give the wrong answer?",
+      "followup": {
+        "prompt": "Give a tiny 3-node graph with one negative edge where Dijkstra locks in the wrong shortest distance.",
+        "prompts": {
+          "guided": "Why does BFS guarantee the shortest path in an unweighted graph while DFS does not?",
+          "standard": "Give a tiny 3-node graph with one negative edge where Dijkstra locks in the wrong shortest distance.",
+          "challenging": "Compare Dijkstra's O((V + E) log V) with Bellman-Ford's O(VE) and 0-1 BFS (deque) in O(V + E)."
+        },
+        "simpler_prompt": "Why does a negative edge break Dijkstra's greedy step?",
+        "clarification": "Once Dijkstra pops the smallest-distance node, it assumes no later path can reduce it."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "Contrast the exact edge-weight constraints and time-complexity trade-offs across BFS, Dijkstra, and Bellman-Ford.",
+        "simpler_prompt": "Compare when each algorithm is valid and its time complexity.",
+        "clarification": "Mention unweighted, positive-weighted, and negative-weighted graphs."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "Contrast the exact edge-weight constraints and time-complexity trade-offs across BFS, Dijkstra, and Bellman-Ford."
+        },
+        "by_pace": {
+          "guided": "Why does BFS guarantee the shortest path in an unweighted graph while DFS does not?",
+          "standard": "Give a tiny 3-node graph with one negative edge where Dijkstra locks in the wrong shortest distance.",
+          "challenging": "Compare Dijkstra's O((V + E) log V) with Bellman-Ford's O(VE) and 0-1 BFS (deque) in O(V + E)."
+        },
+        "bar_raiser_probe": "In a grid where moving costs either 0 or 1 (like flipping a direction), how can you beat Dijkstra's log factor and solve it in linear O(V + E) time?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "BFS uses a queue, DFS uses recursion, and Dijkstra is for shortest paths in graphs.",
+          "callouts": [
+            "Only names data structures without stating *when* each guarantees shortest paths",
+            "Misses negative-edge failure"
+          ]
+        },
+        "average": {
+          "transcript": "Use BFS for shortest paths in unweighted graphs in O(V+E), DFS for connectivity or cycle checks, and Dijkstra with a min-heap for weighted graphs with positive edges in O((V+E) log V). Negative weights break Dijkstra so use Bellman-Ford.",
+          "callouts": [
+            "Accurate selection and complexity",
+            "Missing why Dijkstra breaks and 0-1 BFS / lazy-deletion nuance"
+          ]
+        },
+        "strong": {
+          "transcript": "For unweighted shortest paths, BFS runs in O(V + E) and explores level by level, guaranteeing minimum hops—whereas DFS suits full exploration, topological order, or path backtracking without shortest-path guarantees. For non-negative weighted edges, Dijkstra with a min-heap runs in O((V + E) log V) because popping the minimum distance locks it greedily; a single negative edge breaks that invariant—for example, `A->B (2)`, `A->C (3)`, `C->B (-5)` locks B at 2 before exploring C. With negative weights, I switch to Bellman-Ford in O(VE) (which also detects negative cycles), or 0-1 BFS with a deque in O(V + E) when weights are strictly 0 or 1.",
+          "callouts": [
+            "Clear decision matrix across BFS, DFS, Dijkstra, Bellman-Ford, and 0-1 BFS",
+            "Tiny 3-node negative-edge proof",
+            "Exact Big-O complexities stated cleanly"
+          ]
+        }
+      },
+      "simpler_prompt": "When do you pick BFS, DFS, or Dijkstra on graphs, and what edge case breaks Dijkstra?",
+      "clarification": "Connect each algorithm to edge weights (unweighted vs. positive weights vs. negative weights) and complexity.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Select the right graph shortest-path algorithm from edge-weight invariants and complexity bounds."
+    },
+    {
+      "id": "db-n-plus-one-query-plan",
+      "tier": "medium",
+      "topic": "N+1 Queries & Query Plans",
+      "prompt": "What is the N+1 query problem, how do you spot it in a live service, and how do you fix it without creating a massive memory blowup?",
+      "followup": {
+        "prompt": "When is a batched `WHERE id IN (...)` query cleaner than a giant multi-table JOIN?",
+        "prompts": {
+          "guided": "Trace an example—like loading 50 orders and each order's customer name—showing why 51 queries happen.",
+          "standard": "When is a batched `WHERE id IN (...)` query cleaner than a giant multi-table JOIN?",
+          "challenging": "How would you catch an N+1 regression automatically in CI before it ever reaches production?"
+        },
+        "simpler_prompt": "How do you fix an N+1 query once you spot it?",
+        "clarification": "Name eager-loading JOINs or batched IN-clause lookups."
+      },
+      "contextual_followup": {
+        "trigger": "no_evidence_marker",
+        "prompt": "What concrete diagnostic signal—SQL query logs, query counter assertion, or EXPLAIN—would prove an N+1 bug and confirm your fix?",
+        "simpler_prompt": "How would you detect an N+1 query and verify the fix?",
+        "clarification": "Mention SQL query-count logging, APM traces, or automated test query-count checks."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_evidence_marker",
+          "cue_label": "a test, observation, or result",
+          "prompt": "What concrete diagnostic signal—SQL query logs, query counter assertion, or EXPLAIN—would prove an N+1 bug and confirm your fix?"
+        },
+        "by_pace": {
+          "guided": "Trace an example—like loading 50 orders and each order's customer name—showing why 51 queries happen.",
+          "standard": "When is a batched `WHERE id IN (...)` query cleaner than a giant multi-table JOIN?",
+          "challenging": "How would you catch an N+1 regression automatically in CI before it ever reaches production?"
+        },
+        "bar_raiser_probe": "What happens if you naively fix N+1 by `JOIN`ing 10,000 parent rows with 50 child rows each without pagination?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "N+1 happens when your app runs too many SQL queries in a loop, so you should use a JOIN instead.",
+          "callouts": [
+            "Surface-level definition with no detection method or pagination caveat",
+            "No verification signal"
+          ]
+        },
+        "average": {
+          "transcript": "In an N+1 bug, you run 1 query to fetch N users and then N separate queries inside a loop to fetch each user's posts. You fix it with a JOIN or a single `WHERE user_id IN (...)` query.",
+          "callouts": [
+            "Accurate explanation and fixes",
+            "Missing detection telemetry and Cartesian-product / pagination trade-off"
+          ]
+        },
+        "strong": {
+          "transcript": "An N+1 query happens when an endpoint runs 1 query to fetch N parent rows—say 100 studio sessions—and then executes 100 separate queries inside a loop to fetch each session's turns, multiplying network round-trips linearly with page size. I spot it via SQL query-count logging or distributed traces showing repeated identical templates, then fix it with either an eager `JOIN` or a 2-query batched `WHERE session_id IN (...)` (which avoids repeating wide parent columns across Cartesian join rows). Always pair it with pagination so one call stays bounded, and lock in the fix with a test asserting query count stays constant as N grows.",
+          "callouts": [
+            "Explains network round-trip cost clearly",
+            "Compares JOIN vs. 2-query IN-batching trade-off",
+            "Pairs fix with pagination and constant-query-count regression test"
+          ]
+        }
+      },
+      "simpler_prompt": "Explain the N+1 database query problem, how to detect it, and how to fix it cleanly.",
+      "clarification": "Show the loop pattern (1 parent query + N child queries), fix via JOIN or `IN (...)` batching, and mention pagination.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Diagnose N+1 query bottlenecks, apply batched/JOIN fixes, and verify with query telemetry."
+    },
+    {
+      "id": "os-mutex-semaphore-spinlock",
+      "tier": "bar_raiser",
+      "topic": "Mutex vs. Semaphore vs. Spinlock",
+      "prompt": "Compare a blocking mutex, a binary semaphore, and a spinlock—when is each the right primitive, and what subtle bugs occur if you swap them?",
+      "followup": {
+        "prompt": "When does a spinlock outperform a blocking mutex on a multicore server—and when does it destroy CPU?",
+        "prompts": {
+          "guided": "Why is a mutex not just a binary semaphore initialized to 1?",
+          "standard": "When does a spinlock outperform a blocking mutex on a multicore server—and when does it destroy CPU?",
+          "challenging": "Explain priority inversion with a 3-thread example and how priority inheritance requires mutex ownership."
+        },
+        "simpler_prompt": "When would you choose a spinlock over a regular mutex?",
+        "clarification": "Compare critical-section length against two context switches."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "Spell out the exact CPU-vs-context-switch trade-off between spinning and sleeping on a lock.",
+        "simpler_prompt": "Compare the cost of spinning versus putting a thread to sleep.",
+        "clarification": "Mention multicore short critical sections vs. long I/O waits."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "Spell out the exact CPU-vs-context-switch trade-off between spinning and sleeping on a lock."
+        },
+        "by_pace": {
+          "guided": "Why is a mutex not just a binary semaphore initialized to 1?",
+          "standard": "When does a spinlock outperform a blocking mutex on a multicore server—and when does it destroy CPU?",
+          "challenging": "Explain priority inversion with a 3-thread example and how priority inheritance requires mutex ownership."
+        },
+        "bar_raiser_probe": "Why should you NEVER hold a spinlock while performing disk I/O or acquiring a sleeping mutex?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Mutex and binary semaphore are basically the same for locking one thread at a time, and spinlocks keep checking in a loop.",
+          "callouts": [
+            "Conflates mutex and binary semaphore—misses ownership completely",
+            "No criteria for when spinlocks help vs. hurt"
+          ]
+        },
+        "average": {
+          "transcript": "A mutex has thread ownership so only the locking thread unlocks it, while a semaphore is used for signalling across threads. A spinlock busy-waits in a loop instead of sleeping, which is useful for very short locks.",
+          "callouts": [
+            "Accurate core distinctions",
+            "Missing priority inheritance, context-switch threshold, and single-core deadlock trap"
+          ]
+        },
+        "strong": {
+          "transcript": "A blocking mutex enforces strict thread ownership—only the thread that acquired it can release it—which allows the OS to apply priority inheritance and prevent priority inversion when a low-priority holder blocks a high-priority waiter. A binary semaphore lacks ownership and is meant for cross-thread signalling (e.g., Producer notifying Consumer). A spinlock busy-waits on an atomic flag without sleeping; on multicore systems it wins only when the critical section is shorter than two context switches (like updating a tiny kernel counter), and fails catastrophically on a single-core non-preemptive CPU or across blocking I/O by burning 100% CPU.",
+          "callouts": [
+            "Sharp ownership distinction tied directly to priority inheritance",
+            "Exact multicore crossover rule (shorter than 2 context switches)",
+            "Calls out single-core and blocking-I/O spinlock traps"
+          ]
+        }
+      },
+      "simpler_prompt": "Compare mutex, binary semaphore, and spinlock, and explain when a spinlock actually wins or deadlocks.",
+      "clarification": "Focus on thread ownership, priority inheritance, CPU busy-waiting vs. sleep/wakeup cost, and single-core traps.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Differentiate synchronization primitives by ownership, scheduling cost, and priority-inversion behavior."
+    },
+    {
+      "id": "db-mvcc-wal-durability",
+      "tier": "bar_raiser",
+      "topic": "MVCC & Write-Ahead Logging (WAL)",
+      "prompt": "How do modern databases like PostgreSQL achieve both crash durability (WAL) and non-blocking concurrent reads (MVCC)—and what hidden maintenance cost does MVCC create?",
+      "followup": {
+        "prompt": "How does MVCC let a long-running analytics SELECT read a consistent snapshot while writers update the same table?",
+        "prompts": {
+          "guided": "Why is writing to an append-only WAL file faster and safer than updating B-tree pages directly?",
+          "standard": "How does MVCC let a long-running analytics SELECT read a consistent snapshot while writers update the same table?",
+          "challenging": "What happens to a high-churn PostgreSQL table if autovacuum falls behind or a transaction stays open for 12 hours?"
+        },
+        "simpler_prompt": "What hidden cost does keeping old row versions in MVCC create?",
+        "clarification": "Think about table bloat, garbage collection (VACUUM), and transaction-ID wraparound."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "Explain the exact storage and vacuuming trade-off MVCC accepts to eliminate read-write lock blocking.",
+        "simpler_prompt": "What operational downside does MVCC introduce?",
+        "clarification": "Name dead-tuple bloat and background cleanup cost."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "Explain the exact storage and vacuuming trade-off MVCC accepts to eliminate read-write lock blocking."
+        },
+        "by_pace": {
+          "guided": "Why is writing to an append-only WAL file faster and safer than updating B-tree pages directly?",
+          "standard": "How does MVCC let a long-running analytics SELECT read a consistent snapshot while writers update the same table?",
+          "challenging": "What happens to a high-churn PostgreSQL table if autovacuum falls behind or a transaction stays open for 12 hours?"
+        },
+        "bar_raiser_probe": "If the power cuts right after a transaction commits—before dirty B-tree pages flush to disk—how does WAL replay restore the committed write without corrupting half-written transactions?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "WAL saves a backup log of queries in case the database crashes, and MVCC lets multiple users read and write at the same time.",
+          "callouts": [
+            "Vague—doesn't explain sequential I/O vs. random page writes or row versioning",
+            "Zero mention of checkpoints or VACUUM bloat"
+          ]
+        },
+        "average": {
+          "transcript": "WAL appends changes sequentially to a log file and fsyncs before modifying data pages so crashes can replay committed writes. MVCC stores multiple row versions with transaction IDs so readers see a snapshot without blocking writers.",
+          "callouts": [
+            "Strong grasp of both mechanisms",
+            "Missing operational MVCC cost (bloat/VACUUM) and long-transaction hazard"
+          ]
+        },
+        "strong": {
+          "transcript": "For durability without slow random disk seeks, the engine writes every change sequentially to an append-only Write-Ahead Log and fsyncs it on commit; dirty B-tree pages flush lazily in the background at checkpoints, and on crash recovery the engine replays committed WAL entries and rolls back uncommitted ones. For concurrency, MVCC tags row versions with creating/deleting transaction IDs so each query reads a consistent snapshot without waiting on write locks. The hidden trade-off is dead-tuple bloat on update-heavy tables—requiring background garbage collection (like Postgres VACUUM) and killing idle-in-transaction queries that pin old snapshots and stall cleanup.",
+          "callouts": [
+            "Connects sequential WAL + checkpoints + redo/undo recovery cleanly",
+            "Explains MVCC version visibility without lock blocking",
+            "Calls out real production MVCC pain (bloat, VACUUM, long open transactions)"
+          ]
+        }
+      },
+      "simpler_prompt": "Explain how Write-Ahead Logging (WAL) and MVCC work together, and what trade-off MVCC introduces.",
+      "clarification": "Cover sequential append-only WAL fsync + checkpoints, row version snapshots, and dead-tuple bloat/VACUUM.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Explain WAL crash recovery and MVCC snapshot concurrency alongside their operational costs."
+    },
+    {
+      "id": "cn-http2-http3-hol-blocking",
+      "tier": "bar_raiser",
+      "topic": "HTTP/1.1 → HTTP/2 → HTTP/3 Evolution",
+      "prompt": "Explain how HTTP/2 solved HTTP/1.1's bottleneck, why HTTP/2 STILL hits head-of-line blocking on lossy mobile networks, and how HTTP/3 (QUIC) fixes it.",
+      "followup": {
+        "prompt": "If one single TCP packet drops on a train's 4G connection, what happens to 10 multiplexed HTTP/2 streams?",
+        "prompts": {
+          "guided": "How does HTTP/2 multiplex multiple API calls over one TCP connection?",
+          "standard": "If one single TCP packet drops on a train's 4G connection, what happens to 10 multiplexed HTTP/2 streams?",
+          "challenging": "How does QUIC handle switching from campus Wi-Fi to 5G without dropping active connections?"
+        },
+        "simpler_prompt": "Why did moving to UDP via QUIC fix HTTP/2's remaining stalling issue?",
+        "clarification": "Trace what happens when one packet drops in HTTP/2 vs. HTTP/3."
+      },
+      "contextual_followup": {
+        "trigger": "no_reasoning_marker",
+        "prompt": "Explain *why* multiplexing over TCP fixed application blocking yet actually worsened packet-loss stalls on mobile networks.",
+        "simpler_prompt": "Why can a single lost packet stall all HTTP/2 streams at once?",
+        "clarification": "Connect TCP's single ordered byte stream to multiplexed HTTP/2 frames."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_reasoning_marker",
+          "cue_label": "your reasoning or trade-off",
+          "prompt": "Explain *why* multiplexing over TCP fixed application blocking yet actually worsened packet-loss stalls on mobile networks."
+        },
+        "by_pace": {
+          "guided": "How does HTTP/2 multiplex multiple API calls over one TCP connection?",
+          "standard": "If one single TCP packet drops on a train's 4G connection, what happens to 10 multiplexed HTTP/2 streams?",
+          "challenging": "How does QUIC handle switching from campus Wi-Fi to 5G without dropping active connections?"
+        },
+        "bar_raiser_probe": "Why do some corporate firewalls still block UDP port 443, and how do browsers fall back seamlessly from HTTP/3 to HTTP/2?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "HTTP/2 is faster than HTTP/1.1 because it supports multiplexing, and HTTP/3 is even faster because it uses UDP.",
+          "callouts": [
+            "Lists labels without explaining the actual head-of-line blocking mechanics",
+            "No connection to packet loss or mobile networks"
+          ]
+        },
+        "average": {
+          "transcript": "HTTP/1.1 processes one request at a time per TCP connection, so browsers open 6 connections. HTTP/2 multiplexes streams over one TCP connection with header compression, while HTTP/3 moves to QUIC over UDP so a lost packet only stalls one stream.",
+          "callouts": [
+            "Accurate progression across all three versions",
+            "Could sharpen why TCP stalls all HTTP/2 streams and mention QUIC connection migration / 0-RTT"
+          ]
+        },
+        "strong": {
+          "transcript": "HTTP/1.1 suffered from application-level head-of-line blocking—one slow response blocked the TCP connection, forcing browsers to open 6 parallel connections. HTTP/2 fixed that with binary framing, HPACK header compression, and multiplexed streams over a single TCP socket. However, on lossy mobile networks, TCP itself enforces one strictly ordered byte stream, so a single dropped packet stalls the OS receive buffer for *all* multiplexed HTTP/2 streams simultaneously. HTTP/3 runs over QUIC on UDP: each stream has independent loss recovery so one dropped packet only delays that stream, combines transport+TLS 1.3 handshake into 1-RTT, and uses Connection IDs so moving from Wi-Fi to 5G doesn't break the socket—with automatic TCP/HTTP2 fallback if UDP 443 is firewalled.",
+          "callouts": [
+            "Clearly distinguishes L7 (HTTP/1.1) vs. L4 TCP (HTTP/2) HoL blocking",
+            "Explains QUIC independent streams + Connection ID migration",
+            "Includes pragmatic firewall fallback detail"
+          ]
+        }
+      },
+      "simpler_prompt": "Compare HTTP/1.1, HTTP/2, and HTTP/3, focusing on head-of-line blocking.",
+      "clarification": "Distinguish application-layer HoL blocking (HTTP/1.1) from transport-layer TCP HoL blocking (HTTP/2) and per-stream UDP multiplexing (HTTP/3).",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Contrast application-level and transport-level head-of-line blocking across HTTP generations."
+    },
+    {
+      "id": "sd-cache-aside-stampede",
+      "tier": "bar_raiser",
+      "topic": "Caching Patterns & Cache Stampede",
+      "prompt": "Compare Cache-Aside vs. Write-Through caching, and explain how you stop a Cache Stampede (Thundering Herd) from melting your database when a hot key expires.",
+      "followup": {
+        "prompt": "What happens if 5,000 concurrent requests miss the exact same expired Redis key within 10 milliseconds?",
+        "prompts": {
+          "guided": "Trace a read miss and a write update under Cache-Aside versus Write-Through.",
+          "standard": "What happens if 5,000 concurrent requests miss the exact same expired Redis key within 10 milliseconds?",
+          "challenging": "Why is updating the DB and *deleting* the cache key generally safer under concurrency than updating the cache value directly?"
+        },
+        "simpler_prompt": "Name two concrete ways to prevent a cache stampede when a hot key expires.",
+        "clarification": "Think about request coalescing (singleflight) and jittered TTLs."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "Compare the write-latency and stale-data trade-offs between Cache-Aside, Write-Through, and Write-Back caching.",
+        "simpler_prompt": "What trade-off separates Cache-Aside from Write-Through?",
+        "clarification": "Contrast cold-miss penalty vs. write latency and unused cached entries."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "Compare the write-latency and stale-data trade-offs between Cache-Aside, Write-Through, and Write-Back caching."
+        },
+        "by_pace": {
+          "guided": "Trace a read miss and a write update under Cache-Aside versus Write-Through.",
+          "standard": "What happens if 5,000 concurrent requests miss the exact same expired Redis key within 10 milliseconds?",
+          "challenging": "Why is updating the DB and *deleting* the cache key generally safer under concurrency than updating the cache value directly?"
+        },
+        "bar_raiser_probe": "If one single celebrity profile key saturates a single Redis shard's network/CPU even on cache *hits*, how do you fix the Hot-Key problem?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "You put Redis in front of the database with a TTL so reads are fast, and if the cache misses you load from SQL and save it back.",
+          "callouts": [
+            "Only describes basic happy-path Cache-Aside",
+            "Zero mention of write strategies, invalidation races, or stampedes"
+          ]
+        },
+        "average": {
+          "transcript": "Cache-Aside loads data on demand on a miss, while Write-Through writes to cache and DB together for fresher reads at higher write latency. To stop a cache stampede on expiry, you can add random TTL jitter or a lock so only one request hits the DB.",
+          "callouts": [
+            "Solid pattern comparison and two real stampede fixes",
+            "Could add delete-vs-set invalidation safety and hot-key / L1 mitigation"
+          ]
+        },
+        "strong": {
+          "transcript": "In Cache-Aside, the app checks Redis first, queries the DB on miss, and populates cache lazily—keeping cache failures non-fatal and avoiding caching cold rows, at the cost of cold-miss latency and brief staleness. Write-Through updates cache and DB synchronously for fresh reads, trading higher write latency and wasted cache RAM for unread writes. On mutations I prefer updating the DB then *deleting* the cache key to reduce race-induced stale overwrites. When a hot key expires, thousands of simultaneous misses trigger a Cache Stampede; I prevent DB meltdown with singleflight/mutex coalescing (only one worker queries DB while peers wait), jittered TTLs to desynchronize expiry, and short-TTL local in-process L1 caching for extreme hot keys.",
+          "callouts": [
+            "Crisp comparison of Cache-Aside vs. Write-Through trade-offs",
+            "Highlights update-DB-then-delete invalidation nuance",
+            "Layered stampede + hot-key defense (singleflight, jitter, L1)"
+          ]
+        }
+      },
+      "simpler_prompt": "Compare Cache-Aside and Write-Through caching, and explain how to prevent a cache stampede.",
+      "clarification": "Cover read/write paths, failure behavior, and 3 concrete stampede mitigations (singleflight, TTL jitter, proactive refresh).",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Design caching strategies with explicit staleness, stampede, and hot-key mitigations."
+    },
+    {
+      "id": "sd-rate-limiter-design",
+      "tier": "bar_raiser",
+      "topic": "Distributed Rate Limiter Design",
+      "prompt": "Design a rate limiter for an API (e.g., 100 requests/minute per user). Compare Token Bucket vs. Sliding Window Counter, and explain how you make it atomic across multiple servers.",
+      "followup": {
+        "prompt": "Compare Token Bucket versus Sliding Window Counter on burst tolerance and memory per user.",
+        "prompts": {
+          "guided": "Why does a naive Fixed Window counter let a user sneak 200 requests through in 2 seconds across a minute boundary?",
+          "standard": "Compare Token Bucket versus Sliding Window Counter on burst tolerance and memory per user.",
+          "challenging": "If two API servers read `count = 99` from Redis at the exact same millisecond, how do you prevent a race condition?"
+        },
+        "simpler_prompt": "How do you keep rate-limit counters accurate across multiple API servers?",
+        "clarification": "Use centralized Redis with an atomic Lua script or INCR+EXPIRE."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "If Redis itself goes down for 30 seconds, do you fail-open (allow requests) or fail-closed (block requests)—and what is the trade-off?",
+        "simpler_prompt": "What should your rate limiter do if Redis becomes unreachable?",
+        "clarification": "Weigh user availability against backend/security risk (e.g., normal API vs. login OTP)."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "If Redis itself goes down for 30 seconds, do you fail-open (allow requests) or fail-closed (block requests)—and what is the trade-off?"
+        },
+        "by_pace": {
+          "guided": "Why does a naive Fixed Window counter let a user sneak 200 requests through in 2 seconds across a minute boundary?",
+          "standard": "Compare Token Bucket versus Sliding Window Counter on burst tolerance and memory per user.",
+          "challenging": "If two API servers read `count = 99` from Redis at the exact same millisecond, how do you prevent a race condition?"
+        },
+        "bar_raiser_probe": "What HTTP status code and headers (`Retry-After`, `X-RateLimit-Remaining`) should your API return when throttling a well-behaved client?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "I would keep a dictionary in Python counting each user's requests per minute and return 429 if it's over 100.",
+          "callouts": [
+            "In-memory dict breaks completely across multiple server instances",
+            "Ignores boundary spikes and Redis failure modes"
+          ]
+        },
+        "average": {
+          "transcript": "I'd use Redis to share counters across servers with a Token Bucket algorithm so short bursts are allowed, and return HTTP 429 when a user exceeds the limit.",
+          "callouts": [
+            "Right storage and algorithm",
+            "Missing atomicity (Lua script), boundary-spike contrast, and fail-open/closed decision"
+          ]
+        },
+        "strong": {
+          "transcript": "A naive Fixed Window counter allows 2× burst spikes right across minute boundaries (e.g., 100 at 0:59 + 100 at 1:01). I choose Token Bucket when controlled bursts are welcome (O(1) state: tokens + last_refill), or Sliding Window Counter for smoother strict limits with tiny memory (weighted overlap of current and previous bucket). Across multiple stateless API nodes, I store counters in Redis and execute the read-check-decrement inside a single atomic Redis Lua script so concurrent requests never race, returning HTTP 429 with `Retry-After`. If Redis degrades, I fail-open with a conservative local per-node fallback for general reads to preserve uptime, and fail-closed on sensitive endpoints like OTP/login to stop brute-force attacks.",
+          "callouts": [
+            "Calls out Fixed Window 2x boundary bug immediately",
+            "Atomic Redis Lua script prevents multi-node race",
+            "Nuanced fail-open vs. fail-closed policy by endpoint sensitivity"
+          ]
+        }
+      },
+      "simpler_prompt": "How would you design an API rate limiter across multiple backend servers?",
+      "clarification": "Cover algorithm choice (burst handling + memory), shared Redis state, atomicity (Lua script), and fail-open vs. fail-closed.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Design an atomic distributed rate limiter with clear algorithm and failure-mode trade-offs."
+    },
+    {
+      "id": "sd-sql-vs-nosql-sharding",
+      "tier": "bar_raiser",
+      "topic": "SQL vs. NoSQL, Replicas & Sharding",
+      "prompt": "When do you stick with PostgreSQL + Read Replicas instead of switching to NoSQL or Sharding—and what goes wrong if you pick a bad shard key?",
+      "followup": {
+        "prompt": "Suppose you shard an orders table by `created_date` or `country`—why does that create a hot shard?",
+        "prompts": {
+          "guided": "What workload does a Read Replica scale well, and what bug can replication lag cause right after a user saves their profile?",
+          "standard": "Suppose you shard an orders table by `created_date` or `country`—why does that create a hot shard?",
+          "challenging": "What operations become painful or slow once you shard a relational database across 8 nodes?"
+        },
+        "simpler_prompt": "What makes a good shard key versus a bad shard key?",
+        "clarification": "Aim for high cardinality and even write distribution aligned with your main queries."
+      },
+      "contextual_followup": {
+        "trigger": "no_tradeoff_marker",
+        "prompt": "What exact complexity trade-offs make engineers delay sharding as long as possible?",
+        "simpler_prompt": "Why is sharding usually a last resort compared to indexing, caching, and read replicas?",
+        "clarification": "Mention cross-shard joins, distributed transactions, and resharding pain."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_tradeoff_marker",
+          "cue_label": "a trade-off or limitation",
+          "prompt": "What exact complexity trade-offs make engineers delay sharding as long as possible?"
+        },
+        "by_pace": {
+          "guided": "What workload does a Read Replica scale well, and what bug can replication lag cause right after a user saves their profile?",
+          "standard": "Suppose you shard an orders table by `created_date` or `country`—why does that create a hot shard?",
+          "challenging": "What operations become painful or slow once you shard a relational database across 8 nodes?"
+        },
+        "bar_raiser_probe": "How does Consistent Hashing with virtual nodes reduce data movement when adding a new shard or cache node?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "SQL doesn't scale well for big apps, so for large systems you should start with MongoDB or Cassandra and shard it.",
+          "callouts": [
+            "Myth that SQL can't scale—prematurely introduces distributed complexity",
+            "Ignores access patterns and shard-key traps"
+          ]
+        },
+        "average": {
+          "transcript": "Start with SQL plus indexes, caching, and read replicas for read-heavy traffic. Only shard or use NoSQL when single-node writes saturate. Pick a high-cardinality shard key like user_id so one shard doesn't get overloaded.",
+          "callouts": [
+            "Very pragmatic staged scaling progression",
+            "Could add replication-lag read-your-own-writes fix and cross-shard downsides"
+          ]
+        },
+        "strong": {
+          "transcript": "I default to PostgreSQL when relational integrity, ACID transactions, or evolving queries matter—a well-indexed single primary with caching and read replicas handles far more scale than most teams expect (routing recent-write reads back to primary for a few seconds to avoid replication-lag glitches). I move to NoSQL (KV/wide-column/document) when access patterns are fixed by key and write throughput dominates joins. Sharding is my last resort because it breaks cross-shard joins, foreign keys, and simple ACID transactions; when required, I avoid monotonic shard keys like `created_at` (which funnel 100% of writes onto the newest shard) and shard by a high-cardinality query-aligned key like `tenant_id` or `user_id` using consistent hashing with virtual nodes.",
+          "callouts": [
+            "Pragmatic scaling ladder before sharding",
+            "Names read-your-own-writes mitigation for replication lag",
+            "Explains monotonic hot-shard trap + consistent hashing cleanly"
+          ]
+        }
+      },
+      "simpler_prompt": "How do you decide between scaling SQL with read replicas, sharding, or choosing NoSQL?",
+      "clarification": "Compare access patterns, ACID needs, replication lag, and shard-key hotspots.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Reason pragmatically about relational scaling stages, NoSQL fit, and shard-key pitfalls."
+    },
+    {
+      "id": "sd-idempotency-async-queues",
+      "tier": "bar_raiser",
+      "topic": "Idempotency & Async Message Queues",
+      "prompt": "Why do distributed queues guarantee 'at-least-once' delivery rather than magic 'exactly-once'—and how do you design a payment or email worker to stay safe under retries?",
+      "followup": {
+        "prompt": "How does a unique `idempotency_key` constraint in the database prevent double-charging during concurrent retries?",
+        "prompts": {
+          "guided": "Walk through how a single payment message can get processed twice even when the queue broker works properly.",
+          "standard": "How does a unique `idempotency_key` constraint in the database prevent double-charging during concurrent retries?",
+          "challenging": "What is the Transactional Outbox pattern, and what dual-write bug does it eliminate?"
+        },
+        "simpler_prompt": "Why isn't checking `if already_processed` in Python memory enough to guarantee idempotency?",
+        "clarification": "Think about two workers executing the check concurrently before either writes."
+      },
+      "contextual_followup": {
+        "trigger": "no_sequence_marker",
+        "prompt": "Trace the exact failure sequence that causes a duplicate delivery, then trace how an atomic DB idempotency check prevents double execution.",
+        "simpler_prompt": "Walk step-by-step through how a retry causes duplicates and how an idempotency key stops it.",
+        "clarification": "Cover Process -> Crash before ACK -> Redeliver -> DB unique constraint catches duplicate."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_sequence_marker",
+          "cue_label": "the sequence of steps",
+          "prompt": "Trace the exact failure sequence that causes a duplicate delivery, then trace how an atomic DB idempotency check prevents double execution."
+        },
+        "by_pace": {
+          "guided": "Walk through how a single payment message can get processed twice even when the queue broker works properly.",
+          "standard": "How does a unique `idempotency_key` constraint in the database prevent double-charging during concurrent retries?",
+          "challenging": "What is the Transactional Outbox pattern, and what dual-write bug does it eliminate?"
+        },
+        "bar_raiser_probe": "What should happen to a poison message that crashes a worker 5 times in a row so it doesn't block the entire queue?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "We use Kafka or RabbitMQ to run background jobs asynchronously, and turn on exactly-once mode so jobs never run twice.",
+          "callouts": [
+            "Treats 'exactly-once' as a magic toggle without understanding consumer crashes",
+            "No idempotency or DLQ design"
+          ]
+        },
+        "average": {
+          "transcript": "Queues usually deliver at-least-once because a worker can crash before sending an ACK. We attach an idempotency key to each job and check a database table so duplicate deliveries don't run twice, and move repeated failures to a dead-letter queue.",
+          "callouts": [
+            "Solid core design",
+            "Should specify atomic unique constraint (not racy check-then-insert) and exponential backoff/DLQ"
+          ]
+        },
+        "strong": {
+          "transcript": "In distributed queues, if a worker charges a card and crashes one millisecond before sending the broker ACK, the broker must redeliver—so real systems design for at-least-once delivery plus idempotent consumers. Rather than a racy `SELECT` then `INSERT`, the client attaches an `Idempotency-Key` enforced by a `UNIQUE` constraint inside the same database transaction as the state update (or Outbox write): the first delivery commits cleanly, and any duplicate retry hits the unique constraint and returns the stored outcome without side effects. For transient downstream errors I use exponential backoff with jitter, and after N attempts route poison messages to a Dead-Letter Queue (DLQ) with alerting so one bad payload never stalls healthy traffic.",
+          "callouts": [
+            "Explains the exact crash-before-ACK redelivery window",
+            "Uses atomic DB UNIQUE constraint instead of racy check-then-act",
+            "Completes resilience loop with jittered backoff + DLQ"
+          ]
+        }
+      },
+      "simpler_prompt": "Explain at-least-once delivery in message queues and how idempotency keys keep retried jobs safe.",
+      "clarification": "Trace the failure window (worker succeeds -> crashes before ACK -> broker redelivers) and show database-enforced idempotency + dead-letter queues.",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Design fault-tolerant asynchronous consumers using idempotency keys, retries, and DLQs."
+    },
+    {
+      "id": "sd-tail-latency-p99-observability",
+      "tier": "bar_raiser",
+      "topic": "Tail Latency (p99) & Observability",
+      "prompt": "Your dashboard says average API latency is a healthy 45ms, yet 10% of users complain the app feels frozen. Why does the average lie, and how do you diagnose and fix p99 tail latency?",
+      "followup": {
+        "prompt": "How do metrics, structured logs, and distributed traces work together to pinpoint which hop caused a 2-second p99 spike?",
+        "prompts": {
+          "guided": "Explain with simple math why a 1% slow rate across 10 parallel backend calls hits nearly 10% of end-user requests.",
+          "standard": "How do metrics, structured logs, and distributed traces work together to pinpoint which hop caused a 2-second p99 spike?",
+          "challenging": "Compare bounded timeouts, circuit breakers, and hedged requests for cutting tail latency."
+        },
+        "simpler_prompt": "What is the first observability tool you check to find which dependency is causing slow p99 requests?",
+        "clarification": "Distinguish histogram metrics (detect spike) from distributed traces (isolate slow span)."
+      },
+      "contextual_followup": {
+        "trigger": "no_evidence_marker",
+        "prompt": "Walk through what concrete telemetry signals (p95/p99 histograms, trace spans, slow-query logs) prove the culprit before you optimize.",
+        "simpler_prompt": "Name the exact measurements and traces you'd inspect to isolate the slow hop.",
+        "clarification": "Separate detecting the spike (metrics) from pinpointing the hop (traces)."
+      },
+      "followup_tree": {
+        "if_vague": {
+          "trigger": "no_evidence_marker",
+          "cue_label": "a test, observation, or result",
+          "prompt": "Walk through what concrete telemetry signals (p95/p99 histograms, trace spans, slow-query logs) prove the culprit before you optimize."
+        },
+        "by_pace": {
+          "guided": "Explain with simple math why a 1% slow rate across 10 parallel backend calls hits nearly 10% of end-user requests.",
+          "standard": "How do metrics, structured logs, and distributed traces work together to pinpoint which hop caused a 2-second p99 spike?",
+          "challenging": "Compare bounded timeouts, circuit breakers, and hedged requests for cutting tail latency."
+        },
+        "bar_raiser_probe": "Why can adding blind retries without timeouts or backoff actually *multiply* tail latency and cause a cascading outage?"
+      },
+      "model_answers": {
+        "weak": {
+          "transcript": "Average latency can be skewed, so we check slow queries in the database and add more servers to speed it up.",
+          "callouts": [
+            "Misses fan-out amplification math and structured observability (metrics/traces/logs)",
+            "Throws hardware at an undiagnosed tail spike"
+          ]
+        },
+        "average": {
+          "transcript": "Averages hide slow outliers, so you should track p95 and p99 latency histograms. Use distributed tracing to see which microservice or DB query is slow, then add timeouts, indexes, or caching.",
+          "callouts": [
+            "Good grasp of p99 and tracing",
+            "Missing fan-out amplification math and circuit-breaker/retry-storm nuance"
+          ]
+        },
+        "strong": {
+          "transcript": "Averages hide severe outliers—and in a fan-out architecture where one user request calls 10 services, even a 1% slow rate per service means `1 - 0.99^10 ≈ 9.6%` of users hit tail latency. To diagnose it, I combine the three observability pillars: p50/p95/p99 latency histograms detect *when* tail latency spiked, distributed traces (propagating a trace ID across hops) pinpoint *which* span stalled—say a cold connection, GC pause, or lock wait—and structured logs expose the exact payload or query plan. To fix it, I eliminate unpooled connections and sync fan-out chains, enforce strict per-hop timeouts + circuit breakers, and avoid blind retry storms.",
+          "callouts": [
+            "Nails the fan-out amplification math (`1 - 0.99^10 ≈ 9.6%`)",
+            "Cleanly separates metrics vs. traces vs. logs roles",
+            "Practical mitigations including retry-storm awareness"
+          ]
+        }
+      },
+      "simpler_prompt": "Why can average latency look great while users still experience slowdowns, and how do you debug p99 latency?",
+      "clarification": "Cover averages hiding outliers, microservice fan-out amplification, logs/metrics/traces, and concrete mitigations (timeouts, pooling, async).",
+      "skill_ids": [
+        "interview.technical",
+        "communication.clarity"
+      ],
+      "learning_outcome": "Diagnose tail-latency amplification using metrics, logs, and traces and apply targeted mitigations."
+    }
+  ],
+  "skill_ids": [
+    "interview.technical",
+    "communication.clarity"
+  ],
+  "learning_outcomes": [
+    "Explain a selected computer-science concept in clear language",
+    "Use an example or trace to make the explanation concrete",
+    "Discuss a trade-off, limitation, or diagnostic step accurately"
+  ],
+  "source_ids": [
+    "opendsa-lists",
+    "mdn-http-status",
+    "postgresql-indexes",
+    "ostep-processes-threads"
+  ],
+  "content_review": {
+    "status": "ai_assisted_editorial_review",
+    "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+    "reviewed_on": "2026-11-20",
+    "human_review_required": true,
+    "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+    "scope": "Studio outcomes, question sequence, primary prompts, difficulty variants, contextual follow-ups, and non-assessment boundaries."
+  },
+  "bank_question_count": 26,
+  "tier_counts": {
+    "easy": 8,
+    "medium": 10,
+    "bar_raiser": 8
+  }
+}

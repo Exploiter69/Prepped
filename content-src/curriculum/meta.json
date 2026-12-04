@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.2.0",
+  "levels": [
+    {
+      "id": "foundation",
+      "title": "Foundation",
+      "description": "Start with clear, practical communication tasks. This is a curriculum stage, not a measured learner level."
+    },
+    {
+      "id": "developing",
+      "title": "Developing",
+      "description": "Connect ideas across clauses, handle workplace scenarios, and explain technical trade-offs clearly. This is a curriculum stage, not a measured learner level."
+    },
+    {
+      "id": "placement-ready",
+      "title": "Placement-Ready",
+      "description": "Practise realistic interview depth, 4/3/2 compressed-time fluency drills, and calm recovery under follow-up probing. This is a curriculum stage, not a placement prediction."
+    }
+  ],
+  "review": {
+    "status": "ai_assisted_editorial_review",
+    "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+    "reviewed_on": "2026-11-20",
+    "human_review_required": true,
+    "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+    "scope": "All skills, tracks, units, lessons, and exercises."
+  },
+  "review_policy": {
+    "factual_claims_require_sources": true,
+    "deterministic_answer_keys_require_explanations": true,
+    "open_responses_are_self_review_only": true,
+    "human_review_required_before_release": true,
+    "source_review_rule": "Record stable source URLs for externally checkable grammar or technical claims; recheck them when relevant content changes.",
+    "answer_key_rule": "Objective exercises may have one explicit key and explanation. Ambiguous or personal responses remain open self-review."
+  },
+  "sources": [
+    {
+      "id": "bc-present-simple",
+      "title": "British Council LearnEnglish — Present simple",
+      "publisher": "British Council",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-simple",
+      "checked_on": "2026-11-20",
+      "supports": "Present-simple forms and do/does question construction."
+    },
+    {
+      "id": "bc-past-simple",
+      "title": "British Council LearnEnglish — Past simple",
+      "publisher": "British Council",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/past-simple",
+      "checked_on": "2026-11-20",
+      "supports": "Past-simple questions and use of did with the base verb."
+    },
+    {
+      "id": "bc-questions-negatives",
+      "title": "British Council LearnEnglish — Questions and negatives",
+      "publisher": "British Council",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/questions-negatives",
+      "checked_on": "2026-11-20",
+      "supports": "Auxiliary do/does/did in questions and negatives."
+    },
+    {
+      "id": "cambridge-carry-out",
+      "title": "Cambridge Dictionary — carry something out",
+      "publisher": "Cambridge University Press & Assessment",
+      "url": "https://dictionary.cambridge.org/dictionary/english/carry-out",
+      "checked_on": "2026-11-20",
+      "supports": "Meaning and usage of carry out."
+    },
+    {
+      "id": "cambridge-look-into",
+      "title": "Cambridge Dictionary — look into something",
+      "publisher": "Cambridge University Press & Assessment",
+      "url": "https://dictionary.cambridge.org/dictionary/english/look-into",
+      "checked_on": "2026-11-20",
+      "supports": "Meaning and usage of look into."
+    },
+    {
+      "id": "bc-articles",
+      "title": "British Council LearnEnglish — Articles: a, an, the",
+      "publisher": "British Council",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/articles-a-an-the",
+      "checked_on": "2026-11-20",
+      "supports": "Indefinite and definite articles with singular countable nouns and first/known references."
+    },
+    {
+      "id": "bc-adjectives-prepositions",
+      "title": "British Council LearnEnglish — Adjectives and prepositions",
+      "publisher": "British Council",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/adjectives-prepositions",
+      "checked_on": "2026-11-20",
+      "supports": "Common adjective-preposition pairings, including responsible for."
+    },
+    {
+      "id": "nation-four-strands",
+      "title": "The Four Strands (Innovation in Language Learning and Teaching, 1(1), 2-13)",
+      "publisher": "Paul Nation · Victoria University of Wellington Open Access",
+      "url": "https://openaccess.wgtn.ac.nz/articles/journal_contribution/The_four_strands/12552167",
+      "checked_on": "2026-11-28",
+      "supports": "Balanced curriculum design across meaning-focused input, meaning-focused output, language-focused learning, and fluency development."
+    },
+    {
+      "id": "roediger-karpicke-2006",
+      "title": "Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention (Psychological Science, 17(3), 249-255)",
+      "publisher": "Henry L. Roediger III & Jeffrey D. Karpicke · Washington University in St. Louis",
+      "url": "https://profiles.wustl.edu/en/publications/test-enhanced-learning-taking-memory-tests-improves-long-term-ret/",
+      "checked_on": "2026-11-28",
+      "supports": "Active retrieval practice produces stronger long-term retention than passive re-reading."
+    },
+    {
+      "id": "cepeda-2006-spacing",
+      "title": "Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis (Psychological Bulletin, 132(3), 354-380)",
+      "publisher": "Nicholas J. Cepeda et al. · PubMed / APA",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16719566/",
+      "checked_on": "2026-11-28",
+      "supports": "Spaced practice across days outperforms massed cramming for long-term verbal recall."
+    },
+    {
+      "id": "dunlosky-2013-techniques",
+      "title": "Improving Students' Learning With Effective Learning Techniques (Psychological Science in the Public Interest, 14(1), 4-58)",
+      "publisher": "John Dunlosky et al. · PubMed / APS",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26173288/",
+      "checked_on": "2026-11-28",
+      "supports": "Practice testing and distributed practice rank highest in utility; interleaved and self-explanation tasks aid transfer."
+    },
+    {
+      "id": "dejong-perfetti-2011",
+      "title": "Fluency Training in the ESL Classroom: An Experimental Study of Fluency Development and Proceduralization (Language Learning, 61(2), 533-568)",
+      "publisher": "Nel de Jong & Charles A. Perfetti · VU Research Portal",
+      "url": "https://research.vu.nl/ws/files/18460570/DeJong_Perfetti_LL_2011_preprint.pdf",
+      "checked_on": "2026-11-28",
+      "supports": "4/3/2 speech repetition with shrinking time limits proceduralizes oral fluency and transfers to new topics."
+    },
+    {
+      "id": "levis-2005-intelligibility",
+      "title": "Changing Contexts and Shifting Paradigms in Pronunciation Teaching (Intelligibility Principle, TESOL Quarterly)",
+      "publisher": "John M. Levis · Iowa State University Pressbooks",
+      "url": "https://iastate.pressbooks.pub/teachingpronunciation/chapter/chapter-2-pronunciation-in-language-teaching/",
+      "checked_on": "2026-11-28",
+      "supports": "Prioritising intelligibility (word stress, thought groups, clear endings) over native-accent imitation."
+    },
+    {
+      "id": "swain-output-hypothesis",
+      "title": "The Output Hypothesis: From Theory to Practice (TESOL Working Paper Series)",
+      "publisher": "Merrill Swain / Hawai'i Pacific University TESOL Working Papers",
+      "url": "https://www.hpu.edu/research-publications/tesol-working-papers/2017/2017-new-with-metadata/06pannellpartschfuller_output.pdf",
+      "checked_on": "2026-11-28",
+      "supports": "Pushed output forces syntactic processing, gap noticing, and hypothesis testing during speaking and writing."
+    }
+  ],
+  "lesson_order": [
+    "sentence-building",
+    "grammar-in-context",
+    "structured-project-summary",
+    "specific-explanations",
+    "vocabulary-in-context",
+    "listening-for-details",
+    "baseline-check",
+    "sentence-shaping",
+    "question-formation",
+    "phrases-for-study",
+    "listening-conversations",
+    "speaking-structured",
+    "speaking-opinions",
+    "pronunciation-self-review",
+    "clauses-and-connectors",
+    "concise-technical-sentences",
+    "tense-control-storytelling",
+    "conditionals-and-tradeoffs",
+    "action-verbs-ownership",
+    "signposting-and-transitions",
+    "listening-interviewer-cues",
+    "listening-active-clarification",
+    "speaking-432-fluency",
+    "speaking-thinking-aloud",
+    "pronunciation-word-stress",
+    "pronunciation-thought-groups",
+    "pronunciation-endings-clarity",
+    "project-personal-ownership",
+    "project-architecture-walkthrough",
+    "project-tradeoffs-constraints",
+    "project-debugging-and-testing",
+    "workplace-daily-standup",
+    "workplace-code-review-talk",
+    "workplace-written-to-spoken",
+    "explaining-to-non-technical",
+    "handling-scope-and-deadlines",
+    "demo-and-viva-readiness",
+    "hr-tell-me-about-yourself",
+    "hr-star-storytelling",
+    "hr-conflict-and-failure",
+    "tech-complexity-and-ds",
+    "tech-databases-and-apis",
+    "tech-live-problem-narration",
+    "interview-handling-unknowns",
+    "interview-handling-followups",
+    "interview-closing-questions"
+  ]
+}

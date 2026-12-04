@@ -1,0 +1,393 @@
+[
+  {
+    "id": "interview-handling-unknowns",
+    "version": "1.0.0",
+    "track_id": "placement-communication",
+    "unit_id": "interview-fluency-drills",
+    "level_id": "developing",
+    "title": "Answer calmly when you don't know",
+    "summary": "Respond honestly to unfamiliar questions without guessing wildly or shutting down.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "interview.readiness",
+      "communication.confidence"
+    ],
+    "prerequisites": [
+      "hr-conflict-and-failure"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dunlosky-2013-techniques"
+    ],
+    "learning_outcomes": [
+      "Never bluff or invent technical facts when unsure",
+      "Use the 3-step recovery frame: Honest boundary -> Closest known concept -> How you'd verify",
+      "Maintain steady tone and composure when stumped"
+    ],
+    "method_tag": "Calibration & Honest Recovery",
+    "method_note": "Builds metacognitive calibration—distinguishing verified knowledge from assumptions under interview pressure.",
+    "introduction": "No undergraduate knows every framework or system detail—and interviewers often push until they find the edge of your knowledge! Bluffing fails instantly. Calm recovery wins respect: **1. State honestly what you don't know -> 2. Connect to what you DO know -> 3. Explain how you would test or look it up**.",
+    "example": {
+      "label": "Worked example",
+      "before": "Uh, yes, Kubernetes uses SQLite shards for DNS caching, I think…",
+      "after": "I haven't configured Kubernetes ingress controllers in production yet, so I don't want to guess the exact YAML fields. From working with reverse proxies and Docker Compose locally, I'd expect it to route host/path rules to internal services—and I'd check the official docs and test locally in a sandbox.",
+      "explanation": "Zero bluffing, real related knowledge, and practical engineering verification habit."
+    },
+    "exercises": [
+      {
+        "id": "ihu-1",
+        "type": "choice",
+        "prompt": "An interviewer asks about a tool you have never used (e.g., Kafka partitioning internals). What is the strongest response?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Bluff confidently and hope they don't ask a follow-up."
+          },
+          {
+            "id": "b",
+            "label": "Say 'I don't know' and sit silently."
+          },
+          {
+            "id": "c",
+            "label": "Be upfront that you haven't used Kafka yet, share what you know about message queues generally, and explain how you'd learn or test it."
+          }
+        ],
+        "answer": "c",
+        "explanation": "Honest boundary + adjacent fundamentals + verification mindset signals coachability.",
+        "learning_outcome": "Select the clearest option for: An interviewer asks about a tool you have never used (e.g., Kafka partitioning internals). What is the strongest response?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.readiness",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dunlosky-2013-techniques"
+        ]
+      },
+      {
+        "id": "ihu-order",
+        "type": "ordering",
+        "prompt": "Arrange this calm unknown-question recovery.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "Honest boundary: I haven't tuned PostgreSQL vacuum internals directly yet."
+          },
+          {
+            "id": "b",
+            "label": "Related concept: I do know MVCC keeps old row versions during concurrent reads, which eventually need cleanup."
+          },
+          {
+            "id": "c",
+            "label": "Verification: On a real system, I'd inspect table bloat metrics and consult PostgreSQL docs before changing defaults."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "Honesty -> Adjacent Reasoning -> Verification Plan.",
+        "learning_outcome": "Arrange parts into a coherent structure: Arrange this calm unknown-question recovery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.readiness",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dunlosky-2013-techniques"
+        ]
+      },
+      {
+        "id": "ihu-write",
+        "type": "short_response",
+        "prompt": "Practise recovering from an unfamiliar question: 'How does TLS 1.3 handshake reduce round trips compared to TLS 1.2?' Write an honest 3-sentence response using the Boundary -> Related Knowledge -> Verify frame.",
+        "placeholder": "I haven't memorised the exact…, though from networking fundamentals I know… To verify,…",
+        "guidance": "Even if you know part of it, practise drawing an honest line wherever your certainty stops. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Practise recovering from an unfamiliar question: 'How does TLS 1.3 handshake reduce round trips compared to TLS 1.2?' Write an honest 3-sentence response using the Boundary -> Related Knowledge -> Verify frame.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.readiness",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dunlosky-2013-techniques"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "interview-handling-followups",
+    "version": "1.0.0",
+    "track_id": "placement-communication",
+    "unit_id": "interview-fluency-drills",
+    "level_id": "placement-ready",
+    "title": "Stay steady under deep follow-up probing",
+    "summary": "Answer tough 'Why?' and 'What if that fails?' follow-ups concisely without contradicting earlier claims.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "interview.readiness",
+      "interview.project-explanation",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "interview-handling-unknowns"
+    ],
+    "source_ids": [
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Recognise that deep follow-ups usually mean the interviewer is interested, not angry",
+      "Keep follow-up answers focused on the ONE new question asked",
+      "Use evidence and trade-offs rather than repeating your whole first answer"
+    ],
+    "method_tag": "Targeted Follow-Up Retrieval",
+    "method_note": "Trains concise, non-repetitive responses to live follow-up probes, pairing directly with Prepped's Career Studios.",
+    "introduction": "Many candidates panic when an interviewer asks three follow-up questions in a row, assuming they gave a bad answer. In reality, probing means they want to see how deep your ownership goes. Rule of thumb: **do not replay your entire intro—answer ONLY the specific probe in 2–3 sharp sentences**.",
+    "example": {
+      "label": "Worked example",
+      "before": "Repeating the full 2-minute project summary when asked one narrow question about error handling.",
+      "after": "Good question—if transcription times out after 25 seconds, the backend catches the timeout, aborts cleanly, and keeps the learner's typed text box open so nothing is lost.",
+      "explanation": "Directly answers the exact failure scenario in one clear, grounded sentence."
+    },
+    "exercises": [
+      {
+        "id": "ihf-probe",
+        "type": "listening",
+        "audio_text": "Interviewer follow-up: You mentioned you added a local daily cap on optional cloud AI requests. What happens if a learner hits that limit mid-session?",
+        "transcript": "Interviewer follow-up: You mentioned you added a local daily cap on optional cloud AI requests. What happens if a learner hits that limit mid-session?",
+        "prompt": "Which response directly answers this follow-up without rambling?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Start from the beginning and explain why you chose Python and FastAPI."
+          },
+          {
+            "id": "b",
+            "label": "The API returns HTTP 429 with a plain message explaining the daily cap was reached, and all deterministic local feedback and practice continue working offline."
+          },
+          {
+            "id": "c",
+            "label": "It just crashes and asks them to restart."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Targets the exact failure condition (HTTP 429 + clean offline continuity) in one focused beat.",
+        "learning_outcome": "Identify spoken details for: Which response directly answers this follow-up without rambling?",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.readiness",
+          "interview.project-explanation",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "ihf-mindset",
+        "type": "choice",
+        "prompt": "When an interviewer asks 'Why didn't you just use X instead?', what are they actually testing?",
+        "options": [
+          {
+            "id": "a",
+            "label": "They are trying to prove your project is worthless."
+          },
+          {
+            "id": "b",
+            "label": "They want to hear how you reason about constraints and trade-offs when challenged calmly."
+          },
+          {
+            "id": "c",
+            "label": "They expect you to immediately agree and say your design was bad."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Calmly acknowledging where X shines while restating your constraint demonstrates engineering maturity.",
+        "learning_outcome": "Select the clearest option for: When an interviewer asks 'Why didn't you just use X instead?', what are they actually testing?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.readiness",
+          "interview.project-explanation",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "ihf-write",
+        "type": "short_response",
+        "prompt": "Answer this direct follow-up about your own project in 2–3 focused sentences: 'What is the single most likely point of failure in your system if 50 students used it at the exact same moment?'",
+        "placeholder": "The first bottleneck would likely be… To handle that, I would…",
+        "guidance": "Answer ONLY the bottleneck question—skip re-introducing your project. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Answer this direct follow-up about your own project in 2–3 focused sentences: 'What is the single most likely point of failure in your system if 50 students used it at the exact same moment?'",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.readiness",
+          "interview.project-explanation",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ],
+        "example_to_compare": "The first bottleneck would be concurrent SQLite write locks and local CPU usage if multiple voice transcriptions ran on one host. For 50 concurrent users, I would move persistence to PostgreSQL and isolate transcription behind a bounded worker queue."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "interview-closing-questions",
+    "version": "1.0.0",
+    "track_id": "placement-communication",
+    "unit_id": "interview-fluency-drills",
+    "level_id": "placement-ready",
+    "title": "Ask thoughtful questions at the end",
+    "summary": "Close interviews on a strong note with genuine, role-specific questions about engineering craft and team expectations.",
+    "estimated_minutes": 6,
+    "skill_ids": [
+      "interview.readiness",
+      "communication.professional",
+      "communication.confidence"
+    ],
+    "prerequisites": [
+      "interview-handling-followups"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Avoid saying 'No questions, everything is clear'",
+      "Ask concrete questions about onboarding, engineering workflow, or what success looks like in the first 90 days",
+      "Match your question to the interviewer (HR vs Senior Engineer)"
+    ],
+    "method_tag": "Interactive Closing Output",
+    "method_note": "Completes the end-to-end interview loop with natural, role-tailored questioning.",
+    "introduction": "When the interviewer asks 'Do you have any questions for us?', saying 'No, I'm good' misses an easy chance to show genuine curiosity. Prepare two short, natural questions—one for engineers (testing, architecture, mentorship) and one for HR/managers (first 90 days, team culture).",
+    "example": {
+      "label": "Worked example",
+      "before": "No questions, sir. When will I get my result?",
+      "after": "Yes—what does a strong first 90 days look like for a junior engineer joining your team, and how are code reviews and mentorship structured?",
+      "explanation": "Thoughtful, concrete, and focused on contributing well—not rehearsed flattery."
+    },
+    "exercises": [
+      {
+        "id": "icq-eng",
+        "type": "choice",
+        "prompt": "You are finishing a technical round with a Senior Backend Engineer. Which closing question fits best?",
+        "options": [
+          {
+            "id": "a",
+            "label": "What is the biggest reliability or scaling challenge your team is working on right now?"
+          },
+          {
+            "id": "b",
+            "label": "How many paid holidays do we get in December?"
+          },
+          {
+            "id": "c",
+            "label": "Did I pass?"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Asking an engineer about their current technical challenges sparks a genuine peer-level conversation.",
+        "learning_outcome": "Select the clearest option for: You are finishing a technical round with a Senior Backend Engineer. Which closing question fits best?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.readiness",
+          "communication.professional",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "icq-hr",
+        "type": "choice",
+        "prompt": "You are finishing an HR/Manager round. Which closing question signals strong preparation?",
+        "options": [
+          {
+            "id": "a",
+            "label": "What does your company do?"
+          },
+          {
+            "id": "b",
+            "label": "How does the team support onboarding for fresh graduates, and what habits help new engineers ramp up fastest here?"
+          },
+          {
+            "id": "c",
+            "label": "No questions at all."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Shows you care about ramping up effectively and learning team norms.",
+        "learning_outcome": "Select the clearest option for: You are finishing an HR/Manager round. Which closing question signals strong preparation?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.readiness",
+          "communication.professional",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "icq-write",
+        "type": "short_response",
+        "prompt": "Write two closing questions you would genuinely ask at your next placement interview: one for a technical engineer and one for a hiring manager/HR.",
+        "placeholder": "For an engineer:… For a manager/HR:…",
+        "guidance": "Keep each question to one clear sentence so it sounds conversational, not scripted. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Write two closing questions you would genuinely ask at your next placement interview: one for a technical engineer and one for a hiring manager/HR.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.readiness",
+          "communication.professional",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ],
+        "example_to_compare": "For an engineer: How does your team balance shipping features quickly with automated testing and code reviews? For a manager: What distinguishes a junior engineer who thrives in their first six months on this team?"
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  }
+]

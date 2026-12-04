@@ -1,0 +1,564 @@
+[
+  {
+    "id": "sentence-building",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "title": "Build a clear sentence",
+    "summary": "Practise the basic shape of a sentence and put an idea in a useful order.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.sentence-structure"
+    ],
+    "prerequisites": [],
+    "learning_outcomes": [
+      "Recognise a complete sentence",
+      "Arrange words into a clear sentence",
+      "Write one focused sentence"
+    ],
+    "introduction": "A clear sentence usually communicates one main idea. In English, a common starting pattern is subject + verb + object or complement. Longer details can follow once the core idea is clear.",
+    "example": {
+      "label": "Example",
+      "before": "Built I an attendance app.",
+      "after": "I built an attendance app.",
+      "explanation": "The subject comes before the verb. The object tells the reader what was built."
+    },
+    "exercises": [
+      {
+        "id": "sentence-complete",
+        "type": "choice",
+        "prompt": "Which option is a complete sentence?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because the team tested the feature."
+          },
+          {
+            "id": "b",
+            "label": "The team tested the feature."
+          },
+          {
+            "id": "c",
+            "label": "After testing the feature."
+          }
+        ],
+        "answer": "b",
+        "explanation": "This option has a subject (the team) and a verb (tested), and it expresses a complete thought.",
+        "learning_outcome": "Select the option that best addresses: Which option is a complete sentence?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.sentence-structure"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "sentence-order",
+        "type": "ordering",
+        "prompt": "Arrange these parts into a clear sentence.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "I"
+          },
+          {
+            "id": "b",
+            "label": "built"
+          },
+          {
+            "id": "c",
+            "label": "a small portfolio website"
+          },
+          {
+            "id": "d",
+            "label": "for my college project"
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "explanation": "Start with the subject, follow with the action, then add what was built and the context.",
+        "learning_outcome": "Arrange the parts to produce a clear response for: Arrange these parts into a clear sentence.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.sentence-structure"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "sentence-practice",
+        "type": "reflection",
+        "prompt": "Write one clear sentence about something you built, learned, or practised.",
+        "placeholder": "I built… / I learned…",
+        "guidance": "Keep one main idea. Include a specific action or subject. This response is saved for your review; it is not automatically graded.",
+        "learning_outcome": "Reflect on your own response to: Write one clear sentence about something you built, learned, or practised.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.sentence-structure"
+        ],
+        "source_ids": []
+      }
+    ],
+    "level_id": "foundation",
+    "unit_id": "sentence-foundations",
+    "source_ids": [],
+    "completion_condition": "Submit all three exercises; the open sentence is saved for private self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+      "reviewed_on": "2026-11-20",
+      "human_review_required": true,
+      "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+      "scope": "Lesson explanation, worked example, sequence, exercise prompts, answer keys or self-review guidance, and accessibility alternatives."
+    }
+  },
+  {
+    "id": "sentence-shaping",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "unit_id": "sentence-foundations",
+    "level_id": "foundation",
+    "title": "Shape a sentence for clarity",
+    "summary": "Expand, combine, shorten, and clarify sentences without changing the intended meaning.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "sentence-building"
+    ],
+    "learning_outcomes": [
+      "Add relevant detail to a basic sentence",
+      "Combine related ideas clearly",
+      "Shorten a sentence without losing its key meaning"
+    ],
+    "introduction": "A sentence can be expanded with useful detail, combined with a related idea, or shortened to remove repetition. Keep the main meaning intact. Prefer concrete information over extra words.",
+    "example": {
+      "label": "Example",
+      "before": "I made the app better by doing many things.",
+      "after": "I added form validation and tested three invalid inputs.",
+      "explanation": "The revision replaces a vague claim with a specific action and check."
+    },
+    "exercises": [
+      {
+        "id": "expand-sentence",
+        "type": "choice",
+        "prompt": "Which revision adds useful detail without changing the original fact? Original: “I tested the form.”",
+        "options": [
+          {
+            "id": "a",
+            "label": "I tested the form with three invalid email inputs."
+          },
+          {
+            "id": "b",
+            "label": "I tested the form perfectly and proved it has no bugs."
+          },
+          {
+            "id": "c",
+            "label": "I tested everything in the entire application."
+          }
+        ],
+        "answer": "a",
+        "explanation": "It adds a specific test detail. The other options make claims that the original sentence does not support.",
+        "learning_outcome": "Select the option that best addresses: Which revision adds useful detail without changing the original fact? Original: “I tested the form.”",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.sentence-structure"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "combine-ideas",
+        "type": "ordering",
+        "prompt": "Arrange the parts into one clear sentence using “because”.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "The request was rejected"
+          },
+          {
+            "id": "b",
+            "label": "because"
+          },
+          {
+            "id": "c",
+            "label": "the email address was invalid"
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "The reason follows the result and is joined with “because”.",
+        "learning_outcome": "Arrange the parts to produce a clear response for: Arrange the parts into one clear sentence using “because”.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.sentence-structure"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "clarify-sentence",
+        "type": "short_response",
+        "prompt": "Rewrite this sentence to make it shorter and clearer without changing its meaning: “Due to the fact that the server was not responding, I was unable to access the page.”",
+        "placeholder": "Because…",
+        "guidance": "Keep the cause and result. A possible direction is to replace “due to the fact that” with “because”. This is self-review, not an automatic writing grade.",
+        "learning_outcome": "Write a concise response that addresses: Rewrite this sentence to make it shorter and clearer without changing its meaning: “Due to the fact that the server was not responding, I was unable to access the page.”",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.sentence-structure"
+        ],
+        "source_ids": []
+      }
+    ],
+    "source_ids": [],
+    "completion_condition": "Complete the revision/order tasks and submit one concise rewrite that preserves the original meaning.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+      "reviewed_on": "2026-11-20",
+      "human_review_required": true,
+      "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+      "scope": "Lesson explanation, worked example, sequence, exercise prompts, answer keys or self-review guidance, and accessibility alternatives."
+    }
+  },
+  {
+    "id": "clauses-and-connectors",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "unit_id": "sentence-foundations",
+    "level_id": "developing",
+    "title": "Connect ideas with cause and contrast",
+    "summary": "Link decisions, reasons, and limitations cleanly using because, although, whereas, and so that.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "sentence-shaping"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Choose accurate cause, contrast, and purpose connectors",
+      "Combine two choppy ideas into one logical spoken sentence",
+      "Produce a clear trade-off sentence using contrast"
+    ],
+    "method_tag": "Language-Focused + Pushed Output",
+    "method_note": "Applies Nation's Language-Focused strand paired with Swain's Output Hypothesis: noticing how connectors work, then immediately producing your own.",
+    "introduction": "Interviewers listen for how one idea connects to the next. Instead of chaining sentences with 'and then... and then...', one accurate connector ('because' for reason, 'although' for concession, 'so that' for purpose) shows clear thinking immediately.",
+    "example": {
+      "label": "Worked example",
+      "before": "We chose SQLite. It is simple. It does not handle heavy concurrent writes.",
+      "after": "We chose SQLite because it requires zero setup, although it is not built for heavy concurrent writes.",
+      "explanation": "'Because' introduces the reason; 'although' honestly acknowledges the limitation in one smooth sentence."
+    },
+    "exercises": [
+      {
+        "id": "cc-reason-contrast",
+        "type": "choice",
+        "prompt": "Choose the sentence that correctly contrasts a benefit with a limitation.",
+        "options": [
+          {
+            "id": "a",
+            "label": "Caching reduced lookup time, because it increased memory usage."
+          },
+          {
+            "id": "b",
+            "label": "Caching reduced lookup time, although it increased memory usage."
+          },
+          {
+            "id": "c",
+            "label": "Caching reduced lookup time, so that it increased memory usage."
+          }
+        ],
+        "answer": "b",
+        "explanation": "'Although' signals contrast between a benefit (faster lookup) and a cost (more memory).",
+        "learning_outcome": "Select the clearest option for: Choose the sentence that correctly contrasts a benefit with a limitation.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cc-purpose",
+        "type": "choice",
+        "prompt": "Which connector shows the intended purpose of adding automated tests?",
+        "options": [
+          {
+            "id": "a",
+            "label": "We added tests so that regressions are caught before deployment."
+          },
+          {
+            "id": "b",
+            "label": "We added tests whereas regressions are caught before deployment."
+          },
+          {
+            "id": "c",
+            "label": "We added tests although regressions are caught before deployment."
+          }
+        ],
+        "answer": "a",
+        "explanation": "'So that' explains the purpose or goal of an action.",
+        "learning_outcome": "Select the clearest option for: Which connector shows the intended purpose of adding automated tests?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cc-order",
+        "type": "ordering",
+        "prompt": "Arrange these clauses into one smooth cause-and-purpose explanation.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "I indexed the user_id column"
+          },
+          {
+            "id": "b",
+            "label": "because queries were scanning the full table,"
+          },
+          {
+            "id": "c",
+            "label": "so that dashboard pages load cleanly."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "State the action first, then the cause ('because'), then the purpose ('so that').",
+        "learning_outcome": "Arrange parts into a coherent structure: Arrange these clauses into one smooth cause-and-purpose explanation.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "clauses-faded-cloze",
+        "type": "cloze_completion",
+        "prompt": "Worked-example fading: fill the two cause-and-contrast connectors before writing your own sentence.",
+        "template": "We chose SQLite ___ local latency mattered, ___ we kept a clean schema for future migration.",
+        "answer": [
+          "because",
+          "while"
+        ],
+        "explanation": "Pairing a cause connector ('because') with a contrast connector ('while') structures engineering trade-offs cleanly.",
+        "learning_outcome": "Complete faded cause-and-contrast clauses in a technical explanation.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cc-produce",
+        "type": "short_response",
+        "prompt": "Write one sentence about a study or project choice using both 'because' and 'although'.",
+        "placeholder": "I chose… because…, although…",
+        "guidance": "Check that 'because' introduces a real reason and 'although' introduces a genuine trade-off or limit. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Write one sentence about a study or project choice using both 'because' and 'although'.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ],
+        "example_to_compare": "I used vanilla JavaScript because it kept the bundle tiny, although complex state required careful organisation."
+      }
+    ],
+    "completion_condition": "Complete all 4 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "concise-technical-sentences",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "unit_id": "sentence-foundations",
+    "level_id": "developing",
+    "title": "Trim clutter for crisp spoken sentences",
+    "summary": "Replace bloated phrasing with direct subject-verb-object sentences that sound confident aloud.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.sentence-structure",
+      "communication.clarity"
+    ],
+    "prerequisites": [
+      "clauses-and-connectors"
+    ],
+    "source_ids": [
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot unnecessary filler phrases and heavy nominalisations",
+      "Shorten a rambling technical sentence without losing meaning",
+      "Rewrite a wordy claim into two crisp spoken sentences"
+    ],
+    "method_tag": "Retrieval & Active Revision",
+    "method_note": "Uses Roediger & Karpicke's retrieval practice: actively editing real cluttered sentences builds faster sentence planning than reading style rules.",
+    "introduction": "When learners feel nervous, sentences grow longer and vaguer ('did the implementation of', 'in order to make sure that'). Direct verbs ('implemented', 'to ensure') cut speaking effort and make listeners remember your point.",
+    "example": {
+      "label": "Worked example",
+      "before": "Basically, what I did was the implementation of a feature in order to do the validation of student emails.",
+      "after": "I implemented email validation to reject invalid student addresses.",
+      "explanation": "Replacing 'did the implementation of' with 'implemented' removes 11 unnecessary words while sharpening the meaning."
+    },
+    "exercises": [
+      {
+        "id": "cts-trim-1",
+        "type": "choice",
+        "prompt": "Which version is clearest and most direct to say in an interview?",
+        "options": [
+          {
+            "id": "a",
+            "label": "We performed an analysis of the crash logs for the purpose of finding the memory leak."
+          },
+          {
+            "id": "b",
+            "label": "We analysed the crash logs to find the memory leak."
+          },
+          {
+            "id": "c",
+            "label": "An analysis was done by us in order to find out where the memory leak was happening."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Direct active verbs ('analysed', 'to find') are faster to process in spoken English.",
+        "learning_outcome": "Select the clearest option for: Which version is clearest and most direct to say in an interview?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.sentence-structure",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cts-trim-2",
+        "type": "choice",
+        "prompt": "Which phrase cleanly replaces 'due to the fact that the server was experiencing downtime'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "because the server was down"
+          },
+          {
+            "id": "b",
+            "label": "on account of the fact of server downtime"
+          },
+          {
+            "id": "c",
+            "label": "in the situation where the server had downtime"
+          }
+        ],
+        "answer": "a",
+        "explanation": "'Because the server was down' delivers the exact meaning in five plain words.",
+        "learning_outcome": "Select the clearest option for: Which phrase cleanly replaces 'due to the fact that the server was experiencing downtime'?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.sentence-structure",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cts-split",
+        "type": "ordering",
+        "prompt": "Order these parts into two punchy spoken sentences instead of one run-on sentence.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "Our first import script failed on large CSV files."
+          },
+          {
+            "id": "b",
+            "label": "I switched it to stream rows in chunks."
+          },
+          {
+            "id": "c",
+            "label": "Memory usage stayed flat during testing."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "Three short beats (Problem -> Fix -> Observed Result) are far easier to follow aloud than one 45-word sentence.",
+        "learning_outcome": "Arrange parts into a coherent structure: Order these parts into two punchy spoken sentences instead of one run-on sentence.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.sentence-structure",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cts-rewrite",
+        "type": "short_response",
+        "prompt": "Tighten this wordy sentence into under 15 words: 'In my college project, I was doing the creation of a REST API so that it could be used for saving attendance.'",
+        "placeholder": "I built a REST API to…",
+        "guidance": "Lead with a strong verb ('built' or 'created') and cut 'was doing the creation of' and 'so that it could be used for'. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Tighten this wordy sentence into under 15 words: 'In my college project, I was doing the creation of a REST API so that it could be used for saving attendance.'",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.sentence-structure",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ],
+        "example_to_compare": "In my college project, I built a REST API to record attendance."
+      }
+    ],
+    "completion_condition": "Complete all 4 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  }
+]

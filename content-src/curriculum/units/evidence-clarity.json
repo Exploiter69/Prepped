@@ -1,0 +1,404 @@
+[
+  {
+    "id": "specific-explanations",
+    "version": "1.0.0",
+    "track_id": "project-communication",
+    "title": "Make explanations specific",
+    "summary": "Replace vague claims with a concrete example and distinguish implementation from measured results.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.clarity"
+    ],
+    "prerequisites": [
+      "structured-project-summary"
+    ],
+    "learning_outcomes": [
+      "Replace vague wording with a specific detail",
+      "Give a concrete example",
+      "Avoid presenting an unmeasured outcome as fact"
+    ],
+    "introduction": "Words such as “good”, “fast”, and “useful” can be unclear without context. A specific explanation names the feature, action, test, or observation. Keep intended outcomes separate from results you have actually measured.",
+    "example": {
+      "label": "Example",
+      "before": "The application is very reliable and helps everyone.",
+      "after": "I added input validation and tested the session API with the automated test suite. I have not yet measured usage with students.",
+      "explanation": "The revised version names implementation and test evidence, and clearly states what has not been measured."
+    },
+    "exercises": [
+      {
+        "id": "specific-claim",
+        "type": "choice",
+        "prompt": "Which statement is most specific and appropriately cautious?",
+        "options": [
+          {
+            "id": "a",
+            "label": "My application is the best solution for all students."
+          },
+          {
+            "id": "b",
+            "label": "I added input validation and tested the profile API with automated tests."
+          },
+          {
+            "id": "c",
+            "label": "Everyone will use my application."
+          }
+        ],
+        "answer": "b",
+        "explanation": "It identifies concrete work and a verifiable check without claiming universal impact.",
+        "learning_outcome": "Select the option that best addresses: Which statement is most specific and appropriately cautious?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.clarity"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "specific-order",
+        "type": "ordering",
+        "prompt": "Arrange the explanation from implementation to evidence to limitation.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "I added input validation to the endpoint."
+          },
+          {
+            "id": "b",
+            "label": "The automated tests cover valid and invalid input."
+          },
+          {
+            "id": "c",
+            "label": "I have not yet tested the flow with a group of students."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "Describe what you implemented, what you checked, and what remains unverified.",
+        "learning_outcome": "Arrange the parts to produce a clear response for: Arrange the explanation from implementation to evidence to limitation.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.clarity"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "specific-practice",
+        "type": "reflection",
+        "prompt": "Describe one feature you worked on, how you checked it, and one limitation that remains.",
+        "placeholder": "I implemented… I checked it by… I have not yet…",
+        "guidance": "Name a real feature and a real check. Do not invent test results, user feedback, or impact.",
+        "learning_outcome": "Reflect on your own response to: Describe one feature you worked on, how you checked it, and one limitation that remains.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.clarity"
+        ],
+        "source_ids": []
+      }
+    ],
+    "level_id": "foundation",
+    "unit_id": "evidence-clarity",
+    "source_ids": [],
+    "completion_condition": "Complete the objective examples and write one specific claim with its evidence and limitation.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+      "reviewed_on": "2026-11-20",
+      "human_review_required": true,
+      "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+      "scope": "Lesson explanation, worked example, sequence, exercise prompts, answer keys or self-review guidance, and accessibility alternatives."
+    }
+  },
+  {
+    "id": "project-tradeoffs-constraints",
+    "version": "1.0.0",
+    "track_id": "project-communication",
+    "unit_id": "evidence-clarity",
+    "level_id": "developing",
+    "title": "Defend design decisions and trade-offs",
+    "summary": "Explain *why* you chose an architecture by naming the real constraint and the alternative you rejected.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "communication.clarity",
+      "interview.project-explanation"
+    ],
+    "prerequisites": [
+      "specific-explanations"
+    ],
+    "source_ids": [
+      "dunlosky-2013-techniques",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Frame every design choice around a real constraint (RAM, offline use, setup time)",
+      "Name one realistic alternative and its downside",
+      "State when you would revisit the decision"
+    ],
+    "method_tag": "Structured Elaboration",
+    "method_note": "Trains explicit causal justification (Constraint -> Choice -> Cost), one of the highest-signal skills in technical interviews.",
+    "introduction": "Saying 'I used X because it is the best' is a red flag in engineering interviews. Mature engineers use the Constraint -> Choice -> Rejected Alternative -> Revisit Condition pattern.",
+    "example": {
+      "label": "Worked example",
+      "before": "I used SQLite because SQLite is very good and easy.",
+      "after": "Because students run Prepped locally on 8 GB laptops without DevOps setup, I chose SQLite over PostgreSQL. The trade-off is lower concurrent write throughput, so if it ever became a multi-user web service, I would migrate to PostgreSQL.",
+      "explanation": "Naming the constraint (8 GB local laptop), alternative (PostgreSQL), and revisit trigger shows genuine engineering judgement."
+    },
+    "exercises": [
+      {
+        "id": "ptc-1",
+        "type": "choice",
+        "prompt": "Which defense of a technology choice sounds most convincing to a senior engineer?",
+        "options": [
+          {
+            "id": "a",
+            "label": "I chose plain JavaScript because React is bad."
+          },
+          {
+            "id": "b",
+            "label": "I chose plain JavaScript over React to avoid build complexity and keep local startup instant, accepting more manual DOM updates."
+          },
+          {
+            "id": "c",
+            "label": "I chose plain JavaScript because it was in a tutorial."
+          }
+        ],
+        "answer": "b",
+        "explanation": "A credible trade-off names both the benefit gained and the cost honestly accepted.",
+        "learning_outcome": "Select the clearest option for: Which defense of a technology choice sounds most convincing to a senior engineer?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.clarity",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "ptc-order",
+        "type": "ordering",
+        "prompt": "Arrange these four beats of a trade-off answer.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "Constraint: Learners needed the app to work offline with zero monthly cost."
+          },
+          {
+            "id": "b",
+            "label": "Choice: We integrated local Vosk STT and Piper TTS."
+          },
+          {
+            "id": "c",
+            "label": "Alternative rejected: Cloud-only voice APIs would fail offline and require billing."
+          },
+          {
+            "id": "d",
+            "label": "Trade-off accepted: Local models require an explicit one-time download and slightly lower accuracy."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "explanation": "Constraint -> Choice -> Rejected Alternative -> Accepted Trade-off.",
+        "learning_outcome": "Arrange parts into a coherent structure: Arrange these four beats of a trade-off answer.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.clarity",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "tradeoff-faded-cloze",
+        "type": "cloze_completion",
+        "prompt": "Worked-example fading: fill the alternative-and-constraint trade-off frame.",
+        "template": "I chose SQLite ___ PostgreSQL because zero-setup local privacy ___ our top constraint.",
+        "answer": [
+          "instead of",
+          "was"
+        ],
+        "explanation": "Naming the rejected alternative ('instead of') and the constraint ('was') demonstrates engineering judgement.",
+        "learning_outcome": "Complete a faded design trade-off statement.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.clarity",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "ptc-write",
+        "type": "short_response",
+        "prompt": "Defend one real technical choice from your project using Constraint, Choice, Rejected Alternative, and Accepted Trade-off.",
+        "placeholder": "Because…, I chose… instead of… The trade-off is…",
+        "guidance": "Avoid calling the rejected tool 'bad'; explain why it didn't fit *your* project's constraint. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Defend one real technical choice from your project using Constraint, Choice, Rejected Alternative, and Accepted Trade-off.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.clarity",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "dunlosky-2013-techniques",
+          "roediger-karpicke-2006"
+        ],
+        "example_to_compare": "Because my project had to run smoothly on an 8 GB RAM laptop without GPU drivers, I chose deterministic heuristics and optional cloud AI instead of running a local LLM. The trade-off is less open-ended dialogue offline."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "project-debugging-and-testing",
+    "version": "1.0.0",
+    "track_id": "project-communication",
+    "unit_id": "evidence-clarity",
+    "level_id": "placement-ready",
+    "title": "Narrate debugging, tests, and honest limits",
+    "summary": "Walk through a real bug you solved and separate verified test results from unmeasured assumptions.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "communication.clarity",
+      "interview.project-explanation"
+    ],
+    "prerequisites": [
+      "project-tradeoffs-constraints"
+    ],
+    "source_ids": [
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Explain a bug using Symptom -> Hypothesis -> Root Cause -> Fix -> Regression Test",
+      "Distinguish automated test evidence from real-user validation",
+      "State limitations honestly without sounding defensive"
+    ],
+    "method_tag": "Evidence-Based Retrieval",
+    "method_note": "Reinforces truthful engineering reporting through structured Symptom-Cause-Fix-Verification retrieval.",
+    "introduction": "Interviewers trust candidates who talk calmly about what broke and what is *not* yet proven. Fabricating '99% accuracy' or '1,000 users' collapses under one follow-up question; citing exact reproduction steps and regression tests builds instant credibility.",
+    "example": {
+      "label": "Worked example",
+      "before": "Everything worked smoothly and we had no bugs; users love it.",
+      "after": "During Playwright testing, a late microphone permission resolved after navigation and leaked an open audio track. I traced it to a missing request-generation guard, added cancellation checks on view change, and wrote a regression test mocking delayed permission. Real-world browser testing across Safari is still pending.",
+      "explanation": "Specific symptom, root cause, regression test, and honest scope boundary."
+    },
+    "exercises": [
+      {
+        "id": "pdt-1",
+        "type": "choice",
+        "prompt": "Which statement about testing is both honest and technically strong?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Our app has zero bugs and 100% real-world accuracy."
+          },
+          {
+            "id": "b",
+            "label": "All 45 automated unit and browser tests pass locally, though we have not yet run a live student usability pilot."
+          },
+          {
+            "id": "c",
+            "label": "We didn't really test it, it just seemed fine."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Separating verified automated checks from unmeasured user-pilot outcomes demonstrates engineering honesty.",
+        "learning_outcome": "Select the clearest option for: Which statement about testing is both honest and technically strong?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.clarity",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "pdt-order",
+        "type": "ordering",
+        "prompt": "Order this debugging walkthrough cleanly.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "Symptom: Restoring a v3 backup failed with a 422 column mismatch."
+          },
+          {
+            "id": "b",
+            "label": "Root cause: The new v5 answers table expected three nullable timing columns."
+          },
+          {
+            "id": "c",
+            "label": "Fix: Updated the restore pipeline to fill missing timing fields with None for legacy backups."
+          },
+          {
+            "id": "d",
+            "label": "Verification: Added a regression test restoring a v3 JSON fixture and checking PRAGMA integrity_check."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "explanation": "Symptom -> Root Cause -> Fix -> Verification.",
+        "learning_outcome": "Arrange parts into a coherent structure: Order this debugging walkthrough cleanly.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.clarity",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "pdt-write",
+        "type": "short_response",
+        "prompt": "Describe one real bug you fixed recently in 3–4 sentences: Symptom, Root Cause, Fix, and how you verified it.",
+        "placeholder": "When I…, I noticed… The root cause was… I fixed it by… and verified…",
+        "guidance": "Keep it factual and modest—small real bugs explained clearly beat grand invented stories. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Describe one real bug you fixed recently in 3–4 sentences: Symptom, Root Cause, Fix, and how you verified it.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.clarity",
+          "interview.project-explanation"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ],
+        "example_to_compare": "After updating the lesson UI, clicking a lesson hid the navigation bar but left the catalog squished behind it. I traced it to a missing sibling-hide rule and a stray literal newline breaking the skip-link CSS. I fixed both rules and added a Playwright check for the bounding box."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  }
+]

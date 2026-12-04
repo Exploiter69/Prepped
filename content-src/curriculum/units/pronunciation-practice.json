@@ -1,0 +1,485 @@
+[
+  {
+    "id": "pronunciation-self-review",
+    "version": "1.1.0",
+    "track_id": "english-foundations",
+    "unit_id": "pronunciation-practice",
+    "level_id": "foundation",
+    "title": "Listen, repeat, and self-review",
+    "summary": "Practise a model phrase at a comfortable pace and review what you can hear clearly.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "speaking-structured"
+    ],
+    "learning_outcomes": [
+      "Listen to a model phrase and use the text alternative",
+      "Repeat a short phrase at a comfortable pace",
+      "Choose one self-review focus without receiving an automated pronunciation score"
+    ],
+    "introduction": "Listen to the model phrase, then repeat it at a comfortable pace. You may record a spoken version if you want a transcript to edit, but speech recognition can make mistakes. Compare your attempt with the written phrase and choose one small thing to practise. Prepped does not calculate pronunciation, accent, phoneme, or fluency scores.",
+    "exercises": [
+      {
+        "id": "repeat-project-update",
+        "type": "pronunciation",
+        "audio_text": "I tested the application, corrected the error, and explained the result to my teammate.",
+        "transcript": "I tested the application, corrected the error, and explained the result to my teammate.",
+        "prompt": "Listen to the phrase, then repeat it once or twice at a comfortable pace. Focus on finishing each word clearly.",
+        "placeholder": "Optional note about your attempt…",
+        "guidance": "Use Play spoken message, then repeat the phrase. You can record and edit a transcript or simply practise privately. Notice word endings and pauses; do not try to imitate an accent or force a faster pace.",
+        "learning_outcome": "Practise the model phrase and review it using the supplied guidance for: Listen to the phrase, then repeat it once or twice at a comfortable pace. Focus on finishing each word clearly.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.fluency"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "repeat-clarification",
+        "type": "pronunciation",
+        "audio_text": "Could you explain that step again, please?",
+        "transcript": "Could you explain that step again, please?",
+        "prompt": "Listen and repeat this polite clarification question. Try pausing naturally before “please”.",
+        "placeholder": "Optional note about your attempt…",
+        "guidance": "Listen, repeat, and compare with the text. Choose one thing to practise again, such as a comfortable pace or a clear final word. No pronunciation score is produced.",
+        "learning_outcome": "Practise the model phrase and review it using the supplied guidance for: Listen and repeat this polite clarification question. Try pausing naturally before “please”.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.fluency"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "pronunciation-self-review",
+        "type": "reflection",
+        "prompt": "What one part of the phrase would you like to practise again: pace, pauses, word endings, or a particular word?",
+        "placeholder": "I would like to practise…",
+        "guidance": "This is a private self-review choice. It is not an assessment of your accent, pronunciation accuracy, or confidence.",
+        "learning_outcome": "Reflect on your own response to: What one part of the phrase would you like to practise again: pace, pauses, word endings, or a particular word?",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.fluency"
+        ],
+        "source_ids": []
+      }
+    ],
+    "example": {
+      "label": "Self-review example",
+      "before": "Repeat the whole phrase as quickly as possible.",
+      "after": "Listen once, repeat at a comfortable pace, and choose one word ending or pause to notice.",
+      "explanation": "The aim is understandable, comfortable practice—not accent imitation or a speed target."
+    },
+    "source_ids": [],
+    "completion_condition": "Listen or read each model phrase, practise privately if desired, and choose one feature to revisit; no pronunciation score is produced.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+      "reviewed_on": "2026-11-20",
+      "human_review_required": true,
+      "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+      "scope": "Lesson explanation, worked example, sequence, exercise prompts, answer keys or self-review guidance, and accessibility alternatives."
+    }
+  },
+  {
+    "id": "pronunciation-word-stress",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "unit_id": "pronunciation-practice",
+    "level_id": "developing",
+    "title": "Word stress for effortless intelligibility",
+    "summary": "Place clear stress on the right syllable in common technical and workplace words.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "pronunciation-self-review"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Understand why word stress matters more for intelligibility than accent",
+      "Distinguish noun vs verb stress (PROject vs proJECT, REcord vs reCORD)",
+      "Practise high-frequency engineering terms cleanly aloud"
+    ],
+    "method_tag": "Intelligibility Principle (Suprasegmentals)",
+    "method_note": "Grounded in Levis (2005): prioritises high-functional-load word stress over native-accent imitation.",
+    "introduction": "John Levis's Intelligibility Principle (2005) shows that listeners understand speakers best when word stress and rhythm are clear—regardless of regional accent. In English, stressing the right syllable in words like 'de-VEL-op', 'ar-CHI-tec-ture', and 'PRO-ject' (noun) vs 'pro-JECT' (verb) makes speech immediately effortless to follow.",
+    "example": {
+      "label": "Worked example",
+      "before": "Uniform flat stress on every syllable: 'de-ve-lop-ment' / 'pro-ject'.",
+      "after": "Clear primary stress: 'de-VEL-op-ment', 'PRO-ject' (noun), 'com-PO-nent', 're-LI-a-ble'.",
+      "explanation": "You never need to imitate a foreign accent; simply giving the stressed syllable slightly more clarity and length boosts understanding dramatically."
+    },
+    "exercises": [
+      {
+        "id": "pws-noun-verb",
+        "type": "choice",
+        "prompt": "In 'I built a college project and we recorded the demo', which syllables carry primary stress?",
+        "options": [
+          {
+            "id": "a",
+            "label": "PRO-ject (noun) and re-CORD-ed (verb)"
+          },
+          {
+            "id": "b",
+            "label": "pro-JECT (noun) and RE-corded (verb)"
+          },
+          {
+            "id": "c",
+            "label": "Equal heavy stress on every syllable"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Two-syllable noun/verb pairs often shift stress: PRO-ject / RE-cord (nouns) vs pro-JECT / re-CORD (verbs).",
+        "learning_outcome": "Select the clearest option for: In 'I built a college project and we recorded the demo', which syllables carry primary stress?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "pws-drill-1",
+        "type": "pronunciation",
+        "audio_text": "We developed a reliable component for our college project and verified the architecture.",
+        "transcript": "We developed a reliable component for our college project and verified the architecture.",
+        "prompt": "Listen and repeat aloud, giving clear stress to de-VEL-oped, re-LI-a-ble, com-PO-nent, PRO-ject, and AR-chi-tec-ture.",
+        "placeholder": "Optional self-review note (which word or pause felt clearest)…",
+        "guidance": "Play the model phrase once or twice, then repeat at a calm pace. Notice which stressed syllables carry the rhythm of the sentence. Private, unscored practice focused on intelligibility, not accent imitation.",
+        "learning_outcome": "Practise intelligible delivery for: Listen and repeat aloud, giving clear stress to de-VEL-oped, re-LI-a-ble, com-PO-nent, PRO-ject, and AR-chi-tec-ture.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "pws-drill-2",
+        "type": "pronunciation",
+        "audio_text": "I automated the database migration and documented the API endpoints.",
+        "transcript": "I automated the database migration and documented the API endpoints.",
+        "prompt": "Listen and repeat aloud, keeping AU-to-ma-ted, DA-ta-base, mi-GRA-tion, and DOC-u-ment-ed distinct.",
+        "placeholder": "Optional self-review note (which word or pause felt clearest)…",
+        "guidance": "Speak comfortably without rushing. If a multi-syllable word feels tangled, slow down for that single word and repeat it twice. Private, unscored practice focused on intelligibility, not accent imitation.",
+        "learning_outcome": "Practise intelligible delivery for: Listen and repeat aloud, keeping AU-to-ma-ted, DA-ta-base, mi-GRA-tion, and DOC-u-ment-ed distinct.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "pws-reflect",
+        "type": "reflection",
+        "prompt": "Note one technical or interview word you want to pronounce with clearer syllable stress this week.",
+        "placeholder": "Word to practise:…",
+        "guidance": "Save that word to your Memory deck and use the Listen button during spaced reviews. Saved for private self-review; not automatically graded.",
+        "learning_outcome": "Consolidate learning: Note one technical or interview word you want to pronounce with clearer syllable stress this week.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "pronunciation-thought-groups",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "unit_id": "pronunciation-practice",
+    "level_id": "developing",
+    "title": "Chunk speech into natural thought groups",
+    "summary": "Pause briefly between meaning chunks so complex technical explanations sound clear and confident.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "pronunciation-word-stress"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011"
+    ],
+    "learning_outcomes": [
+      "Break long sentences into 4–7 word thought groups",
+      "Use brief micro-pauses at chunk boundaries",
+      "Highlight the single focus word inside each chunk"
+    ],
+    "method_tag": "Prosodic Chunking & Shadowing",
+    "method_note": "Combines Levis's suprasegmental intelligibility focus with shadow-and-pause phrasing for clearer technical delivery.",
+    "introduction": "Even grammatically perfect English becomes hard to follow when delivered as an unbroken wall of sound. Fluent speakers group words into short meaning chunks ('When the form is submitted / the API validates each field / and saves the record locally') with a tiny breath between chunks.",
+    "example": {
+      "label": "Worked example",
+      "before": "WhentheformissubmittedtheAPIvalidateseachfieldandsavestherecordlocally.",
+      "after": "When the form is submitted / the API validates each field / and saves the record locally.",
+      "explanation": "Two tiny pauses turn a rushed sentence into a calm, authoritative technical walkthrough."
+    },
+    "exercises": [
+      {
+        "id": "ptg-chunk",
+        "type": "choice",
+        "prompt": "Which chunking ('/') splits this sentence into the most natural meaning groups?",
+        "options": [
+          {
+            "id": "a",
+            "label": "I chose / SQLite because it runs / locally without a / separate server."
+          },
+          {
+            "id": "b",
+            "label": "I chose SQLite / because it runs locally / without a separate server."
+          },
+          {
+            "id": "c",
+            "label": "I chose SQLite because / it runs locally without / a separate server."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Pause between complete meaning phrases, never separating an article ('a') or verb from its direct object.",
+        "learning_outcome": "Select the clearest option for: Which chunking ('/') splits this sentence into the most natural meaning groups?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011"
+        ]
+      },
+      {
+        "id": "ptg-drill-1",
+        "type": "pronunciation",
+        "audio_text": "First, we identified the bottleneck. Next, I added an index. As a result, query time dropped noticeably.",
+        "transcript": "First, we identified the bottleneck. Next, I added an index. As a result, query time dropped noticeably.",
+        "prompt": "Listen and repeat with a clear half-second pause after each signpost and full stop.",
+        "placeholder": "Optional self-review note (which word or pause felt clearest)…",
+        "guidance": "Feel the rhythm of three separate sentences rather than rushing them together in one breath. Private, unscored practice focused on intelligibility, not accent imitation.",
+        "learning_outcome": "Practise intelligible delivery for: Listen and repeat with a clear half-second pause after each signpost and full stop.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011"
+        ]
+      },
+      {
+        "id": "ptg-drill-2",
+        "type": "pronunciation",
+        "audio_text": "Although we considered a cloud database, we kept storage on the device, so students can practise offline.",
+        "transcript": "Although we considered a cloud database, we kept storage on the device, so students can practise offline.",
+        "prompt": "Listen and repeat in three smooth chunks: 'Although we considered a cloud database / we kept storage on the device / so students can practise offline.'",
+        "placeholder": "Optional self-review note (which word or pause felt clearest)…",
+        "guidance": "Emphasise the key contrast words: 'cloud' vs 'device' vs 'offline'. Private, unscored practice focused on intelligibility, not accent imitation.",
+        "learning_outcome": "Practise intelligible delivery for: Listen and repeat in three smooth chunks: 'Although we considered a cloud database / we kept storage on the device / so students can practise offline.'",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011"
+        ]
+      },
+      {
+        "id": "ptg-reflect",
+        "type": "reflection",
+        "prompt": "Paste one sentence from your own project introduction and insert '/' marks where you will pause aloud.",
+        "placeholder": "My project helps… / My role was… / As a result,…",
+        "guidance": "Say your marked sentence aloud twice at a calm conversational pace. Saved for private self-review; not automatically graded.",
+        "learning_outcome": "Consolidate learning: Paste one sentence from your own project introduction and insert '/' marks where you will pause aloud.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "pronunciation-endings-clarity",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "unit_id": "pronunciation-practice",
+    "level_id": "placement-ready",
+    "title": "Keep word endings and tense markers clear",
+    "summary": "Finish final consonants (-ed, -s, -t, -d) clearly so listeners hear past tense and plurals accurately.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "english.pronunciation",
+      "communication.clarity"
+    ],
+    "prerequisites": [
+      "pronunciation-thought-groups"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Distinguish '-ed' past-tense endings (/t/, /d/, /ɪd/) clearly in speech",
+      "Avoid dropping plural '-s' and final consonant clusters in key nouns",
+      "Self-review spoken transcripts for dropped endings"
+    ],
+    "method_tag": "High-Functional-Load Intelligibility",
+    "method_note": "Targets grammatical-meaning word endings (Levis, 2005) where clarity directly affects perceived accuracy.",
+    "introduction": "In fast speech, dropping final '-ed' or '-s' sounds can accidentally change grammar ('I test the endpoint' instead of 'I tested the endpoints'). Keeping word endings crisp is one of the highest-return intelligibility habits for placement interviews.",
+    "example": {
+      "label": "Worked example",
+      "before": "I build the feature and test all five endpoint.",
+      "after": "I built the feature and tested all five endpoints.",
+      "explanation": "Finishing the /t/ in 'built', the /ɪd/ in 'tested', and the /s/ in 'endpoints' signals accurate grammar instantly."
+    },
+    "exercises": [
+      {
+        "id": "pec-ed",
+        "type": "choice",
+        "prompt": "Which verb adds an extra spoken syllable ('-id') for its past-tense '-ed' ending?",
+        "options": [
+          {
+            "id": "a",
+            "label": "fixed"
+          },
+          {
+            "id": "b",
+            "label": "tested"
+          },
+          {
+            "id": "c",
+            "label": "cleaned"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Verbs ending in /t/ or /d/ sounds ('tested', 'validated', 'implemented') pronounce '-ed' as an extra /ɪd/ syllable; 'fixed' ends in /t/ and 'cleaned' ends in /d/.",
+        "learning_outcome": "Select the clearest option for: Which verb adds an extra spoken syllable ('-id') for its past-tense '-ed' ending?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.pronunciation",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "pec-drill-1",
+        "type": "pronunciation",
+        "audio_text": "I implemented the endpoints, tested edge cases, and fixed three validation bugs.",
+        "transcript": "I implemented the endpoints, tested edge cases, and fixed three validation bugs.",
+        "prompt": "Listen and repeat aloud, finishing '-ed' on implemented/tested/fixed and '-s' on endpoints/cases/bugs.",
+        "placeholder": "Optional self-review note (which word or pause felt clearest)…",
+        "guidance": "Focus on crisp endings rather than speed; listen back or check how accurately speech-to-text captures your endings. Private, unscored practice focused on intelligibility, not accent imitation.",
+        "learning_outcome": "Practise intelligible delivery for: Listen and repeat aloud, finishing '-ed' on implemented/tested/fixed and '-s' on endpoints/cases/bugs.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "pec-drill-2",
+        "type": "pronunciation",
+        "audio_text": "Our scripts checked forty records and logged the exact results.",
+        "transcript": "Our scripts checked forty records and logged the exact results.",
+        "prompt": "Listen and repeat aloud, keeping the final consonant clusters in 'scripts', 'checked', 'records', and 'results' clear.",
+        "placeholder": "Optional self-review note (which word or pause felt clearest)…",
+        "guidance": "Pause briefly before 'and logged' so you have plenty of breath for the second half of the sentence. Private, unscored practice focused on intelligibility, not accent imitation.",
+        "learning_outcome": "Practise intelligible delivery for: Listen and repeat aloud, keeping the final consonant clusters in 'scripts', 'checked', 'records', and 'results' clear.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "pec-reflect",
+        "type": "reflection",
+        "prompt": "Which word endings (-ed, -s, or consonant clusters like -sts/-pts) do you notice yourself dropping when speaking fast?",
+        "placeholder": "I noticed…",
+        "guidance": "Pick just one ending pattern to watch during your next Practice or Career rehearsal. Saved for private self-review; not automatically graded.",
+        "learning_outcome": "Consolidate learning: Which word endings (-ed, -s, or consonant clusters like -sts/-pts) do you notice yourself dropping when speaking fast?",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "communication.clarity"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  }
+]

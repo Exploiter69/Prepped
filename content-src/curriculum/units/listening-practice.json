@@ -1,0 +1,491 @@
+[
+  {
+    "id": "listening-for-details",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "title": "Listen for the key detail",
+    "summary": "Practise identifying one important detail in a short spoken project update.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "english.listening",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "sentence-building"
+    ],
+    "learning_outcomes": [
+      "Listen for a concrete detail",
+      "Distinguish the task completed from a future plan"
+    ],
+    "introduction": "In a short conversation, listen for the action and its status. A completed task, a current activity, and a future plan are different kinds of information.",
+    "example": {
+      "label": "Listening strategy",
+      "before": "Listen to every word equally.",
+      "after": "Listen for the action, the object, and time/status words such as “completed”, “currently”, and “next”.",
+      "explanation": "These clues help you identify what has happened and what is only planned."
+    },
+    "exercises": [
+      {
+        "id": "listening-detail",
+        "type": "listening",
+        "audio_text": "I finished adding input validation to the registration form yesterday. Today, I am testing the error messages. Next, I plan to review the form with two classmates.",
+        "transcript": "I finished adding input validation to the registration form yesterday. Today, I am testing the error messages. Next, I plan to review the form with two classmates.",
+        "prompt": "What did the speaker finish yesterday?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Reviewing the form with classmates"
+          },
+          {
+            "id": "b",
+            "label": "Adding input validation to the registration form"
+          },
+          {
+            "id": "c",
+            "label": "Testing the error messages"
+          }
+        ],
+        "answer": "b",
+        "explanation": "The speaker says input validation was finished yesterday. Testing is happening today, and the classmate review is a future plan.",
+        "learning_outcome": "Identify the spoken detail needed to answer: What did the speaker finish yesterday?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.listening",
+          "english.fluency"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "listening-status",
+        "type": "listening",
+        "audio_text": "The API tests pass on my machine. I have not yet run the tests in the deployment environment, so that check is still pending.",
+        "transcript": "The API tests pass on my machine. I have not yet run the tests in the deployment environment, so that check is still pending.",
+        "prompt": "Which statement is supported by the spoken update?",
+        "options": [
+          {
+            "id": "a",
+            "label": "The deployment environment has been fully tested."
+          },
+          {
+            "id": "b",
+            "label": "The API tests pass locally, but deployment testing is pending."
+          },
+          {
+            "id": "c",
+            "label": "The API has no remaining issues."
+          }
+        ],
+        "answer": "b",
+        "explanation": "The speaker reports a local test result and explicitly says deployment testing has not happened yet.",
+        "learning_outcome": "Identify the spoken detail needed to answer: Which statement is supported by the spoken update?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.listening",
+          "english.fluency"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "listening-response",
+        "type": "short_response",
+        "prompt": "In one or two sentences, summarise the difference between a completed task and a planned task in the audio.",
+        "placeholder": "The speaker completed… The next planned task is…",
+        "guidance": "Use details from the spoken message. You may reveal the transcript if you need the text alternative.",
+        "learning_outcome": "Write a concise response that addresses: In one or two sentences, summarise the difference between a completed task and a planned task in the audio.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.listening",
+          "english.fluency"
+        ],
+        "source_ids": []
+      }
+    ],
+    "level_id": "foundation",
+    "unit_id": "listening-practice",
+    "source_ids": [],
+    "completion_condition": "Answer both listening checks and write a short summary; the transcript remains available as an equivalent text alternative.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+      "reviewed_on": "2026-11-20",
+      "human_review_required": true,
+      "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+      "scope": "Lesson explanation, worked example, sequence, exercise prompts, answer keys or self-review guidance, and accessibility alternatives."
+    }
+  },
+  {
+    "id": "listening-conversations",
+    "version": "1.1.0",
+    "track_id": "english-foundations",
+    "unit_id": "listening-practice",
+    "level_id": "foundation",
+    "title": "Follow a short conversation",
+    "summary": "Listen for the request, the response, and the next action in a brief team conversation.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.listening",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "listening-for-details"
+    ],
+    "learning_outcomes": [
+      "Identify a speaker's request",
+      "Distinguish a response from a future action",
+      "Summarise the agreed next step"
+    ],
+    "introduction": "In a conversation, listen for who is speaking, what they need, and what happens next. Replay the message if useful. You can reveal the transcript at any time; the text alternative is equivalent learning content, not a penalty.",
+    "exercises": [
+      {
+        "id": "conversation-request",
+        "type": "listening",
+        "audio_text": "Riya: The search page works, but the results take too long to appear. Arjun: I will check the database query first. Riya: Great. Please share what you find before our afternoon review.",
+        "transcript": "Riya: The search page works, but the results take too long to appear. Arjun: I will check the database query first. Riya: Great. Please share what you find before our afternoon review.",
+        "prompt": "What does Riya ask Arjun to do before the review?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Rewrite the entire search page"
+          },
+          {
+            "id": "b",
+            "label": "Share what he finds after checking the query"
+          },
+          {
+            "id": "c",
+            "label": "Cancel the afternoon review"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Arjun will check the query, then share what he finds before the afternoon review.",
+        "learning_outcome": "Identify the spoken detail needed to answer: What does Riya ask Arjun to do before the review?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.listening",
+          "english.fluency"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "conversation-next-step",
+        "type": "listening",
+        "audio_text": "Meena: Have you finished the login tests? Dev: The valid-login cases pass. I still need to test expired passwords. Meena: Please add that result to the test notes when it is done.",
+        "transcript": "Meena: Have you finished the login tests? Dev: The valid-login cases pass. I still need to test expired passwords. Meena: Please add that result to the test notes when it is done.",
+        "prompt": "Which test is still pending?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Valid-login cases"
+          },
+          {
+            "id": "b",
+            "label": "Expired-password cases"
+          },
+          {
+            "id": "c",
+            "label": "All login tests are complete"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Dev says valid-login cases pass, but expired-password testing remains.",
+        "learning_outcome": "Identify the spoken detail needed to answer: Which test is still pending?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.listening",
+          "english.fluency"
+        ],
+        "source_ids": []
+      },
+      {
+        "id": "conversation-summary",
+        "type": "short_response",
+        "prompt": "Summarise the agreed next action from either conversation in one or two sentences.",
+        "placeholder": "The next action is…",
+        "guidance": "Mention the person, action, and timing if the audio provides them. Reveal the transcript if you need the text alternative.",
+        "learning_outcome": "Write a concise response that addresses: Summarise the agreed next action from either conversation in one or two sentences.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.listening",
+          "english.fluency"
+        ],
+        "source_ids": []
+      }
+    ],
+    "example": {
+      "label": "Listening strategy",
+      "before": "Listen only for individual words.",
+      "after": "Listen for the request, the response, and the next action.",
+      "explanation": "These three parts help you follow a short team conversation."
+    },
+    "source_ids": [],
+    "completion_condition": "Answer both conversation checks and summarise one agreed next action; transcripts remain available.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Phase J editorial audit (AI-assisted)",
+      "reviewed_on": "2026-11-20",
+      "human_review_required": true,
+      "note": "Editorial checks cover clarity, outcome alignment, answer-key consistency, scaffolding, and text alternatives. This is not qualified teacher or domain-expert sign-off.",
+      "scope": "Lesson explanation, worked example, sequence, exercise prompts, answer keys or self-review guidance, and accessibility alternatives."
+    }
+  },
+  {
+    "id": "listening-interviewer-cues",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "unit_id": "listening-practice",
+    "level_id": "developing",
+    "title": "Catch multi-part interview questions",
+    "summary": "Listen carefully to multi-part prompts so you answer every constraint without missing the second half.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.listening",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "listening-conversations"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Identify both halves of a two-part spoken interview prompt",
+      "Notice explicit constraints like time limits or 'your own role'",
+      "Plan a two-beat answer before speaking"
+    ],
+    "method_tag": "Meaning-Focused Input",
+    "method_note": "Applies Nation's Meaning-Focused Input strand to realistic spoken interview cues, with accessible text alternatives.",
+    "introduction": "Many candidates give a great answer to the *first* half of a question and completely forget the *second* half (for example, explaining the project but forgetting the trade-off). Meaning-focused listening trains you to track every constraint while the interviewer speaks.",
+    "example": {
+      "label": "Worked example",
+      "before": "Interviewer asks for project goal + biggest failure. Candidate only lists tech stack.",
+      "after": "Candidate notes two keywords mentally ('goal' + 'failure') and answers both in order.",
+      "explanation": "Tracking the exact constraints in spoken input prevents off-topic answers under pressure."
+    },
+    "exercises": [
+      {
+        "id": "lic-1",
+        "type": "listening",
+        "audio_text": "Tell me briefly what your final-year project does, and then focus mostly on one architectural decision where you had to make a trade-off.",
+        "transcript": "Tell me briefly what your final-year project does, and then focus mostly on one architectural decision where you had to make a trade-off.",
+        "prompt": "What does the interviewer want you to spend MOST of your time on?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Listing every library and framework in the repository"
+          },
+          {
+            "id": "b",
+            "label": "One architectural decision that involved a trade-off"
+          },
+          {
+            "id": "c",
+            "label": "The full history of how your team met"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Notice the cue words 'briefly' (project overview) versus 'focus mostly on' (one trade-off decision).",
+        "learning_outcome": "Identify spoken details for: What does the interviewer want you to spend MOST of your time on?",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.listening",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "lic-2",
+        "type": "listening",
+        "audio_text": "We only have about three minutes left. Could you walk me through a bug you personally fixed, and mention how you verified it wouldn't happen again?",
+        "transcript": "We only have about three minutes left. Could you walk me through a bug you personally fixed, and mention how you verified it wouldn't happen again?",
+        "prompt": "Which two elements must your short answer include?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A bug you personally fixed, plus how you verified it wouldn't recur"
+          },
+          {
+            "id": "b",
+            "label": "Your GPA and your favourite programming language"
+          },
+          {
+            "id": "c",
+            "label": "Every bug your teammates ever encountered"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Catch both cues: personal ownership ('personally fixed') and prevention/verification ('wouldn't happen again').",
+        "learning_outcome": "Identify spoken details for: Which two elements must your short answer include?",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.listening",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "lic-plan",
+        "type": "short_response",
+        "prompt": "Write a 2-bullet mental outline answering the second audio prompt above (1: the bug you fixed, 2: how you verified it).",
+        "placeholder": "1. Bug:… 2. Verification:…",
+        "guidance": "Keep each bullet to one crisp sentence so it fits easily inside a 60-second spoken window. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Write a 2-bullet mental outline answering the second audio prompt above (1: the bug you fixed, 2: how you verified it).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.listening",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006"
+        ],
+        "example_to_compare": "1. Bug: Empty form inputs caused a 500 error on the profile endpoint. 2. Verification: I added Pydantic length validation and wrote a pytest regression case for blank inputs."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "listening-active-clarification",
+    "version": "1.0.0",
+    "track_id": "english-foundations",
+    "unit_id": "listening-practice",
+    "level_id": "placement-ready",
+    "title": "Clarify ambiguous spoken prompts politely",
+    "summary": "Paraphrase and confirm unclear questions aloud instead of guessing or freezing.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.listening",
+      "communication.confidence"
+    ],
+    "prerequisites": [
+      "listening-interviewer-cues"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot missing requirements in an underspecified prompt",
+      "Use calm, professional phrasing to ask a clarifying question",
+      "Paraphrase a prompt to buy thinking time naturally"
+    ],
+    "method_tag": "Negotiation of Meaning",
+    "method_note": "Implements Long's & Swain's negotiation-of-meaning principle: confirming spoken requirements turns passive listening into interactive clarity.",
+    "introduction": "In real technical interviews and engineering meetings, prompts are often intentionally vague ('Design a notification system'). Asking one focused clarifying question signals seniority, not weakness—and gives your brain 5 seconds to organise.",
+    "example": {
+      "label": "Worked example",
+      "before": "Silent freeze for 15 seconds, followed by guessing the wrong scope.",
+      "after": "Just to make sure I focus on the right layer—would you like me to focus on the backend API design or the database schema first?",
+      "explanation": "Clarifying scope politely shows active listening and prevents wasting minutes on the wrong layer."
+    },
+    "exercises": [
+      {
+        "id": "lac-1",
+        "type": "listening",
+        "audio_text": "Suppose you are building a search bar for our college portal and students say it feels slow. How would you improve it?",
+        "transcript": "Suppose you are building a search bar for our college portal and students say it feels slow. How would you improve it?",
+        "prompt": "Before jumping straight into solutions, what is the smartest clarifying question?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Should I assume the slowness is on the database query side, network payload, or frontend rendering?"
+          },
+          {
+            "id": "b",
+            "label": "I don't know, search bars are always slow."
+          },
+          {
+            "id": "c",
+            "label": "Can we skip this question?"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Narrowing down where the bottleneck lives shows structured engineering diagnosis.",
+        "learning_outcome": "Identify spoken details for: Before jumping straight into solutions, what is the smartest clarifying question?",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.listening",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "lac-2",
+        "type": "listening",
+        "audio_text": "Tell me about a challenging project you worked on recently.",
+        "transcript": "Tell me about a challenging project you worked on recently.",
+        "prompt": "If you have two good projects (one backend API, one ML prototype), how can you clarify smoothly?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Say nothing and talk about both in a jumble."
+          },
+          {
+            "id": "b",
+            "label": "I have a backend API project and an OpenCV project—which one is more relevant to this role?"
+          },
+          {
+            "id": "c",
+            "label": "Ask the interviewer to pick a random number."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Offering two clear options lets the interviewer steer you toward what they care about most.",
+        "learning_outcome": "Identify spoken details for: If you have two good projects (one backend API, one ML prototype), how can you clarify smoothly?",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.listening",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "lac-produce",
+        "type": "short_response",
+        "prompt": "An interviewer asks a broad question: 'How would you test a login page?' Write one polite clarifying question to narrow the scope, followed by your opening sentence.",
+        "placeholder": "Just to clarify,… Starting from…",
+        "guidance": "Keep the clarifying question brief (one sentence) and constructive. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: An interviewer asks a broad question: 'How would you test a login page?' Write one polite clarifying question to narrow the scope, followed by your opening sentence.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.listening",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis"
+        ],
+        "example_to_compare": "Just to clarify, should I focus on functional edge cases like invalid credentials, or also security checks like rate limiting? Starting with functional validation, I would test…"
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  }
+]

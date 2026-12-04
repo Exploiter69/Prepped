@@ -1,0 +1,401 @@
+[
+  {
+    "id": "hr-tell-me-about-yourself",
+    "version": "1.0.0",
+    "track_id": "placement-communication",
+    "unit_id": "hr-behavioural-mastery",
+    "level_id": "foundation",
+    "title": "Master 'Tell me about yourself' in 60 seconds",
+    "summary": "Build a natural Present -> Past -> Future introduction without sounding memorised or reciting your family bio.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "interview.hr-behavioural",
+      "interview.readiness",
+      "communication.confidence"
+    ],
+    "prerequisites": [
+      "structured-project-summary"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011"
+    ],
+    "learning_outcomes": [
+      "Avoid clichés like 'Myself [Name]' or reading your entire resume line by line",
+      "Structure your intro into Present (role/studies), Past (1–2 proof points), and Future (why this role)",
+      "Deliver a natural 45–60 second spoken self-introduction"
+    ],
+    "method_tag": "Schema Building + 4/3/2 Ready",
+    "method_note": "Establishes a reusable Present-Past-Future schema ideal for 4/3/2 fluency compression.",
+    "introduction": "'Tell me about yourself' opens almost every campus HR and technical round—and sets the tone for the next 30 minutes. Use the **Present -> Past -> Future** arc: who you are today (1 sentence), two concrete things you built/learned (2–3 sentences), and what you want to contribute next (1 sentence).",
+    "example": {
+      "label": "Worked example",
+      "before": "Myself Rahul, I am from Jaipur, my father is a businessman, I like cricket, and I am a hardworking quick learner.",
+      "after": "I'm Rahul, a third-year Computer Science student focused on backend engineering and reliable web systems. Recently, I completed a Python internship and built a local-first practice platform using FastAPI and SQLite with automated browser tests. I'm excited about this role because I enjoy building practical tools where clean APIs and testing directly help users.",
+      "explanation": "Warm, professional, evidence-backed, and directly aligned with engineering hiring—zero clichés."
+    },
+    "exercises": [
+      {
+        "id": "hr-tmay-1",
+        "type": "choice",
+        "prompt": "Which opening line is strongest for a placement interview?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Myself Priya, I am pursuing B.Tech and I am a sincere perfectionist."
+          },
+          {
+            "id": "b",
+            "label": "I'm Priya, a final-year CSE student specialising in backend Python services and database design."
+          },
+          {
+            "id": "c",
+            "label": "Everything is already on my resume, what would you like to know?"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Direct 'I'm [Name]' + current focus area opens calmly and professionally.",
+        "learning_outcome": "Select the clearest option for: Which opening line is strongest for a placement interview?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.hr-behavioural",
+          "interview.readiness",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011"
+        ]
+      },
+      {
+        "id": "hr-tmay-order",
+        "type": "ordering",
+        "prompt": "Arrange these four beats into the Present -> Past -> Future arc.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "Present: I'm a B.Tech CSE student focusing on backend systems and practical web apps."
+          },
+          {
+            "id": "b",
+            "label": "Past (Project): Last semester I built a local-first interview practice app with FastAPI and SQLite."
+          },
+          {
+            "id": "c",
+            "label": "Past (Internship): During my summer internship, I automated Python data-cleaning scripts."
+          },
+          {
+            "id": "d",
+            "label": "Future: I'm looking for a software engineering role where I can build and test reliable backend features."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "explanation": "Present -> Concrete Proof -> Role Alignment.",
+        "learning_outcome": "Arrange parts into a coherent structure: Arrange these four beats into the Present -> Past -> Future arc.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.hr-behavioural",
+          "interview.readiness",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011"
+        ]
+      },
+      {
+        "id": "hr-tmay-write",
+        "type": "short_response",
+        "prompt": "Draft your own 4-sentence Present -> Past -> Future self-introduction using your real branch, one real project or internship, and target role.",
+        "placeholder": "I'm…, a… student focusing on… Recently, I built… I'm interested in…",
+        "guidance": "Read it aloud and time it—keep it between 40 and 65 seconds. Save key phrases to Memory if helpful. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Draft your own 4-sentence Present -> Past -> Future self-introduction using your real branch, one real project or internship, and target role.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.hr-behavioural",
+          "interview.readiness",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011"
+        ],
+        "example_to_compare": "I'm Alok, a second-year B.Tech CSE student focused on software engineering, Linux systems, and backend tooling. Recently, I completed a Python virtual internship and built a local-first interview preparation platform using FastAPI, SQLite, and automated Playwright tests. I'm looking forward to contributing to teams that care about reliable engineering and clean system design."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "hr-star-storytelling",
+    "version": "1.0.0",
+    "track_id": "placement-communication",
+    "unit_id": "hr-behavioural-mastery",
+    "level_id": "developing",
+    "title": "Tell concrete STAR stories without rambling",
+    "summary": "Spend 20% on Situation/Task, 60% on YOUR Action, and 20% on Result/Learning.",
+    "estimated_minutes": 7,
+    "skill_ids": [
+      "interview.hr-behavioural",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "hr-tell-me-about-yourself"
+    ],
+    "source_ids": [
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Avoid spending 80% of your answer on background story",
+      "Make the Action section specific and first-person ('I…')",
+      "Close with a factual, non-exaggerated Result and takeaway"
+    ],
+    "method_tag": "Structured Retrieval",
+    "method_note": "Practises retrieving real personal experiences into the 20/60/20 STAR template so stories stay crisp under pressure.",
+    "introduction": "Most students know the letters S-T-A-R (Situation, Task, Action, Result), yet still spend two minutes explaining the backstory and ten seconds on what they actually did. Flip the ratio: **2 sentences for Situation + Task, 3–4 crisp sentences for YOUR Action, and 1–2 honest sentences for Result + Learning**.",
+    "example": {
+      "label": "Worked example",
+      "before": "Long 2-minute backstory about college fest registration, ending with 'so somehow we managed it.'",
+      "after": "Situation/Task: Two days before our hackathon demo, our search endpoint timed out on 5,000 rows. Action: I profiled the SQL query, added a composite index, and paginated results to 25 per page. Result: Local query time dropped from over 2 seconds to under 40 ms, and I learned to profile queries early.",
+      "explanation": "Brief setup, detailed personal action, concrete observed outcome."
+    },
+    "exercises": [
+      {
+        "id": "star-ratio",
+        "type": "choice",
+        "prompt": "In a 90-second STAR answer, which section should receive the MOST speaking time?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Situation — describing every detail of the college course and team"
+          },
+          {
+            "id": "b",
+            "label": "Action — the specific steps, decisions, and trade-offs YOU executed"
+          },
+          {
+            "id": "c",
+            "label": "Generic adjectives about being a hard worker"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Interviewers hire you for how you think and act under constraints—dedicate ~60% of the answer to your Action.",
+        "learning_outcome": "Select the clearest option for: In a 90-second STAR answer, which section should receive the MOST speaking time?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.hr-behavioural",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "star-order",
+        "type": "ordering",
+        "prompt": "Arrange this behavioural story into crisp STAR order.",
+        "tokens": [
+          {
+            "id": "a",
+            "label": "Situation: Our team's project report and code demo were out of sync two days before review."
+          },
+          {
+            "id": "b",
+            "label": "Task: I needed to align the live API behaviour with our test checklist without breaking existing routes."
+          },
+          {
+            "id": "c",
+            "label": "Action: I listed all 8 endpoints, wrote automated smoke tests for each, and fixed two validation mismatches."
+          },
+          {
+            "id": "d",
+            "label": "Result: The live demo ran without errors and the panel specifically complimented our test coverage."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "explanation": "Situation -> Task -> Your Action -> Observed Result.",
+        "learning_outcome": "Arrange parts into a coherent structure: Arrange this behavioural story into crisp STAR order.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.hr-behavioural",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "star-write",
+        "type": "short_response",
+        "prompt": "Answer in 4–5 tight sentences (S, T, A, R): 'Tell me about a time you took ownership of a difficult problem under a tight deadline.'",
+        "placeholder": "Situation/Task:… Action: I… Result:…",
+        "guidance": "Check that your Action section uses 'I' and describes concrete steps rather than vague effort. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Answer in 4–5 tight sentences (S, T, A, R): 'Tell me about a time you took ownership of a difficult problem under a tight deadline.'",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.hr-behavioural",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  },
+  {
+    "id": "hr-conflict-and-failure",
+    "version": "1.0.0",
+    "track_id": "placement-communication",
+    "unit_id": "hr-behavioural-mastery",
+    "level_id": "placement-ready",
+    "title": "Handle conflict, failure, and weakness questions",
+    "summary": "Talk honestly about disagreements, mistakes, and real growth areas without sounding defensive or fake.",
+    "estimated_minutes": 6,
+    "skill_ids": [
+      "interview.hr-behavioural",
+      "communication.confidence"
+    ],
+    "prerequisites": [
+      "hr-star-storytelling"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dunlosky-2013-techniques"
+    ],
+    "learning_outcomes": [
+      "Avoid fake weaknesses like 'I work too hard'",
+      "Frame team disagreements around shared goals and evidence rather than blame",
+      "Pair every mistake with the concrete habit or system change you made afterward"
+    ],
+    "method_tag": "Reflective Output Framing",
+    "method_note": "Builds calm, non-defensive framing for high-anxiety HR prompts through explicit reflection and rehearsal.",
+    "introduction": "HR interviewers ask about disagreements, failures, and weaknesses to test **self-awareness and coachability**—not to catch you being imperfect. The formula: Real, non-fatal example -> Objective cause (no blaming) -> Concrete change you made -> Proof it improved.",
+    "example": {
+      "label": "Worked example",
+      "before": "My biggest weakness is I am a perfectionist and I work too hard. Also my teammate didn't listen to me.",
+      "after": "Early in college, I tended to jump into coding before agreeing on API contracts, which caused merge conflicts with my teammate. Now I draft a short JSON schema and share it for 10 minutes before writing code—our last two group projects integrated without contract mismatches.",
+      "explanation": "Honest, real engineering habit + concrete fix + observable improvement."
+    },
+    "exercises": [
+      {
+        "id": "hcf-weakness",
+        "type": "choice",
+        "prompt": "Which answer to 'What is a real weakness you're working on?' builds genuine trust?",
+        "options": [
+          {
+            "id": "a",
+            "label": "I'm too punctual and care too much about quality."
+          },
+          {
+            "id": "b",
+            "label": "I sometimes over-explain technical details when nervous, so I've been practising 60-second structured summaries and checking in with listeners."
+          },
+          {
+            "id": "c",
+            "label": "I don't really have any weaknesses."
+          }
+        ],
+        "answer": "b",
+        "explanation": "A genuine, relatable habit paired with active steps you are already taking demonstrates maturity.",
+        "learning_outcome": "Select the clearest option for: Which answer to 'What is a real weakness you're working on?' builds genuine trust?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.hr-behavioural",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dunlosky-2013-techniques"
+        ]
+      },
+      {
+        "id": "hcf-conflict",
+        "type": "choice",
+        "prompt": "How should you describe a disagreement with a teammate over which database or framework to use?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Explain both viewpoints fairly, mention the objective criteria you tested (setup time, RAM, query needs), and share how you reached agreement."
+          },
+          {
+            "id": "b",
+            "label": "Explain why your teammate was stubborn and wrong."
+          },
+          {
+            "id": "c",
+            "label": "Say you never disagree with anyone."
+          }
+        ],
+        "answer": "a",
+        "explanation": "Respecting the other person's viewpoint and resolving via shared criteria shows strong team maturity.",
+        "learning_outcome": "Select the clearest option for: How should you describe a disagreement with a teammate over which database or framework to use?",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.hr-behavioural",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dunlosky-2013-techniques"
+        ]
+      },
+      {
+        "id": "hcf-write",
+        "type": "short_response",
+        "prompt": "Answer in 3–4 sentences: 'Tell me about a technical or teamwork mistake you made, and what habit you changed because of it.'",
+        "placeholder": "During…, I made the mistake of… Because of that, I changed…",
+        "guidance": "Make sure there is zero blaming—own your part calmly and end on the concrete habit you use now. Saved for self-review; not automatically graded.",
+        "learning_outcome": "Produce pushed output addressing: Answer in 3–4 sentences: 'Tell me about a technical or teamwork mistake you made, and what habit you changed because of it.'",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.hr-behavioural",
+          "communication.confidence"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dunlosky-2013-techniques"
+        ],
+        "example_to_compare": "During an early lab project, I pushed a schema change right before demo without writing a migration for existing rows, which broke startup on my teammate's laptop. I fixed the migration that night and now always test startup against an older database fixture before committing."
+      }
+    ],
+    "completion_condition": "Complete all 3 exercises; open responses are saved for self-review rather than automatically graded.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Scientific Curriculum Audit (AI-assisted)",
+      "reviewed_on": "2026-11-28",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature; editorial checks cover clarity, answer keys, scaffolding, and text alternatives. Pending independent human educator sign-off.",
+      "scope": "Lesson concept, worked example, learning-science method rationale, sequenced exercises, and accessible transcripts."
+    }
+  }
+]
