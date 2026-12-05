@@ -12,6 +12,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
 from prepped.database import connect_database
+from prepped.diagnostic_mistakes import record_mistake_card
 
 DEFAULT_CURRICULUM_PATH = Path(__file__).resolve().parent.parent / "curriculum" / "curriculum.v1.json"
 EXERCISE_TYPES = {
@@ -522,10 +523,29 @@ def create_learning_router(db_path: Path, curriculum_path: Path = DEFAULT_CURRIC
                 raise HTTPException(status_code=422, detail="Enter a written response for this reflection.")
             responses = [*attempt["responses"], {"exercise_id": exercise["id"], "answer": payload.answer}]
             example = lesson.get("example", {}).get("after")
-            feedback = [*attempt["feedback"], _feedback(exercise, payload.answer, example)]
+            item_fb = _feedback(exercise, payload.answer, example)
+            feedback = [*attempt["feedback"], item_fb]
             now = _now()
             conn.execute("UPDATE learning_attempts SET responses_json = ?, feedback_json = ? WHERE id = ?",
                          (json.dumps(responses, ensure_ascii=False), json.dumps(feedback, ensure_ascii=False), attempt_id))
+            if item_fb.get("status") == "review":
+                correct_txt = item_fb.get("correct_answer") or (
+                    " -> ".join(item_fb.get("suggested_order") or [])
+                    if item_fb.get("suggested_order")
+                    else " | ".join(item_fb.get("expected_blanks") or [])
+                )
+                expl_txt = str(item_fb.get("explanation") or "").strip()
+                if correct_txt:
+                    record_mistake_card(
+                        conn,
+                        item_type="correction",
+                        front=f"[Lesson Fix] {exercise['prompt']}",
+                        back=f"Target answer: {correct_txt}. {expl_txt}".strip(),
+                        source_subtype="lesson",
+                        source_id=f"{lesson['id']}:{exercise['id']}",
+                        source_title=lesson["title"],
+                        source_excerpt=str(item_fb.get("selected") or ""),
+                    )
             conn.execute("""INSERT INTO learning_events
                 (id, event_type, attempt_id, lesson_id, skill_ids_json, occurred_at, detail_json)
                 VALUES (?, 'response_submitted', ?, ?, ?, ?, ?)""",

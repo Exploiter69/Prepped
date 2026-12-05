@@ -538,3 +538,14 @@
 .learning-drill-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .learning-drill-quote { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink); font-style: italic; }
 .learning-shadow-marked { margin: 0; font-family: Georgia, "Iowan Old Style", serif; font-size: 15.5px; line-height: 1.65; color: var(--ink); }
+
+/* Wave 3.3: 3-Minute Diagnostic Onboarding & Auto Mistake-Deck Coupling */
+.onboarding-diagnostic-card { border-left: 3px solid var(--teal-700); }
+.diag-topbar-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.diag-adaptive-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+.diag-form-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.diag-step-block { padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); display: grid; gap: 6px; }
+.diag-phrasing-grid { display: grid; gap: 10px; }
+.diag-check-fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 0; display: grid; gap: 5px; }
+.diag-check-fieldset legend { font-weight: 600; font-size: 13px; padding: 0 4px; }
+.diag-radio-option { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; cursor: pointer; }

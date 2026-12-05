@@ -24,6 +24,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
 from prepped.database import connect_database
+from prepped.diagnostic_mistakes import record_mistake_card
 
 PART_META: dict[str, dict[str, Any]] = {
     "read_aloud": {
@@ -1051,6 +1052,18 @@ def create_voice_screening_router(db_path: Path) -> APIRouter:
                     session_id,
                 ),
             )
+            if evaluation.get("band") == "needs_drill":
+                drill = evaluation.get("saveable_drill") or {}
+                record_mistake_card(
+                    conn,
+                    item_type="phrase",
+                    front=str(drill.get("front") or f"[Voice Screen] {current['prompt']}"),
+                    back=str(drill.get("back") or "; ".join(evaluation.get("fixes") or ["Practice steady pacing."])),
+                    source_subtype="screening",
+                    source_id=f"{session_id}:{current['id']}",
+                    source_title=str(row["title"]),
+                    source_excerpt=payload.answer_text,
+                )
             updated = conn.execute("SELECT * FROM voice_screening_sessions WHERE id = ?", (session_id,)).fetchone()
         return {"evaluation": evaluation, "session": _session_view(updated)}
 

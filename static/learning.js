@@ -210,6 +210,10 @@
 
       validUnitIds.forEach((unitId, unitIndex) => {
         const unit = units.get(unitId);
+        const adaptive = window.PreppedAdaptiveLevel || {};
+        if (adaptive.hideBeginnerClutter && Number(adaptive.level || 1) >= 2 && unit.level_id === "foundation") {
+          return;
+        }
         const activeFilter = state.lessonFilter || "all";
         const allUnitLessons = track.lessons.filter((lesson) => lesson.unit_id === unitId);
         const activeSkill = state.skillFilter || "all";
@@ -1308,6 +1312,10 @@
     loadWorkspace();
     $("#learning-title").scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  window.addEventListener("prepped:adaptive-level", () => {
+    if (state.catalog && state.progress) renderTracks(state.catalog.tracks, state.progress);
+  });
 
   document.addEventListener("DOMContentLoaded", () => {
     $("#learning-toggle")?.addEventListener("click", showLearning);

@@ -234,6 +234,7 @@
     }
     for (const item of state.items) {
       const card = node("article", undefined, "memory-item");
+      card.dataset.sourceType = item.source_type || "manual";
       const header = node("div", undefined, "memory-item-heading");
       header.append(node("span", typeLabels[item.item_type] || item.item_type, "meta-label"));
       header.append(node("span", item.dismissed_at ? "Dismissed" : item.status === "suspended" ? "Paused" : "Active", "status"));

@@ -36,6 +36,7 @@ const SHELL_ASSETS = [
   `/static/voice-screening.js?v=${ASSET_V}`,
   `/static/study-library.js?v=${ASSET_V}`,
   `/static/programs.js?v=${ASSET_V}`,
+  `/static/diagnostic-mistakes.js?v=${ASSET_V}`,
   "/static/assets/icons.svg",
   "/static/assets/prepped-icon.svg",
   "/static/assets/prepped-icon-192.png",

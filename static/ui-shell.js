@@ -472,7 +472,9 @@
       }
       for (const card of $$("#memory-items > *")) {
         const text = card.textContent.toLowerCase();
-        const show = filter === "all" || filter === "due" || text.includes(filter);
+        const srcType = (card.dataset?.sourceType || "").toLowerCase();
+        const show = filter === "all" || filter === "due"
+          || (filter === "mistake_deck" ? (srcType === "mistake_deck" || srcType === "autopsy") : text.includes(filter));
         card.classList.toggle("hidden", !show);
       }
     });

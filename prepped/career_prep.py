@@ -17,6 +17,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
 
 from prepped.database import connect_database
+from prepped.diagnostic_mistakes import record_mistake_card
 from prepped.ai_provider import redact_pii
 from prepped.speaking_analytics import analyze_transcript, summarize_session_delivery
 
@@ -1112,6 +1113,33 @@ def _mock_view(row: Any) -> dict[str, Any]:
     }
 
 
+def _queue_low_signal_mock_mistakes(conn: sqlite3.Connection, row_dict: dict[str, Any]) -> int:
+    qs = {q["id"]: q for q in json.loads(row_dict.get("questions_json") or "[]") if isinstance(q, dict) and q.get("id")}
+    queued = 0
+    for resp in json.loads(row_dict.get("responses_json") or "[]"):
+        ans = str(resp.get("answer_text") or "").strip()
+        wc = len(re.findall(r"[a-z0-9]+(?:'[a-z]+)?", ans.lower()))
+        has_own = bool(re.search(r"\b(i\s+built|i\s+designed|i\s+implemented|i\s+tested|i\s+led|my\s+role|i\s+chose|i\s+would)\b", ans, re.I))
+        has_reason = bool(re.search(r"\b(because|trade[- ]?off|for example|verified|tested|result)\b", ans, re.I))
+        if wc >= 25 and has_own and has_reason:
+            continue
+        q = qs.get(resp.get("question_id"), {})
+        q_prompt = str(q.get("prompt") or q.get("topic") or "Timed mock prompt").strip()
+        tip = str(q.get("tip") or "Anchor with personal 'I' ownership, one concrete example, and a verified result.").strip()
+        if record_mistake_card(
+            conn,
+            item_type="correction",
+            front=f"[Mock Fix] {q_prompt}",
+            back=f"Why flagged: {'brief turn (' + str(wc) + ' words)' if wc < 25 else 'missing ownership/trade-off cue'}. Next rep: {tip}",
+            source_subtype="mock",
+            source_id=f"{row_dict['id']}:{resp.get('question_id', '')}",
+            source_title=str(row_dict.get("title") or "Timed Mock"),
+            source_excerpt=ans,
+        ):
+            queued += 1
+    return queued
+
+
 def create_career_prep_router(db_path: Path) -> APIRouter:
     router = APIRouter(prefix="/api/career", tags=["career-prep"])
 
@@ -1416,9 +1444,11 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
                 (json.dumps(responses, ensure_ascii=False), elapsed, status_val, completed_at, mock_id),
             )
             updated = conn.execute("SELECT * FROM mock_interviews WHERE id = ?", (mock_id,)).fetchone()
+            mistake_queued = _queue_low_signal_mock_mistakes(conn, dict(updated)) if updated["status"] == "completed" else 0
         result: dict[str, Any] = {"mock": _mock_view(updated)}
         if updated["status"] == "completed":
             result["debrief"] = _build_mock_debrief(dict(updated))
+            result["mistake_cards_queued"] = mistake_queued
         return result
 
     @router.post("/mocks/{mock_id}/finish")
@@ -1433,7 +1463,8 @@ def create_career_prep_router(db_path: Path) -> APIRouter:
                 (elapsed, _now(), mock_id),
             )
             updated = conn.execute("SELECT * FROM mock_interviews WHERE id = ?", (mock_id,)).fetchone()
-        return {"mock": _mock_view(updated), "debrief": _build_mock_debrief(dict(updated))}
+            mistake_queued = _queue_low_signal_mock_mistakes(conn, dict(updated))
+        return {"mock": _mock_view(updated), "debrief": _build_mock_debrief(dict(updated)), "mistake_cards_queued": mistake_queued}
 
     @router.get("/mocks/{mock_id}/debrief")
     def get_mock_debrief(mock_id: str) -> dict[str, Any]:

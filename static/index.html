@@ -39,6 +39,7 @@
     <script src="/static/voice-screening.js?v=atelier-p10f" defer></script>
     <script src="/static/study-library.js?v=atelier-p10f" defer></script>
     <script src="/static/programs.js?v=atelier-p10f" defer></script>
+    <script src="/static/diagnostic-mistakes.js?v=atelier-p10f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -537,6 +538,63 @@
           <p id="learning-route-note" class="section-help"></p>
         </section>
 
+        <section id="onboarding-diagnostic-card" class="learning-diagnostic onboarding-diagnostic-card" aria-labelledby="onboarding-diagnostic-title">
+          <div class="learning-section-heading">
+            <div>
+              <span class="meta-label">DAY-1 ADAPTIVE PLACEMENT · 3 MINUTES</span>
+              <h3 id="onboarding-diagnostic-title">3-Minute Speaking &amp; Clarity Diagnostic</h3>
+            </div>
+            <span id="diag-level-badge" class="chip t">Not taken yet · Optional 3-min check</span>
+          </div>
+          <p id="diag-placement-summary" class="section-help">Take a 3-minute Speaking &amp; Clarity check (1 Read Aloud, 1 Self-Intro, 5 quick phrasing checks) to place into Level 1, 2, or 3 and hide beginner clutter.</p>
+          <p id="diag-status" class="section-help" role="status" aria-live="polite"></p>
+          <div class="diag-topbar-actions">
+            <button id="diag-open-btn" class="button button-primary" type="button">Start 3-Min Diagnostic →</button>
+            <div id="diag-adaptive-controls" class="diag-adaptive-controls hidden">
+              <label for="diag-level-select">Active level</label>
+              <select id="diag-level-select">
+                <option value="1">Level 1 · Foundation Fluency</option>
+                <option value="2">Level 2 · Placement Ready</option>
+                <option value="3">Level 3 · Product / Bar-Raiser</option>
+              </select>
+              <label class="settings-inline-row">
+                <input id="diag-hide-beginner-toggle" type="checkbox">
+                <span>Hide Stage 1 beginner clutter</span>
+              </label>
+            </div>
+          </div>
+          <div id="diag-latest-breakdown" class="notice hidden"></div>
+          <div id="diag-form-panel" class="diag-form-panel hidden">
+            <div class="diag-step-block">
+              <span class="meta-label">STEP 1 · READ ALOUD (20s)</span>
+              <blockquote id="diag-read-aloud-prompt" class="learning-drill-quote"></blockquote>
+              <div class="form-actions">
+                <button id="diag-ra-record-btn" class="button button-secondary" type="button">Record read-aloud</button>
+                <span id="diag-ra-voice-status" class="section-help"></span>
+              </div>
+              <textarea id="diag-read-aloud-input" rows="2" maxlength="1500" placeholder="Record or type the sentence aloud…"></textarea>
+            </div>
+            <div class="diag-step-block">
+              <span class="meta-label">STEP 2 · 45-SECOND SELF-INTRODUCTION</span>
+              <p id="diag-self-intro-prompt" class="section-help"></p>
+              <div class="form-actions">
+                <button id="diag-intro-record-btn" class="button button-secondary" type="button">Record self-intro</button>
+                <span id="diag-intro-voice-status" class="section-help"></span>
+              </div>
+              <textarea id="diag-self-intro-input" rows="3" maxlength="3000" placeholder="Speak or type your 30–45s intro (focus area, concrete project owned, target role)…"></textarea>
+            </div>
+            <div class="diag-step-block">
+              <span class="meta-label">STEP 3 · 5 QUICK PHRASING CHECKS</span>
+              <div id="diag-phrasing-checks" class="diag-phrasing-grid"></div>
+            </div>
+            <p id="diag-form-error" class="inline-error" role="alert"></p>
+            <div class="form-actions">
+              <button id="diag-cancel-btn" class="button button-quiet" type="button">Cancel</button>
+              <button id="diag-submit-btn" class="button button-primary" type="button">Get my Level 1–3 placement →</button>
+            </div>
+          </div>
+        </section>
+
         <section class="learning-curriculum-section" aria-labelledby="learning-all-title">
           <div class="learning-section-heading">
             <div><span class="meta-label">TRACKS &amp; UNITS</span><h3 id="learning-all-title">Explore curriculum</h3></div>
@@ -768,6 +826,15 @@
               <button id="memory-save-schedule-btn" class="button button-secondary" type="button">Save FSRS schedule</button>
               <p id="memory-schedule-status" class="section-help" role="status" aria-live="polite">Caps long intervals as your target date approaches.</p>
             </div>
+            <div id="memory-mistake-deck-card" class="feedback-side-card feedback-info-card">
+              <div class="lab">Personal Mistake Deck (Auto-Coupled)</div>
+              <p id="mistake-deck-summary" class="section-help">Automatically collects failed lesson exercises, low-signal mock turns, voice-screening drills, and interview autopsies into FSRS-6.</p>
+              <div id="mistake-deck-origin-chips" class="program-asset-chips"></div>
+              <div class="form-actions">
+                <button id="mistake-deck-sync-btn" class="button button-secondary" type="button">Sync Mistake Deck</button>
+                <button id="mistake-deck-filter-btn" class="button button-quiet" type="button">View cards ↓</button>
+              </div>
+            </div>
             <details id="memory-starter-decks-details" class="feedback-side-card feedback-info-card memory-starter-disclosure" open>
               <summary class="memory-starter-summary"><span class="lab">Starter decks (1-click install)</span></summary>
               <p class="section-help">Seed curated placement phrases locally so you can start reviewing immediately.</p>
@@ -785,6 +852,7 @@
               <button class="seg-tab" type="button" role="tab" aria-selected="false" data-memory-filter="phrase">Phrases</button>
               <button class="seg-tab" type="button" role="tab" aria-selected="false" data-memory-filter="word">Words</button>
               <button class="seg-tab" type="button" role="tab" aria-selected="false" data-memory-filter="correction">Corrections</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" data-memory-filter="mistake_deck">Mistake Deck</button>
             </div>
           </div>
           <div id="memory-items" class="memory-item-list"></div>
