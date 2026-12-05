@@ -1,0 +1,1142 @@
+[
+  {
+    "id": "ch-vs-read-aloud-pace",
+    "version": "1.0.0",
+    "track_id": "campus-hiring-playbooks",
+    "unit_id": "versant-shl-drills",
+    "level_id": "foundation",
+    "title": "Read-Aloud Pacing & Comma Breathing (135–150 WPM)",
+    "summary": "Read Versant/SHL passages with steady rhythm, clean comma pauses, and zero rushing.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Rushed monotone wall of words—clips consonant endings' in read-aloud pacing & comma breathing (135–150 wpm)",
+      "Shadow and deliver a crisp 15–30s model for read-aloud pacing & comma breathing (135–150 wpm)",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Versant / SHL Playbook",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Read Versant/SHL passages with steady rhythm, clean comma pauses, and zero rushing. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Beforedeployingthepatchtheteamraneverytestandloggedtheresultswithoutpausing.",
+      "after": "Before deploying the release patch, the backend team ran every regression test and archived the latency logs cleanly.",
+      "explanation": "Fixes 'Rushed monotone wall of words—clips consonant endings' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ch-vs-read-aloud-pace-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Beforedeployingthepatchtheteamraneverytestandloggedtheresultswithoutpausing.",
+        "transcript": "Beforedeployingthepatchtheteamraneverytestandloggedtheresultswithoutpausing.",
+        "slip_focus": "Rushed monotone wall of words—clips consonant endings",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Rushed monotone wall of words—clips consonant endings), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Rushed monotone wall of words—clips consonant endings. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Before deploying the release patch, the backend team ran every regression test and archived the latency logs cleanly.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Rushed monotone wall of words—clips consonant endings) in read-aloud pacing & comma breathing (135–150 wpm).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-read-aloud-pace-shadow",
+        "type": "shadowing",
+        "audio_text": "Before deploying the release patch, the backend team ran every regression test and archived the latency logs cleanly.",
+        "transcript": "Before deploying the release patch, the backend team ran every regression test and archived the latency logs cleanly.",
+        "pause_marked_text": "Before deploying the release patch, | the backend team ran every regression test | and archived the latency logs cleanly.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Before deploying the release patch, the backend team ran every regression test and archived the latency logs cleanly.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for read-aloud pacing & comma breathing (135–150 wpm).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-read-aloud-pace-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "When reading aloud in Versant do not stop abruptly or read at 210 words per minute—pause gently at commas and finish final consonants clearly.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Before deploying the release patch, the backend team ran every regression test and archived the latency logs cleanly.",
+        "learning_outcome": "Compress a weak draft on read-aloud pacing & comma breathing (135–150 wpm) into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-read-aloud-pace-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Voice screener brief: Automated scoring engines penalize both choppy mid-phrase pauses and rushed 190-WPM sprints. State the target WPM band and breathing rule in 15 seconds.",
+        "transcript": "Voice screener brief: Automated scoring engines penalize both choppy mid-phrase pauses and rushed 190-WPM sprints. State the target WPM band and breathing rule in 15 seconds.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Aim for steady 135–150 WPM, taking brief 0.3-second breaths strictly at commas and clause boundaries without stopping mid-phrase.",
+        "learning_outcome": "Extract and summarize a spoken cue on read-aloud pacing & comma breathing (135–150 wpm) in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-read-aloud-pace-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Read-Aloud Pacing & Comma Breathing (135–150 WPM)'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Beforedeployingthepatchtheteamraneverytestandloggedtheresultswithoutpausing."
+          },
+          {
+            "id": "b",
+            "label": "Before deploying the release patch, the backend team ran every regression test and archived the latency logs cleanly."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Rushed monotone wall of words—clips consonant endings' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in read-aloud pacing & comma breathing (135–150 wpm).",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ch-vs-repeat-chunking",
+    "version": "1.0.0",
+    "track_id": "campus-hiring-playbooks",
+    "unit_id": "versant-shl-drills",
+    "level_id": "foundation",
+    "title": "Sentence Repeat: 3-Chunk Working Memory",
+    "summary": "Hold 12-to-15 word heard sentences in 3 meaning chunks and repeat smoothly.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "ch-vs-read-aloud-pace"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Word-by-word panic + self-correction restart ('sorry')' in sentence repeat: 3-chunk working memory",
+      "Shadow and deliver a crisp 15–30s model for sentence repeat: 3-chunk working memory",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Versant / SHL Playbook",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Hold 12-to-15 word heard sentences in 3 meaning chunks and repeat smoothly. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "The weekly… um… architecture… wait… sorry, the meeting moved to Thursday.",
+      "after": "The weekly architecture review has been moved to Thursday afternoon.",
+      "explanation": "Fixes 'Word-by-word panic + self-correction restart ('sorry')' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ch-vs-repeat-chunking-slip",
+        "type": "spot_the_slip",
+        "audio_text": "The weekly… um… architecture… wait… sorry, the meeting moved to Thursday.",
+        "transcript": "The weekly… um… architecture… wait… sorry, the meeting moved to Thursday.",
+        "slip_focus": "Word-by-word panic + self-correction restart ('sorry')",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Word-by-word panic + self-correction restart ('sorry')), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Word-by-word panic + self-correction restart ('sorry'). Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "The weekly architecture review has been moved to Thursday afternoon.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Word-by-word panic + self-correction restart ('sorry')) in sentence repeat: 3-chunk working memory.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-repeat-chunking-shadow",
+        "type": "shadowing",
+        "audio_text": "The weekly architecture review has been moved to Thursday afternoon.",
+        "transcript": "The weekly architecture review has been moved to Thursday afternoon.",
+        "pause_marked_text": "The weekly architecture review | has been moved | to Thursday afternoon.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "The weekly architecture review has been moved to Thursday afternoon.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for sentence repeat: 3-chunk working memory.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-repeat-chunking-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Do not try to memorize every syllable in Repeat Sentence—group the heard line into Subject, Verb Action, and Time/Place chunks and say it in one smooth breath.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "The weekly architecture review has been moved to Thursday afternoon.",
+        "learning_outcome": "Compress a weak draft on sentence repeat: 3-chunk working memory into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-repeat-chunking-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Audio cue (play once): 'Although the evening train was delayed, every candidate reached the placement hall before the briefing started.' Summarize your 3 chunks cleanly.",
+        "transcript": "Audio cue (play once): 'Although the evening train was delayed, every candidate reached the placement hall before the briefing started.' Summarize your 3 chunks cleanly.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Chunk 1: Although the evening train was delayed | Chunk 2: every candidate reached the placement hall | Chunk 3: before the briefing started.",
+        "learning_outcome": "Extract and summarize a spoken cue on sentence repeat: 3-chunk working memory in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ch-vs-minimal-pairs",
+    "version": "1.0.0",
+    "track_id": "campus-hiring-playbooks",
+    "unit_id": "versant-shl-drills",
+    "level_id": "foundation",
+    "title": "Minimal Pairs /v/-/w/ & /s/-/sh/ for Automated ASR",
+    "summary": "Eliminate top Indian L1 phoneme merges that confuse automated English scorers.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "ch-vs-repeat-chunking"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Merges /v/-/w/ ('wery vell', 'wiva') and /s/-/sh/ ('sheats')' in minimal pairs /v/-/w/ & /s/-/sh/ for automated asr",
+      "Shadow and deliver a crisp 15–30s model for minimal pairs /v/-/w/ & /s/-/sh/ for automated asr",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Versant / SHL Playbook",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Eliminate top Indian L1 phoneme merges that confuse automated English scorers. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "He worked wery vell on the same sheet and saved six sheats for the wiva.",
+      "after": "She verified every version very well and saved six seats for the morning session.",
+      "explanation": "Fixes 'Merges /v/-/w/ ('wery vell', 'wiva') and /s/-/sh/ ('sheats')' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ch-vs-minimal-pairs-slip",
+        "type": "spot_the_slip",
+        "audio_text": "He worked wery vell on the same sheet and saved six sheats for the wiva.",
+        "transcript": "He worked wery vell on the same sheet and saved six sheats for the wiva.",
+        "slip_focus": "Merges /v/-/w/ ('wery vell', 'wiva') and /s/-/sh/ ('sheats')",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Merges /v/-/w/ ('wery vell', 'wiva') and /s/-/sh/ ('sheats')), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Merges /v/-/w/ ('wery vell', 'wiva') and /s/-/sh/ ('sheats'). Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "She verified every version very well and saved six seats for the morning session.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Merges /v/-/w/ ('wery vell', 'wiva') and /s/-/sh/ ('sheats')) in minimal pairs /v/-/w/ & /s/-/sh/ for automated asr.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-minimal-pairs-shadow",
+        "type": "shadowing",
+        "audio_text": "She verified every version very well and saved six seats for the morning session.",
+        "transcript": "She verified every version very well and saved six seats for the morning session.",
+        "pause_marked_text": "She verified every version | very well | and saved six seats | for the morning session.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "She verified every version very well and saved six seats for the morning session.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for minimal pairs /v/-/w/ & /s/-/sh/ for automated asr.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-minimal-pairs-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "For the V sound touch upper teeth lightly to lower lip as in very and verify; for W round both lips as in well and work; keep S sharp vs rounded SH.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "She verified every version very well and saved six seats for the morning session.",
+        "learning_outcome": "Compress a weak draft on minimal pairs /v/-/w/ & /s/-/sh/ for automated asr into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-minimal-pairs-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Pronunciation coach cue: Automated ASR scorers transcribe merged /v/-/w/ words as wrong vocabulary ('west' instead of 'vest'). State the physical mouth cue for /v/ vs /w/ in 15 seconds.",
+        "transcript": "Pronunciation coach cue: Automated ASR scorers transcribe merged /v/-/w/ words as wrong vocabulary ('west' instead of 'vest'). State the physical mouth cue for /v/ vs /w/ in 15 seconds.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Touch top teeth gently to lower lip for /v/ ('very', 'viva'), and round both lips without teeth touching for /w/ ('well', 'work').",
+        "learning_outcome": "Extract and summarize a spoken cue on minimal pairs /v/-/w/ & /s/-/sh/ for automated asr in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ch-vs-endings-acronyms",
+    "version": "1.0.0",
+    "track_id": "campus-hiring-playbooks",
+    "unit_id": "versant-shl-drills",
+    "level_id": "foundation",
+    "title": "Crisp Final -ed/-s & Acronym Articulation",
+    "summary": "Release final consonants and separate tech acronyms cleanly for speech recognition.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "ch-vs-minimal-pairs"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Dropped -ed/-s endings + slurred 'HTTP' acronym' in crisp final -ed/-s & acronym articulation",
+      "Shadow and deliver a crisp 15–30s model for crisp final -ed/-s & acronym articulation",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Versant / SHL Playbook",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Release final consonants and separate tech acronyms cleanly for speech recognition. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "We work, test, and fix five endpoint on HTP four zero four.",
+      "after": "We worked, tested, and fixed five API endpoints returning HTTP four-oh-four.",
+      "explanation": "Fixes 'Dropped -ed/-s endings + slurred 'HTTP' acronym' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ch-vs-endings-acronyms-slip",
+        "type": "spot_the_slip",
+        "audio_text": "We work, test, and fix five endpoint on HTP four zero four.",
+        "transcript": "We work, test, and fix five endpoint on HTP four zero four.",
+        "slip_focus": "Dropped -ed/-s endings + slurred 'HTTP' acronym",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Dropped -ed/-s endings + slurred 'HTTP' acronym), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Dropped -ed/-s endings + slurred 'HTTP' acronym. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "We worked, tested, and fixed five API endpoints returning HTTP four-oh-four.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Dropped -ed/-s endings + slurred 'HTTP' acronym) in crisp final -ed/-s & acronym articulation.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-endings-acronyms-shadow",
+        "type": "shadowing",
+        "audio_text": "We worked, tested, and fixed five API endpoints returning HTTP four-oh-four.",
+        "transcript": "We worked, tested, and fixed five API endpoints returning HTTP four-oh-four.",
+        "pause_marked_text": "We worked, tested, and fixed | five A-P-I endpoints | returning H-T-T-P four-oh-four.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "We worked, tested, and fixed five API endpoints returning HTTP four-oh-four.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for crisp final -ed/-s & acronym articulation.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-endings-acronyms-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Finish trailing -ed and -s sounds cleanly at conversational speed and pronounce acronyms letter by letter like A-P-I and S-Q-L so ASR never drops them.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "We worked, tested, and fixed five API endpoints returning HTTP four-oh-four.",
+        "learning_outcome": "Compress a weak draft on crisp final -ed/-s & acronym articulation into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-endings-acronyms-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Coach reminder: Pronounce '-ed' cleanly as /t/ in worked, /d/ in logged, and /id/ in tested, and separate acronyms like SQL and API. Give one example sentence aloud.",
+        "transcript": "Coach reminder: Pronounce '-ed' cleanly as /t/ in worked, /d/ in logged, and /id/ in tested, and separate acronyms like SQL and API. Give one example sentence aloud.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "We logged the SQL query, worked on the API fix, and tested all five endpoints before release.",
+        "learning_outcome": "Extract and summarize a spoken cue on crisp final -ed/-s & acronym articulation in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-endings-acronyms-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Crisp Final -ed/-s & Acronym Articulation'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "We work, test, and fix five endpoint on HTP four zero four."
+          },
+          {
+            "id": "b",
+            "label": "We worked, tested, and fixed five API endpoints returning HTTP four-oh-four."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Dropped -ed/-s endings + slurred 'HTTP' acronym' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in crisp final -ed/-s & acronym articulation.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ch-vs-short-answer",
+    "version": "1.0.0",
+    "track_id": "campus-hiring-playbooks",
+    "unit_id": "versant-shl-drills",
+    "level_id": "foundation",
+    "title": "Rapid 1–3 Word Short-Answer Reflex",
+    "summary": "Answer Versant Part C / SHL comprehension questions immediately without filler.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "ch-vs-endings-acronyms"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Spot and fix '13-word filler wrapper around a 1-word answer' in rapid 1–3 word short-answer reflex",
+      "Shadow and deliver a crisp 15–30s model for rapid 1–3 word short-answer reflex",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Versant / SHL Playbook",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Answer Versant Part C / SHL comprehension questions immediately without filler. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Um so basically the opposite of temporary in English would definitely be permanent.",
+      "after": "Permanent.",
+      "explanation": "Fixes '13-word filler wrapper around a 1-word answer' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ch-vs-short-answer-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Um so basically the opposite of temporary in English would definitely be permanent.",
+        "transcript": "Um so basically the opposite of temporary in English would definitely be permanent.",
+        "slip_focus": "13-word filler wrapper around a 1-word answer",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (13-word filler wrapper around a 1-word answer), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: 13-word filler wrapper around a 1-word answer. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Permanent.",
+        "learning_outcome": "Diagnose and repair a spoken slip (13-word filler wrapper around a 1-word answer) in rapid 1–3 word short-answer reflex.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-short-answer-shadow",
+        "type": "shadowing",
+        "audio_text": "Permanent.",
+        "transcript": "Permanent.",
+        "pause_marked_text": "Permanent. | A bakery. | Ten thirty. | Restore.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Permanent.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for rapid 1–3 word short-answer reflex.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-short-answer-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "When the automated test asks 'Would you buy bread at a bakery or pharmacy?', answer immediately with 'A bakery' instead of saying 'So actually we normally buy bread at a bakery.'",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Permanent.",
+        "learning_outcome": "Compress a weak draft on rapid 1–3 word short-answer reflex into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-short-answer-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Rapid quiz cue (1.1x): 'If a standup starts at ten fifteen and lasts fifteen minutes, what time does it end?' Deliver your crisp direct answer and state why brevity wins.",
+        "transcript": "Rapid quiz cue (1.1x): 'If a standup starts at ten fifteen and lasts fifteen minutes, what time does it end?' Deliver your crisp direct answer and state why brevity wins.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Ten thirty. Direct 1–3 word answers beat long filler wrappers under 10-second automated scoring slots.",
+        "learning_outcome": "Extract and summarize a spoken cue on rapid 1–3 word short-answer reflex in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ch-vs-story-retell",
+    "version": "1.0.0",
+    "track_id": "campus-hiring-playbooks",
+    "unit_id": "versant-shl-drills",
+    "level_id": "foundation",
+    "title": "30-Second Story Retell Past-Tense Blueprint",
+    "summary": "Capture Who -> Problem -> Action -> Outcome and retell strictly in simple past tense.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "ch-vs-short-answer"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Tense flipping ('goes/is coming/calls/reached') + missing details' in 30-second story retell past-tense blueprint",
+      "Shadow and deliver a crisp 15–30s model for 30-second story retell past-tense blueprint",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Versant / SHL Playbook",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Capture Who -> Problem -> Action -> Outcome and retell strictly in simple past tense. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "So Riya goes to interview and rain is coming so she calls coordinator and then she reached nicely.",
+      "after": "Riya had a nine AM campus interview when heavy rain blocked her hostel road. She called the placement coordinator to warn of a brief delay, took the shorter library lane, and arrived calm and prepared.",
+      "explanation": "Fixes 'Tense flipping ('goes/is coming/calls/reached') + missing details' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ch-vs-story-retell-slip",
+        "type": "spot_the_slip",
+        "audio_text": "So Riya goes to interview and rain is coming so she calls coordinator and then she reached nicely.",
+        "transcript": "So Riya goes to interview and rain is coming so she calls coordinator and then she reached nicely.",
+        "slip_focus": "Tense flipping ('goes/is coming/calls/reached') + missing details",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Tense flipping ('goes/is coming/calls/reached') + missing details), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Tense flipping ('goes/is coming/calls/reached') + missing details. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Riya had a nine AM campus interview when heavy rain blocked her hostel road. She called the placement coordinator to warn of a brief delay, took the shorter library lane, and arrived calm and prepared.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Tense flipping ('goes/is coming/calls/reached') + missing details) in 30-second story retell past-tense blueprint.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-story-retell-shadow",
+        "type": "shadowing",
+        "audio_text": "Riya had a nine AM campus interview when heavy rain blocked her hostel road. She called the placement coordinator to warn of a brief delay, took the shorter library lane, and arrived calm and prepared.",
+        "transcript": "Riya had a nine AM campus interview when heavy rain blocked her hostel road. She called the placement coordinator to warn of a brief delay, took the shorter library lane, and arrived calm and prepared.",
+        "pause_marked_text": "Riya had a nine AM interview | when heavy rain blocked her road. | She called the coordinator, | took the library lane, | and arrived calm and prepared.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Riya had a nine AM campus interview when heavy rain blocked her hostel road. She called the placement coordinator to warn of a brief delay, took the shorter library lane, and arrived calm and prepared.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for 30-second story retell past-tense blueprint.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-story-retell-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "While listening to a 30-second Versant story, note four anchors mentally—Who, Problem, Action, Outcome—and retell every verb consistently in simple past tense.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Riya had a nine AM campus interview when heavy rain blocked her hostel road. She called the placement coordinator to warn of a brief delay, took the shorter library lane, and arrived calm and prepared.",
+        "learning_outcome": "Compress a weak draft on 30-second story retell past-tense blueprint into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-vs-story-retell-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Story audio: 'Dev noticed two new interns were stuck on broken setup docs. He paired with them for thirty minutes and wrote one setup script, so the next three interns onboarded in five minutes.' Retell in 20s.",
+        "transcript": "Story audio: 'Dev noticed two new interns were stuck on broken setup docs. He paired with them for thirty minutes and wrote one setup script, so the next three interns onboarded in five minutes.' Retell in 20s.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Dev saw two interns stuck on broken setup instructions, paired with them for 30 minutes, and created a single setup script so the next three interns set up in 5 minutes.",
+        "learning_outcome": "Extract and summarize a spoken cue on 30-second story retell past-tense blueprint in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

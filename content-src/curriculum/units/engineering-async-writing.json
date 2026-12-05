@@ -1,0 +1,1235 @@
+[
+  {
+    "id": "ww-pr-title-summary",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "engineering-async-writing",
+    "level_id": "placement-ready",
+    "title": "Crisp GitHub PR Title & Summary",
+    "summary": "Write reviewable PR descriptions with What changed, Why, and How tested.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Zero context—forces reviewer to read 400 lines blindly' in crisp github pr title & summary",
+      "Shadow and deliver a crisp 15–30s model for crisp github pr title & summary",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Engineering Async Writing",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Write reviewable PR descriptions with What changed, Why, and How tested. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Title: updates. Description: fixed stuff and added new code for memory.",
+      "after": "Title: feat(memory): extract 14 FSRS-6 starter decks into starter_decks.py. Summary: Decouples 255 new viva/HR cards from scheduler logic and adds category filters in memory.js. Verified: pytest tests/test_memory.py (all green).",
+      "explanation": "Fixes 'Zero context—forces reviewer to read 400 lines blindly' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-pr-title-summary-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Title: updates. Description: fixed stuff and added new code for memory.",
+        "transcript": "Title: updates. Description: fixed stuff and added new code for memory.",
+        "slip_focus": "Zero context—forces reviewer to read 400 lines blindly",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Zero context—forces reviewer to read 400 lines blindly), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Zero context—forces reviewer to read 400 lines blindly. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Title: feat(memory): extract 14 FSRS-6 starter decks into starter_decks.py. Summary: Decouples 255 new viva/HR cards from scheduler logic and adds category filters in memory.js. Verified: pytest tests/test_memory.py (all green).",
+        "learning_outcome": "Diagnose and repair a spoken slip (Zero context—forces reviewer to read 400 lines blindly) in crisp github pr title & summary.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-pr-title-summary-shadow",
+        "type": "shadowing",
+        "audio_text": "Title: feat(memory): extract 14 FSRS-6 starter decks into starter_decks.py. Summary: Decouples 255 new viva/HR cards from scheduler logic and adds category filters in memory.js. Verified: pytest tests/test_memory.py (all green).",
+        "transcript": "Title: feat(memory): extract 14 FSRS-6 starter decks into starter_decks.py. Summary: Decouples 255 new viva/HR cards from scheduler logic and adds category filters in memory.js. Verified: pytest tests/test_memory.py (all green).",
+        "pause_marked_text": "Title: feat(memory): extract 14 starter decks. | Summary: decouples cards from scheduler | and adds category filters. | Verified: pytest test_memory passes.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Title: feat(memory): extract 14 FSRS-6 starter decks into starter_decks.py. Summary: Decouples 255 new viva/HR cards from scheduler logic and adds category filters in memory.js. Verified: pytest tests/test_memory.py (all green).",
+        "learning_outcome": "Shadow a 12-second model oral delivery for crisp github pr title & summary.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-pr-title-summary-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Made changes to memory.py and memory.js to add more starter decks and category buttons, tested it on localhost and works fine.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Title: feat(memory): extract 14 FSRS-6 starter decks into starter_decks.py. Summary: Decouples 255 new viva/HR cards from scheduler logic and adds category filters in memory.js. Verified: pytest tests/test_memory.py (all green).",
+        "learning_outcome": "Compress a weak draft on crisp github pr title & summary into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-pr-title-summary-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Senior reviewer note: Pull requests over 300 lines without a 'Why' summary and 'How tested' checklist go to the bottom of my review queue. Keep summaries scannable in 3 bullets.",
+        "transcript": "Senior reviewer note: Pull requests over 300 lines without a 'Why' summary and 'How tested' checklist go to the bottom of my review queue. Keep summaries scannable in 3 bullets.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Structure every PR description into three scannable bullets: What changed, Why (constraint/issue), and exact Verification commands run.",
+        "learning_outcome": "Extract and summarize a spoken cue on crisp github pr title & summary in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-pr-title-summary-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Crisp GitHub PR Title & Summary'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Title: updates. Description: fixed stuff and added new code for memory."
+          },
+          {
+            "id": "b",
+            "label": "Title: feat(memory): extract 14 FSRS-6 starter decks into starter_decks.py. Summary: Decouples 255 new viva/HR cards from scheduler logic and adds category filters in memory.js. Verified: pytest tests/test_memory.py (all green)."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Zero context—forces reviewer to read 400 lines blindly' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in crisp github pr title & summary.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-pr-risk-rollback",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "engineering-async-writing",
+    "level_id": "placement-ready",
+    "title": "Documenting Risk, Migration & Rollback in PRs",
+    "summary": "Surface schema changes, backward compatibility, and rollback safety up front.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-pr-title-summary"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Hides schema-migration risk and rollback impact' in documenting risk, migration & rollback in prs",
+      "Shadow and deliver a crisp 15–30s model for documenting risk, migration & rollback in prs",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Engineering Async Writing",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Surface schema changes, backward compatibility, and rollback safety up front. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "I changed the SQLite table columns, should be fine to merge right now.",
+      "after": "Migration note: Additive `ALTER TABLE` with nullable default preserves legacy v5 backups. Rollback: Safe to revert app binary without data loss; verified via `test_portability.py` legacy-restore fixture.",
+      "explanation": "Fixes 'Hides schema-migration risk and rollback impact' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-pr-risk-rollback-slip",
+        "type": "spot_the_slip",
+        "audio_text": "I changed the SQLite table columns, should be fine to merge right now.",
+        "transcript": "I changed the SQLite table columns, should be fine to merge right now.",
+        "slip_focus": "Hides schema-migration risk and rollback impact",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Hides schema-migration risk and rollback impact), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Hides schema-migration risk and rollback impact. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Migration note: Additive `ALTER TABLE` with nullable default preserves legacy v5 backups. Rollback: Safe to revert app binary without data loss; verified via `test_portability.py` legacy-restore fixture.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Hides schema-migration risk and rollback impact) in documenting risk, migration & rollback in prs.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-pr-risk-rollback-shadow",
+        "type": "shadowing",
+        "audio_text": "Migration note: Additive `ALTER TABLE` with nullable default preserves legacy v5 backups. Rollback: Safe to revert app binary without data loss; verified via `test_portability.py` legacy-restore fixture.",
+        "transcript": "Migration note: Additive `ALTER TABLE` with nullable default preserves legacy v5 backups. Rollback: Safe to revert app binary without data loss; verified via `test_portability.py` legacy-restore fixture.",
+        "pause_marked_text": "Migration note: additive column with default | preserves legacy backups. | Rollback: safe to revert binary | without data loss, | verified by portability tests.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Migration note: Additive `ALTER TABLE` with nullable default preserves legacy v5 backups. Rollback: Safe to revert app binary without data loss; verified via `test_portability.py` legacy-restore fixture.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for documenting risk, migration & rollback in prs.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-pr-risk-rollback-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Added two new columns to the database table and updated the queries, old backups might need testing but local dev starts cleanly.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Migration note: Additive `ALTER TABLE` with nullable default preserves legacy v5 backups. Rollback: Safe to revert app binary without data loss; verified via `test_portability.py` legacy-restore fixture.",
+        "learning_outcome": "Compress a weak draft on documenting risk, migration & rollback in prs into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-pr-risk-rollback-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Tech lead check: Any PR touching SQLite schemas or API contracts must include a 2-line Risk & Rollback note before approval.",
+        "transcript": "Tech lead check: Any PR touching SQLite schemas or API contracts must include a 2-line Risk & Rollback note before approval.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Add an explicit Risk & Rollback block noting additive schema safety, legacy backup compatibility, and exact rollback steps.",
+        "learning_outcome": "Extract and summarize a spoken cue on documenting risk, migration & rollback in prs in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-bug-report-repro",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "engineering-async-writing",
+    "level_id": "placement-ready",
+    "title": "Writing Reproducible Bug Reports",
+    "summary": "Log Expected vs Actual behavior, exact repro steps, and logs—not 'it's broken'.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-pr-risk-rollback"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Zero OS/browser details, zero repro steps, zero logs' in writing reproducible bug reports",
+      "Shadow and deliver a crisp 15–30s model for writing reproducible bug reports",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Engineering Async Writing",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Log Expected vs Actual behavior, exact repro steps, and logs—not 'it's broken'. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Voice recording is broken on my laptop! Please fix asap!",
+      "after": "Bug: Mic stream stays active after leaving Career Studio mid-recording. Env: Chromium 130 / Linux. Repro: 1) Click Record in Career Studio -> 2) Switch to Home within 2s. Expected: Mic track stops immediately. Actual: Red browser mic icon persists; console shows uncaught AbortError.",
+      "explanation": "Fixes 'Zero OS/browser details, zero repro steps, zero logs' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-bug-report-repro-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Voice recording is broken on my laptop! Please fix asap!",
+        "transcript": "Voice recording is broken on my laptop! Please fix asap!",
+        "slip_focus": "Zero OS/browser details, zero repro steps, zero logs",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Zero OS/browser details, zero repro steps, zero logs), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Zero OS/browser details, zero repro steps, zero logs. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Bug: Mic stream stays active after leaving Career Studio mid-recording. Env: Chromium 130 / Linux. Repro: 1) Click Record in Career Studio -> 2) Switch to Home within 2s. Expected: Mic track stops immediately. Actual: Red browser mic icon persists; console shows uncaught AbortError.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Zero OS/browser details, zero repro steps, zero logs) in writing reproducible bug reports.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-bug-report-repro-shadow",
+        "type": "shadowing",
+        "audio_text": "Bug: Mic stream stays active after leaving Career Studio mid-recording. Env: Chromium 130 / Linux. Repro: 1) Click Record in Career Studio -> 2) Switch to Home within 2s. Expected: Mic track stops immediately. Actual: Red browser mic icon persists; console shows uncaught AbortError.",
+        "transcript": "Bug: Mic stream stays active after leaving Career Studio mid-recording. Env: Chromium 130 / Linux. Repro: 1) Click Record in Career Studio -> 2) Switch to Home within 2s. Expected: Mic track stops immediately. Actual: Red browser mic icon persists; console shows uncaught AbortError.",
+        "pause_marked_text": "Bug: mic stream leaks on view switch. | Repro: click Record, then switch to Home. | Expected: track stops immediately. | Actual: mic icon persists with console error.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Bug: Mic stream stays active after leaving Career Studio mid-recording. Env: Chromium 130 / Linux. Repro: 1) Click Record in Career Studio -> 2) Switch to Home within 2s. Expected: Mic track stops immediately. Actual: Red browser mic icon persists; console shows uncaught AbortError.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for writing reproducible bug reports.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-bug-report-repro-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "When I record my voice in career studio and click another tab quickly the microphone doesn't stop properly and shows an error in browser.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Bug: Mic stream stays active after leaving Career Studio mid-recording. Env: Chromium 130 / Linux. Repro: 1) Click Record in Career Studio -> 2) Switch to Home within 2s. Expected: Mic track stops immediately. Actual: Red browser mic icon persists; console shows uncaught AbortError.",
+        "learning_outcome": "Compress a weak draft on writing reproducible bug reports into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-bug-report-repro-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Maintainer policy: Bug tickets missing Environment, 3-step Repro, Expected, and Actual get tagged 'needs-repro'. Summarize the 4 mandatory fields in 15 seconds.",
+        "transcript": "Maintainer policy: Bug tickets missing Environment, 3-step Repro, Expected, and Actual get tagged 'needs-repro'. Summarize the 4 mandatory fields in 15 seconds.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Every bug report needs: 1) Environment/version, 2) Numbered repro steps, 3) Expected vs Actual behavior, and 4) Exact error log or screenshot.",
+        "learning_outcome": "Extract and summarize a spoken cue on writing reproducible bug reports in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-slack-bluf",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "engineering-async-writing",
+    "level_id": "placement-ready",
+    "title": "Slack / Teams Async Status Updates (BLUF)",
+    "summary": "Put Bottom Line Up Front so teammates know status and action needed in 3 seconds.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-bug-report-repro"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'The 'nohello' anti-pattern—stalls async teams waiting for context' in slack / teams async status updates (bluf)",
+      "Shadow and deliver a crisp 15–30s model for slack / teams async status updates (bluf)",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Engineering Async Writing",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Put Bottom Line Up Front so teammates know status and action needed in 3 seconds. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Hey",
+      "after": "Update (v1.2 Voice Screening): API & 3 test forms merged and passing 408/408 tests. Action needed: @aditya please test mic fallback on Firefox by 5 PM today; no blockers on my side.",
+      "explanation": "Fixes 'The 'nohello' anti-pattern—stalls async teams waiting for context' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-slack-bluf-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Hey",
+        "transcript": "Hey",
+        "slip_focus": "The 'nohello' anti-pattern—stalls async teams waiting for context",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (The 'nohello' anti-pattern—stalls async teams waiting for context), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: The 'nohello' anti-pattern—stalls async teams waiting for context. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Update (v1.2 Voice Screening): API & 3 test forms merged and passing 408/408 tests. Action needed: @aditya please test mic fallback on Firefox by 5 PM today; no blockers on my side.",
+        "learning_outcome": "Diagnose and repair a spoken slip (The 'nohello' anti-pattern—stalls async teams waiting for context) in slack / teams async status updates (bluf).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-slack-bluf-shadow",
+        "type": "shadowing",
+        "audio_text": "Update (v1.2 Voice Screening): API & 3 test forms merged and passing 408/408 tests. Action needed: @aditya please test mic fallback on Firefox by 5 PM today; no blockers on my side.",
+        "transcript": "Update (v1.2 Voice Screening): API & 3 test forms merged and passing 408/408 tests. Action needed: @aditya please test mic fallback on Firefox by 5 PM today; no blockers on my side.",
+        "pause_marked_text": "Update: Voice Screening API merged, | 408 tests passing. | Action needed: @aditya test Firefox mic fallback | by 5 PM today; | zero blockers on my side.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Update (v1.2 Voice Screening): API & 3 test forms merged and passing 408/408 tests. Action needed: @aditya please test mic fallback on Firefox by 5 PM today; no blockers on my side.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for slack / teams async status updates (bluf).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-slack-bluf-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Hi team, just wanted to let you know I was working on the voice screening feature all morning and after fixing a few bugs the tests passed, Aditya could you check Firefox later?",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Update (v1.2 Voice Screening): API & 3 test forms merged and passing 408/408 tests. Action needed: @aditya please test mic fallback on Firefox by 5 PM today; no blockers on my side.",
+        "learning_outcome": "Compress a weak draft on slack / teams async status updates (bluf) into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-slack-bluf-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Remote team norm: Never send a bare 'Hi' on Slack and wait ten minutes. Bundle context, status, and exact ask with a deadline in one message.",
+        "transcript": "Remote team norm: Never send a bare 'Hi' on Slack and wait ten minutes. Bundle context, status, and exact ask with a deadline in one message.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Combine headline status, exact owner tag, concrete ask, and deadline into one single BLUF message—never send a standalone 'Hi'.",
+        "learning_outcome": "Extract and summarize a spoken cue on slack / teams async status updates (bluf) in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-slack-bluf-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Slack / Teams Async Status Updates (BLUF)'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Hey"
+          },
+          {
+            "id": "b",
+            "label": "Update (v1.2 Voice Screening): API & 3 test forms merged and passing 408/408 tests. Action needed: @aditya please test mic fallback on Firefox by 5 PM today; no blockers on my side."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'The 'nohello' anti-pattern—stalls async teams waiting for context' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in slack / teams async status updates (bluf).",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-asking-help-3line",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "engineering-async-writing",
+    "level_id": "placement-ready",
+    "title": "Asking for Engineering Help (The 3-Line Rule)",
+    "summary": "Ask senior engineers sharp questions showing Goal, What you tried, and Exact error.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-slack-bluf"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Zero diagnostic effort shown + asks for unscheduled 30-min call' in asking for engineering help (the 3-line rule)",
+      "Shadow and deliver a crisp 15–30s model for asking for engineering help (the 3-line rule)",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Engineering Async Writing",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Ask senior engineers sharp questions showing Goal, What you tried, and Exact error. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Sir my code isn't working can we jump on a 30-min call?",
+      "after": "Goal: Import `build_content.py` inside `test_content_pipeline.py`. Tried: Checked `sys.path` and ran `compileall` (clean), but `pytest` raises `ModuleNotFoundError: prepped`. Question: Should we install editable `pip install -e .` or add `ROOT` to `sys.path`?",
+      "explanation": "Fixes 'Zero diagnostic effort shown + asks for unscheduled 30-min call' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-asking-help-3line-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Sir my code isn't working can we jump on a 30-min call?",
+        "transcript": "Sir my code isn't working can we jump on a 30-min call?",
+        "slip_focus": "Zero diagnostic effort shown + asks for unscheduled 30-min call",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Zero diagnostic effort shown + asks for unscheduled 30-min call), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Zero diagnostic effort shown + asks for unscheduled 30-min call. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Goal: Import `build_content.py` inside `test_content_pipeline.py`. Tried: Checked `sys.path` and ran `compileall` (clean), but `pytest` raises `ModuleNotFoundError: prepped`. Question: Should we install editable `pip install -e .` or add `ROOT` to `sys.path`?",
+        "learning_outcome": "Diagnose and repair a spoken slip (Zero diagnostic effort shown + asks for unscheduled 30-min call) in asking for engineering help (the 3-line rule).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-asking-help-3line-shadow",
+        "type": "shadowing",
+        "audio_text": "Goal: Import `build_content.py` inside `test_content_pipeline.py`. Tried: Checked `sys.path` and ran `compileall` (clean), but `pytest` raises `ModuleNotFoundError: prepped`. Question: Should we install editable `pip install -e .` or add `ROOT` to `sys.path`?",
+        "transcript": "Goal: Import `build_content.py` inside `test_content_pipeline.py`. Tried: Checked `sys.path` and ran `compileall` (clean), but `pytest` raises `ModuleNotFoundError: prepped`. Question: Should we install editable `pip install -e .` or add `ROOT` to `sys.path`?",
+        "pause_marked_text": "Goal: run content pipeline tests. | Tried: compileall passes, | yet pytest throws ModuleNotFoundError. | Question: editable install | or explicit ROOT sys.path?",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Goal: Import `build_content.py` inside `test_content_pipeline.py`. Tried: Checked `sys.path` and ran `compileall` (clean), but `pytest` raises `ModuleNotFoundError: prepped`. Question: Should we install editable `pip install -e .` or add `ROOT` to `sys.path`?",
+        "learning_outcome": "Shadow a 12-second model oral delivery for asking for engineering help (the 3-line rule).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-asking-help-3line-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Hey I'm getting an import error when running pytest on my new script, I tried changing imports a couple of times but still stuck, can you help?",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Goal: Import `build_content.py` inside `test_content_pipeline.py`. Tried: Checked `sys.path` and ran `compileall` (clean), but `pytest` raises `ModuleNotFoundError: prepped`. Question: Should we install editable `pip install -e .` or add `ROOT` to `sys.path`?",
+        "learning_outcome": "Compress a weak draft on asking for engineering help (the 3-line rule) into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-asking-help-3line-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Senior engineer tip: A 3-line help message (Goal -> Tried + Exact Error -> Narrow Question) gets answered in 2 minutes instead of a 30-minute screen share.",
+        "transcript": "Senior engineer tip: A 3-line help message (Goal -> Tried + Exact Error -> Narrow Question) gets answered in 2 minutes instead of a 30-minute screen share.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Format every help request into 3 concise lines: 1) What you're trying to achieve, 2) What you tested + exact error text, and 3) One focused question.",
+        "learning_outcome": "Extract and summarize a spoken cue on asking for engineering help (the 3-line rule) in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-blocker-escalation",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "engineering-async-writing",
+    "level_id": "placement-ready",
+    "title": "Escalating a Blocker Without Panic",
+    "summary": "Flag schedule or dependency blockers early with blast radius and proposed fallback.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-asking-help-3line"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Catastrophic framing + zero mitigation proposal' in escalating a blocker without panic",
+      "Shadow and deliver a crisp 15–30s model for escalating a blocker without panic",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Engineering Async Writing",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Flag schedule or dependency blockers early with blast radius and proposed fallback. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Everything is blocked because the voice model server is down and our demo is ruined!",
+      "after": "Heads-up: Upstream TTS model download is returning 503 right now, blocking fresh voice setup for tomorrow's lab. Mitigation: Text-only mode and existing cached models are unaffected; I've mirrored the checksummed archive locally and will re-test at 4 PM.",
+      "explanation": "Fixes 'Catastrophic framing + zero mitigation proposal' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-blocker-escalation-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Everything is blocked because the voice model server is down and our demo is ruined!",
+        "transcript": "Everything is blocked because the voice model server is down and our demo is ruined!",
+        "slip_focus": "Catastrophic framing + zero mitigation proposal",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Catastrophic framing + zero mitigation proposal), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Catastrophic framing + zero mitigation proposal. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Heads-up: Upstream TTS model download is returning 503 right now, blocking fresh voice setup for tomorrow's lab. Mitigation: Text-only mode and existing cached models are unaffected; I've mirrored the checksummed archive locally and will re-test at 4 PM.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Catastrophic framing + zero mitigation proposal) in escalating a blocker without panic.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-blocker-escalation-shadow",
+        "type": "shadowing",
+        "audio_text": "Heads-up: Upstream TTS model download is returning 503 right now, blocking fresh voice setup for tomorrow's lab. Mitigation: Text-only mode and existing cached models are unaffected; I've mirrored the checksummed archive locally and will re-test at 4 PM.",
+        "transcript": "Heads-up: Upstream TTS model download is returning 503 right now, blocking fresh voice setup for tomorrow's lab. Mitigation: Text-only mode and existing cached models are unaffected; I've mirrored the checksummed archive locally and will re-test at 4 PM.",
+        "pause_marked_text": "Heads-up: upstream TTS download returns 503. | Mitigation: text mode and cached models work cleanly; | I mirrored the archive locally | and will re-test at 4 PM.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Heads-up: Upstream TTS model download is returning 503 right now, blocking fresh voice setup for tomorrow's lab. Mitigation: Text-only mode and existing cached models are unaffected; I've mirrored the checksummed archive locally and will re-test at 4 PM.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for escalating a blocker without panic.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-blocker-escalation-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Hi mentor, the internet server where Piper voice downloads from isn't responding today so new students can't install voice models before tomorrow's lab.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Heads-up: Upstream TTS model download is returning 503 right now, blocking fresh voice setup for tomorrow's lab. Mitigation: Text-only mode and existing cached models are unaffected; I've mirrored the checksummed archive locally and will re-test at 4 PM.",
+        "learning_outcome": "Compress a weak draft on escalating a blocker without panic into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-blocker-escalation-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Team lead norm: Escalate blockers as soon as you spot them—always pair the impact with what still works and your proposed workaround.",
+        "transcript": "Team lead norm: Escalate blockers as soon as you spot them—always pair the impact with what still works and your proposed workaround.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "State the exact blocker, scope what remains unaffected, propose a concrete workaround, and commit to a next check-in timestamp.",
+        "learning_outcome": "Extract and summarize a spoken cue on escalating a blocker without panic in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-readme-quickstart",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "engineering-async-writing",
+    "level_id": "placement-ready",
+    "title": "Writing Clean README Quickstarts",
+    "summary": "Write 3-command local onboarding docs any engineer can verify in 2 minutes.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-blocker-escalation"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Vague prose with zero copy-pasteable commands or verification step' in writing clean readme quickstarts",
+      "Shadow and deliver a crisp 15–30s model for writing clean readme quickstarts",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Engineering Async Writing",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Write 3-command local onboarding docs any engineer can verify in 2 minutes. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Clone repo, install python packages, configure database and run server.",
+      "after": "Quickstart (2 min): 1) `bash scripts/prepped.sh setup` creates `.venv` and installs dependencies. 2) `bash scripts/prepped.sh start` boots at `http://127.0.0.1:8000`. 3) `bash scripts/prepped.sh verify` runs content lint and pytest.",
+      "explanation": "Fixes 'Vague prose with zero copy-pasteable commands or verification step' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-readme-quickstart-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Clone repo, install python packages, configure database and run server.",
+        "transcript": "Clone repo, install python packages, configure database and run server.",
+        "slip_focus": "Vague prose with zero copy-pasteable commands or verification step",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Vague prose with zero copy-pasteable commands or verification step), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Vague prose with zero copy-pasteable commands or verification step. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Quickstart (2 min): 1) `bash scripts/prepped.sh setup` creates `.venv` and installs dependencies. 2) `bash scripts/prepped.sh start` boots at `http://127.0.0.1:8000`. 3) `bash scripts/prepped.sh verify` runs content lint and pytest.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Vague prose with zero copy-pasteable commands or verification step) in writing clean readme quickstarts.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-readme-quickstart-shadow",
+        "type": "shadowing",
+        "audio_text": "Quickstart (2 min): 1) `bash scripts/prepped.sh setup` creates `.venv` and installs dependencies. 2) `bash scripts/prepped.sh start` boots at `http://127.0.0.1:8000`. 3) `bash scripts/prepped.sh verify` runs content lint and pytest.",
+        "transcript": "Quickstart (2 min): 1) `bash scripts/prepped.sh setup` creates `.venv` and installs dependencies. 2) `bash scripts/prepped.sh start` boots at `http://127.0.0.1:8000`. 3) `bash scripts/prepped.sh verify` runs content lint and pytest.",
+        "pause_marked_text": "Quickstart in three commands: | setup creates the venv, | start boots on localhost 8000, | and verify runs lint and tests.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Quickstart (2 min): 1) `bash scripts/prepped.sh setup` creates `.venv` and installs dependencies. 2) `bash scripts/prepped.sh start` boots at `http://127.0.0.1:8000`. 3) `bash scripts/prepped.sh verify` runs content lint and pytest.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for writing clean readme quickstarts.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-readme-quickstart-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "To use this repository first download Python 3.11 or higher then install FastAPI and Uvicorn and SQLite and then start uvicorn main app on port 8000.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Quickstart (2 min): 1) `bash scripts/prepped.sh setup` creates `.venv` and installs dependencies. 2) `bash scripts/prepped.sh start` boots at `http://127.0.0.1:8000`. 3) `bash scripts/prepped.sh verify` runs content lint and pytest.",
+        "learning_outcome": "Compress a weak draft on writing clean readme quickstarts into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-readme-quickstart-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Open-source maintainer cue: Every README needs copy-pasteable install, run, and verify commands plus explicit prerequisites at the very top.",
+        "transcript": "Open-source maintainer cue: Every README needs copy-pasteable install, run, and verify commands plus explicit prerequisites at the very top.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Lead the README with prerequisites and 3 copy-pasteable commands—setup, start, and verify—so any developer confirms a green build in 2 minutes.",
+        "learning_outcome": "Extract and summarize a spoken cue on writing clean readme quickstarts in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-readme-quickstart-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Writing Clean README Quickstarts'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Clone repo, install python packages, configure database and run server."
+          },
+          {
+            "id": "b",
+            "label": "Quickstart (2 min): 1) `bash scripts/prepped.sh setup` creates `.venv` and installs dependencies. 2) `bash scripts/prepped.sh start` boots at `http://127.0.0.1:8000`. 3) `bash scripts/prepped.sh verify` runs content lint and pytest."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Vague prose with zero copy-pasteable commands or verification step' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in writing clean readme quickstarts.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-postmortem-update",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "engineering-async-writing",
+    "level_id": "placement-ready",
+    "title": "Post-Incident Blameless Update Notes",
+    "summary": "Write crisp blameless incident summaries: Impact, Root Cause, Fix, Prevention.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-readme-quickstart"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Blaming an individual instead of fixing the process' in post-incident blameless update notes",
+      "Shadow and deliver a crisp 15–30s model for post-incident blameless update notes",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Engineering Async Writing",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Write crisp blameless incident summaries: Impact, Root Cause, Fix, Prevention. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Rohan broke production by pushing document.write without running tests, so we fixed it.",
+      "after": "Incident Note (XSS Sink Failure): `study-library.js` print helper used `document.write`, caught by `test_release_hardening.py` before merge. Fix: Replaced with pure DOM `createElement`/`textContent`. Prevention: Added automated XSS-sink regex check to our patch generator script.",
+      "explanation": "Fixes 'Blaming an individual instead of fixing the process' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-postmortem-update-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Rohan broke production by pushing document.write without running tests, so we fixed it.",
+        "transcript": "Rohan broke production by pushing document.write without running tests, so we fixed it.",
+        "slip_focus": "Blaming an individual instead of fixing the process",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Blaming an individual instead of fixing the process), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Blaming an individual instead of fixing the process. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Incident Note (XSS Sink Failure): `study-library.js` print helper used `document.write`, caught by `test_release_hardening.py` before merge. Fix: Replaced with pure DOM `createElement`/`textContent`. Prevention: Added automated XSS-sink regex check to our patch generator script.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Blaming an individual instead of fixing the process) in post-incident blameless update notes.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-postmortem-update-shadow",
+        "type": "shadowing",
+        "audio_text": "Incident Note (XSS Sink Failure): `study-library.js` print helper used `document.write`, caught by `test_release_hardening.py` before merge. Fix: Replaced with pure DOM `createElement`/`textContent`. Prevention: Added automated XSS-sink regex check to our patch generator script.",
+        "transcript": "Incident Note (XSS Sink Failure): `study-library.js` print helper used `document.write`, caught by `test_release_hardening.py` before merge. Fix: Replaced with pure DOM `createElement`/`textContent`. Prevention: Added automated XSS-sink regex check to our patch generator script.",
+        "pause_marked_text": "Incident note: print helper triggered the XSS sink check. | Fix: replaced with pure DOM nodes. | Prevention: added automated sink audit | to our pre-patch generator.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Incident Note (XSS Sink Failure): `study-library.js` print helper used `document.write`, caught by `test_release_hardening.py` before merge. Fix: Replaced with pure DOM `createElement`/`textContent`. Prevention: Added automated XSS-sink regex check to our patch generator script.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for post-incident blameless update notes.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-postmortem-update-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Yesterday a release hardening test failed because of document.write in study-library.js, we changed it to createElement and now all 411 tests pass.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Incident Note (XSS Sink Failure): `study-library.js` print helper used `document.write`, caught by `test_release_hardening.py` before merge. Fix: Replaced with pure DOM `createElement`/`textContent`. Prevention: Added automated XSS-sink regex check to our patch generator script.",
+        "learning_outcome": "Compress a weak draft on post-incident blameless update notes into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-postmortem-update-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Engineering culture note: Blameless postmortems never name culprits—they document Impact, Root Cause, Fix, and the automated guardrail that prevents recurrence.",
+        "transcript": "Engineering culture note: Blameless postmortems never name culprits—they document Impact, Root Cause, Fix, and the automated guardrail that prevents recurrence.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Write blameless updates focusing strictly on Impact, Root Cause, Fix, and automated Prevention guardrails—never blaming individuals.",
+        "learning_outcome": "Extract and summarize a spoken cue on post-incident blameless update notes in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

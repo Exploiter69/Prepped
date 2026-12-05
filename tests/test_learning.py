@@ -20,7 +20,9 @@ def test_curriculum_loads_with_unique_skills_tracks_lessons_and_supported_exerci
     assert len({item["id"] for item in data["tracks"]}) == len(data["tracks"])
     assert len({item["id"] for item in data["lessons"]}) == len(data["lessons"])
     assert {exercise["type"] for lesson in data["lessons"] for exercise in lesson["exercises"]} == {
-        "choice", "ordering", "reflection", "short_response", "vocabulary", "listening", "pronunciation", "cloze_completion"
+        "choice", "ordering", "reflection", "short_response", "vocabulary", "listening",
+        "pronunciation", "cloze_completion", "shadowing", "spot_the_slip", "rapid_rephrase",
+        "listening_comprehension",
     }
 
 
@@ -44,7 +46,7 @@ def test_catalog_hides_answer_keys_and_exposes_profile_based_recommendations(tmp
         catalog = response.json()
         assert catalog["recommendations"]["track_id"] == "placement-communication"
         assert catalog["levels"][0]["id"] == "foundation"
-        assert len(catalog["units"]) == 14
+        assert len(catalog["units"]) == 29
         assert len(catalog["skills"]) >= 14
         serialized = json.dumps(catalog)
         assert '"answer"' not in serialized

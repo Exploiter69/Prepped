@@ -1,0 +1,918 @@
+[
+  {
+    "id": "cs-csa-cache-locality",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-csa-linux",
+    "level_id": "placement-ready",
+    "title": "CPU Cache Hierarchy & Spatial Locality",
+    "summary": "Explain L1/L2/L3 vs RAM latency gaps and why contiguous arrays beat pointer chasing.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Ignores 100x L1-vs-RAM gap and cache lines' in cpu cache hierarchy & spatial locality",
+      "Shadow and deliver a crisp 15–30s model for cpu cache hierarchy & spatial locality",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain L1/L2/L3 vs RAM latency gaps and why contiguous arrays beat pointer chasing. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "RAM is basically as fast as CPU registers, so array vs linked list memory layout doesn't matter in real code.",
+      "after": "CPU L1 cache responds in ~1 nanosecond versus ~100 nanoseconds for main RAM, fetching contiguous 64-byte cache lines together. Contiguous arrays exploit spatial locality and hardware prefetchers, often beating linked lists even on small middle insertions.",
+      "explanation": "Fixes 'Ignores 100x L1-vs-RAM gap and cache lines' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-csa-cache-locality-slip",
+        "type": "spot_the_slip",
+        "audio_text": "RAM is basically as fast as CPU registers, so array vs linked list memory layout doesn't matter in real code.",
+        "transcript": "RAM is basically as fast as CPU registers, so array vs linked list memory layout doesn't matter in real code.",
+        "slip_focus": "Ignores 100x L1-vs-RAM gap and cache lines",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Ignores 100x L1-vs-RAM gap and cache lines), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Ignores 100x L1-vs-RAM gap and cache lines. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "CPU L1 cache responds in ~1 nanosecond versus ~100 nanoseconds for main RAM, fetching contiguous 64-byte cache lines together. Contiguous arrays exploit spatial locality and hardware prefetchers, often beating linked lists even on small middle insertions.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Ignores 100x L1-vs-RAM gap and cache lines) in cpu cache hierarchy & spatial locality.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-csa-cache-locality-shadow",
+        "type": "shadowing",
+        "audio_text": "CPU L1 cache responds in ~1 nanosecond versus ~100 nanoseconds for main RAM, fetching contiguous 64-byte cache lines together. Contiguous arrays exploit spatial locality and hardware prefetchers, often beating linked lists even on small middle insertions.",
+        "transcript": "CPU L1 cache responds in ~1 nanosecond versus ~100 nanoseconds for main RAM, fetching contiguous 64-byte cache lines together. Contiguous arrays exploit spatial locality and hardware prefetchers, often beating linked lists even on small middle insertions.",
+        "pause_marked_text": "L1 cache responds in one nanosecond | versus one hundred for RAM, | fetching 64-byte cache lines. | Contiguous arrays exploit spatial locality | and hardware prefetchers.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "CPU L1 cache responds in ~1 nanosecond versus ~100 nanoseconds for main RAM, fetching contiguous 64-byte cache lines together. Contiguous arrays exploit spatial locality and hardware prefetchers, often beating linked lists even on small middle insertions.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for cpu cache hierarchy & spatial locality.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-csa-cache-locality-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Because L1, L2, and L3 caches sit close to the CPU and pull adjacent memory bytes together, iterating through a contiguous array has far fewer cache misses than chasing linked-list pointers.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "CPU L1 cache responds in ~1 nanosecond versus ~100 nanoseconds for main RAM, fetching contiguous 64-byte cache lines together. Contiguous arrays exploit spatial locality and hardware prefetchers, often beating linked lists even on small middle insertions.",
+        "learning_outcome": "Compress a weak draft on cpu cache hierarchy & spatial locality into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-csa-cache-locality-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Perf review: Iterating our 2D matrix column-by-column caused constant L1 cache misses and took 90 milliseconds. Swap the nested loops to row-major order and re-benchmark.",
+        "transcript": "Perf review: Iterating our 2D matrix column-by-column caused constant L1 cache misses and took 90 milliseconds. Swap the nested loops to row-major order and re-benchmark.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Swap the 2D matrix traversal from column-major to row-major order to maximize L1 spatial locality and re-benchmark.",
+        "learning_outcome": "Extract and summarize a spoken cue on cpu cache hierarchy & spatial locality in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-csa-cache-locality-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'CPU Cache Hierarchy & Spatial Locality'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "RAM is basically as fast as CPU registers, so array vs linked list memory layout doesn't matter in real code."
+          },
+          {
+            "id": "b",
+            "label": "CPU L1 cache responds in ~1 nanosecond versus ~100 nanoseconds for main RAM, fetching contiguous 64-byte cache lines together. Contiguous arrays exploit spatial locality and hardware prefetchers, often beating linked lists even on small middle insertions."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Ignores 100x L1-vs-RAM gap and cache lines' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in cpu cache hierarchy & spatial locality.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-csa-pipelining-branch",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-csa-linux",
+    "level_id": "placement-ready",
+    "title": "Instruction Pipelining & Branch Misprediction",
+    "summary": "Explain why pipelined CPUs stall on unpredictable branches and how hazards work.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-csa-cache-locality"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Confuses throughput with single-instruction latency + omits hazards' in instruction pipelining & branch misprediction",
+      "Shadow and deliver a crisp 15–30s model for instruction pipelining & branch misprediction",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain why pipelined CPUs stall on unpredictable branches and how hazards work. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Pipelining just makes a single instruction execute faster in fewer clock cycles without any downside.",
+      "after": "Pipelining overlaps Fetch, Decode, Execute, Memory, and Writeback across consecutive instructions to boost throughput, not single-instruction latency. Data dependencies and mispredicted conditional branches flush the pipeline, which is why sorted or branchless loops run significantly faster.",
+      "explanation": "Fixes 'Confuses throughput with single-instruction latency + omits hazards' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-csa-pipelining-branch-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Pipelining just makes a single instruction execute faster in fewer clock cycles without any downside.",
+        "transcript": "Pipelining just makes a single instruction execute faster in fewer clock cycles without any downside.",
+        "slip_focus": "Confuses throughput with single-instruction latency + omits hazards",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Confuses throughput with single-instruction latency + omits hazards), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Confuses throughput with single-instruction latency + omits hazards. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Pipelining overlaps Fetch, Decode, Execute, Memory, and Writeback across consecutive instructions to boost throughput, not single-instruction latency. Data dependencies and mispredicted conditional branches flush the pipeline, which is why sorted or branchless loops run significantly faster.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Confuses throughput with single-instruction latency + omits hazards) in instruction pipelining & branch misprediction.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-csa-pipelining-branch-shadow",
+        "type": "shadowing",
+        "audio_text": "Pipelining overlaps Fetch, Decode, Execute, Memory, and Writeback across consecutive instructions to boost throughput, not single-instruction latency. Data dependencies and mispredicted conditional branches flush the pipeline, which is why sorted or branchless loops run significantly faster.",
+        "transcript": "Pipelining overlaps Fetch, Decode, Execute, Memory, and Writeback across consecutive instructions to boost throughput, not single-instruction latency. Data dependencies and mispredicted conditional branches flush the pipeline, which is why sorted or branchless loops run significantly faster.",
+        "pause_marked_text": "Pipelining overlaps instruction stages | to boost throughput, | not single-instruction latency. | Mispredicted branches flush the pipeline, | costing ten to twenty cycles.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Pipelining overlaps Fetch, Decode, Execute, Memory, and Writeback across consecutive instructions to boost throughput, not single-instruction latency. Data dependencies and mispredicted conditional branches flush the pipeline, which is why sorted or branchless loops run significantly faster.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for instruction pipelining & branch misprediction.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-csa-pipelining-branch-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "CPUs pipeline multiple instructions at once to raise throughput, and when a branch predictor guesses wrong or data isn't ready yet, the pipeline stalls or flushes.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Pipelining overlaps Fetch, Decode, Execute, Memory, and Writeback across consecutive instructions to boost throughput, not single-instruction latency. Data dependencies and mispredicted conditional branches flush the pipeline, which is why sorted or branchless loops run significantly faster.",
+        "learning_outcome": "Compress a weak draft on instruction pipelining & branch misprediction into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-csa-pipelining-branch-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Systems lab note: Sorting the threshold array before the hot filter loop cut runtime by forty percent because branch prediction accuracy jumped from fifty to ninety-nine percent. Document why in the comment.",
+        "transcript": "Systems lab note: Sorting the threshold array before the hot filter loop cut runtime by forty percent because branch prediction accuracy jumped from fifty to ninety-nine percent. Document why in the comment.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Document why pre-sorting the filter array cut runtime 40% via 99% branch-prediction accuracy instead of removing the sort.",
+        "learning_outcome": "Extract and summarize a spoken cue on instruction pipelining & branch misprediction in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-csa-stack-heap",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-csa-linux",
+    "level_id": "placement-ready",
+    "title": "Stack vs. Heap Memory & Fragmentation",
+    "summary": "Contrast LIFO stack pointer bumps with dynamic heap allocators, leaks, and fragmentation.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-csa-pipelining-branch"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Ignores allocator overhead, thread isolation, and fragmentation' in stack vs. heap memory & fragmentation",
+      "Shadow and deliver a crisp 15–30s model for stack vs. heap memory & fragmentation",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Contrast LIFO stack pointer bumps with dynamic heap allocators, leaks, and fragmentation. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Stack and heap are both in RAM so allocating on the heap is just as fast as local stack variables.",
+      "after": "Each thread owns a private LIFO stack where allocating a frame is a single stack-pointer shift freed deterministically on return. The shared heap serves dynamic lifetimes via an allocator or GC, trading slower allocation, fragmentation, and leak or dangling-pointer risk.",
+      "explanation": "Fixes 'Ignores allocator overhead, thread isolation, and fragmentation' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-csa-stack-heap-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Stack and heap are both in RAM so allocating on the heap is just as fast as local stack variables.",
+        "transcript": "Stack and heap are both in RAM so allocating on the heap is just as fast as local stack variables.",
+        "slip_focus": "Ignores allocator overhead, thread isolation, and fragmentation",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Ignores allocator overhead, thread isolation, and fragmentation), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Ignores allocator overhead, thread isolation, and fragmentation. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Each thread owns a private LIFO stack where allocating a frame is a single stack-pointer shift freed deterministically on return. The shared heap serves dynamic lifetimes via an allocator or GC, trading slower allocation, fragmentation, and leak or dangling-pointer risk.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Ignores allocator overhead, thread isolation, and fragmentation) in stack vs. heap memory & fragmentation.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-csa-stack-heap-shadow",
+        "type": "shadowing",
+        "audio_text": "Each thread owns a private LIFO stack where allocating a frame is a single stack-pointer shift freed deterministically on return. The shared heap serves dynamic lifetimes via an allocator or GC, trading slower allocation, fragmentation, and leak or dangling-pointer risk.",
+        "transcript": "Each thread owns a private LIFO stack where allocating a frame is a single stack-pointer shift freed deterministically on return. The shared heap serves dynamic lifetimes via an allocator or GC, trading slower allocation, fragmentation, and leak or dangling-pointer risk.",
+        "pause_marked_text": "Each thread owns a private stack — | allocation is one pointer shift. | The shared heap supports dynamic lifetimes, | trading allocator overhead, | fragmentation, and leak risk.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Each thread owns a private LIFO stack where allocating a frame is a single stack-pointer shift freed deterministically on return. The shared heap serves dynamic lifetimes via an allocator or GC, trading slower allocation, fragmentation, and leak or dangling-pointer risk.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for stack vs. heap memory & fragmentation.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-csa-stack-heap-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Local variables live on each thread's fast call stack and vanish on return while dynamically allocated objects live on the shared heap where leaks or dangling pointers happen.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Each thread owns a private LIFO stack where allocating a frame is a single stack-pointer shift freed deterministically on return. The shared heap serves dynamic lifetimes via an allocator or GC, trading slower allocation, fragmentation, and leak or dangling-pointer risk.",
+        "learning_outcome": "Compress a weak draft on stack vs. heap memory & fragmentation into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-csa-stack-heap-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Memory check: Allocating a 16-megabyte buffer as a local stack array caused an immediate stack overflow on Linux's 8-megabyte default stack. Move it to a heap std::vector immediately.",
+        "transcript": "Memory check: Allocating a 16-megabyte buffer as a local stack array caused an immediate stack overflow on Linux's 8-megabyte default stack. Move it to a heap std::vector immediately.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Move the 16 MB buffer off the 8 MB thread stack into a heap-allocated std::vector immediately to stop the stack overflow.",
+        "learning_outcome": "Extract and summarize a spoken cue on stack vs. heap memory & fragmentation in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-linux-inodes-links",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-csa-linux",
+    "level_id": "placement-ready",
+    "title": "Linux Inodes, Permissions & Hard vs. Soft Links",
+    "summary": "Explain inode numbers, chmod octals, and hard link vs symlink deletion behavior.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-csa-stack-heap"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Wrong hard-link deletion rule + unsafe chmod 777 habit' in linux inodes, permissions & hard vs. soft links",
+      "Shadow and deliver a crisp 15–30s model for linux inodes, permissions & hard vs. soft links",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain inode numbers, chmod octals, and hard link vs symlink deletion behavior. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Deleting the original file always deletes the data even if a hard link points to it, and chmod 777 is safe for local scripts.",
+      "after": "A hard link adds another directory entry pointing to the same inode number, so file data survives until the last hard link is unlinked (within one filesystem). A symbolic link stores a path string and breaks if the target moves; use minimal permissions like 600 for private databases or 755 for scripts, never 777.",
+      "explanation": "Fixes 'Wrong hard-link deletion rule + unsafe chmod 777 habit' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-linux-inodes-links-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Deleting the original file always deletes the data even if a hard link points to it, and chmod 777 is safe for local scripts.",
+        "transcript": "Deleting the original file always deletes the data even if a hard link points to it, and chmod 777 is safe for local scripts.",
+        "slip_focus": "Wrong hard-link deletion rule + unsafe chmod 777 habit",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Wrong hard-link deletion rule + unsafe chmod 777 habit), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Wrong hard-link deletion rule + unsafe chmod 777 habit. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "A hard link adds another directory entry pointing to the same inode number, so file data survives until the last hard link is unlinked (within one filesystem). A symbolic link stores a path string and breaks if the target moves; use minimal permissions like 600 for private databases or 755 for scripts, never 777.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Wrong hard-link deletion rule + unsafe chmod 777 habit) in linux inodes, permissions & hard vs. soft links.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-linux-inodes-links-shadow",
+        "type": "shadowing",
+        "audio_text": "A hard link adds another directory entry pointing to the same inode number, so file data survives until the last hard link is unlinked (within one filesystem). A symbolic link stores a path string and breaks if the target moves; use minimal permissions like 600 for private databases or 755 for scripts, never 777.",
+        "transcript": "A hard link adds another directory entry pointing to the same inode number, so file data survives until the last hard link is unlinked (within one filesystem). A symbolic link stores a path string and breaks if the target moves; use minimal permissions like 600 for private databases or 755 for scripts, never 777.",
+        "pause_marked_text": "A hard link shares the same inode, | so data survives until the last link drops. | A symlink stores a path | and breaks if the target moves. | Use 600 or 755, never 777.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "A hard link adds another directory entry pointing to the same inode number, so file data survives until the last hard link is unlinked (within one filesystem). A symbolic link stores a path string and breaks if the target moves; use minimal permissions like 600 for private databases or 755 for scripts, never 777.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for linux inodes, permissions & hard vs. soft links.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-linux-inodes-links-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Linux files are tracked by inodes where hard links share the inode on the same partition and symlinks store paths, and permissions control owner, group, and others read-write-execute bits.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "A hard link adds another directory entry pointing to the same inode number, so file data survives until the last hard link is unlinked (within one filesystem). A symbolic link stores a path string and breaks if the target moves; use minimal permissions like 600 for private databases or 755 for scripts, never 777.",
+        "learning_outcome": "Compress a weak draft on linux inodes, permissions & hard vs. soft links into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-linux-inodes-links-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Security audit: The local SQLite database was created with world-readable 644 permissions on a shared lab PC. Enforce chmod 600 on database initialization so other campus accounts cannot read transcripts.",
+        "transcript": "Security audit: The local SQLite database was created with world-readable 644 permissions on a shared lab PC. Enforce chmod 600 on database initialization so other campus accounts cannot read transcripts.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Enforce chmod 600 on SQLite database creation so other users on shared campus lab machines cannot read learner data.",
+        "learning_outcome": "Extract and summarize a spoken cue on linux inodes, permissions & hard vs. soft links in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-linux-inodes-links-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Linux Inodes, Permissions & Hard vs. Soft Links'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Deleting the original file always deletes the data even if a hard link points to it, and chmod 777 is safe for local scripts."
+          },
+          {
+            "id": "b",
+            "label": "A hard link adds another directory entry pointing to the same inode number, so file data survives until the last hard link is unlinked (within one filesystem). A symbolic link stores a path string and breaks if the target moves; use minimal permissions like 600 for private databases or 755 for scripts, never 777."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Wrong hard-link deletion rule + unsafe chmod 777 habit' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in linux inodes, permissions & hard vs. soft links.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-linux-pipes-signals",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-csa-linux",
+    "level_id": "placement-ready",
+    "title": "Unix Pipes, Redirection & Process Signals",
+    "summary": "Explain stdin/stdout/stderr piping and SIGTERM graceful shutdown vs SIGKILL.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-linux-inodes-links"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Recommends SIGKILL (-9) over graceful SIGTERM' in unix pipes, redirection & process signals",
+      "Shadow and deliver a crisp 15–30s model for unix pipes, redirection & process signals",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain stdin/stdout/stderr piping and SIGTERM graceful shutdown vs SIGKILL. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "To stop a backend server cleanly on Linux you should always run kill -9 so it shuts down fastest.",
+      "after": "Unix pipes connect one command's stdout directly to the next command's stdin while keeping stderr separate for diagnostics. Always send SIGTERM (kill -15) first so servers flush SQLite transactions and close sockets cleanly; reserve uncatchable SIGKILL (-9) only for truly wedged processes.",
+      "explanation": "Fixes 'Recommends SIGKILL (-9) over graceful SIGTERM' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-linux-pipes-signals-slip",
+        "type": "spot_the_slip",
+        "audio_text": "To stop a backend server cleanly on Linux you should always run kill -9 so it shuts down fastest.",
+        "transcript": "To stop a backend server cleanly on Linux you should always run kill -9 so it shuts down fastest.",
+        "slip_focus": "Recommends SIGKILL (-9) over graceful SIGTERM",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Recommends SIGKILL (-9) over graceful SIGTERM), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Recommends SIGKILL (-9) over graceful SIGTERM. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Unix pipes connect one command's stdout directly to the next command's stdin while keeping stderr separate for diagnostics. Always send SIGTERM (kill -15) first so servers flush SQLite transactions and close sockets cleanly; reserve uncatchable SIGKILL (-9) only for truly wedged processes.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Recommends SIGKILL (-9) over graceful SIGTERM) in unix pipes, redirection & process signals.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-linux-pipes-signals-shadow",
+        "type": "shadowing",
+        "audio_text": "Unix pipes connect one command's stdout directly to the next command's stdin while keeping stderr separate for diagnostics. Always send SIGTERM (kill -15) first so servers flush SQLite transactions and close sockets cleanly; reserve uncatchable SIGKILL (-9) only for truly wedged processes.",
+        "transcript": "Unix pipes connect one command's stdout directly to the next command's stdin while keeping stderr separate for diagnostics. Always send SIGTERM (kill -15) first so servers flush SQLite transactions and close sockets cleanly; reserve uncatchable SIGKILL (-9) only for truly wedged processes.",
+        "pause_marked_text": "Unix pipes stream stdout to stdin | while keeping stderr separate. | Send SIGTERM first | so servers flush transactions cleanly; | reserve SIGKILL for hung processes.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Unix pipes connect one command's stdout directly to the next command's stdin while keeping stderr separate for diagnostics. Always send SIGTERM (kill -15) first so servers flush SQLite transactions and close sockets cleanly; reserve uncatchable SIGKILL (-9) only for truly wedged processes.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for unix pipes, redirection & process signals.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-linux-pipes-signals-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "In Linux you chain commands with pipes and redirect stderr with 2>&1, and SIGTERM lets an app run cleanup handlers while SIGKILL terminates it immediately without cleanup.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Unix pipes connect one command's stdout directly to the next command's stdin while keeping stderr separate for diagnostics. Always send SIGTERM (kill -15) first so servers flush SQLite transactions and close sockets cleanly; reserve uncatchable SIGKILL (-9) only for truly wedged processes.",
+        "learning_outcome": "Compress a weak draft on unix pipes, redirection & process signals into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-linux-pipes-signals-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Ops note: Our deploy script used kill -9 to restart uvicorn, occasionally leaving stale SQLite journal locks. Switch the restart hook to SIGTERM with a five-second graceful shutdown timeout.",
+        "transcript": "Ops note: Our deploy script used kill -9 to restart uvicorn, occasionally leaving stale SQLite journal locks. Switch the restart hook to SIGTERM with a five-second graceful shutdown timeout.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Replace kill -9 in the deploy restart hook with SIGTERM and a 5-second graceful timeout so SQLite closes cleanly.",
+        "learning_outcome": "Extract and summarize a spoken cue on unix pipes, redirection & process signals in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-linux-log-triage",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-csa-linux",
+    "level_id": "placement-ready",
+    "title": "Linux Shell Triage & Debugging Aloud",
+    "summary": "Narrate diagnosing CPU, disk, port conflicts, and logs with ss, df, ps, and grep.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-linux-pipes-signals"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Blind reboot instead of systematic port/disk/log triage' in linux shell triage & debugging aloud",
+      "Shadow and deliver a crisp 15–30s model for linux shell triage & debugging aloud",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Narrate diagnosing CPU, disk, port conflicts, and logs with ss, df, ps, and grep. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "If a Linux server won't start I usually just reboot the whole machine and hope the port opens up.",
+      "after": "Before restarting blindly, I isolate the symptom: check `ss -tulpn` for port conflicts, `df -h` for full disks, `ps aux` or `top` for runaway CPU/RAM, and `journalctl` or `grep -n` on logs to pinpoint the exact failing stack trace.",
+      "explanation": "Fixes 'Blind reboot instead of systematic port/disk/log triage' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-linux-log-triage-slip",
+        "type": "spot_the_slip",
+        "audio_text": "If a Linux server won't start I usually just reboot the whole machine and hope the port opens up.",
+        "transcript": "If a Linux server won't start I usually just reboot the whole machine and hope the port opens up.",
+        "slip_focus": "Blind reboot instead of systematic port/disk/log triage",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Blind reboot instead of systematic port/disk/log triage), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Blind reboot instead of systematic port/disk/log triage. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Before restarting blindly, I isolate the symptom: check `ss -tulpn` for port conflicts, `df -h` for full disks, `ps aux` or `top` for runaway CPU/RAM, and `journalctl` or `grep -n` on logs to pinpoint the exact failing stack trace.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Blind reboot instead of systematic port/disk/log triage) in linux shell triage & debugging aloud.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-linux-log-triage-shadow",
+        "type": "shadowing",
+        "audio_text": "Before restarting blindly, I isolate the symptom: check `ss -tulpn` for port conflicts, `df -h` for full disks, `ps aux` or `top` for runaway CPU/RAM, and `journalctl` or `grep -n` on logs to pinpoint the exact failing stack trace.",
+        "transcript": "Before restarting blindly, I isolate the symptom: check `ss -tulpn` for port conflicts, `df -h` for full disks, `ps aux` or `top` for runaway CPU/RAM, and `journalctl` or `grep -n` on logs to pinpoint the exact failing stack trace.",
+        "pause_marked_text": "Before rebooting blindly, | isolate the symptom: | ss for port conflicts, | df for full disks, | and journalctl or grep | to pinpoint the exact stack trace.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Before restarting blindly, I isolate the symptom: check `ss -tulpn` for port conflicts, `df -h` for full disks, `ps aux` or `top` for runaway CPU/RAM, and `journalctl` or `grep -n` on logs to pinpoint the exact failing stack trace.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for linux shell triage & debugging aloud.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-linux-log-triage-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "When a local server fails to bind or slows down on Linux you can check open ports with ss, free disk space with df, memory with free, and error lines in logs with grep.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Before restarting blindly, I isolate the symptom: check `ss -tulpn` for port conflicts, `df -h` for full disks, `ps aux` or `top` for runaway CPU/RAM, and `journalctl` or `grep -n` on logs to pinpoint the exact failing stack trace.",
+        "learning_outcome": "Compress a weak draft on linux shell triage & debugging aloud into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-linux-log-triage-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Lab alert: Prepped failed to start on port 8000 with Address Already in Use. Check which PID holds port 8000 with ss -tulpn, stop the stale process cleanly, and verify /api/health.",
+        "transcript": "Lab alert: Prepped failed to start on port 8000 with Address Already in Use. Check which PID holds port 8000 with ss -tulpn, stop the stale process cleanly, and verify /api/health.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Inspect port 8000 with ss -tulpn, stop the stale conflicting PID cleanly, and confirm /api/health returns OK.",
+        "learning_outcome": "Extract and summarize a spoken cue on linux shell triage & debugging aloud in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

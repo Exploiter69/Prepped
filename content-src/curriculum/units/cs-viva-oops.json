@@ -1,0 +1,918 @@
+[
+  {
+    "id": "cs-oop-encap-abstract",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-oops",
+    "level_id": "developing",
+    "title": "Encapsulation vs. Abstraction Without Car Clichés",
+    "summary": "Separate invariant protection from interface hiding using real software classes.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Textbook car cliché + blurs boundary between the two concepts' in encapsulation vs. abstraction without car clichés",
+      "Shadow and deliver a crisp 15–30s model for encapsulation vs. abstraction without car clichés",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Separate invariant protection from interface hiding using real software classes. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Encapsulation means private variables and abstraction is like driving a car without knowing how the engine works.",
+      "after": "Encapsulation protects an object's internal invariants—like preventing callers from setting negative FSRS stability directly. Abstraction hides engine complexity behind a clean behavioral contract, like a SpeechTranscriber interface swapping Vosk for Whisper without changing callers.",
+      "explanation": "Fixes 'Textbook car cliché + blurs boundary between the two concepts' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-oop-encap-abstract-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Encapsulation means private variables and abstraction is like driving a car without knowing how the engine works.",
+        "transcript": "Encapsulation means private variables and abstraction is like driving a car without knowing how the engine works.",
+        "slip_focus": "Textbook car cliché + blurs boundary between the two concepts",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Textbook car cliché + blurs boundary between the two concepts), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Textbook car cliché + blurs boundary between the two concepts. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Encapsulation protects an object's internal invariants—like preventing callers from setting negative FSRS stability directly. Abstraction hides engine complexity behind a clean behavioral contract, like a SpeechTranscriber interface swapping Vosk for Whisper without changing callers.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Textbook car cliché + blurs boundary between the two concepts) in encapsulation vs. abstraction without car clichés.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-encap-abstract-shadow",
+        "type": "shadowing",
+        "audio_text": "Encapsulation protects an object's internal invariants—like preventing callers from setting negative FSRS stability directly. Abstraction hides engine complexity behind a clean behavioral contract, like a SpeechTranscriber interface swapping Vosk for Whisper without changing callers.",
+        "transcript": "Encapsulation protects an object's internal invariants—like preventing callers from setting negative FSRS stability directly. Abstraction hides engine complexity behind a clean behavioral contract, like a SpeechTranscriber interface swapping Vosk for Whisper without changing callers.",
+        "pause_marked_text": "Encapsulation protects internal invariants | via controlled methods. | Abstraction hides implementation complexity | behind a clean contract, | like swapping Vosk for Whisper.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Encapsulation protects an object's internal invariants—like preventing callers from setting negative FSRS stability directly. Abstraction hides engine complexity behind a clean behavioral contract, like a SpeechTranscriber interface swapping Vosk for Whisper without changing callers.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for encapsulation vs. abstraction without car clichés.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-encap-abstract-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "In OOPS encapsulation bundles fields and methods privately so data stays valid, while abstraction exposes only what an object does through an interface instead of how it works.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Encapsulation protects an object's internal invariants—like preventing callers from setting negative FSRS stability directly. Abstraction hides engine complexity behind a clean behavioral contract, like a SpeechTranscriber interface swapping Vosk for Whisper without changing callers.",
+        "learning_outcome": "Compress a weak draft on encapsulation vs. abstraction without car clichés into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-encap-abstract-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "PR review note: The memory service exposes raw mutable list fields directly, letting callers bypass duplicate normalization. Make the storage list private and expose only an add_card method.",
+        "transcript": "PR review note: The memory service exposes raw mutable list fields directly, letting callers bypass duplicate normalization. Make the storage list private and expose only an add_card method.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Make the card list private and route all writes through add_card so duplicate normalization invariants cannot be bypassed.",
+        "learning_outcome": "Extract and summarize a spoken cue on encapsulation vs. abstraction without car clichés in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-encap-abstract-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Encapsulation vs. Abstraction Without Car Clichés'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Encapsulation means private variables and abstraction is like driving a car without knowing how the engine works."
+          },
+          {
+            "id": "b",
+            "label": "Encapsulation protects an object's internal invariants—like preventing callers from setting negative FSRS stability directly. Abstraction hides engine complexity behind a clean behavioral contract, like a SpeechTranscriber interface swapping Vosk for Whisper without changing callers."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Textbook car cliché + blurs boundary between the two concepts' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in encapsulation vs. abstraction without car clichés.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-oop-polymorphism-vtable",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-oops",
+    "level_id": "developing",
+    "title": "Runtime Polymorphism, Vtables & Virtual Destructors",
+    "summary": "Explain C++ vptr/vtable dispatch and why polymorphic base classes need virtual destructors.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-oop-encap-abstract"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Misses vtable mechanics + false return-type overloading claim' in runtime polymorphism, vtables & virtual destructors",
+      "Shadow and deliver a crisp 15–30s model for runtime polymorphism, vtables & virtual destructors",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain C++ vptr/vtable dispatch and why polymorphic base classes need virtual destructors. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Polymorphism is just function overloading and overriding, and changing return type alone counts as overloading.",
+      "after": "Compile-time polymorphism resolves overloaded signatures or templates with zero runtime cost; changing only return type is invalid. Runtime polymorphism dispatches virtual overrides via a per-class vtable and per-object vptr—and always requires a virtual base destructor to prevent derived memory leaks.",
+      "explanation": "Fixes 'Misses vtable mechanics + false return-type overloading claim' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-oop-polymorphism-vtable-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Polymorphism is just function overloading and overriding, and changing return type alone counts as overloading.",
+        "transcript": "Polymorphism is just function overloading and overriding, and changing return type alone counts as overloading.",
+        "slip_focus": "Misses vtable mechanics + false return-type overloading claim",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Misses vtable mechanics + false return-type overloading claim), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Misses vtable mechanics + false return-type overloading claim. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Compile-time polymorphism resolves overloaded signatures or templates with zero runtime cost; changing only return type is invalid. Runtime polymorphism dispatches virtual overrides via a per-class vtable and per-object vptr—and always requires a virtual base destructor to prevent derived memory leaks.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Misses vtable mechanics + false return-type overloading claim) in runtime polymorphism, vtables & virtual destructors.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-polymorphism-vtable-shadow",
+        "type": "shadowing",
+        "audio_text": "Compile-time polymorphism resolves overloaded signatures or templates with zero runtime cost; changing only return type is invalid. Runtime polymorphism dispatches virtual overrides via a per-class vtable and per-object vptr—and always requires a virtual base destructor to prevent derived memory leaks.",
+        "transcript": "Compile-time polymorphism resolves overloaded signatures or templates with zero runtime cost; changing only return type is invalid. Runtime polymorphism dispatches virtual overrides via a per-class vtable and per-object vptr—and always requires a virtual base destructor to prevent derived memory leaks.",
+        "pause_marked_text": "Runtime polymorphism dispatches overrides | via a per-class vtable | and per-object vptr. | Always declare a virtual base destructor | to avoid derived memory leaks.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Compile-time polymorphism resolves overloaded signatures or templates with zero runtime cost; changing only return type is invalid. Runtime polymorphism dispatches virtual overrides via a per-class vtable and per-object vptr—and always requires a virtual base destructor to prevent derived memory leaks.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for runtime polymorphism, vtables & virtual destructors.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-polymorphism-vtable-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "In C++ each class with virtual functions gets a vtable of function pointers and objects carry a hidden vptr so calling through a base pointer invokes the derived method at runtime.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Compile-time polymorphism resolves overloaded signatures or templates with zero runtime cost; changing only return type is invalid. Runtime polymorphism dispatches virtual overrides via a per-class vtable and per-object vptr—and always requires a virtual base destructor to prevent derived memory leaks.",
+        "learning_outcome": "Compress a weak draft on runtime polymorphism, vtables & virtual destructors into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-polymorphism-vtable-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "C++ review warning: Our AudioEngine base class has virtual methods but a non-virtual destructor, leaking derived buffer memory under AddressSanitizer. Mark ~AudioEngine virtual today.",
+        "transcript": "C++ review warning: Our AudioEngine base class has virtual methods but a non-virtual destructor, leaking derived buffer memory under AddressSanitizer. Mark ~AudioEngine virtual today.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Declare ~AudioEngine as virtual today so deleting derived engine instances via a base pointer stops leaking buffers.",
+        "learning_outcome": "Extract and summarize a spoken cue on runtime polymorphism, vtables & virtual destructors in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-oop-composition-diamond",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-oops",
+    "level_id": "developing",
+    "title": "Composition Over Inheritance & Diamond Problem",
+    "summary": "Defend injecting small collaborators over fragile hierarchies and explain MRO/virtual inheritance.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-oop-polymorphism-vtable"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Promotes fragile deep inheritance + ignores diamond ambiguity' in composition over inheritance & diamond problem",
+      "Shadow and deliver a crisp 15–30s model for composition over inheritance & diamond problem",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Defend injecting small collaborators over fragile hierarchies and explain MRO/virtual inheritance. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Deep inheritance trees reuse the most code, so inheriting from three base classes is always cleaner than composition.",
+      "after": "Deep inheritance tightly couples subclasses to parent internals and risks the Diamond Problem (solved via C++ virtual inheritance or Python C3 MRO). Composition injects small swappable helpers like Cache and RetryPolicy, keeping behavior modular and easy to mock in unit tests.",
+      "explanation": "Fixes 'Promotes fragile deep inheritance + ignores diamond ambiguity' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-oop-composition-diamond-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Deep inheritance trees reuse the most code, so inheriting from three base classes is always cleaner than composition.",
+        "transcript": "Deep inheritance trees reuse the most code, so inheriting from three base classes is always cleaner than composition.",
+        "slip_focus": "Promotes fragile deep inheritance + ignores diamond ambiguity",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Promotes fragile deep inheritance + ignores diamond ambiguity), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Promotes fragile deep inheritance + ignores diamond ambiguity. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Deep inheritance tightly couples subclasses to parent internals and risks the Diamond Problem (solved via C++ virtual inheritance or Python C3 MRO). Composition injects small swappable helpers like Cache and RetryPolicy, keeping behavior modular and easy to mock in unit tests.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Promotes fragile deep inheritance + ignores diamond ambiguity) in composition over inheritance & diamond problem.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-composition-diamond-shadow",
+        "type": "shadowing",
+        "audio_text": "Deep inheritance tightly couples subclasses to parent internals and risks the Diamond Problem (solved via C++ virtual inheritance or Python C3 MRO). Composition injects small swappable helpers like Cache and RetryPolicy, keeping behavior modular and easy to mock in unit tests.",
+        "transcript": "Deep inheritance tightly couples subclasses to parent internals and risks the Diamond Problem (solved via C++ virtual inheritance or Python C3 MRO). Composition injects small swappable helpers like Cache and RetryPolicy, keeping behavior modular and easy to mock in unit tests.",
+        "pause_marked_text": "Deep inheritance tightly couples subclasses | and risks diamond ambiguity. | Composition injects small swappable helpers | like Cache and RetryPolicy, | keeping unit tests clean.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Deep inheritance tightly couples subclasses to parent internals and risks the Diamond Problem (solved via C++ virtual inheritance or Python C3 MRO). Composition injects small swappable helpers like Cache and RetryPolicy, keeping behavior modular and easy to mock in unit tests.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for composition over inheritance & diamond problem.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-composition-diamond-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Instead of making five subclasses like CachedRetryHttpClient, composition puts cache and retry objects inside the client class so you can swap them cleanly without breaking subclasses.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Deep inheritance tightly couples subclasses to parent internals and risks the Diamond Problem (solved via C++ virtual inheritance or Python C3 MRO). Composition injects small swappable helpers like Cache and RetryPolicy, keeping behavior modular and easy to mock in unit tests.",
+        "learning_outcome": "Compress a weak draft on composition over inheritance & diamond problem into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-composition-diamond-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Refactor proposal: Our downloader hierarchy grew to six nested subclasses for retry, cache, and proxy combinations. Flatten it into one Downloader class taking injected RetryPolicy and Cache collaborators.",
+        "transcript": "Refactor proposal: Our downloader hierarchy grew to six nested subclasses for retry, cache, and proxy combinations. Flatten it into one Downloader class taking injected RetryPolicy and Cache collaborators.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Flatten the six nested downloader subclasses into one class using injected RetryPolicy and Cache collaborators.",
+        "learning_outcome": "Extract and summarize a spoken cue on composition over inheritance & diamond problem in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-oop-raii-smartptrs",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-oops",
+    "level_id": "developing",
+    "title": "C++ RAII, Smart Pointers & Python Mutable Defaults",
+    "summary": "Explain deterministic scope cleanup, unique_ptr vs shared_ptr/weak_ptr, and Python pitfalls.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-oop-composition-diamond"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Overuses shared_ptr (ignores cycles) + wrong Python mutable default behavior' in c++ raii, smart pointers & python mutable defaults",
+      "Shadow and deliver a crisp 15–30s model for c++ raii, smart pointers & python mutable defaults",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain deterministic scope cleanup, unique_ptr vs shared_ptr/weak_ptr, and Python pitfalls. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "In C++ you should use shared_ptr everywhere so you never worry about memory, and def f(x=[]) in Python creates a fresh list each call.",
+      "after": "C++ RAII ties heap memory, files, and locks to stack scope so destructors always clean up—even on exceptions. Default to zero-overhead std::unique_ptr, break shared_ptr cycles with std::weak_ptr, and in Python always use None instead of mutable default arguments like items=[].",
+      "explanation": "Fixes 'Overuses shared_ptr (ignores cycles) + wrong Python mutable default behavior' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-oop-raii-smartptrs-slip",
+        "type": "spot_the_slip",
+        "audio_text": "In C++ you should use shared_ptr everywhere so you never worry about memory, and def f(x=[]) in Python creates a fresh list each call.",
+        "transcript": "In C++ you should use shared_ptr everywhere so you never worry about memory, and def f(x=[]) in Python creates a fresh list each call.",
+        "slip_focus": "Overuses shared_ptr (ignores cycles) + wrong Python mutable default behavior",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Overuses shared_ptr (ignores cycles) + wrong Python mutable default behavior), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Overuses shared_ptr (ignores cycles) + wrong Python mutable default behavior. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "C++ RAII ties heap memory, files, and locks to stack scope so destructors always clean up—even on exceptions. Default to zero-overhead std::unique_ptr, break shared_ptr cycles with std::weak_ptr, and in Python always use None instead of mutable default arguments like items=[].",
+        "learning_outcome": "Diagnose and repair a spoken slip (Overuses shared_ptr (ignores cycles) + wrong Python mutable default behavior) in c++ raii, smart pointers & python mutable defaults.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-raii-smartptrs-shadow",
+        "type": "shadowing",
+        "audio_text": "C++ RAII ties heap memory, files, and locks to stack scope so destructors always clean up—even on exceptions. Default to zero-overhead std::unique_ptr, break shared_ptr cycles with std::weak_ptr, and in Python always use None instead of mutable default arguments like items=[].",
+        "transcript": "C++ RAII ties heap memory, files, and locks to stack scope so destructors always clean up—even on exceptions. Default to zero-overhead std::unique_ptr, break shared_ptr cycles with std::weak_ptr, and in Python always use None instead of mutable default arguments like items=[].",
+        "pause_marked_text": "C++ RAII ties resources to stack scope | so destructors always clean up. | Default to unique_ptr, | break shared_ptr cycles with weak_ptr, | and avoid mutable Python defaults.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "C++ RAII ties heap memory, files, and locks to stack scope so destructors always clean up—even on exceptions. Default to zero-overhead std::unique_ptr, break shared_ptr cycles with std::weak_ptr, and in Python always use None instead of mutable default arguments like items=[].",
+        "learning_outcome": "Shadow a 12-second model oral delivery for c++ raii, smart pointers & python mutable defaults.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-raii-smartptrs-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "RAII frees memory automatically when objects leave scope using unique_ptr or shared_ptr, and in Python default list parameters get shared across function calls if you don't use None.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "C++ RAII ties heap memory, files, and locks to stack scope so destructors always clean up—even on exceptions. Default to zero-overhead std::unique_ptr, break shared_ptr cycles with std::weak_ptr, and in Python always use None instead of mutable default arguments like items=[].",
+        "learning_outcome": "Compress a weak draft on c++ raii, smart pointers & python mutable defaults into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-raii-smartptrs-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Bug triage: Two sibling tree nodes held std::shared_ptr references to each other, leaking forty megabytes per request. Change the parent back-pointer to std::weak_ptr and verify with Valgrind.",
+        "transcript": "Bug triage: Two sibling tree nodes held std::shared_ptr references to each other, leaking forty megabytes per request. Change the parent back-pointer to std::weak_ptr and verify with Valgrind.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Change the tree node's parent back-pointer from shared_ptr to weak_ptr and verify zero leaks with Valgrind.",
+        "learning_outcome": "Extract and summarize a spoken cue on c++ raii, smart pointers & python mutable defaults in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-raii-smartptrs-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'C++ RAII, Smart Pointers & Python Mutable Defaults'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "In C++ you should use shared_ptr everywhere so you never worry about memory, and def f(x=[]) in Python creates a fresh list each call."
+          },
+          {
+            "id": "b",
+            "label": "C++ RAII ties heap memory, files, and locks to stack scope so destructors always clean up—even on exceptions. Default to zero-overhead std::unique_ptr, break shared_ptr cycles with std::weak_ptr, and in Python always use None instead of mutable default arguments like items=[]."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Overuses shared_ptr (ignores cycles) + wrong Python mutable default behavior' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in c++ raii, smart pointers & python mutable defaults.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-oop-solid-30s",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-oops",
+    "level_id": "developing",
+    "title": "SOLID Principles in Concrete Code",
+    "summary": "Summarize SRP, OCP, LSP, ISP, and DIP without abstract textbook buzzwords.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-oop-raii-smartptrs"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Caricatures SRP/OCP into over-engineering' in solid principles in concrete code",
+      "Shadow and deliver a crisp 15–30s model for solid principles in concrete code",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Summarize SRP, OCP, LSP, ISP, and DIP without abstract textbook buzzwords. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "SOLID means making every single method its own class and creating an interface for every single file.",
+      "after": "SRP gives a module one cohesive reason to change; OCP extends via plugins instead of editing switch chains; LSP ensures subtypes honor base contracts (unlike Square inheriting Rectangle); ISP avoids fat interfaces; DIP injects abstractions so business logic stays testable without live databases.",
+      "explanation": "Fixes 'Caricatures SRP/OCP into over-engineering' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-oop-solid-30s-slip",
+        "type": "spot_the_slip",
+        "audio_text": "SOLID means making every single method its own class and creating an interface for every single file.",
+        "transcript": "SOLID means making every single method its own class and creating an interface for every single file.",
+        "slip_focus": "Caricatures SRP/OCP into over-engineering",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Caricatures SRP/OCP into over-engineering), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Caricatures SRP/OCP into over-engineering. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "SRP gives a module one cohesive reason to change; OCP extends via plugins instead of editing switch chains; LSP ensures subtypes honor base contracts (unlike Square inheriting Rectangle); ISP avoids fat interfaces; DIP injects abstractions so business logic stays testable without live databases.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Caricatures SRP/OCP into over-engineering) in solid principles in concrete code.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-solid-30s-shadow",
+        "type": "shadowing",
+        "audio_text": "SRP gives a module one cohesive reason to change; OCP extends via plugins instead of editing switch chains; LSP ensures subtypes honor base contracts (unlike Square inheriting Rectangle); ISP avoids fat interfaces; DIP injects abstractions so business logic stays testable without live databases.",
+        "transcript": "SRP gives a module one cohesive reason to change; OCP extends via plugins instead of editing switch chains; LSP ensures subtypes honor base contracts (unlike Square inheriting Rectangle); ISP avoids fat interfaces; DIP injects abstractions so business logic stays testable without live databases.",
+        "pause_marked_text": "SRP: one reason to change. | OCP: extend via plugins. | LSP: honor base contracts. | ISP: keep interfaces narrow. | DIP: inject abstractions | for fast unit tests.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "SRP gives a module one cohesive reason to change; OCP extends via plugins instead of editing switch chains; LSP ensures subtypes honor base contracts (unlike Square inheriting Rectangle); ISP avoids fat interfaces; DIP injects abstractions so business logic stays testable without live databases.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for solid principles in concrete code.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-solid-30s-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "SOLID principles help keep code maintainable by separating concerns, extending through interfaces, avoiding broken subclass overrides like Square from Rectangle, and injecting dependencies.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "SRP gives a module one cohesive reason to change; OCP extends via plugins instead of editing switch chains; LSP ensures subtypes honor base contracts (unlike Square inheriting Rectangle); ISP avoids fat interfaces; DIP injects abstractions so business logic stays testable without live databases.",
+        "learning_outcome": "Compress a weak draft on solid principles in concrete code into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-solid-30s-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Architecture note: Our checkout service directly instantiates the Stripe HTTP client inside calculate_total, making offline unit tests impossible. Inject a PaymentGateway abstraction via the constructor.",
+        "transcript": "Architecture note: Our checkout service directly instantiates the Stripe HTTP client inside calculate_total, making offline unit tests impossible. Inject a PaymentGateway abstraction via the constructor.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Apply Dependency Inversion by injecting a PaymentGateway abstraction into checkout so unit tests run offline without Stripe.",
+        "learning_outcome": "Extract and summarize a spoken cue on solid principles in concrete code in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-oop-patterns-contrast",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-oops",
+    "level_id": "developing",
+    "title": "Design Patterns: Strategy, Observer, Adapter, Decorator",
+    "summary": "Contrast four high-frequency patterns and explain why Singleton is flagged in reviews.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-oop-solid-30s"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Defends Singleton global state + conflates Adapter with Decorator' in design patterns: strategy, observer, adapter, decorator",
+      "Shadow and deliver a crisp 15–30s model for design patterns: strategy, observer, adapter, decorator",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Contrast four high-frequency patterns and explain why Singleton is flagged in reviews. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Singleton is the best pattern for global database state, and Adapter and Decorator basically do the exact same wrapping.",
+      "after": "Strategy swaps algorithms behind one interface; Observer pushes state changes to subscribers; Adapter translates an incompatible API into what callers expect; Decorator layers extra behavior like logging onto the same interface. Avoid Singleton because hidden global state leaks across parallel tests.",
+      "explanation": "Fixes 'Defends Singleton global state + conflates Adapter with Decorator' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-oop-patterns-contrast-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Singleton is the best pattern for global database state, and Adapter and Decorator basically do the exact same wrapping.",
+        "transcript": "Singleton is the best pattern for global database state, and Adapter and Decorator basically do the exact same wrapping.",
+        "slip_focus": "Defends Singleton global state + conflates Adapter with Decorator",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Defends Singleton global state + conflates Adapter with Decorator), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Defends Singleton global state + conflates Adapter with Decorator. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Strategy swaps algorithms behind one interface; Observer pushes state changes to subscribers; Adapter translates an incompatible API into what callers expect; Decorator layers extra behavior like logging onto the same interface. Avoid Singleton because hidden global state leaks across parallel tests.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Defends Singleton global state + conflates Adapter with Decorator) in design patterns: strategy, observer, adapter, decorator.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-patterns-contrast-shadow",
+        "type": "shadowing",
+        "audio_text": "Strategy swaps algorithms behind one interface; Observer pushes state changes to subscribers; Adapter translates an incompatible API into what callers expect; Decorator layers extra behavior like logging onto the same interface. Avoid Singleton because hidden global state leaks across parallel tests.",
+        "transcript": "Strategy swaps algorithms behind one interface; Observer pushes state changes to subscribers; Adapter translates an incompatible API into what callers expect; Decorator layers extra behavior like logging onto the same interface. Avoid Singleton because hidden global state leaks across parallel tests.",
+        "pause_marked_text": "Strategy swaps algorithms; | Observer notifies subscribers. | Adapter translates an incompatible API, | while Decorator layers behavior | onto the exact same interface.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Strategy swaps algorithms behind one interface; Observer pushes state changes to subscribers; Adapter translates an incompatible API into what callers expect; Decorator layers extra behavior like logging onto the same interface. Avoid Singleton because hidden global state leaks across parallel tests.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for design patterns: strategy, observer, adapter, decorator.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-patterns-contrast-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Use Strategy to switch sorting or pricing rules, Adapter to wrap a third-party SDK with different method names, Decorator to add caching or retries, and dependency injection instead of Singleton.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Strategy swaps algorithms behind one interface; Observer pushes state changes to subscribers; Adapter translates an incompatible API into what callers expect; Decorator layers extra behavior like logging onto the same interface. Avoid Singleton because hidden global state leaks across parallel tests.",
+        "learning_outcome": "Compress a weak draft on design patterns: strategy, observer, adapter, decorator into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-oop-patterns-contrast-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Code review: Our legacy PDF library uses completely different method signatures from our ExportService interface. Wrap it in a small Adapter class instead of scattering library calls across five routes.",
+        "transcript": "Code review: Our legacy PDF library uses completely different method signatures from our ExportService interface. Wrap it in a small Adapter class instead of scattering library calls across five routes.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Wrap the legacy PDF library in a small Adapter class matching ExportService rather than leaking its API across five routes.",
+        "learning_outcome": "Extract and summarize a spoken cue on design patterns: strategy, observer, adapter, decorator in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

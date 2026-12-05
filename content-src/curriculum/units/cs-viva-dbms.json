@@ -1,0 +1,918 @@
+[
+  {
+    "id": "cs-db-acid-transactions",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-dbms",
+    "level_id": "developing",
+    "title": "ACID Properties & Crash Rollback",
+    "summary": "Explain Atomicity, Consistency, Isolation, and Durability without textbook robotic lists.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Robotic acronym dump + misses application role in Consistency' in acid properties & crash rollback",
+      "Shadow and deliver a crisp 15–30s model for acid properties & crash rollback",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain Atomicity, Consistency, Isolation, and Durability without textbook robotic lists. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "ACID stands for Atomicity Consistency Isolation Durability and the database automatically guarantees all four forever.",
+      "after": "Atomicity ensures a transaction commits completely or rolls back completely; Consistency preserves schema and app invariants; Isolation shields concurrent queries; Durability survives crashes via fsynced redo logs.",
+      "explanation": "Fixes 'Robotic acronym dump + misses application role in Consistency' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-db-acid-transactions-slip",
+        "type": "spot_the_slip",
+        "audio_text": "ACID stands for Atomicity Consistency Isolation Durability and the database automatically guarantees all four forever.",
+        "transcript": "ACID stands for Atomicity Consistency Isolation Durability and the database automatically guarantees all four forever.",
+        "slip_focus": "Robotic acronym dump + misses application role in Consistency",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Robotic acronym dump + misses application role in Consistency), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Robotic acronym dump + misses application role in Consistency. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Atomicity ensures a transaction commits completely or rolls back completely; Consistency preserves schema and app invariants; Isolation shields concurrent queries; Durability survives crashes via fsynced redo logs.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Robotic acronym dump + misses application role in Consistency) in acid properties & crash rollback.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-acid-transactions-shadow",
+        "type": "shadowing",
+        "audio_text": "Atomicity ensures a transaction commits completely or rolls back completely; Consistency preserves schema and app invariants; Isolation shields concurrent queries; Durability survives crashes via fsynced redo logs.",
+        "transcript": "Atomicity ensures a transaction commits completely or rolls back completely; Consistency preserves schema and app invariants; Isolation shields concurrent queries; Durability survives crashes via fsynced redo logs.",
+        "pause_marked_text": "Atomicity commits all or rolls back all; | Consistency preserves invariants; | Isolation shields concurrent queries; | Durability survives crashes | via fsynced redo logs.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Atomicity ensures a transaction commits completely or rolls back completely; Consistency preserves schema and app invariants; Isolation shields concurrent queries; Durability survives crashes via fsynced redo logs.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for acid properties & crash rollback.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-acid-transactions-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Transactions follow ACID so if something crashes halfway through a money transfer it rolls back and committed data is saved safely on disk even if power goes off.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Atomicity ensures a transaction commits completely or rolls back completely; Consistency preserves schema and app invariants; Isolation shields concurrent queries; Durability survives crashes via fsynced redo logs.",
+        "learning_outcome": "Compress a weak draft on acid properties & crash rollback into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-acid-transactions-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Code review alert: The backup restore endpoint updates three tables in separate auto-committed statements, leaving partial rows if table two fails. Wrap all three inserts in one explicit transaction.",
+        "transcript": "Code review alert: The backup restore endpoint updates three tables in separate auto-committed statements, leaving partial rows if table two fails. Wrap all three inserts in one explicit transaction.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Wrap all three backup-restore table inserts inside a single explicit database transaction so partial failures roll back atomically.",
+        "learning_outcome": "Extract and summarize a spoken cue on acid properties & crash rollback in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-acid-transactions-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'ACID Properties & Crash Rollback'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "ACID stands for Atomicity Consistency Isolation Durability and the database automatically guarantees all four forever."
+          },
+          {
+            "id": "b",
+            "label": "Atomicity ensures a transaction commits completely or rolls back completely; Consistency preserves schema and app invariants; Isolation shields concurrent queries; Durability survives crashes via fsynced redo logs."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Robotic acronym dump + misses application role in Consistency' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in acid properties & crash rollback.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-db-isolation-levels",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-dbms",
+    "level_id": "developing",
+    "title": "SQL Isolation Levels & Concurrency Anomalies",
+    "summary": "Map Read Committed, Repeatable Read, and Serializable to dirty, non-repeatable, and phantom reads.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-db-acid-transactions"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Ignores contention/abort cost of Serializable + omits anomalies' in sql isolation levels & concurrency anomalies",
+      "Shadow and deliver a crisp 15–30s model for sql isolation levels & concurrency anomalies",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Map Read Committed, Repeatable Read, and Serializable to dirty, non-repeatable, and phantom reads. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "We should just set every table to Serializable isolation so we never get any concurrency bugs at all.",
+      "after": "Read Committed blocks dirty reads but allows non-repeatable reads; Repeatable Read pins a snapshot to block non-repeatable reads; Serializable prevents phantoms and write skew at the cost of lock contention and retry aborts.",
+      "explanation": "Fixes 'Ignores contention/abort cost of Serializable + omits anomalies' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-db-isolation-levels-slip",
+        "type": "spot_the_slip",
+        "audio_text": "We should just set every table to Serializable isolation so we never get any concurrency bugs at all.",
+        "transcript": "We should just set every table to Serializable isolation so we never get any concurrency bugs at all.",
+        "slip_focus": "Ignores contention/abort cost of Serializable + omits anomalies",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Ignores contention/abort cost of Serializable + omits anomalies), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Ignores contention/abort cost of Serializable + omits anomalies. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Read Committed blocks dirty reads but allows non-repeatable reads; Repeatable Read pins a snapshot to block non-repeatable reads; Serializable prevents phantoms and write skew at the cost of lock contention and retry aborts.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Ignores contention/abort cost of Serializable + omits anomalies) in sql isolation levels & concurrency anomalies.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-isolation-levels-shadow",
+        "type": "shadowing",
+        "audio_text": "Read Committed blocks dirty reads but allows non-repeatable reads; Repeatable Read pins a snapshot to block non-repeatable reads; Serializable prevents phantoms and write skew at the cost of lock contention and retry aborts.",
+        "transcript": "Read Committed blocks dirty reads but allows non-repeatable reads; Repeatable Read pins a snapshot to block non-repeatable reads; Serializable prevents phantoms and write skew at the cost of lock contention and retry aborts.",
+        "pause_marked_text": "Read Committed blocks dirty reads; | Repeatable Read pins a snapshot; | Serializable blocks phantoms and write skew, | at the cost of contention | and retry aborts.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Read Committed blocks dirty reads but allows non-repeatable reads; Repeatable Read pins a snapshot to block non-repeatable reads; Serializable prevents phantoms and write skew at the cost of lock contention and retry aborts.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for sql isolation levels & concurrency anomalies.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-isolation-levels-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "There are four isolation levels in SQL and higher isolation prevents dirty reads, non-repeatable reads, and phantom reads, though most databases default to Read Committed because Serializable is slower.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Read Committed blocks dirty reads but allows non-repeatable reads; Repeatable Read pins a snapshot to block non-repeatable reads; Serializable prevents phantoms and write skew at the cost of lock contention and retry aborts.",
+        "learning_outcome": "Compress a weak draft on sql isolation levels & concurrency anomalies into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-isolation-levels-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Backend lead: Two users booked the last workshop seat simultaneously under Read Committed. Keep default Read Committed globally, but switch the booking query to an atomic conditional UPDATE with seats_left > 0.",
+        "transcript": "Backend lead: Two users booked the last workshop seat simultaneously under Read Committed. Keep default Read Committed globally, but switch the booking query to an atomic conditional UPDATE with seats_left > 0.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Keep Read Committed globally, but convert the seat-booking deduction to an atomic conditional UPDATE checking seats_left > 0.",
+        "learning_outcome": "Extract and summarize a spoken cue on sql isolation levels & concurrency anomalies in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-db-btree-leftmost",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-dbms",
+    "level_id": "developing",
+    "title": "B+ Tree Indexes & Leftmost Prefix Rule",
+    "summary": "Explain why databases pick B+ trees over hash indexes and how composite indexes match columns.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-db-isolation-levels"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'False hash-index default + violates leftmost prefix rule' in b+ tree indexes & leftmost prefix rule",
+      "Shadow and deliver a crisp 15–30s model for b+ tree indexes & leftmost prefix rule",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain why databases pick B+ trees over hash indexes and how composite indexes match columns. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Hash indexes are always O(1) so databases use hash indexes everywhere, and an index on (a, b) helps queries on b alone.",
+      "after": "Databases default to B+ trees because linked leaf nodes support O(log N) lookups AND fast range scans like BETWEEN and ORDER BY. On a composite index (a, b), keys sort left-to-right, so put equality columns before range columns—filtering only on b skips the index.",
+      "explanation": "Fixes 'False hash-index default + violates leftmost prefix rule' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-db-btree-leftmost-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Hash indexes are always O(1) so databases use hash indexes everywhere, and an index on (a, b) helps queries on b alone.",
+        "transcript": "Hash indexes are always O(1) so databases use hash indexes everywhere, and an index on (a, b) helps queries on b alone.",
+        "slip_focus": "False hash-index default + violates leftmost prefix rule",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (False hash-index default + violates leftmost prefix rule), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: False hash-index default + violates leftmost prefix rule. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Databases default to B+ trees because linked leaf nodes support O(log N) lookups AND fast range scans like BETWEEN and ORDER BY. On a composite index (a, b), keys sort left-to-right, so put equality columns before range columns—filtering only on b skips the index.",
+        "learning_outcome": "Diagnose and repair a spoken slip (False hash-index default + violates leftmost prefix rule) in b+ tree indexes & leftmost prefix rule.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-btree-leftmost-shadow",
+        "type": "shadowing",
+        "audio_text": "Databases default to B+ trees because linked leaf nodes support O(log N) lookups AND fast range scans like BETWEEN and ORDER BY. On a composite index (a, b), keys sort left-to-right, so put equality columns before range columns—filtering only on b skips the index.",
+        "transcript": "Databases default to B+ trees because linked leaf nodes support O(log N) lookups AND fast range scans like BETWEEN and ORDER BY. On a composite index (a, b), keys sort left-to-right, so put equality columns before range columns—filtering only on b skips the index.",
+        "pause_marked_text": "Databases default to B+ trees | for O(log N) lookups | AND fast range scans. | On composite index (a, b), | put equality columns first | before range columns.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Databases default to B+ trees because linked leaf nodes support O(log N) lookups AND fast range scans like BETWEEN and ORDER BY. On a composite index (a, b), keys sort left-to-right, so put equality columns before range columns—filtering only on b skips the index.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for b+ tree indexes & leftmost prefix rule.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-btree-leftmost-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "A B+ tree stores keys sorted in leaves so lookups and ranges are fast, and when you make a composite index on two columns the order of columns in WHERE matters because of leftmost prefix.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Databases default to B+ trees because linked leaf nodes support O(log N) lookups AND fast range scans like BETWEEN and ORDER BY. On a composite index (a, b), keys sort left-to-right, so put equality columns before range columns—filtering only on b skips the index.",
+        "learning_outcome": "Compress a weak draft on b+ tree indexes & leftmost prefix rule into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-btree-leftmost-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "DB audit: Our orders page query filters by status equals open and created_at descending, but the index is currently on (created_at, status). Flip the composite index to (status, created_at) and verify with EXPLAIN ANALYZE.",
+        "transcript": "DB audit: Our orders page query filters by status equals open and created_at descending, but the index is currently on (created_at, status). Flip the composite index to (status, created_at) and verify with EXPLAIN ANALYZE.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Flip the composite index from (created_at, status) to (status, created_at) for the equality-then-range query and verify via EXPLAIN ANALYZE.",
+        "learning_outcome": "Extract and summarize a spoken cue on b+ tree indexes & leftmost prefix rule in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-db-covering-write-cost",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-dbms",
+    "level_id": "developing",
+    "title": "Covering Indexes & Write Amplification",
+    "summary": "Balance index-only read speed against RAM bloat and slower INSERT/UPDATE writes.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-db-btree-leftmost"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Blind over-indexing + ignores write amplification and selectivity' in covering indexes & write amplification",
+      "Shadow and deliver a crisp 15–30s model for covering indexes & write amplification",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Balance index-only read speed against RAM bloat and slower INSERT/UPDATE writes. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Whenever a page feels slow, I just index every single column on the table so every query becomes super fast.",
+      "after": "A covering index includes every WHERE and SELECT column so the engine serves an index-only scan without touching heap pages. However, every extra index consumes RAM and slows INSERT, DELETE, and indexed UPDATE writes, so always verify selectivity with EXPLAIN ANALYZE.",
+      "explanation": "Fixes 'Blind over-indexing + ignores write amplification and selectivity' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-db-covering-write-cost-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Whenever a page feels slow, I just index every single column on the table so every query becomes super fast.",
+        "transcript": "Whenever a page feels slow, I just index every single column on the table so every query becomes super fast.",
+        "slip_focus": "Blind over-indexing + ignores write amplification and selectivity",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Blind over-indexing + ignores write amplification and selectivity), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Blind over-indexing + ignores write amplification and selectivity. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "A covering index includes every WHERE and SELECT column so the engine serves an index-only scan without touching heap pages. However, every extra index consumes RAM and slows INSERT, DELETE, and indexed UPDATE writes, so always verify selectivity with EXPLAIN ANALYZE.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Blind over-indexing + ignores write amplification and selectivity) in covering indexes & write amplification.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-covering-write-cost-shadow",
+        "type": "shadowing",
+        "audio_text": "A covering index includes every WHERE and SELECT column so the engine serves an index-only scan without touching heap pages. However, every extra index consumes RAM and slows INSERT, DELETE, and indexed UPDATE writes, so always verify selectivity with EXPLAIN ANALYZE.",
+        "transcript": "A covering index includes every WHERE and SELECT column so the engine serves an index-only scan without touching heap pages. However, every extra index consumes RAM and slows INSERT, DELETE, and indexed UPDATE writes, so always verify selectivity with EXPLAIN ANALYZE.",
+        "pause_marked_text": "A covering index enables | an index-only scan | without touching heap pages. | Yet every extra index slows writes | and bloats RAM — | always verify with EXPLAIN ANALYZE.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "A covering index includes every WHERE and SELECT column so the engine serves an index-only scan without touching heap pages. However, every extra index consumes RAM and slows INSERT, DELETE, and indexed UPDATE writes, so always verify selectivity with EXPLAIN ANALYZE.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for covering indexes & write amplification.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-covering-write-cost-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Indexes speed up reads and covering indexes avoid looking up the main table, but too many indexes slow down inserts and updates and waste disk and memory.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "A covering index includes every WHERE and SELECT column so the engine serves an index-only scan without touching heap pages. However, every extra index consumes RAM and slows INSERT, DELETE, and indexed UPDATE writes, so always verify selectivity with EXPLAIN ANALYZE.",
+        "learning_outcome": "Compress a weak draft on covering indexes & write amplification into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-covering-write-cost-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Production note: Our telemetry log table has nine indexes and insert latency tripled during peak lab hours. Drop the four unused indexes identified by pg_stat_user_indexes before Tuesday.",
+        "transcript": "Production note: Our telemetry log table has nine indexes and insert latency tripled during peak lab hours. Drop the four unused indexes identified by pg_stat_user_indexes before Tuesday.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Drop the four unused indexes on the telemetry table identified by pg_stat_user_indexes before Tuesday to cut insert latency.",
+        "learning_outcome": "Extract and summarize a spoken cue on covering indexes & write amplification in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-covering-write-cost-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Covering Indexes & Write Amplification'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Whenever a page feels slow, I just index every single column on the table so every query becomes super fast."
+          },
+          {
+            "id": "b",
+            "label": "A covering index includes every WHERE and SELECT column so the engine serves an index-only scan without touching heap pages. However, every extra index consumes RAM and slows INSERT, DELETE, and indexed UPDATE writes, so always verify selectivity with EXPLAIN ANALYZE."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Blind over-indexing + ignores write amplification and selectivity' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in covering indexes & write amplification.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-db-mvcc-wal",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-dbms",
+    "level_id": "developing",
+    "title": "MVCC Snapshots & Write-Ahead Logging",
+    "summary": "Explain non-blocking MVCC reads, sequential WAL durability, and VACUUM bloat.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-db-covering-write-cost"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Confuses WAL with error logs + ignores MVCC dead-tuple bloat' in mvcc snapshots & write-ahead logging",
+      "Shadow and deliver a crisp 15–30s model for mvcc snapshots & write-ahead logging",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain non-blocking MVCC reads, sequential WAL durability, and VACUUM bloat. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "WAL is just a debug error log file, and MVCC lets readers and writers run together with zero maintenance overhead.",
+      "after": "Write-Ahead Logging appends changes sequentially and fsyncs before modifying B-tree pages for fast crash recovery. MVCC keeps versioned row snapshots so readers never block writers, trading dead-tuple bloat that requires background VACUUM cleanup.",
+      "explanation": "Fixes 'Confuses WAL with error logs + ignores MVCC dead-tuple bloat' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-db-mvcc-wal-slip",
+        "type": "spot_the_slip",
+        "audio_text": "WAL is just a debug error log file, and MVCC lets readers and writers run together with zero maintenance overhead.",
+        "transcript": "WAL is just a debug error log file, and MVCC lets readers and writers run together with zero maintenance overhead.",
+        "slip_focus": "Confuses WAL with error logs + ignores MVCC dead-tuple bloat",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Confuses WAL with error logs + ignores MVCC dead-tuple bloat), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Confuses WAL with error logs + ignores MVCC dead-tuple bloat. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Write-Ahead Logging appends changes sequentially and fsyncs before modifying B-tree pages for fast crash recovery. MVCC keeps versioned row snapshots so readers never block writers, trading dead-tuple bloat that requires background VACUUM cleanup.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Confuses WAL with error logs + ignores MVCC dead-tuple bloat) in mvcc snapshots & write-ahead logging.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-mvcc-wal-shadow",
+        "type": "shadowing",
+        "audio_text": "Write-Ahead Logging appends changes sequentially and fsyncs before modifying B-tree pages for fast crash recovery. MVCC keeps versioned row snapshots so readers never block writers, trading dead-tuple bloat that requires background VACUUM cleanup.",
+        "transcript": "Write-Ahead Logging appends changes sequentially and fsyncs before modifying B-tree pages for fast crash recovery. MVCC keeps versioned row snapshots so readers never block writers, trading dead-tuple bloat that requires background VACUUM cleanup.",
+        "pause_marked_text": "Write-Ahead Logging appends sequentially | and fsyncs for crash recovery. | MVCC keeps row snapshots | so readers never block writers, | trading dead-tuple bloat | cleared by VACUUM.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Write-Ahead Logging appends changes sequentially and fsyncs before modifying B-tree pages for fast crash recovery. MVCC keeps versioned row snapshots so readers never block writers, trading dead-tuple bloat that requires background VACUUM cleanup.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for mvcc snapshots & write-ahead logging.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-mvcc-wal-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Databases write to WAL first so crashes don't lose committed data, and MVCC keeps old versions of rows so reads don't wait on write locks, though old versions have to be vacuumed.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Write-Ahead Logging appends changes sequentially and fsyncs before modifying B-tree pages for fast crash recovery. MVCC keeps versioned row snapshots so readers never block writers, trading dead-tuple bloat that requires background VACUUM cleanup.",
+        "learning_outcome": "Compress a weak draft on mvcc snapshots & write-ahead logging into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-mvcc-wal-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "DBA briefing: An analytics script left a transaction idle-in-transaction for eight hours, preventing autovacuum from reclaiming dead rows. Add a 5-minute idle_in_transaction_session_timeout today.",
+        "transcript": "DBA briefing: An analytics script left a transaction idle-in-transaction for eight hours, preventing autovacuum from reclaiming dead rows. Add a 5-minute idle_in_transaction_session_timeout today.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Configure a 5-minute idle_in_transaction_session_timeout today so long-idle queries cannot block autovacuum cleanup.",
+        "learning_outcome": "Extract and summarize a spoken cue on mvcc snapshots & write-ahead logging in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-db-normalization-nplus1",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-dbms",
+    "level_id": "developing",
+    "title": "Normalization, LEFT JOIN Traps & N+1 Queries",
+    "summary": "Explain 3NF vs denormalization, LEFT JOIN WHERE pitfalls, and fixing N+1 loops.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-db-mvcc-wal"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Ignores read-join trade-offs + misses N+1 query root cause' in normalization, left join traps & n+1 queries",
+      "Shadow and deliver a crisp 15–30s model for normalization, left join traps & n+1 queries",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain 3NF vs denormalization, LEFT JOIN WHERE pitfalls, and fixing N+1 loops. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "We normalize everything to BCNF always, and if an ORM query is slow we just upgrade the database server CPU.",
+      "after": "Normalizing to 3NF removes update anomalies, while selective denormalization trades write sync for faster read-heavy summaries. When ORMs fire 1 parent query plus N child queries in a loop, fix the N+1 bottleneck with an eager JOIN or batched IN-clause plus pagination.",
+      "explanation": "Fixes 'Ignores read-join trade-offs + misses N+1 query root cause' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-db-normalization-nplus1-slip",
+        "type": "spot_the_slip",
+        "audio_text": "We normalize everything to BCNF always, and if an ORM query is slow we just upgrade the database server CPU.",
+        "transcript": "We normalize everything to BCNF always, and if an ORM query is slow we just upgrade the database server CPU.",
+        "slip_focus": "Ignores read-join trade-offs + misses N+1 query root cause",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Ignores read-join trade-offs + misses N+1 query root cause), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Ignores read-join trade-offs + misses N+1 query root cause. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Normalizing to 3NF removes update anomalies, while selective denormalization trades write sync for faster read-heavy summaries. When ORMs fire 1 parent query plus N child queries in a loop, fix the N+1 bottleneck with an eager JOIN or batched IN-clause plus pagination.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Ignores read-join trade-offs + misses N+1 query root cause) in normalization, left join traps & n+1 queries.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-normalization-nplus1-shadow",
+        "type": "shadowing",
+        "audio_text": "Normalizing to 3NF removes update anomalies, while selective denormalization trades write sync for faster read-heavy summaries. When ORMs fire 1 parent query plus N child queries in a loop, fix the N+1 bottleneck with an eager JOIN or batched IN-clause plus pagination.",
+        "transcript": "Normalizing to 3NF removes update anomalies, while selective denormalization trades write sync for faster read-heavy summaries. When ORMs fire 1 parent query plus N child queries in a loop, fix the N+1 bottleneck with an eager JOIN or batched IN-clause plus pagination.",
+        "pause_marked_text": "Normalizing to 3NF removes update anomalies, | while selective denormalization speeds reads. | Fix N+1 ORM loops | with an eager JOIN | or batched IN-clause plus pagination.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Normalizing to 3NF removes update anomalies, while selective denormalization trades write sync for faster read-heavy summaries. When ORMs fire 1 parent query plus N child queries in a loop, fix the N+1 bottleneck with an eager JOIN or batched IN-clause plus pagination.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for normalization, left join traps & n+1 queries.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-normalization-nplus1-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "An N+1 problem happens when you fetch a list of items and then query inside a loop for each item's details, and also putting a filter on the right table in WHERE breaks a LEFT JOIN.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Normalizing to 3NF removes update anomalies, while selective denormalization trades write sync for faster read-heavy summaries. When ORMs fire 1 parent query plus N child queries in a loop, fix the N+1 bottleneck with an eager JOIN or batched IN-clause plus pagination.",
+        "learning_outcome": "Compress a weak draft on normalization, left join traps & n+1 queries into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-db-normalization-nplus1-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Backend alert: Loading fifty campus sessions triggered fifty-one SQL queries in our profiler. Replace the per-session turn lookup loop with one batched WHERE session_id IN query and add a query-count test.",
+        "transcript": "Backend alert: Loading fifty campus sessions triggered fifty-one SQL queries in our profiler. Replace the per-session turn lookup loop with one batched WHERE session_id IN query and add a query-count test.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Replace the per-session turn loop with a single batched WHERE session_id IN query and add a query-count regression test.",
+        "learning_outcome": "Extract and summarize a spoken cue on normalization, left join traps & n+1 queries in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

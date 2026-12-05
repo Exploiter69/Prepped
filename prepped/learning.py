@@ -14,7 +14,11 @@ from pydantic import BaseModel, Field, field_validator
 from prepped.database import connect_database
 
 DEFAULT_CURRICULUM_PATH = Path(__file__).resolve().parent.parent / "curriculum" / "curriculum.v1.json"
-EXERCISE_TYPES = {"choice", "ordering", "reflection", "short_response", "vocabulary", "listening", "pronunciation", "cloze_completion", "shadowing"}
+EXERCISE_TYPES = {
+    "choice", "ordering", "reflection", "short_response", "vocabulary",
+    "listening", "pronunciation", "cloze_completion", "shadowing",
+    "spot_the_slip", "rapid_rephrase", "listening_comprehension",
+}
 
 
 class CurriculumValidationError(ValueError):
@@ -162,6 +166,15 @@ def load_curriculum(path: Path = DEFAULT_CURRICULUM_PATH) -> dict[str, Any]:
             elif kind in {"pronunciation", "shadowing"}:
                 if not exercise.get("audio_text") or not exercise.get("transcript") or not exercise.get("guidance"):
                     raise CurriculumValidationError(f"{kind.title()} exercise {eid} needs playable audio, a text alternative, and self-review guidance.")
+            elif kind == "spot_the_slip":
+                if not exercise.get("audio_text") or not exercise.get("transcript") or not exercise.get("guidance") or not exercise.get("slip_focus"):
+                    raise CurriculumValidationError(f"Spot-the-slip exercise {eid} needs audio_text, transcript, slip_focus, and guidance.")
+            elif kind == "rapid_rephrase":
+                if not exercise.get("source_text") or not exercise.get("guidance"):
+                    raise CurriculumValidationError(f"Rapid-rephrase exercise {eid} needs source_text and guidance.")
+            elif kind == "listening_comprehension":
+                if not exercise.get("audio_text") or not exercise.get("transcript") or not exercise.get("guidance"):
+                    raise CurriculumValidationError(f"Listening-comprehension exercise {eid} needs audio_text, transcript, and guidance.")
             elif kind == "cloze_completion":
                 blanks = exercise.get("answer")
                 if (
@@ -356,16 +369,34 @@ def _feedback(exercise: dict[str, Any], answer: str | list[str], example_to_comp
         text = answer if isinstance(answer, str) else ""
         if exercise["type"] in {"pronunciation", "shadowing"} and not text:
             text = "Practice completed privately; no transcript or note was saved."
+        effective_example = exercise.get("example_to_compare") or example_to_compare
         result.update({"status": "saved_for_self_review", "original_response": text,
                        "guidance": exercise["guidance"],
-                       "example_to_compare": example_to_compare,
+                       "example_to_compare": effective_example,
                        "example_note": "An illustrative example only; it is not an automated correction or grade.",
                        "note": "This open response is saved as your work. Prepped does not automatically grade it."})
+        word_count = len(text.split()) if text and not text.startswith("Practice completed privately") else 0
         if exercise["type"] in {"pronunciation", "shadowing"}:
             result["measurement_note"] = (
                 "Listen-and-repeat practice only. Prepped does not measure pronunciation, accent, "
                 "phoneme accuracy, or speaking fluency."
             )
+            if exercise.get("pause_marked_text"):
+                result["pause_marked_text"] = exercise["pause_marked_text"]
+        elif exercise["type"] == "spot_the_slip":
+            result["slip_focus"] = exercise.get("slip_focus")
+            result["word_count"] = word_count
+            result["drill_check"] = (
+                f"Recorded {word_count} words. Compare your rewrite against the target fix: {exercise.get('slip_focus')}."
+            )
+        elif exercise["type"] == "rapid_rephrase":
+            result["word_count"] = word_count
+            target_sec = int(exercise.get("target_seconds") or 25)
+            concise_note = "Concise 2-sentence range (<=45 words)." if 10 <= word_count <= 45 else f"Aim for 15–42 words so it fits cleanly inside {target_sec} seconds."
+            result["drill_check"] = f"Rapid rephrase ({word_count} words) · {concise_note}"
+        elif exercise["type"] == "listening_comprehension":
+            result["word_count"] = word_count
+            result["drill_check"] = f"Action-item summary ({word_count} words). Verify you captured owner, action, and deadline/constraint."
     return result
 
 

@@ -1,0 +1,918 @@
+[
+  {
+    "id": "cs-cn-url-wireflow",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-cn",
+    "level_id": "developing",
+    "title": "URL-to-DOM End-to-End Wire-Flow",
+    "summary": "Trace browser cache, DNS, TCP, TLS 1.3, HTTP, and DOM render smoothly in 40s.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Skips DNS hierarchy, TCP handshake, TLS 1.3, and HTTP framing' in url-to-dom end-to-end wire-flow",
+      "Shadow and deliver a crisp 15–30s model for url-to-dom end-to-end wire-flow",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Trace browser cache, DNS, TCP, TLS 1.3, HTTP, and DOM render smoothly in 40s. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "When you type a URL, the browser calls the server IP and gets HTML back and displays the website.",
+      "after": "First, the browser resolves the domain via cached or recursive DNS; next, it opens a TCP 3-way handshake and 1-RTT TLS 1.3 session. Then it sends the HTTP request over the encrypted socket and parses the HTML, CSS, and JS response into the DOM and render tree.",
+      "explanation": "Fixes 'Skips DNS hierarchy, TCP handshake, TLS 1.3, and HTTP framing' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-cn-url-wireflow-slip",
+        "type": "spot_the_slip",
+        "audio_text": "When you type a URL, the browser calls the server IP and gets HTML back and displays the website.",
+        "transcript": "When you type a URL, the browser calls the server IP and gets HTML back and displays the website.",
+        "slip_focus": "Skips DNS hierarchy, TCP handshake, TLS 1.3, and HTTP framing",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Skips DNS hierarchy, TCP handshake, TLS 1.3, and HTTP framing), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Skips DNS hierarchy, TCP handshake, TLS 1.3, and HTTP framing. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "First, the browser resolves the domain via cached or recursive DNS; next, it opens a TCP 3-way handshake and 1-RTT TLS 1.3 session. Then it sends the HTTP request over the encrypted socket and parses the HTML, CSS, and JS response into the DOM and render tree.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Skips DNS hierarchy, TCP handshake, TLS 1.3, and HTTP framing) in url-to-dom end-to-end wire-flow.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-url-wireflow-shadow",
+        "type": "shadowing",
+        "audio_text": "First, the browser resolves the domain via cached or recursive DNS; next, it opens a TCP 3-way handshake and 1-RTT TLS 1.3 session. Then it sends the HTTP request over the encrypted socket and parses the HTML, CSS, and JS response into the DOM and render tree.",
+        "transcript": "First, the browser resolves the domain via cached or recursive DNS; next, it opens a TCP 3-way handshake and 1-RTT TLS 1.3 session. Then it sends the HTTP request over the encrypted socket and parses the HTML, CSS, and JS response into the DOM and render tree.",
+        "pause_marked_text": "First, resolve the domain via DNS; | next, open TCP | and 1-RTT TLS 1.3. | Then send the HTTP request | and parse the response | into the DOM and render tree.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "First, the browser resolves the domain via cached or recursive DNS; next, it opens a TCP 3-way handshake and 1-RTT TLS 1.3 session. Then it sends the HTTP request over the encrypted socket and parses the HTML, CSS, and JS response into the DOM and render tree.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for url-to-dom end-to-end wire-flow.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-url-wireflow-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Typing a URL looks up DNS from browser to OS to resolver, connects with TCP and HTTPS encryption, sends an HTTP request to the backend, and renders the returned HTML and JavaScript.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "First, the browser resolves the domain via cached or recursive DNS; next, it opens a TCP 3-way handshake and 1-RTT TLS 1.3 session. Then it sends the HTTP request over the encrypted socket and parses the HTML, CSS, and JS response into the DOM and render tree.",
+        "learning_outcome": "Compress a weak draft on url-to-dom end-to-end wire-flow into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-url-wireflow-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "On-call note: Users in Jaipur see a 400ms delay only on the first page load. Preconnect the API origin and increase DNS TTL from sixty seconds to ten minutes to cut cold-lookup latency.",
+        "transcript": "On-call note: Users in Jaipur see a 400ms delay only on the first page load. Preconnect the API origin and increase DNS TTL from sixty seconds to ten minutes to cut cold-lookup latency.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Add origin preconnect and raise DNS TTL from 60 seconds to 10 minutes to reduce cold first-load latency.",
+        "learning_outcome": "Extract and summarize a spoken cue on url-to-dom end-to-end wire-flow in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-url-wireflow-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'URL-to-DOM End-to-End Wire-Flow'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "When you type a URL, the browser calls the server IP and gets HTML back and displays the website."
+          },
+          {
+            "id": "b",
+            "label": "First, the browser resolves the domain via cached or recursive DNS; next, it opens a TCP 3-way handshake and 1-RTT TLS 1.3 session. Then it sends the HTTP request over the encrypted socket and parses the HTML, CSS, and JS response into the DOM and render tree."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Skips DNS hierarchy, TCP handshake, TLS 1.3, and HTTP framing' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in url-to-dom end-to-end wire-flow.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-cn-tcp-handshake",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-cn",
+    "level_id": "developing",
+    "title": "TCP 3-Way Handshake, Teardown & TIME_WAIT",
+    "summary": "Walk through SYN/SYN-ACK/ACK, 4-step FIN teardown, and why TIME_WAIT exists.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-cn-url-wireflow"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Wrong teardown count + calls TIME_WAIT a bug' in tcp 3-way handshake, teardown & time_wait",
+      "Shadow and deliver a crisp 15–30s model for tcp 3-way handshake, teardown & time_wait",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Walk through SYN/SYN-ACK/ACK, 4-step FIN teardown, and why TIME_WAIT exists. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "TCP connects with three messages and closes immediately in one step, and TIME_WAIT is just a kernel bug.",
+      "after": "TCP opens full-duplex connections via SYN, SYN-ACK, and ACK, and closes each direction separately with a 4-step FIN/ACK handshake. The active closer stays in TIME_WAIT for 2×MSL so delayed duplicate packets cannot corrupt a reused port and to re-ACK if the final ACK drops.",
+      "explanation": "Fixes 'Wrong teardown count + calls TIME_WAIT a bug' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-cn-tcp-handshake-slip",
+        "type": "spot_the_slip",
+        "audio_text": "TCP connects with three messages and closes immediately in one step, and TIME_WAIT is just a kernel bug.",
+        "transcript": "TCP connects with three messages and closes immediately in one step, and TIME_WAIT is just a kernel bug.",
+        "slip_focus": "Wrong teardown count + calls TIME_WAIT a bug",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Wrong teardown count + calls TIME_WAIT a bug), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Wrong teardown count + calls TIME_WAIT a bug. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "TCP opens full-duplex connections via SYN, SYN-ACK, and ACK, and closes each direction separately with a 4-step FIN/ACK handshake. The active closer stays in TIME_WAIT for 2×MSL so delayed duplicate packets cannot corrupt a reused port and to re-ACK if the final ACK drops.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Wrong teardown count + calls TIME_WAIT a bug) in tcp 3-way handshake, teardown & time_wait.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-tcp-handshake-shadow",
+        "type": "shadowing",
+        "audio_text": "TCP opens full-duplex connections via SYN, SYN-ACK, and ACK, and closes each direction separately with a 4-step FIN/ACK handshake. The active closer stays in TIME_WAIT for 2×MSL so delayed duplicate packets cannot corrupt a reused port and to re-ACK if the final ACK drops.",
+        "transcript": "TCP opens full-duplex connections via SYN, SYN-ACK, and ACK, and closes each direction separately with a 4-step FIN/ACK handshake. The active closer stays in TIME_WAIT for 2×MSL so delayed duplicate packets cannot corrupt a reused port and to re-ACK if the final ACK drops.",
+        "pause_marked_text": "TCP opens via SYN, SYN-ACK, ACK, | and closes via 4-step FIN/ACK. | TIME_WAIT lasts 2×MSL | so delayed duplicates cannot corrupt | a freshly reused port.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "TCP opens full-duplex connections via SYN, SYN-ACK, and ACK, and closes each direction separately with a 4-step FIN/ACK handshake. The active closer stays in TIME_WAIT for 2×MSL so delayed duplicate packets cannot corrupt a reused port and to re-ACK if the final ACK drops.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for tcp 3-way handshake, teardown & time_wait.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-tcp-handshake-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "In TCP three-way handshake client sends SYN server replies SYN-ACK client sends ACK, and when closing it takes four packets and waits in TIME_WAIT before freeing the port.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "TCP opens full-duplex connections via SYN, SYN-ACK, and ACK, and closes each direction separately with a 4-step FIN/ACK handshake. The active closer stays in TIME_WAIT for 2×MSL so delayed duplicate packets cannot corrupt a reused port and to re-ACK if the final ACK drops.",
+        "learning_outcome": "Compress a weak draft on tcp 3-way handshake, teardown & time_wait into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-tcp-handshake-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "SRE alert: Our load generator exhausted ephemeral ports because it opened a brand-new TCP connection per request, piling up 28,000 TIME_WAIT sockets. Enable HTTP keep-alive connection pooling immediately.",
+        "transcript": "SRE alert: Our load generator exhausted ephemeral ports because it opened a brand-new TCP connection per request, piling up 28,000 TIME_WAIT sockets. Enable HTTP keep-alive connection pooling immediately.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Enable HTTP keep-alive connection pooling in the client to stop ephemeral port exhaustion from 28,000 TIME_WAIT sockets.",
+        "learning_outcome": "Extract and summarize a spoken cue on tcp 3-way handshake, teardown & time_wait in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-cn-tcp-udp-congestion",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-cn",
+    "level_id": "developing",
+    "title": "TCP vs. UDP & Flow vs. Congestion Control",
+    "summary": "Contrast rwnd vs cwnd and justify UDP for live voice, video, and QUIC.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-cn-tcp-handshake"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Dismisses UDP + conflates flow control with congestion control' in tcp vs. udp & flow vs. congestion control",
+      "Shadow and deliver a crisp 15–30s model for tcp vs. udp & flow vs. congestion control",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Contrast rwnd vs cwnd and justify UDP for live voice, video, and QUIC. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "UDP is unreliable and outdated, while TCP flow control and congestion control are basically the same window.",
+      "after": "TCP flow control protects the receiver via rwnd, while congestion control protects network routers via cwnd (bounded by min(rwnd, cwnd)). Live voice and video choose UDP because TCP retransmitting one stale packet stalls newer frames, whereas dropping a frame preserves real-time fluidity.",
+      "explanation": "Fixes 'Dismisses UDP + conflates flow control with congestion control' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-cn-tcp-udp-congestion-slip",
+        "type": "spot_the_slip",
+        "audio_text": "UDP is unreliable and outdated, while TCP flow control and congestion control are basically the same window.",
+        "transcript": "UDP is unreliable and outdated, while TCP flow control and congestion control are basically the same window.",
+        "slip_focus": "Dismisses UDP + conflates flow control with congestion control",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Dismisses UDP + conflates flow control with congestion control), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Dismisses UDP + conflates flow control with congestion control. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "TCP flow control protects the receiver via rwnd, while congestion control protects network routers via cwnd (bounded by min(rwnd, cwnd)). Live voice and video choose UDP because TCP retransmitting one stale packet stalls newer frames, whereas dropping a frame preserves real-time fluidity.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Dismisses UDP + conflates flow control with congestion control) in tcp vs. udp & flow vs. congestion control.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-tcp-udp-congestion-shadow",
+        "type": "shadowing",
+        "audio_text": "TCP flow control protects the receiver via rwnd, while congestion control protects network routers via cwnd (bounded by min(rwnd, cwnd)). Live voice and video choose UDP because TCP retransmitting one stale packet stalls newer frames, whereas dropping a frame preserves real-time fluidity.",
+        "transcript": "TCP flow control protects the receiver via rwnd, while congestion control protects network routers via cwnd (bounded by min(rwnd, cwnd)). Live voice and video choose UDP because TCP retransmitting one stale packet stalls newer frames, whereas dropping a frame preserves real-time fluidity.",
+        "pause_marked_text": "Flow control protects the receiver via rwnd; | congestion control protects routers via cwnd. | Live audio chooses UDP | because stalling for one lost packet | ruins real-time flow.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "TCP flow control protects the receiver via rwnd, while congestion control protects network routers via cwnd (bounded by min(rwnd, cwnd)). Live voice and video choose UDP because TCP retransmitting one stale packet stalls newer frames, whereas dropping a frame preserves real-time fluidity.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for tcp vs. udp & flow vs. congestion control.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-tcp-udp-congestion-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "TCP guarantees ordered packets using acknowledgements and windows while UDP has tiny headers without retries so live video calls, gaming, and DNS prefer UDP over TCP.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "TCP flow control protects the receiver via rwnd, while congestion control protects network routers via cwnd (bounded by min(rwnd, cwnd)). Live voice and video choose UDP because TCP retransmitting one stale packet stalls newer frames, whereas dropping a frame preserves real-time fluidity.",
+        "learning_outcome": "Compress a weak draft on tcp vs. udp & flow vs. congestion control into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-tcp-udp-congestion-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Voice team note: Live audio streaming over TCP stalled for two seconds on campus 4G whenever packet loss hit two percent. Migrate real-time audio chunks to WebRTC over UDP with jitter buffering.",
+        "transcript": "Voice team note: Live audio streaming over TCP stalled for two seconds on campus 4G whenever packet loss hit two percent. Migrate real-time audio chunks to WebRTC over UDP with jitter buffering.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Migrate real-time audio streaming from TCP to WebRTC over UDP with jitter buffering to eliminate 4G packet-loss stalls.",
+        "learning_outcome": "Extract and summarize a spoken cue on tcp vs. udp & flow vs. congestion control in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-cn-http2-http3",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-cn",
+    "level_id": "developing",
+    "title": "HTTP/1.1 vs. HTTP/2 vs. HTTP/3 (QUIC)",
+    "summary": "Separate L7 HTTP/1.1 blocking from L4 TCP blocking in HTTP/2 and QUIC's fix.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-cn-tcp-udp-congestion"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Misses TCP-layer head-of-line blocking in HTTP/2' in http/1.1 vs. http/2 vs. http/3 (quic)",
+      "Shadow and deliver a crisp 15–30s model for http/1.1 vs. http/2 vs. http/3 (quic)",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Separate L7 HTTP/1.1 blocking from L4 TCP blocking in HTTP/2 and QUIC's fix. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "HTTP/2 completely fixed head-of-line blocking forever, so HTTP/3 is just a minor version bump.",
+      "after": "HTTP/2 fixed HTTP/1.1's application blocking via multiplexed binary streams over one TCP socket, yet a single lost TCP packet still stalls all streams on lossy mobile networks. HTTP/3 runs QUIC over UDP so each stream recovers packet loss independently and survives Wi-Fi to 5G switches.",
+      "explanation": "Fixes 'Misses TCP-layer head-of-line blocking in HTTP/2' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-cn-http2-http3-slip",
+        "type": "spot_the_slip",
+        "audio_text": "HTTP/2 completely fixed head-of-line blocking forever, so HTTP/3 is just a minor version bump.",
+        "transcript": "HTTP/2 completely fixed head-of-line blocking forever, so HTTP/3 is just a minor version bump.",
+        "slip_focus": "Misses TCP-layer head-of-line blocking in HTTP/2",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Misses TCP-layer head-of-line blocking in HTTP/2), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Misses TCP-layer head-of-line blocking in HTTP/2. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "HTTP/2 fixed HTTP/1.1's application blocking via multiplexed binary streams over one TCP socket, yet a single lost TCP packet still stalls all streams on lossy mobile networks. HTTP/3 runs QUIC over UDP so each stream recovers packet loss independently and survives Wi-Fi to 5G switches.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Misses TCP-layer head-of-line blocking in HTTP/2) in http/1.1 vs. http/2 vs. http/3 (quic).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-http2-http3-shadow",
+        "type": "shadowing",
+        "audio_text": "HTTP/2 fixed HTTP/1.1's application blocking via multiplexed binary streams over one TCP socket, yet a single lost TCP packet still stalls all streams on lossy mobile networks. HTTP/3 runs QUIC over UDP so each stream recovers packet loss independently and survives Wi-Fi to 5G switches.",
+        "transcript": "HTTP/2 fixed HTTP/1.1's application blocking via multiplexed binary streams over one TCP socket, yet a single lost TCP packet still stalls all streams on lossy mobile networks. HTTP/3 runs QUIC over UDP so each stream recovers packet loss independently and survives Wi-Fi to 5G switches.",
+        "pause_marked_text": "HTTP/2 multiplexes streams | over one TCP socket, | yet one lost TCP packet | stalls all streams. | HTTP/3 uses QUIC over UDP | for independent stream recovery.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "HTTP/2 fixed HTTP/1.1's application blocking via multiplexed binary streams over one TCP socket, yet a single lost TCP packet still stalls all streams on lossy mobile networks. HTTP/3 runs QUIC over UDP so each stream recovers packet loss independently and survives Wi-Fi to 5G switches.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for http/1.1 vs. http/2 vs. http/3 (quic).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-http2-http3-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "HTTP/1.1 opens six connections, HTTP/2 multiplexes over one TCP connection with header compression, and HTTP/3 uses QUIC over UDP so dropped packets don't block other streams.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "HTTP/2 fixed HTTP/1.1's application blocking via multiplexed binary streams over one TCP socket, yet a single lost TCP packet still stalls all streams on lossy mobile networks. HTTP/3 runs QUIC over UDP so each stream recovers packet loss independently and survives Wi-Fi to 5G switches.",
+        "learning_outcome": "Compress a weak draft on http/1.1 vs. http/2 vs. http/3 (quic) into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-http2-http3-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Edge update: Mobile users switching from hostel Wi-Fi to 5G drop mid-upload on HTTP/2. Enable HTTP/3 QUIC on Cloudflare edge while keeping HTTP/2 fallback for strict corporate firewalls.",
+        "transcript": "Edge update: Mobile users switching from hostel Wi-Fi to 5G drop mid-upload on HTTP/2. Enable HTTP/3 QUIC on Cloudflare edge while keeping HTTP/2 fallback for strict corporate firewalls.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Enable HTTP/3 QUIC at the edge for seamless Wi-Fi-to-5G connection migration while keeping HTTP/2 fallback for restricted firewalls.",
+        "learning_outcome": "Extract and summarize a spoken cue on http/1.1 vs. http/2 vs. http/3 (quic) in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-http2-http3-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'HTTP/1.1 vs. HTTP/2 vs. HTTP/3 (QUIC)'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "HTTP/2 completely fixed head-of-line blocking forever, so HTTP/3 is just a minor version bump."
+          },
+          {
+            "id": "b",
+            "label": "HTTP/2 fixed HTTP/1.1's application blocking via multiplexed binary streams over one TCP socket, yet a single lost TCP packet still stalls all streams on lossy mobile networks. HTTP/3 runs QUIC over UDP so each stream recovers packet loss independently and survives Wi-Fi to 5G switches."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Misses TCP-layer head-of-line blocking in HTTP/2' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in http/1.1 vs. http/2 vs. http/3 (quic).",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-cn-tls13-https",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-cn",
+    "level_id": "developing",
+    "title": "HTTPS / TLS 1.3 & Asymmetric vs. Symmetric Crypto",
+    "summary": "Explain 1-RTT key exchange, CA certificates, and why bulk HTTP uses symmetric keys.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-cn-http2-http3"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'False claim that bulk HTTP uses slow asymmetric RSA' in https / tls 1.3 & asymmetric vs. symmetric crypto",
+      "Shadow and deliver a crisp 15–30s model for https / tls 1.3 & asymmetric vs. symmetric crypto",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain 1-RTT key exchange, CA certificates, and why bulk HTTP uses symmetric keys. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "HTTPS encrypts every single web page using RSA public-key encryption because asymmetric crypto is the fastest.",
+      "after": "In TLS 1.3, the client and server exchange ephemeral Diffie-Hellman key shares and verify the server's CA-signed X.509 certificate in 1 RTT. Once authenticated, both derive a shared symmetric AES-GCM or ChaCha20 key because symmetric crypto is orders of magnitude faster for bulk traffic.",
+      "explanation": "Fixes 'False claim that bulk HTTP uses slow asymmetric RSA' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-cn-tls13-https-slip",
+        "type": "spot_the_slip",
+        "audio_text": "HTTPS encrypts every single web page using RSA public-key encryption because asymmetric crypto is the fastest.",
+        "transcript": "HTTPS encrypts every single web page using RSA public-key encryption because asymmetric crypto is the fastest.",
+        "slip_focus": "False claim that bulk HTTP uses slow asymmetric RSA",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (False claim that bulk HTTP uses slow asymmetric RSA), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: False claim that bulk HTTP uses slow asymmetric RSA. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "In TLS 1.3, the client and server exchange ephemeral Diffie-Hellman key shares and verify the server's CA-signed X.509 certificate in 1 RTT. Once authenticated, both derive a shared symmetric AES-GCM or ChaCha20 key because symmetric crypto is orders of magnitude faster for bulk traffic.",
+        "learning_outcome": "Diagnose and repair a spoken slip (False claim that bulk HTTP uses slow asymmetric RSA) in https / tls 1.3 & asymmetric vs. symmetric crypto.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-tls13-https-shadow",
+        "type": "shadowing",
+        "audio_text": "In TLS 1.3, the client and server exchange ephemeral Diffie-Hellman key shares and verify the server's CA-signed X.509 certificate in 1 RTT. Once authenticated, both derive a shared symmetric AES-GCM or ChaCha20 key because symmetric crypto is orders of magnitude faster for bulk traffic.",
+        "transcript": "In TLS 1.3, the client and server exchange ephemeral Diffie-Hellman key shares and verify the server's CA-signed X.509 certificate in 1 RTT. Once authenticated, both derive a shared symmetric AES-GCM or ChaCha20 key because symmetric crypto is orders of magnitude faster for bulk traffic.",
+        "pause_marked_text": "TLS 1.3 exchanges Diffie-Hellman key shares | and verifies the CA-signed certificate | in one round-trip. | Bulk traffic switches to symmetric AES | for high speed.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "In TLS 1.3, the client and server exchange ephemeral Diffie-Hellman key shares and verify the server's CA-signed X.509 certificate in 1 RTT. Once authenticated, both derive a shared symmetric AES-GCM or ChaCha20 key because symmetric crypto is orders of magnitude faster for bulk traffic.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for https / tls 1.3 & asymmetric vs. symmetric crypto.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-tls13-https-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "During an HTTPS handshake the browser checks the SSL certificate from a trusted authority and agrees on a secret session key so the rest of the HTTP traffic stays encrypted.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "In TLS 1.3, the client and server exchange ephemeral Diffie-Hellman key shares and verify the server's CA-signed X.509 certificate in 1 RTT. Once authenticated, both derive a shared symmetric AES-GCM or ChaCha20 key because symmetric crypto is orders of magnitude faster for bulk traffic.",
+        "learning_outcome": "Compress a weak draft on https / tls 1.3 & asymmetric vs. symmetric crypto into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-tls13-https-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Security check: Our staging reverse proxy still negotiates legacy TLS 1.1 with weak ciphers. Enforce TLS 1.2 minimum with TLS 1.3 preferred and renew the Let's Encrypt certificate automatically.",
+        "transcript": "Security check: Our staging reverse proxy still negotiates legacy TLS 1.1 with weak ciphers. Enforce TLS 1.2 minimum with TLS 1.3 preferred and renew the Let's Encrypt certificate automatically.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Enforce TLS 1.2+ with TLS 1.3 preferred on staging and configure automated certificate renewal.",
+        "learning_outcome": "Extract and summarize a spoken cue on https / tls 1.3 & asymmetric vs. symmetric crypto in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-cn-auth-cors",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-cn",
+    "level_id": "developing",
+    "title": "Sessions vs. JWTs & CORS Preflight",
+    "summary": "Compare instant session revocation, stateless JWT trade-offs, HttpOnly cookies, and CORS.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-cn-tls13-https"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Recommends insecure localStorage + thinks CORS blocks curl' in sessions vs. jwts & cors preflight",
+      "Shadow and deliver a crisp 15–30s model for sessions vs. jwts & cors preflight",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Compare instant session revocation, stateless JWT trade-offs, HttpOnly cookies, and CORS. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "JWT stored in localStorage is always better than cookies, and CORS stops hackers using curl from calling your API.",
+      "after": "Stateful HttpOnly session cookies backed by Redis allow instant logout and ban revocation, whereas stateless JWTs skip DB lookups but need a denylist to revoke early—and never belong in localStorage due to XSS. CORS is strictly browser-enforced; non-simple JSON requests trigger an OPTIONS preflight first.",
+      "explanation": "Fixes 'Recommends insecure localStorage + thinks CORS blocks curl' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-cn-auth-cors-slip",
+        "type": "spot_the_slip",
+        "audio_text": "JWT stored in localStorage is always better than cookies, and CORS stops hackers using curl from calling your API.",
+        "transcript": "JWT stored in localStorage is always better than cookies, and CORS stops hackers using curl from calling your API.",
+        "slip_focus": "Recommends insecure localStorage + thinks CORS blocks curl",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Recommends insecure localStorage + thinks CORS blocks curl), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Recommends insecure localStorage + thinks CORS blocks curl. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Stateful HttpOnly session cookies backed by Redis allow instant logout and ban revocation, whereas stateless JWTs skip DB lookups but need a denylist to revoke early—and never belong in localStorage due to XSS. CORS is strictly browser-enforced; non-simple JSON requests trigger an OPTIONS preflight first.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Recommends insecure localStorage + thinks CORS blocks curl) in sessions vs. jwts & cors preflight.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-auth-cors-shadow",
+        "type": "shadowing",
+        "audio_text": "Stateful HttpOnly session cookies backed by Redis allow instant logout and ban revocation, whereas stateless JWTs skip DB lookups but need a denylist to revoke early—and never belong in localStorage due to XSS. CORS is strictly browser-enforced; non-simple JSON requests trigger an OPTIONS preflight first.",
+        "transcript": "Stateful HttpOnly session cookies backed by Redis allow instant logout and ban revocation, whereas stateless JWTs skip DB lookups but need a denylist to revoke early—and never belong in localStorage due to XSS. CORS is strictly browser-enforced; non-simple JSON requests trigger an OPTIONS preflight first.",
+        "pause_marked_text": "HttpOnly session cookies | give instant revocation; | stateless JWTs skip DB lookups | but cannot revoke early without state. | CORS is browser-enforced, | never a substitute for API auth.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Stateful HttpOnly session cookies backed by Redis allow instant logout and ban revocation, whereas stateless JWTs skip DB lookups but need a denylist to revoke early—and never belong in localStorage due to XSS. CORS is strictly browser-enforced; non-simple JSON requests trigger an OPTIONS preflight first.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for sessions vs. jwts & cors preflight.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-auth-cors-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Sessions store an ID in a cookie and look up Redis while JWTs carry signed claims in the token, and browsers send an OPTIONS preflight when cross-origin requests include custom headers.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Stateful HttpOnly session cookies backed by Redis allow instant logout and ban revocation, whereas stateless JWTs skip DB lookups but need a denylist to revoke early—and never belong in localStorage due to XSS. CORS is strictly browser-enforced; non-simple JSON requests trigger an OPTIONS preflight first.",
+        "learning_outcome": "Compress a weak draft on sessions vs. jwts & cors preflight into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-cn-auth-cors-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Security audit: Frontend stored long-lived JWTs in localStorage and allowed wildcard CORS origins with credentials. Move refresh tokens to HttpOnly SameSite cookies and whitelist exact origins before launch.",
+        "transcript": "Security audit: Frontend stored long-lived JWTs in localStorage and allowed wildcard CORS origins with credentials. Move refresh tokens to HttpOnly SameSite cookies and whitelist exact origins before launch.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Move auth tokens out of localStorage into HttpOnly SameSite cookies and replace wildcard CORS with an explicit origin whitelist before launch.",
+        "learning_outcome": "Extract and summarize a spoken cue on sessions vs. jwts & cors preflight in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

@@ -1,0 +1,1235 @@
+[
+  {
+    "id": "dsa-ta-trie-prefix",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-dp-greedy-tradeoffs",
+    "level_id": "placement-ready",
+    "title": "Trie Prefix Sharing & Trade-Off Narration",
+    "summary": "Explain O(L) prefix queries vs extra pointer memory compared to hash sets.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Claims Trie uses less memory (actually pointer-heavy)' in trie prefix sharing & trade-off narration",
+      "Shadow and deliver a crisp 15–30s model for trie prefix sharing & trade-off narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain O(L) prefix queries vs extra pointer memory compared to hash sets. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "A Trie is always faster and uses less memory than a hash set for storing words.",
+      "after": "A Trie shares common character prefixes so insert, lookup, and startsWith queries take O(L) time independent of dictionary size N—ideal for autocomplete and bitwise XOR maximums. The trade-off is higher memory overhead per node, mitigated via hash-map children or compressed radix trees.",
+      "explanation": "Fixes 'Claims Trie uses less memory (actually pointer-heavy)' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-trie-prefix-slip",
+        "type": "spot_the_slip",
+        "audio_text": "A Trie is always faster and uses less memory than a hash set for storing words.",
+        "transcript": "A Trie is always faster and uses less memory than a hash set for storing words.",
+        "slip_focus": "Claims Trie uses less memory (actually pointer-heavy)",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Claims Trie uses less memory (actually pointer-heavy)), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Claims Trie uses less memory (actually pointer-heavy). Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "A Trie shares common character prefixes so insert, lookup, and startsWith queries take O(L) time independent of dictionary size N—ideal for autocomplete and bitwise XOR maximums. The trade-off is higher memory overhead per node, mitigated via hash-map children or compressed radix trees.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Claims Trie uses less memory (actually pointer-heavy)) in trie prefix sharing & trade-off narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-trie-prefix-shadow",
+        "type": "shadowing",
+        "audio_text": "A Trie shares common character prefixes so insert, lookup, and startsWith queries take O(L) time independent of dictionary size N—ideal for autocomplete and bitwise XOR maximums. The trade-off is higher memory overhead per node, mitigated via hash-map children or compressed radix trees.",
+        "transcript": "A Trie shares common character prefixes so insert, lookup, and startsWith queries take O(L) time independent of dictionary size N—ideal for autocomplete and bitwise XOR maximums. The trade-off is higher memory overhead per node, mitigated via hash-map children or compressed radix trees.",
+        "pause_marked_text": "A Trie shares common prefixes | for O(L) lookup and prefix checks | independent of dictionary size. | The trade-off is node pointer memory, | mitigated with compact children.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "A Trie shares common character prefixes so insert, lookup, and startsWith queries take O(L) time independent of dictionary size N—ideal for autocomplete and bitwise XOR maximums. The trade-off is higher memory overhead per node, mitigated via hash-map children or compressed radix trees.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for trie prefix sharing & trade-off narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-trie-prefix-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "A Trie stores strings character by character in a tree so prefix search takes O(L) time where L is word length, though each node can take extra memory for 26 child pointers.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "A Trie shares common character prefixes so insert, lookup, and startsWith queries take O(L) time independent of dictionary size N—ideal for autocomplete and bitwise XOR maximums. The trade-off is higher memory overhead per node, mitigated via hash-map children or compressed radix trees.",
+        "learning_outcome": "Compress a weak draft on trie prefix sharing & trade-off narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-trie-prefix-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer probe: You have a dictionary of 10,000 words and need exact equality checks only—no prefix search. Would you pick a Trie or a Hash Set, and why?",
+        "transcript": "Interviewer probe: You have a dictionary of 10,000 words and need exact equality checks only—no prefix search. Would you pick a Trie or a Hash Set, and why?",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Pick a Hash Set: exact lookup is still O(L) average with far better cache locality and much lower memory overhead when prefix queries aren't needed.",
+        "learning_outcome": "Extract and summarize a spoken cue on trie prefix sharing & trade-off narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-trie-prefix-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Trie Prefix Sharing & Trade-Off Narration'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A Trie is always faster and uses less memory than a hash set for storing words."
+          },
+          {
+            "id": "b",
+            "label": "A Trie shares common character prefixes so insert, lookup, and startsWith queries take O(L) time independent of dictionary size N—ideal for autocomplete and bitwise XOR maximums. The trade-off is higher memory overhead per node, mitigated via hash-map children or compressed radix trees."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Claims Trie uses less memory (actually pointer-heavy)' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in trie prefix sharing & trade-off narration.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-intervals-greedy",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-dp-greedy-tradeoffs",
+    "level_id": "placement-ready",
+    "title": "Interval Sorting & Greedy Choice Narration",
+    "summary": "Contrast sorting by start time (merging) vs sorting by end time (non-overlapping max).",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-trie-prefix"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Confuses merge sort key with activity-selection end-time key' in interval sorting & greedy choice narration",
+      "Shadow and deliver a crisp 15–30s model for interval sorting & greedy choice narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Contrast sorting by start time (merging) vs sorting by end time (non-overlapping max). Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "For all interval problems you always sort by start time and greedily pick the shortest interval.",
+      "after": "Sort intervals by *start* time to merge overlaps in one O(N) pass after O(N log N) sort. To maximize non-overlapping intervals (or minimum arrows), sort by *end* time because finishing earliest leaves maximum remaining room for future intervals.",
+      "explanation": "Fixes 'Confuses merge sort key with activity-selection end-time key' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-intervals-greedy-slip",
+        "type": "spot_the_slip",
+        "audio_text": "For all interval problems you always sort by start time and greedily pick the shortest interval.",
+        "transcript": "For all interval problems you always sort by start time and greedily pick the shortest interval.",
+        "slip_focus": "Confuses merge sort key with activity-selection end-time key",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Confuses merge sort key with activity-selection end-time key), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Confuses merge sort key with activity-selection end-time key. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Sort intervals by *start* time to merge overlaps in one O(N) pass after O(N log N) sort. To maximize non-overlapping intervals (or minimum arrows), sort by *end* time because finishing earliest leaves maximum remaining room for future intervals.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Confuses merge sort key with activity-selection end-time key) in interval sorting & greedy choice narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-intervals-greedy-shadow",
+        "type": "shadowing",
+        "audio_text": "Sort intervals by *start* time to merge overlaps in one O(N) pass after O(N log N) sort. To maximize non-overlapping intervals (or minimum arrows), sort by *end* time because finishing earliest leaves maximum remaining room for future intervals.",
+        "transcript": "Sort intervals by *start* time to merge overlaps in one O(N) pass after O(N log N) sort. To maximize non-overlapping intervals (or minimum arrows), sort by *end* time because finishing earliest leaves maximum remaining room for future intervals.",
+        "pause_marked_text": "Sort by START time | to merge overlaps cleanly. | Sort by END time | to maximize non-overlapping intervals, | because finishing earliest | leaves maximum room ahead.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Sort intervals by *start* time to merge overlaps in one O(N) pass after O(N log N) sort. To maximize non-overlapping intervals (or minimum arrows), sort by *end* time because finishing earliest leaves maximum remaining room for future intervals.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for interval sorting & greedy choice narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-intervals-greedy-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Interval problems sort first in O(N log N) and sweep in O(N): merge overlapping ranges when start <= prev_end, or sort by end time for greedy scheduling.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Sort intervals by *start* time to merge overlaps in one O(N) pass after O(N log N) sort. To maximize non-overlapping intervals (or minimum arrows), sort by *end* time because finishing earliest leaves maximum remaining room for future intervals.",
+        "learning_outcome": "Compress a weak draft on interval sorting & greedy choice narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-intervals-greedy-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer question: In Meeting Rooms II (minimum conference rooms needed), how do you track active overlapping meetings in O(N log N)?",
+        "transcript": "Interviewer question: In Meeting Rooms II (minimum conference rooms needed), how do you track active overlapping meetings in O(N log N)?",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Sort meetings by start time and keep a min-heap of active end times: if earliest end <= current start, reuse that room (pop), then push the new end time.",
+        "learning_outcome": "Extract and summarize a spoken cue on interval sorting & greedy choice narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-backtracking-prune",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-dp-greedy-tradeoffs",
+    "level_id": "placement-ready",
+    "title": "Backtracking State, Undo & Pruning Narration",
+    "summary": "Narrate choice -> recurse -> undo state and justify early pruning on recursion trees.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-intervals-greedy"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Wasteful O(N) copies per branch + no pruning' in backtracking state, undo & pruning narration",
+      "Shadow and deliver a crisp 15–30s model for backtracking state, undo & pruning narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Narrate choice -> recurse -> undo state and justify early pruning on recursion trees. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Backtracking copies the entire array at every recursive call so I don't need to pop elements back off.",
+      "after": "When constraints are small (N <= 20) and we must enumerate all valid combinations, I build one mutable path: choose an option, recurse, and pop to restore state on return. Sorting inputs lets me prune duplicate branches (`i > start and nums[i] == nums[i-1]`) and overshoot sums early.",
+      "explanation": "Fixes 'Wasteful O(N) copies per branch + no pruning' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-backtracking-prune-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Backtracking copies the entire array at every recursive call so I don't need to pop elements back off.",
+        "transcript": "Backtracking copies the entire array at every recursive call so I don't need to pop elements back off.",
+        "slip_focus": "Wasteful O(N) copies per branch + no pruning",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Wasteful O(N) copies per branch + no pruning), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Wasteful O(N) copies per branch + no pruning. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "When constraints are small (N <= 20) and we must enumerate all valid combinations, I build one mutable path: choose an option, recurse, and pop to restore state on return. Sorting inputs lets me prune duplicate branches (`i > start and nums[i] == nums[i-1]`) and overshoot sums early.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Wasteful O(N) copies per branch + no pruning) in backtracking state, undo & pruning narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-backtracking-prune-shadow",
+        "type": "shadowing",
+        "audio_text": "When constraints are small (N <= 20) and we must enumerate all valid combinations, I build one mutable path: choose an option, recurse, and pop to restore state on return. Sorting inputs lets me prune duplicate branches (`i > start and nums[i] == nums[i-1]`) and overshoot sums early.",
+        "transcript": "When constraints are small (N <= 20) and we must enumerate all valid combinations, I build one mutable path: choose an option, recurse, and pop to restore state on return. Sorting inputs lets me prune duplicate branches (`i > start and nums[i] == nums[i-1]`) and overshoot sums early.",
+        "pause_marked_text": "I mutate one shared path: | choose, recurse, and undo on return. | Sorting lets me prune duplicates | and overshoot branches early | before exploring dead subtrees.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "When constraints are small (N <= 20) and we must enumerate all valid combinations, I build one mutable path: choose an option, recurse, and pop to restore state on return. Sorting inputs lets me prune duplicate branches (`i > start and nums[i] == nums[i-1]`) and overshoot sums early.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for backtracking state, undo & pruning narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-backtracking-prune-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Backtracking explores a decision tree by adding a choice, calling recursively, and removing the choice afterward while pruning invalid branches early.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "When constraints are small (N <= 20) and we must enumerate all valid combinations, I build one mutable path: choose an option, recurse, and pop to restore state on return. Sorting inputs lets me prune duplicate branches (`i > start and nums[i] == nums[i-1]`) and overshoot sums early.",
+        "learning_outcome": "Compress a weak draft on backtracking state, undo & pruning narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-backtracking-prune-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer check: In Subsets II with duplicate numbers, what exact condition prevents generating duplicate subsets without putting everything into a Set afterward?",
+        "transcript": "Interviewer check: In Subsets II with duplicate numbers, what exact condition prevents generating duplicate subsets without putting everything into a Set afterward?",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Sort the array first, then inside the loop skip `if i > start and nums[i] == nums[i - 1]: continue` so duplicate values are only chosen once per tree level.",
+        "learning_outcome": "Extract and summarize a spoken cue on backtracking state, undo & pruning narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-dp-state-base",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-dp-greedy-tradeoffs",
+    "level_id": "placement-ready",
+    "title": "DP State Definition, Recurrence & Base Cases",
+    "summary": "Articulate state meaning in plain English before writing a single DP loop.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-backtracking-prune"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Guessing DP formulas without defining state meaning' in dp state definition, recurrence & base cases",
+      "Shadow and deliver a crisp 15–30s model for dp state definition, recurrence & base cases",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Articulate state meaning in plain English before writing a single DP loop. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "I'll just create a dp array and try random formulas until the sample test case passes.",
+      "after": "Before coding DP, I define the exact meaning of dp[i] in one sentence, write the transition recurrence from smaller subproblems, verify base cases, and check whether each state depends only on the previous row so I can optimize space from O(N) to O(1).",
+      "explanation": "Fixes 'Guessing DP formulas without defining state meaning' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-dp-state-base-slip",
+        "type": "spot_the_slip",
+        "audio_text": "I'll just create a dp array and try random formulas until the sample test case passes.",
+        "transcript": "I'll just create a dp array and try random formulas until the sample test case passes.",
+        "slip_focus": "Guessing DP formulas without defining state meaning",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Guessing DP formulas without defining state meaning), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Guessing DP formulas without defining state meaning. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Before coding DP, I define the exact meaning of dp[i] in one sentence, write the transition recurrence from smaller subproblems, verify base cases, and check whether each state depends only on the previous row so I can optimize space from O(N) to O(1).",
+        "learning_outcome": "Diagnose and repair a spoken slip (Guessing DP formulas without defining state meaning) in dp state definition, recurrence & base cases.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dp-state-base-shadow",
+        "type": "shadowing",
+        "audio_text": "Before coding DP, I define the exact meaning of dp[i] in one sentence, write the transition recurrence from smaller subproblems, verify base cases, and check whether each state depends only on the previous row so I can optimize space from O(N) to O(1).",
+        "transcript": "Before coding DP, I define the exact meaning of dp[i] in one sentence, write the transition recurrence from smaller subproblems, verify base cases, and check whether each state depends only on the previous row so I can optimize space from O(N) to O(1).",
+        "pause_marked_text": "First, define dp[i] in one plain sentence. | Next, state the transition | and verify base cases. | Finally, optimize space | if only recent states are needed.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Before coding DP, I define the exact meaning of dp[i] in one sentence, write the transition recurrence from smaller subproblems, verify base cases, and check whether each state depends only on the previous row so I can optimize space from O(N) to O(1).",
+        "learning_outcome": "Shadow a 12-second model oral delivery for dp state definition, recurrence & base cases.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dp-state-base-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Dynamic programming solves overlapping subproblems by defining what each state holds, setting base cases, and either memoizing top-down or tabulating bottom-up.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Before coding DP, I define the exact meaning of dp[i] in one sentence, write the transition recurrence from smaller subproblems, verify base cases, and check whether each state depends only on the previous row so I can optimize space from O(N) to O(1).",
+        "learning_outcome": "Compress a weak draft on dp state definition, recurrence & base cases into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dp-state-base-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer tip: For House Robber, state what `dp[i]` represents and how you compress O(N) table space down to two variables.",
+        "transcript": "Interviewer tip: For House Robber, state what `dp[i]` represents and how you compress O(N) table space down to two variables.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "`dp[i]` is the max loot from houses 0..i via `max(dp[i-1], dp[i-2] + nums[i])`; since it only reads the last two values, two variables `prev2, prev1` cut space to O(1).",
+        "learning_outcome": "Extract and summarize a spoken cue on dp state definition, recurrence & base cases in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dp-state-base-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'DP State Definition, Recurrence & Base Cases'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "I'll just create a dp array and try random formulas until the sample test case passes."
+          },
+          {
+            "id": "b",
+            "label": "Before coding DP, I define the exact meaning of dp[i] in one sentence, write the transition recurrence from smaller subproblems, verify base cases, and check whether each state depends only on the previous row so I can optimize space from O(N) to O(1)."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Guessing DP formulas without defining state meaning' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in dp state definition, recurrence & base cases.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-knapsack-order",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-dp-greedy-tradeoffs",
+    "level_id": "placement-ready",
+    "title": "0/1 vs. Unbounded Knapsack 1D Loop Order",
+    "summary": "Explain backwards vs forwards capacity iteration aloud without hesitating.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-dp-state-base"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Misses overwrite bug that turns 0/1 into Unbounded Knapsack' in 0/1 vs. unbounded knapsack 1d loop order",
+      "Shadow and deliver a crisp 15–30s model for 0/1 vs. unbounded knapsack 1d loop order",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain backwards vs forwards capacity iteration aloud without hesitating. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "In 1D Knapsack DP the inner capacity loop direction doesn't matter as long as you loop over every weight.",
+      "after": "When compressing Knapsack to 1D dp[w], 0/1 Knapsack iterates capacity *backwards* from W down to wt so dp[w - wt] still holds the previous item's value (each item used once). Unbounded Knapsack iterates *forwards* so dp[w - wt] includes the current item for unlimited reuse.",
+      "explanation": "Fixes 'Misses overwrite bug that turns 0/1 into Unbounded Knapsack' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-knapsack-order-slip",
+        "type": "spot_the_slip",
+        "audio_text": "In 1D Knapsack DP the inner capacity loop direction doesn't matter as long as you loop over every weight.",
+        "transcript": "In 1D Knapsack DP the inner capacity loop direction doesn't matter as long as you loop over every weight.",
+        "slip_focus": "Misses overwrite bug that turns 0/1 into Unbounded Knapsack",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Misses overwrite bug that turns 0/1 into Unbounded Knapsack), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Misses overwrite bug that turns 0/1 into Unbounded Knapsack. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "When compressing Knapsack to 1D dp[w], 0/1 Knapsack iterates capacity *backwards* from W down to wt so dp[w - wt] still holds the previous item's value (each item used once). Unbounded Knapsack iterates *forwards* so dp[w - wt] includes the current item for unlimited reuse.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Misses overwrite bug that turns 0/1 into Unbounded Knapsack) in 0/1 vs. unbounded knapsack 1d loop order.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-knapsack-order-shadow",
+        "type": "shadowing",
+        "audio_text": "When compressing Knapsack to 1D dp[w], 0/1 Knapsack iterates capacity *backwards* from W down to wt so dp[w - wt] still holds the previous item's value (each item used once). Unbounded Knapsack iterates *forwards* so dp[w - wt] includes the current item for unlimited reuse.",
+        "transcript": "When compressing Knapsack to 1D dp[w], 0/1 Knapsack iterates capacity *backwards* from W down to wt so dp[w - wt] still holds the previous item's value (each item used once). Unbounded Knapsack iterates *forwards* so dp[w - wt] includes the current item for unlimited reuse.",
+        "pause_marked_text": "In 1D DP, | 0/1 Knapsack iterates capacity BACKWARDS | so each item is used once. | Unbounded Knapsack iterates FORWARDS | to allow unlimited reuse.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "When compressing Knapsack to 1D dp[w], 0/1 Knapsack iterates capacity *backwards* from W down to wt so dp[w - wt] still holds the previous item's value (each item used once). Unbounded Knapsack iterates *forwards* so dp[w - wt] includes the current item for unlimited reuse.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for 0/1 vs. unbounded knapsack 1d loop order.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-knapsack-order-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "For 0/1 knapsack iterate weights from high to low in 1D DP so you don't reuse the same item twice, while for coin change unbounded knapsack iterate low to high.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "When compressing Knapsack to 1D dp[w], 0/1 Knapsack iterates capacity *backwards* from W down to wt so dp[w - wt] still holds the previous item's value (each item used once). Unbounded Knapsack iterates *forwards* so dp[w - wt] includes the current item for unlimited reuse.",
+        "learning_outcome": "Compress a weak draft on 0/1 vs. unbounded knapsack 1d loop order into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-knapsack-order-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer twist: In Coin Change II (number of *combinations* vs *permutations*), why does putting coins in the outer loop count combinations while putting amount outer counts permutations?",
+        "transcript": "Interviewer twist: In Coin Change II (number of *combinations* vs *permutations*), why does putting coins in the outer loop count combinations while putting amount outer counts permutations?",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Outer-coins fixes one canonical coin order (1+2 only, no 2+1) for combinations; outer-amount tries every coin at every step, counting ordered permutations.",
+        "learning_outcome": "Extract and summarize a spoken cue on 0/1 vs. unbounded knapsack 1d loop order in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-2d-string-dp",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-dp-greedy-tradeoffs",
+    "level_id": "placement-ready",
+    "title": "2D Grid & String DP Transitions (LCS / Edit Distance)",
+    "summary": "Narrate prefix states dp[i][j] and rolling-row space compression cleanly.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-knapsack-order"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Misses O(min(M, N)) rolling-row optimization' in 2d grid & string dp transitions (lcs / edit distance)",
+      "Shadow and deliver a crisp 15–30s model for 2d grid & string dp transitions (lcs / edit distance)",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Narrate prefix states dp[i][j] and rolling-row space compression cleanly. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Edit distance uses a 2D table that takes O(M*N) time and cannot ever use less than O(M*N) space.",
+      "after": "Let dp[i][j] be the optimal cost converting prefix s1[:i] into s2[:j]. Matching characters inherit diagonal dp[i-1][j-1], while mismatches take 1 + min(insert, delete, replace) in O(M*N) time—and keeping only two rolling rows cuts space to O(min(M, N)).",
+      "explanation": "Fixes 'Misses O(min(M, N)) rolling-row optimization' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-2d-string-dp-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Edit distance uses a 2D table that takes O(M*N) time and cannot ever use less than O(M*N) space.",
+        "transcript": "Edit distance uses a 2D table that takes O(M*N) time and cannot ever use less than O(M*N) space.",
+        "slip_focus": "Misses O(min(M, N)) rolling-row optimization",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Misses O(min(M, N)) rolling-row optimization), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Misses O(min(M, N)) rolling-row optimization. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Let dp[i][j] be the optimal cost converting prefix s1[:i] into s2[:j]. Matching characters inherit diagonal dp[i-1][j-1], while mismatches take 1 + min(insert, delete, replace) in O(M*N) time—and keeping only two rolling rows cuts space to O(min(M, N)).",
+        "learning_outcome": "Diagnose and repair a spoken slip (Misses O(min(M, N)) rolling-row optimization) in 2d grid & string dp transitions (lcs / edit distance).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-2d-string-dp-shadow",
+        "type": "shadowing",
+        "audio_text": "Let dp[i][j] be the optimal cost converting prefix s1[:i] into s2[:j]. Matching characters inherit diagonal dp[i-1][j-1], while mismatches take 1 + min(insert, delete, replace) in O(M*N) time—and keeping only two rolling rows cuts space to O(min(M, N)).",
+        "transcript": "Let dp[i][j] be the optimal cost converting prefix s1[:i] into s2[:j]. Matching characters inherit diagonal dp[i-1][j-1], while mismatches take 1 + min(insert, delete, replace) in O(M*N) time—and keeping only two rolling rows cuts space to O(min(M, N)).",
+        "pause_marked_text": "dp[i][j] holds the best answer | for prefixes s1[:i] and s2[:j]. | Matches take the diagonal; | mismatches take 1 plus min(insert, delete, replace). | Two rolling rows cut space to O(min(M, N)).",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Let dp[i][j] be the optimal cost converting prefix s1[:i] into s2[:j]. Matching characters inherit diagonal dp[i-1][j-1], while mismatches take 1 + min(insert, delete, replace) in O(M*N) time—and keeping only two rolling rows cuts space to O(min(M, N)).",
+        "learning_outcome": "Shadow a 12-second model oral delivery for 2d grid & string dp transitions (lcs / edit distance).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-2d-string-dp-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Longest common subsequence and edit distance define dp[i][j] over string prefixes in O(M*N) time and can optimize space to a single previous row.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Let dp[i][j] be the optimal cost converting prefix s1[:i] into s2[:j]. Matching characters inherit diagonal dp[i-1][j-1], while mismatches take 1 + min(insert, delete, replace) in O(M*N) time—and keeping only two rolling rows cuts space to O(min(M, N)).",
+        "learning_outcome": "Compress a weak draft on 2d grid & string dp transitions (lcs / edit distance) into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-2d-string-dp-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer check: What are the base cases for row 0 (`dp[0][j]`) and column 0 (`dp[i][0]`) in Edit Distance, and why?",
+        "transcript": "Interviewer check: What are the base cases for row 0 (`dp[0][j]`) and column 0 (`dp[i][0]`) in Edit Distance, and why?",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "`dp[0][j] = j` (inserting j chars into an empty string) and `dp[i][0] = i` (deleting i chars to reach an empty string).",
+        "learning_outcome": "Extract and summarize a spoken cue on 2d grid & string dp transitions (lcs / edit distance) in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-segtree-fenwick",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-dp-greedy-tradeoffs",
+    "level_id": "placement-ready",
+    "title": "Segment Tree & Fenwick Tree Range Updates",
+    "summary": "Justify O(log N) trees over O(N) prefix-sum rebuilds when updates interleave with queries.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-2d-string-dp"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Ignores O(N) rebuild cost per update on mutable arrays' in segment tree & fenwick tree range updates",
+      "Shadow and deliver a crisp 15–30s model for segment tree & fenwick tree range updates",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Justify O(log N) trees over O(N) prefix-sum rebuilds when updates interleave with queries. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Prefix sums answer range queries in O(1), so we should use plain prefix sums even when elements update constantly.",
+      "after": "Plain prefix sums excel on immutable arrays (O(1) query), but every point update forces an O(N) rebuild. When updates and range queries interleave up to 10^5 times, a Fenwick Tree (BIT) or Segment Tree keeps both updates and range queries strictly O(log N) in O(N) space.",
+      "explanation": "Fixes 'Ignores O(N) rebuild cost per update on mutable arrays' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-segtree-fenwick-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Prefix sums answer range queries in O(1), so we should use plain prefix sums even when elements update constantly.",
+        "transcript": "Prefix sums answer range queries in O(1), so we should use plain prefix sums even when elements update constantly.",
+        "slip_focus": "Ignores O(N) rebuild cost per update on mutable arrays",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Ignores O(N) rebuild cost per update on mutable arrays), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Ignores O(N) rebuild cost per update on mutable arrays. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Plain prefix sums excel on immutable arrays (O(1) query), but every point update forces an O(N) rebuild. When updates and range queries interleave up to 10^5 times, a Fenwick Tree (BIT) or Segment Tree keeps both updates and range queries strictly O(log N) in O(N) space.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Ignores O(N) rebuild cost per update on mutable arrays) in segment tree & fenwick tree range updates.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-segtree-fenwick-shadow",
+        "type": "shadowing",
+        "audio_text": "Plain prefix sums excel on immutable arrays (O(1) query), but every point update forces an O(N) rebuild. When updates and range queries interleave up to 10^5 times, a Fenwick Tree (BIT) or Segment Tree keeps both updates and range queries strictly O(log N) in O(N) space.",
+        "transcript": "Plain prefix sums excel on immutable arrays (O(1) query), but every point update forces an O(N) rebuild. When updates and range queries interleave up to 10^5 times, a Fenwick Tree (BIT) or Segment Tree keeps both updates and range queries strictly O(log N) in O(N) space.",
+        "pause_marked_text": "Plain prefix sums cost O(N) per update. | When updates and queries interleave, | a Fenwick or Segment Tree | keeps both strictly O(log N) | in O(N) space.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Plain prefix sums excel on immutable arrays (O(1) query), but every point update forces an O(N) rebuild. When updates and range queries interleave up to 10^5 times, a Fenwick Tree (BIT) or Segment Tree keeps both updates and range queries strictly O(log N) in O(N) space.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for segment tree & fenwick tree range updates.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-segtree-fenwick-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Use Fenwick tree for simpler point updates and range sums in O(log N), and Segment Tree when you need range minimum, range maximum, or lazy range updates.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Plain prefix sums excel on immutable arrays (O(1) query), but every point update forces an O(N) rebuild. When updates and range queries interleave up to 10^5 times, a Fenwick Tree (BIT) or Segment Tree keeps both updates and range queries strictly O(log N) in O(N) space.",
+        "learning_outcome": "Compress a weak draft on segment tree & fenwick tree range updates into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-segtree-fenwick-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer check: When is a Fenwick Tree (BIT) NOT enough, forcing you to write a full Segment Tree instead?",
+        "transcript": "Interviewer check: When is a Fenwick Tree (BIT) NOT enough, forcing you to write a full Segment Tree instead?",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Fenwick Trees rely on invertible prefix operations (like sum or XOR), so non-invertible range queries like range-min or range-max require a Segment Tree.",
+        "learning_outcome": "Extract and summarize a spoken cue on segment tree & fenwick tree range updates in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-segtree-fenwick-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Segment Tree & Fenwick Tree Range Updates'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Prefix sums answer range queries in O(1), so we should use plain prefix sums even when elements update constantly."
+          },
+          {
+            "id": "b",
+            "label": "Plain prefix sums excel on immutable arrays (O(1) query), but every point update forces an O(N) rebuild. When updates and range queries interleave up to 10^5 times, a Fenwick Tree (BIT) or Segment Tree keeps both updates and range queries strictly O(log N) in O(N) space."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Ignores O(N) rebuild cost per update on mutable arrays' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in segment tree & fenwick tree range updates.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-dryrun-close",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-dp-greedy-tradeoffs",
+    "level_id": "placement-ready",
+    "title": "Dry-Running Edge Cases & Crisp Complexity Close",
+    "summary": "Finish every coding interview by tracing tricky edge cases and stating exact time/space.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-segtree-fenwick"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Skips edge-case dry run + hesitant complexity close' in dry-running edge cases & crisp complexity close",
+      "Shadow and deliver a crisp 15–30s model for dry-running edge cases & crisp complexity close",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Finish every coding interview by tracing tricky edge cases and stating exact time/space. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Okay my code compiled on the example so I'm completely done—time is probably O(N) I think.",
+      "after": "Before calling it done, I dry-run three targeted edge cases—empty input, single element, and duplicates or integer overflow—tracing pointer values aloud. Finally, I summarize: 'Time is O(N) since each item is processed once, and auxiliary space is O(K) for the map, excluding output.'",
+      "explanation": "Fixes 'Skips edge-case dry run + hesitant complexity close' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-dryrun-close-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Okay my code compiled on the example so I'm completely done—time is probably O(N) I think.",
+        "transcript": "Okay my code compiled on the example so I'm completely done—time is probably O(N) I think.",
+        "slip_focus": "Skips edge-case dry run + hesitant complexity close",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Skips edge-case dry run + hesitant complexity close), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Skips edge-case dry run + hesitant complexity close. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Before calling it done, I dry-run three targeted edge cases—empty input, single element, and duplicates or integer overflow—tracing pointer values aloud. Finally, I summarize: 'Time is O(N) since each item is processed once, and auxiliary space is O(K) for the map, excluding output.'",
+        "learning_outcome": "Diagnose and repair a spoken slip (Skips edge-case dry run + hesitant complexity close) in dry-running edge cases & crisp complexity close.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dryrun-close-shadow",
+        "type": "shadowing",
+        "audio_text": "Before calling it done, I dry-run three targeted edge cases—empty input, single element, and duplicates or integer overflow—tracing pointer values aloud. Finally, I summarize: 'Time is O(N) since each item is processed once, and auxiliary space is O(K) for the map, excluding output.'",
+        "transcript": "Before calling it done, I dry-run three targeted edge cases—empty input, single element, and duplicates or integer overflow—tracing pointer values aloud. Finally, I summarize: 'Time is O(N) since each item is processed once, and auxiliary space is O(K) for the map, excluding output.'",
+        "pause_marked_text": "Before finishing, | dry-run empty input, single element, | and overflow edge cases aloud. | Close cleanly with exact time | and auxiliary space complexity.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Before calling it done, I dry-run three targeted edge cases—empty input, single element, and duplicates or integer overflow—tracing pointer values aloud. Finally, I summarize: 'Time is O(N) since each item is processed once, and auxiliary space is O(K) for the map, excluding output.'",
+        "learning_outcome": "Shadow a 12-second model oral delivery for dry-running edge cases & crisp complexity close.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dryrun-close-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Always trace your code line by line on a tiny edge case like an empty array or duplicates, check integer overflow in C++, and state final Big-O time and space clearly.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Before calling it done, I dry-run three targeted edge cases—empty input, single element, and duplicates or integer overflow—tracing pointer values aloud. Finally, I summarize: 'Time is O(N) since each item is processed once, and auxiliary space is O(K) for the map, excluding output.'",
+        "learning_outcome": "Compress a weak draft on dry-running edge cases & crisp complexity close into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dryrun-close-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer wrap-up: Your C++ solution sums 10^5 elements up to 10^9 using `int`. Spot the bug in 10 seconds before hitting Run.",
+        "transcript": "Interviewer wrap-up: Your C++ solution sums 10^5 elements up to 10^9 using `int`. Spot the bug in 10 seconds before hitting Run.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "The sum can reach 10^14, overflowing 32-bit signed `int` (~2.1×10^9); switch accumulators to 64-bit `long long` immediately.",
+        "learning_outcome": "Extract and summarize a spoken cue on dry-running edge cases & crisp complexity close in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

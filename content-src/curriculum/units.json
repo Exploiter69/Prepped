@@ -261,5 +261,334 @@
       "Answer targeted follow-up probes concisely without repeating earlier intros",
       "Close interviews with genuine, role-tailored engineering and team questions"
     ]
+  },
+  {
+    "id": "cs-viva-os",
+    "title": "OS & Concurrency 30s Viva",
+    "description": "Explain processes, threads, context switches, Coffman deadlocks, locks, paging, and Linux zombies aloud.",
+    "level_id": "foundation",
+    "track_ids": [
+      "core-cs-oral-viva"
+    ],
+    "lesson_ids": [
+      "cs-os-process-thread",
+      "cs-os-context-switch",
+      "cs-os-deadlock-coffman",
+      "cs-os-mutex-semaphore",
+      "cs-os-virtual-memory",
+      "cs-os-fork-zombies"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in os & concurrency 30s viva",
+      "Deliver crisp, timed oral explanations and summaries for os & concurrency 30s viva"
+    ]
+  },
+  {
+    "id": "cs-viva-dbms",
+    "title": "DBMS, SQL & Indexing Viva",
+    "description": "Speak cleanly on ACID, isolation anomalies, B+ trees, covering indexes, MVCC/WAL, and N+1 queries.",
+    "level_id": "developing",
+    "track_ids": [
+      "core-cs-oral-viva"
+    ],
+    "lesson_ids": [
+      "cs-db-acid-transactions",
+      "cs-db-isolation-levels",
+      "cs-db-btree-leftmost",
+      "cs-db-covering-write-cost",
+      "cs-db-mvcc-wal",
+      "cs-db-normalization-nplus1"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in dbms, sql & indexing viva",
+      "Deliver crisp, timed oral explanations and summaries for dbms, sql & indexing viva"
+    ]
+  },
+  {
+    "id": "cs-viva-cn",
+    "title": "Computer Networks & Web Wire-Flow",
+    "description": "Trace URL-to-DOM, TCP handshake/TIME_WAIT, UDP/QUIC, TLS 1.3, sessions vs JWT, and CORS aloud.",
+    "level_id": "developing",
+    "track_ids": [
+      "core-cs-oral-viva"
+    ],
+    "lesson_ids": [
+      "cs-cn-url-wireflow",
+      "cs-cn-tcp-handshake",
+      "cs-cn-tcp-udp-congestion",
+      "cs-cn-http2-http3",
+      "cs-cn-tls13-https",
+      "cs-cn-auth-cors"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in computer networks & web wire-flow",
+      "Deliver crisp, timed oral explanations and summaries for computer networks & web wire-flow"
+    ]
+  },
+  {
+    "id": "cs-viva-oops",
+    "title": "OOPS, C++/Python & SOLID Design",
+    "description": "Contrast encapsulation, abstraction, vtables, composition, RAII, SOLID, and core design patterns.",
+    "level_id": "developing",
+    "track_ids": [
+      "core-cs-oral-viva"
+    ],
+    "lesson_ids": [
+      "cs-oop-encap-abstract",
+      "cs-oop-polymorphism-vtable",
+      "cs-oop-composition-diamond",
+      "cs-oop-raii-smartptrs",
+      "cs-oop-solid-30s",
+      "cs-oop-patterns-contrast"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in oops, c++/python & solid design",
+      "Deliver crisp, timed oral explanations and summaries for oops, c++/python & solid design"
+    ]
+  },
+  {
+    "id": "cs-viva-csa-linux",
+    "title": "CSA, Memory Hierarchy & Linux Basics",
+    "description": "Articulate CPU caches, pipelining, stack vs heap, Linux inodes, signals, and shell triage aloud.",
+    "level_id": "placement-ready",
+    "track_ids": [
+      "core-cs-oral-viva"
+    ],
+    "lesson_ids": [
+      "cs-csa-cache-locality",
+      "cs-csa-pipelining-branch",
+      "cs-csa-stack-heap",
+      "cs-linux-inodes-links",
+      "cs-linux-pipes-signals",
+      "cs-linux-log-triage"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in csa, memory hierarchy & linux basics",
+      "Deliver crisp, timed oral explanations and summaries for csa, memory hierarchy & linux basics"
+    ]
+  },
+  {
+    "id": "dsa-linear-window",
+    "title": "Linear, Window & Pointer Think-Aloud",
+    "description": "Narrate constraints, sliding window invariants, two pointers, prefix sums, binary search on answer, and stacks.",
+    "level_id": "foundation",
+    "track_ids": [
+      "dsa-think-aloud"
+    ],
+    "lesson_ids": [
+      "dsa-ta-clarify-baseline",
+      "dsa-ta-sliding-window",
+      "dsa-ta-two-pointers",
+      "dsa-ta-prefix-hashmap",
+      "dsa-ta-binary-search-answer",
+      "dsa-ta-monotonic-stack",
+      "dsa-ta-monotonic-deque",
+      "dsa-ta-linked-list-ptrs"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in linear, window & pointer think-aloud",
+      "Deliver crisp, timed oral explanations and summaries for linear, window & pointer think-aloud"
+    ]
+  },
+  {
+    "id": "dsa-trees-graphs-heaps",
+    "title": "Trees, Graphs & Heaps Think-Aloud",
+    "description": "Explain hash resizing, top-K heaps, post-order DFS, BST ranges, BFS, 3-color cycles, Dijkstra, and DSU.",
+    "level_id": "developing",
+    "track_ids": [
+      "dsa-think-aloud"
+    ],
+    "lesson_ids": [
+      "dsa-ta-hashmap-amortized",
+      "dsa-ta-heap-topk",
+      "dsa-ta-tree-postorder",
+      "dsa-ta-bst-invariants",
+      "dsa-ta-bfs-shortest",
+      "dsa-ta-dfs-cycles",
+      "dsa-ta-dijkstra-bellman",
+      "dsa-ta-topo-dsu"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in trees, graphs & heaps think-aloud",
+      "Deliver crisp, timed oral explanations and summaries for trees, graphs & heaps think-aloud"
+    ]
+  },
+  {
+    "id": "dsa-dp-greedy-tradeoffs",
+    "title": "DP, Greedy & Complexity Trade-Offs",
+    "description": "Narrate tries, interval proofs, backtracking pruning, DP states, 0/1 vs unbounded knapsack, and edge-case dry runs.",
+    "level_id": "placement-ready",
+    "track_ids": [
+      "dsa-think-aloud"
+    ],
+    "lesson_ids": [
+      "dsa-ta-trie-prefix",
+      "dsa-ta-intervals-greedy",
+      "dsa-ta-backtracking-prune",
+      "dsa-ta-dp-state-base",
+      "dsa-ta-knapsack-order",
+      "dsa-ta-2d-string-dp",
+      "dsa-ta-segtree-fenwick",
+      "dsa-ta-dryrun-close"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in dp, greedy & complexity trade-offs",
+      "Deliver crisp, timed oral explanations and summaries for dp, greedy & complexity trade-offs"
+    ]
+  },
+  {
+    "id": "gd-turn-taking-control",
+    "title": "GD Turn-Taking & Room Control",
+    "description": "Master cold opens, 20s polite entry, building on peers by name, handling aggressive speakers, and neutral summaries.",
+    "level_id": "developing",
+    "track_ids": [
+      "gd-jam-mastery"
+    ],
+    "lesson_ids": [
+      "gd-cold-start-opener",
+      "gd-polite-entry-timing",
+      "gd-build-on-peer",
+      "gd-respectful-counter",
+      "gd-handle-aggressive",
+      "gd-redirect-chaos",
+      "gd-fish-market-framework",
+      "gd-neutral-summary"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in gd turn-taking & room control",
+      "Deliver crisp, timed oral explanations and summaries for gd turn-taking & room control"
+    ]
+  },
+  {
+    "id": "jam-fluency-persuasion",
+    "title": "JAM 60-Second Fluency & Persuasion",
+    "description": "Speak 60 seconds straight with zero hesitation, repetition, or deviation across campus tech and abstract prompts.",
+    "level_id": "placement-ready",
+    "track_ids": [
+      "gd-jam-mastery"
+    ],
+    "lesson_ids": [
+      "jam-hook-point-close",
+      "jam-zero-hesitation",
+      "jam-zero-repetition",
+      "jam-zero-deviation",
+      "jam-tech-ai-topics",
+      "jam-workplace-culture",
+      "jam-digital-india-ethics",
+      "jam-abstract-recovery"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in jam 60-second fluency & persuasion",
+      "Deliver crisp, timed oral explanations and summaries for jam 60-second fluency & persuasion"
+    ]
+  },
+  {
+    "id": "recruiter-cold-outreach",
+    "title": "Recruiter & Cold Outreach Rewrites",
+    "description": "Transform generic templates into crisp LinkedIn notes, referral DMs, cold emails, follow-ups, and offer replies.",
+    "level_id": "developing",
+    "track_ids": [
+      "written-workplace-english"
+    ],
+    "lesson_ids": [
+      "ww-linkedin-cold-note",
+      "ww-referral-request",
+      "ww-cold-email-proof",
+      "ww-polite-followup",
+      "ww-interview-thankyou",
+      "ww-reschedule-pro",
+      "ww-clarify-job-scope",
+      "ww-offer-response"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in recruiter & cold outreach rewrites",
+      "Deliver crisp, timed oral explanations and summaries for recruiter & cold outreach rewrites"
+    ]
+  },
+  {
+    "id": "engineering-async-writing",
+    "title": "Engineering PRs, Bug Reports & Async Updates",
+    "description": "Write reviewable GitHub PRs, reproducible bug tickets, BLUF Slack updates, 3-line help requests, and postmortems.",
+    "level_id": "placement-ready",
+    "track_ids": [
+      "written-workplace-english"
+    ],
+    "lesson_ids": [
+      "ww-pr-title-summary",
+      "ww-pr-risk-rollback",
+      "ww-bug-report-repro",
+      "ww-slack-bluf",
+      "ww-asking-help-3line",
+      "ww-blocker-escalation",
+      "ww-readme-quickstart",
+      "ww-postmortem-update"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in engineering prs, bug reports & async updates",
+      "Deliver crisp, timed oral explanations and summaries for engineering prs, bug reports & async updates"
+    ]
+  },
+  {
+    "id": "versant-shl-drills",
+    "title": "Versant & SHL Automated Speaking Drills",
+    "description": "Train 135–150 WPM read-aloud pacing, 3-chunk sentence repeat, /v/-/w/ clarity, short answers, and 30s story retells.",
+    "level_id": "foundation",
+    "track_ids": [
+      "campus-hiring-playbooks"
+    ],
+    "lesson_ids": [
+      "ch-vs-read-aloud-pace",
+      "ch-vs-repeat-chunking",
+      "ch-vs-minimal-pairs",
+      "ch-vs-endings-acronyms",
+      "ch-vs-short-answer",
+      "ch-vs-story-retell"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in versant & shl automated speaking drills",
+      "Deliver crisp, timed oral explanations and summaries for versant & shl automated speaking drills"
+    ]
+  },
+  {
+    "id": "amcat-cocubes-hirepro",
+    "title": "AMCAT, CoCubes & HirePro Drills",
+    "description": "Master 40s opinion structure, dead-air bridges, fast-accent listening summaries, chart narration, and mic hygiene.",
+    "level_id": "developing",
+    "track_ids": [
+      "campus-hiring-playbooks"
+    ],
+    "lesson_ids": [
+      "ch-ah-40s-opinion",
+      "ch-ah-deadair-recovery",
+      "ch-ah-varied-accents",
+      "ch-ah-voicemail-summary",
+      "ch-ah-trends-charts",
+      "ch-ah-mic-hygiene"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in amcat, cocubes & hirepro drills",
+      "Deliver crisp, timed oral explanations and summaries for amcat, cocubes & hirepro drills"
+    ]
+  },
+  {
+    "id": "company-drive-playbooks",
+    "title": "Company Drive Spoken Playbooks",
+    "description": "Rehearse TCS Digital/Prime, Infosys SP/Accenture, Capgemini/Cognizant, and Product Startup SDE-1 oral rounds.",
+    "level_id": "placement-ready",
+    "track_ids": [
+      "campus-hiring-playbooks"
+    ],
+    "lesson_ids": [
+      "ch-cd-tcs-nqt-prime",
+      "ch-cd-infosys-accenture",
+      "ch-cd-capgemini-cognizant",
+      "ch-cd-startup-sde1",
+      "ch-cd-service-to-product",
+      "ch-cd-day-before-warmup"
+    ],
+    "learning_outcomes": [
+      "Spot and fix common spoken or written slips in company drive spoken playbooks",
+      "Deliver crisp, timed oral explanations and summaries for company drive spoken playbooks"
+    ]
   }
 ]

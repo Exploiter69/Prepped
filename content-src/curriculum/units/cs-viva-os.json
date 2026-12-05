@@ -1,0 +1,918 @@
+[
+  {
+    "id": "cs-os-process-thread",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-os",
+    "level_id": "foundation",
+    "title": "Processes vs. Threads in 30 Seconds",
+    "summary": "Contrast isolated address spaces with shared heap threads without textbook clichés.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Vague 'lightweight process' cliché + filler 'basically/like'' in processes vs. threads in 30 seconds",
+      "Shadow and deliver a crisp 15–30s model for processes vs. threads in 30 seconds",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Contrast isolated address spaces with shared heap threads without textbook clichés. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Basically a process is a heavy program and a thread is like a lightweight process which runs much faster.",
+      "after": "A process owns an isolated virtual address space and file descriptors, while threads inside it share the heap and code with private stacks. Switching sibling threads avoids flushing TLB mappings, at the trade-off of shared-memory race conditions.",
+      "explanation": "Fixes 'Vague 'lightweight process' cliché + filler 'basically/like'' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-os-process-thread-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Basically a process is a heavy program and a thread is like a lightweight process which runs much faster.",
+        "transcript": "Basically a process is a heavy program and a thread is like a lightweight process which runs much faster.",
+        "slip_focus": "Vague 'lightweight process' cliché + filler 'basically/like'",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Vague 'lightweight process' cliché + filler 'basically/like'), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Vague 'lightweight process' cliché + filler 'basically/like'. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "A process owns an isolated virtual address space and file descriptors, while threads inside it share the heap and code with private stacks. Switching sibling threads avoids flushing TLB mappings, at the trade-off of shared-memory race conditions.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Vague 'lightweight process' cliché + filler 'basically/like') in processes vs. threads in 30 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-process-thread-shadow",
+        "type": "shadowing",
+        "audio_text": "A process owns an isolated virtual address space and file descriptors, while threads inside it share the heap and code with private stacks. Switching sibling threads avoids flushing TLB mappings, at the trade-off of shared-memory race conditions.",
+        "transcript": "A process owns an isolated virtual address space and file descriptors, while threads inside it share the heap and code with private stacks. Switching sibling threads avoids flushing TLB mappings, at the trade-off of shared-memory race conditions.",
+        "pause_marked_text": "A process owns an isolated virtual address space | while threads share the heap | with private stacks. | Thread switches skip TLB flushes, | at the trade-off of race conditions.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "A process owns an isolated virtual address space and file descriptors, while threads inside it share the heap and code with private stacks. Switching sibling threads avoids flushing TLB mappings, at the trade-off of shared-memory race conditions.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for processes vs. threads in 30 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-process-thread-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "So in operating systems processes are basically separate running programs that have their own memory and threads are smaller things inside them that share memory so they are faster to switch between.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "A process owns an isolated virtual address space and file descriptors, while threads inside it share the heap and code with private stacks. Switching sibling threads avoids flushing TLB mappings, at the trade-off of shared-memory race conditions.",
+        "learning_outcome": "Compress a weak draft on processes vs. threads in 30 seconds into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-process-thread-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Team lead briefing: Our Python worker crashes take down all ten jobs when we run them as threads inside one process. Move untrusted PDF jobs into isolated worker processes by Friday so one segfault cannot crash the server.",
+        "transcript": "Team lead briefing: Our Python worker crashes take down all ten jobs when we run them as threads inside one process. Move untrusted PDF jobs into isolated worker processes by Friday so one segfault cannot crash the server.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Move untrusted PDF jobs from shared threads into isolated worker processes by Friday so a crash cannot take down sibling jobs.",
+        "learning_outcome": "Extract and summarize a spoken cue on processes vs. threads in 30 seconds in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-process-thread-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Processes vs. Threads in 30 Seconds'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Basically a process is a heavy program and a thread is like a lightweight process which runs much faster."
+          },
+          {
+            "id": "b",
+            "label": "A process owns an isolated virtual address space and file descriptors, while threads inside it share the heap and code with private stacks. Switching sibling threads avoids flushing TLB mappings, at the trade-off of shared-memory race conditions."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Vague 'lightweight process' cliché + filler 'basically/like'' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in processes vs. threads in 30 seconds.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-os-context-switch",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-os",
+    "level_id": "foundation",
+    "title": "Context Switching & CPU Scheduling",
+    "summary": "Explain PCB state save, cache/TLB cold misses, and MLFQ vs Round Robin aloud.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-os-process-thread"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Misses hidden cache/TLB cost + false claim 'Round Robin is always best'' in context switching & cpu scheduling",
+      "Shadow and deliver a crisp 15–30s model for context switching & cpu scheduling",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain PCB state save, cache/TLB cold misses, and MLFQ vs Round Robin aloud. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Context switch just saves registers and switches CPU to another process so Round Robin is always the best scheduler.",
+      "after": "During a context switch, the kernel saves CPU registers and program counter to the PCB and loads the next task—the hidden cost is cold CPU caches and TLB misses. Round Robin guarantees fair response time, while MLFQ adapts by boosting I/O-bound interactive tasks.",
+      "explanation": "Fixes 'Misses hidden cache/TLB cost + false claim 'Round Robin is always best'' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-os-context-switch-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Context switch just saves registers and switches CPU to another process so Round Robin is always the best scheduler.",
+        "transcript": "Context switch just saves registers and switches CPU to another process so Round Robin is always the best scheduler.",
+        "slip_focus": "Misses hidden cache/TLB cost + false claim 'Round Robin is always best'",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Misses hidden cache/TLB cost + false claim 'Round Robin is always best'), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Misses hidden cache/TLB cost + false claim 'Round Robin is always best'. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "During a context switch, the kernel saves CPU registers and program counter to the PCB and loads the next task—the hidden cost is cold CPU caches and TLB misses. Round Robin guarantees fair response time, while MLFQ adapts by boosting I/O-bound interactive tasks.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Misses hidden cache/TLB cost + false claim 'Round Robin is always best') in context switching & cpu scheduling.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-context-switch-shadow",
+        "type": "shadowing",
+        "audio_text": "During a context switch, the kernel saves CPU registers and program counter to the PCB and loads the next task—the hidden cost is cold CPU caches and TLB misses. Round Robin guarantees fair response time, while MLFQ adapts by boosting I/O-bound interactive tasks.",
+        "transcript": "During a context switch, the kernel saves CPU registers and program counter to the PCB and loads the next task—the hidden cost is cold CPU caches and TLB misses. Round Robin guarantees fair response time, while MLFQ adapts by boosting I/O-bound interactive tasks.",
+        "pause_marked_text": "The kernel saves CPU registers to the PCB | and loads the next task — | the hidden cost is cold caches | and TLB misses. | MLFQ boosts interactive I/O tasks.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "During a context switch, the kernel saves CPU registers and program counter to the PCB and loads the next task—the hidden cost is cold CPU caches and TLB misses. Round Robin guarantees fair response time, while MLFQ adapts by boosting I/O-bound interactive tasks.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for context switching & cpu scheduling.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-context-switch-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "When the OS switches tasks it saves everything and picks the next process using Round Robin or SJF and if the time quantum is too small it slows down the CPU because of overhead.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "During a context switch, the kernel saves CPU registers and program counter to the PCB and loads the next task—the hidden cost is cold CPU caches and TLB misses. Round Robin guarantees fair response time, while MLFQ adapts by boosting I/O-bound interactive tasks.",
+        "learning_outcome": "Compress a weak draft on context switching & cpu scheduling into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-context-switch-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Tech lead update: We dropped our Linux time-slice tuning too low on the worker box and context-switch overhead jumped to eighteen percent CPU. Revert the quantum setting and verify throughput on staging today.",
+        "transcript": "Tech lead update: We dropped our Linux time-slice tuning too low on the worker box and context-switch overhead jumped to eighteen percent CPU. Revert the quantum setting and verify throughput on staging today.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Revert the over-aggressive scheduler time-slice setting and verify CPU throughput on staging today because context-switch overhead hit 18%.",
+        "learning_outcome": "Extract and summarize a spoken cue on context switching & cpu scheduling in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-os-deadlock-coffman",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-os",
+    "level_id": "foundation",
+    "title": "Deadlock Conditions & Lock Ordering",
+    "summary": "State all 4 Coffman conditions and practical global lock ordering cleanly.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-os-context-switch"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Misses 4 Coffman conditions + unrealistic Banker's algorithm claim' in deadlock conditions & lock ordering",
+      "Shadow and deliver a crisp 15–30s model for deadlock conditions & lock ordering",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "State all 4 Coffman conditions and practical global lock ordering cleanly. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Deadlock happens when two threads block each other, so in production we always run Banker's algorithm to prevent it.",
+      "after": "Deadlock requires four Coffman conditions simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait. In production, enforcing a strict global lock order breaks circular wait far more cleanly than Banker's algorithm.",
+      "explanation": "Fixes 'Misses 4 Coffman conditions + unrealistic Banker's algorithm claim' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-os-deadlock-coffman-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Deadlock happens when two threads block each other, so in production we always run Banker's algorithm to prevent it.",
+        "transcript": "Deadlock happens when two threads block each other, so in production we always run Banker's algorithm to prevent it.",
+        "slip_focus": "Misses 4 Coffman conditions + unrealistic Banker's algorithm claim",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Misses 4 Coffman conditions + unrealistic Banker's algorithm claim), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Misses 4 Coffman conditions + unrealistic Banker's algorithm claim. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Deadlock requires four Coffman conditions simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait. In production, enforcing a strict global lock order breaks circular wait far more cleanly than Banker's algorithm.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Misses 4 Coffman conditions + unrealistic Banker's algorithm claim) in deadlock conditions & lock ordering.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-deadlock-coffman-shadow",
+        "type": "shadowing",
+        "audio_text": "Deadlock requires four Coffman conditions simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait. In production, enforcing a strict global lock order breaks circular wait far more cleanly than Banker's algorithm.",
+        "transcript": "Deadlock requires four Coffman conditions simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait. In production, enforcing a strict global lock order breaks circular wait far more cleanly than Banker's algorithm.",
+        "pause_marked_text": "Deadlock requires four Coffman conditions: | mutual exclusion, | hold and wait, | no preemption, | and circular wait. | Global lock ordering breaks circular wait cleanly.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Deadlock requires four Coffman conditions simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait. In production, enforcing a strict global lock order breaks circular wait far more cleanly than Banker's algorithm.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for deadlock conditions & lock ordering.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-deadlock-coffman-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "If thread one locks account A then B and thread two locks B then A they wait forever, and there are four conditions for this so you should lock accounts in sorted ID order.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Deadlock requires four Coffman conditions simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait. In production, enforcing a strict global lock order breaks circular wait far more cleanly than Banker's algorithm.",
+        "learning_outcome": "Compress a weak draft on deadlock conditions & lock ordering into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-deadlock-coffman-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Incident update: Two checkout workers deadlocked last night because one locked wallet before inventory and the other locked inventory before wallet. Enforce wallet-then-inventory ordering across both handlers before release.",
+        "transcript": "Incident update: Two checkout workers deadlocked last night because one locked wallet before inventory and the other locked inventory before wallet. Enforce wallet-then-inventory ordering across both handlers before release.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Enforce a strict wallet-then-inventory lock order across both checkout handlers before release to break circular wait.",
+        "learning_outcome": "Extract and summarize a spoken cue on deadlock conditions & lock ordering in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-os-mutex-semaphore",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-os",
+    "level_id": "foundation",
+    "title": "Mutex vs. Binary Semaphore vs. Spinlock",
+    "summary": "Separate thread ownership, priority inheritance, and multicore spinlock rules.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-os-deadlock-coffman"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Conflates mutex with binary semaphore + ignores single-core spinlock deadlock' in mutex vs. binary semaphore vs. spinlock",
+      "Shadow and deliver a crisp 15–30s model for mutex vs. binary semaphore vs. spinlock",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Separate thread ownership, priority inheritance, and multicore spinlock rules. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Mutex and binary semaphore are basically the exact same thing with value one, and spinlock is always faster.",
+      "after": "A mutex enforces strict thread ownership so only the locking thread unlocks it, enabling priority inheritance; a binary semaphore signals across different threads without ownership. Spinlocks busy-wait and win only on multicore locks shorter than two context switches.",
+      "explanation": "Fixes 'Conflates mutex with binary semaphore + ignores single-core spinlock deadlock' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-os-mutex-semaphore-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Mutex and binary semaphore are basically the exact same thing with value one, and spinlock is always faster.",
+        "transcript": "Mutex and binary semaphore are basically the exact same thing with value one, and spinlock is always faster.",
+        "slip_focus": "Conflates mutex with binary semaphore + ignores single-core spinlock deadlock",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Conflates mutex with binary semaphore + ignores single-core spinlock deadlock), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Conflates mutex with binary semaphore + ignores single-core spinlock deadlock. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "A mutex enforces strict thread ownership so only the locking thread unlocks it, enabling priority inheritance; a binary semaphore signals across different threads without ownership. Spinlocks busy-wait and win only on multicore locks shorter than two context switches.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Conflates mutex with binary semaphore + ignores single-core spinlock deadlock) in mutex vs. binary semaphore vs. spinlock.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-mutex-semaphore-shadow",
+        "type": "shadowing",
+        "audio_text": "A mutex enforces strict thread ownership so only the locking thread unlocks it, enabling priority inheritance; a binary semaphore signals across different threads without ownership. Spinlocks busy-wait and win only on multicore locks shorter than two context switches.",
+        "transcript": "A mutex enforces strict thread ownership so only the locking thread unlocks it, enabling priority inheritance; a binary semaphore signals across different threads without ownership. Spinlocks busy-wait and win only on multicore locks shorter than two context switches.",
+        "pause_marked_text": "A mutex enforces strict thread ownership, | enabling priority inheritance; | a binary semaphore signals across threads. | Spinlocks win ONLY on multicore locks | shorter than two context switches.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "A mutex enforces strict thread ownership so only the locking thread unlocks it, enabling priority inheritance; a binary semaphore signals across different threads without ownership. Spinlocks busy-wait and win only on multicore locks shorter than two context switches.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for mutex vs. binary semaphore vs. spinlock.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-mutex-semaphore-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "A mutex is for locking a critical section and a semaphore is also for locking or counting resources, while a spinlock keeps looping instead of sleeping which burns CPU if held too long.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "A mutex enforces strict thread ownership so only the locking thread unlocks it, enabling priority inheritance; a binary semaphore signals across different threads without ownership. Spinlocks busy-wait and win only on multicore locks shorter than two context switches.",
+        "learning_outcome": "Compress a weak draft on mutex vs. binary semaphore vs. spinlock into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-mutex-semaphore-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Review note: Someone replaced a sleeping mutex with a spinlock around a disk write in the cache layer, spiking CPU to 100 percent. Switch it back to a blocking mutex immediately.",
+        "transcript": "Review note: Someone replaced a sleeping mutex with a spinlock around a disk write in the cache layer, spiking CPU to 100 percent. Switch it back to a blocking mutex immediately.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Replace the spinlock around the disk write with a blocking mutex immediately because spinning across I/O pinned CPU at 100%.",
+        "learning_outcome": "Extract and summarize a spoken cue on mutex vs. binary semaphore vs. spinlock in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-mutex-semaphore-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Mutex vs. Binary Semaphore vs. Spinlock'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Mutex and binary semaphore are basically the exact same thing with value one, and spinlock is always faster."
+          },
+          {
+            "id": "b",
+            "label": "A mutex enforces strict thread ownership so only the locking thread unlocks it, enabling priority inheritance; a binary semaphore signals across different threads without ownership. Spinlocks busy-wait and win only on multicore locks shorter than two context switches."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Conflates mutex with binary semaphore + ignores single-core spinlock deadlock' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in mutex vs. binary semaphore vs. spinlock.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-os-virtual-memory",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-os",
+    "level_id": "foundation",
+    "title": "Virtual Memory, Paging, TLB & Thrashing",
+    "summary": "Trace virtual-to-physical address translation and explain thrashing in 30s.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-os-mutex-semaphore"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Reduces virtual memory to swap + opposite thrashing cure' in virtual memory, paging, tlb & thrashing",
+      "Shadow and deliver a crisp 15–30s model for virtual memory, paging, tlb & thrashing",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Trace virtual-to-physical address translation and explain thrashing in 30s. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Virtual memory just uses hard disk as extra RAM so if CPU is low we should add more processes to utilize it.",
+      "after": "Virtual memory maps private process pages onto physical RAM via multi-level page tables accelerated by the hardware TLB cache. When active working sets exceed RAM, constant major page faults cause thrashing—solved by suspending processes, never adding more.",
+      "explanation": "Fixes 'Reduces virtual memory to swap + opposite thrashing cure' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-os-virtual-memory-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Virtual memory just uses hard disk as extra RAM so if CPU is low we should add more processes to utilize it.",
+        "transcript": "Virtual memory just uses hard disk as extra RAM so if CPU is low we should add more processes to utilize it.",
+        "slip_focus": "Reduces virtual memory to swap + opposite thrashing cure",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Reduces virtual memory to swap + opposite thrashing cure), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Reduces virtual memory to swap + opposite thrashing cure. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Virtual memory maps private process pages onto physical RAM via multi-level page tables accelerated by the hardware TLB cache. When active working sets exceed RAM, constant major page faults cause thrashing—solved by suspending processes, never adding more.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Reduces virtual memory to swap + opposite thrashing cure) in virtual memory, paging, tlb & thrashing.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-virtual-memory-shadow",
+        "type": "shadowing",
+        "audio_text": "Virtual memory maps private process pages onto physical RAM via multi-level page tables accelerated by the hardware TLB cache. When active working sets exceed RAM, constant major page faults cause thrashing—solved by suspending processes, never adding more.",
+        "transcript": "Virtual memory maps private process pages onto physical RAM via multi-level page tables accelerated by the hardware TLB cache. When active working sets exceed RAM, constant major page faults cause thrashing—solved by suspending processes, never adding more.",
+        "pause_marked_text": "Virtual memory maps private pages | via multi-level page tables | cached in the TLB. | When working sets exceed RAM, | major page faults trigger thrashing.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Virtual memory maps private process pages onto physical RAM via multi-level page tables accelerated by the hardware TLB cache. When active working sets exceed RAM, constant major page faults cause thrashing—solved by suspending processes, never adding more.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for virtual memory, paging, tlb & thrashing.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-virtual-memory-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "The CPU uses virtual addresses and translates them with a page table and TLB and if a page isn't in RAM there is a page fault to load it from disk which gets really slow if RAM fills up.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Virtual memory maps private process pages onto physical RAM via multi-level page tables accelerated by the hardware TLB cache. When active working sets exceed RAM, constant major page faults cause thrashing—solved by suspending processes, never adding more.",
+        "learning_outcome": "Compress a weak draft on virtual memory, paging, tlb & thrashing into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-virtual-memory-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Ops alert: Our analytics node hit 95 percent swap activity and response latency jumped tenfold while CPU dropped to 12 percent. Cap concurrent worker processes at four instead of twelve to restore the working set.",
+        "transcript": "Ops alert: Our analytics node hit 95 percent swap activity and response latency jumped tenfold while CPU dropped to 12 percent. Cap concurrent worker processes at four instead of twelve to restore the working set.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Cap concurrent analytics workers from twelve down to four to fit the working set in RAM and stop thrashing.",
+        "learning_outcome": "Extract and summarize a spoken cue on virtual memory, paging, tlb & thrashing in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "cs-os-fork-zombies",
+    "version": "1.0.0",
+    "track_id": "core-cs-oral-viva",
+    "unit_id": "cs-viva-os",
+    "level_id": "foundation",
+    "title": "Copy-on-Write Fork, Zombies & Orphans",
+    "summary": "Explain fast CoW fork() and why kill -9 cannot remove a zombie process.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "cs-os-virtual-memory"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "roediger-karpicke-2006",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Wrong CoW mechanics + false kill -9 zombie claim' in copy-on-write fork, zombies & orphans",
+      "Shadow and deliver a crisp 15–30s model for copy-on-write fork, zombies & orphans",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Core CS Oral Viva",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain fast CoW fork() and why kill -9 cannot remove a zombie process. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Fork copies all parent memory right away, and if you see a zombie process in Linux you just run kill -9 on its PID.",
+      "after": "Unix fork() stays fast via Copy-on-Write, sharing read-only physical pages until either process writes and triggers a copy. A zombie has already exited and only holds a PID entry until its parent calls wait(), so kill -9 cannot remove it—you must reap or signal the parent.",
+      "explanation": "Fixes 'Wrong CoW mechanics + false kill -9 zombie claim' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "cs-os-fork-zombies-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Fork copies all parent memory right away, and if you see a zombie process in Linux you just run kill -9 on its PID.",
+        "transcript": "Fork copies all parent memory right away, and if you see a zombie process in Linux you just run kill -9 on its PID.",
+        "slip_focus": "Wrong CoW mechanics + false kill -9 zombie claim",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Wrong CoW mechanics + false kill -9 zombie claim), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Wrong CoW mechanics + false kill -9 zombie claim. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Unix fork() stays fast via Copy-on-Write, sharing read-only physical pages until either process writes and triggers a copy. A zombie has already exited and only holds a PID entry until its parent calls wait(), so kill -9 cannot remove it—you must reap or signal the parent.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Wrong CoW mechanics + false kill -9 zombie claim) in copy-on-write fork, zombies & orphans.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-fork-zombies-shadow",
+        "type": "shadowing",
+        "audio_text": "Unix fork() stays fast via Copy-on-Write, sharing read-only physical pages until either process writes and triggers a copy. A zombie has already exited and only holds a PID entry until its parent calls wait(), so kill -9 cannot remove it—you must reap or signal the parent.",
+        "transcript": "Unix fork() stays fast via Copy-on-Write, sharing read-only physical pages until either process writes and triggers a copy. A zombie has already exited and only holds a PID entry until its parent calls wait(), so kill -9 cannot remove it—you must reap or signal the parent.",
+        "pause_marked_text": "Unix fork stays fast | via Copy-on-Write, | duplicating pages only on write. | A zombie has already exited, | so kill -9 fails — | its parent must call wait.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Unix fork() stays fast via Copy-on-Write, sharing read-only physical pages until either process writes and triggers a copy. A zombie has already exited and only holds a PID entry until its parent calls wait(), so kill -9 cannot remove it—you must reap or signal the parent.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for copy-on-write fork, zombies & orphans.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-fork-zombies-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "When a process forks it shares memory until modified and when a child dies before the parent reads its exit code it becomes a zombie while an orphan gets adopted by PID 1.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Unix fork() stays fast via Copy-on-Write, sharing read-only physical pages until either process writes and triggers a copy. A zombie has already exited and only holds a PID entry until its parent calls wait(), so kill -9 cannot remove it—you must reap or signal the parent.",
+        "learning_outcome": "Compress a weak draft on copy-on-write fork, zombies & orphans into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "cs-os-fork-zombies-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Linux triage: Our background runner spawned 400 defunct zombie processes overnight because the parent Python daemon never awaited finished child PIDs. Add a SIGCHLD reap handler and redeploy.",
+        "transcript": "Linux triage: Our background runner spawned 400 defunct zombie processes overnight because the parent Python daemon never awaited finished child PIDs. Add a SIGCHLD reap handler and redeploy.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Add a SIGCHLD wait/reap handler to the parent Python daemon and redeploy to clear the 400 zombie processes.",
+        "learning_outcome": "Extract and summarize a spoken cue on copy-on-write fork, zombies & orphans in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "roediger-karpicke-2006",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

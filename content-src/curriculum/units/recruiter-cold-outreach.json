@@ -1,0 +1,1235 @@
+[
+  {
+    "id": "ww-linkedin-cold-note",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "recruiter-cold-outreach",
+    "level_id": "developing",
+    "title": "Cold LinkedIn Recruiter Note (<300 Chars)",
+    "summary": "Write tight, specific connection notes that get accepted without sounding desperate.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Desperate tone + zero role/proof specificity + 'kindly/sir' filler' in cold linkedin recruiter note (<300 chars)",
+      "Shadow and deliver a crisp 15–30s model for cold linkedin recruiter note (<300 chars)",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Before → After Rewrites",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Write tight, specific connection notes that get accepted without sounding desperate. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Hi sir please accept my request I am looking for job urgently kindly check my resume and refer me.",
+      "after": "Hi Ananya — I'm a B.Tech CSE student focused on Python/FastAPI backend systems (built a local-first SQLite app with 400+ tests). I noticed your team is hiring SDE interns and would love to connect.",
+      "explanation": "Fixes 'Desperate tone + zero role/proof specificity + 'kindly/sir' filler' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-linkedin-cold-note-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Hi sir please accept my request I am looking for job urgently kindly check my resume and refer me.",
+        "transcript": "Hi sir please accept my request I am looking for job urgently kindly check my resume and refer me.",
+        "slip_focus": "Desperate tone + zero role/proof specificity + 'kindly/sir' filler",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Desperate tone + zero role/proof specificity + 'kindly/sir' filler), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Desperate tone + zero role/proof specificity + 'kindly/sir' filler. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Hi Ananya — I'm a B.Tech CSE student focused on Python/FastAPI backend systems (built a local-first SQLite app with 400+ tests). I noticed your team is hiring SDE interns and would love to connect.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Desperate tone + zero role/proof specificity + 'kindly/sir' filler) in cold linkedin recruiter note (<300 chars).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-linkedin-cold-note-shadow",
+        "type": "shadowing",
+        "audio_text": "Hi Ananya — I'm a B.Tech CSE student focused on Python/FastAPI backend systems (built a local-first SQLite app with 400+ tests). I noticed your team is hiring SDE interns and would love to connect.",
+        "transcript": "Hi Ananya — I'm a B.Tech CSE student focused on Python/FastAPI backend systems (built a local-first SQLite app with 400+ tests). I noticed your team is hiring SDE interns and would love to connect.",
+        "pause_marked_text": "Hi Ananya — | I'm a B.Tech CSE student | focused on Python and FastAPI backend systems. | I noticed your team is hiring SDE interns | and would love to connect.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Hi Ananya — I'm a B.Tech CSE student focused on Python/FastAPI backend systems (built a local-first SQLite app with 400+ tests). I noticed your team is hiring SDE interns and would love to connect.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for cold linkedin recruiter note (<300 chars).",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-linkedin-cold-note-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Hello ma'am I saw your profile on LinkedIn and I am currently studying Computer Science and searching for software engineering internship roles so please connect with me.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Hi Ananya — I'm a B.Tech CSE student focused on Python/FastAPI backend systems (built a local-first SQLite app with 400+ tests). I noticed your team is hiring SDE interns and would love to connect.",
+        "learning_outcome": "Compress a weak draft on cold linkedin recruiter note (<300 chars) into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-linkedin-cold-note-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Recruiter tip: LinkedIn connection notes cap at 300 characters. Summarize the 3 elements every strong note includes in 15 seconds.",
+        "transcript": "Recruiter tip: LinkedIn connection notes cap at 300 characters. Summarize the 3 elements every strong note includes in 15 seconds.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Include: 1) Personal greeting, 2) One concrete proof point matching their stack, and 3) A low-friction reason to connect under 300 characters.",
+        "learning_outcome": "Extract and summarize a spoken cue on cold linkedin recruiter note (<300 chars) in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-linkedin-cold-note-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Cold LinkedIn Recruiter Note (<300 Chars)'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Hi sir please accept my request I am looking for job urgently kindly check my resume and refer me."
+          },
+          {
+            "id": "b",
+            "label": "Hi Ananya — I'm a B.Tech CSE student focused on Python/FastAPI backend systems (built a local-first SQLite app with 400+ tests). I noticed your team is hiring SDE interns and would love to connect."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Desperate tone + zero role/proof specificity + 'kindly/sir' filler' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in cold linkedin recruiter note (<300 chars).",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-referral-request",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "recruiter-cold-outreach",
+    "level_id": "developing",
+    "title": "Referral Request to Placed Seniors & Alumni",
+    "summary": "Make referring you effortless with exact Job ID, 2 proof bullets, and resume link.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-linkedin-cold-note"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Zero Job ID + makes senior do all the searching' in referral request to placed seniors & alumni",
+      "Shadow and deliver a crisp 15–30s model for referral request to placed seniors & alumni",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Before → After Rewrites",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Make referring you effortless with exact Job ID, 2 proof bullets, and resume link. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Hi bro can you refer me in your company for any software job? Sending my resume soon.",
+      "after": "Hi Vikram, hope your SDE-1 ramp at Razorpay is going well! I'm applying for Backend Intern (Job ID #4821); I built a FastAPI/SQLite platform with automated tests and completed a Python internship. If you're comfortable referring me, I've attached my 1-page resume—totally fine if not!",
+      "explanation": "Fixes 'Zero Job ID + makes senior do all the searching' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-referral-request-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Hi bro can you refer me in your company for any software job? Sending my resume soon.",
+        "transcript": "Hi bro can you refer me in your company for any software job? Sending my resume soon.",
+        "slip_focus": "Zero Job ID + makes senior do all the searching",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Zero Job ID + makes senior do all the searching), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Zero Job ID + makes senior do all the searching. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Hi Vikram, hope your SDE-1 ramp at Razorpay is going well! I'm applying for Backend Intern (Job ID #4821); I built a FastAPI/SQLite platform with automated tests and completed a Python internship. If you're comfortable referring me, I've attached my 1-page resume—totally fine if not!",
+        "learning_outcome": "Diagnose and repair a spoken slip (Zero Job ID + makes senior do all the searching) in referral request to placed seniors & alumni.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-referral-request-shadow",
+        "type": "shadowing",
+        "audio_text": "Hi Vikram, hope your SDE-1 ramp at Razorpay is going well! I'm applying for Backend Intern (Job ID #4821); I built a FastAPI/SQLite platform with automated tests and completed a Python internship. If you're comfortable referring me, I've attached my 1-page resume—totally fine if not!",
+        "transcript": "Hi Vikram, hope your SDE-1 ramp at Razorpay is going well! I'm applying for Backend Intern (Job ID #4821); I built a FastAPI/SQLite platform with automated tests and completed a Python internship. If you're comfortable referring me, I've attached my 1-page resume—totally fine if not!",
+        "pause_marked_text": "Hi Vikram, | I'm applying for Backend Intern, Job ID 4821. | I built a FastAPI and SQLite platform | with automated tests. | Resume attached — totally fine if not!",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Hi Vikram, hope your SDE-1 ramp at Razorpay is going well! I'm applying for Backend Intern (Job ID #4821); I built a FastAPI/SQLite platform with automated tests and completed a Python internship. If you're comfortable referring me, I've attached my 1-page resume—totally fine if not!",
+        "learning_outcome": "Shadow a 12-second model oral delivery for referral request to placed seniors & alumni.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-referral-request-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Hello senior, I am also from VGU Jaipur and want a referral in your company for SDE role, please let me know if there are openings.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Hi Vikram, hope your SDE-1 ramp at Razorpay is going well! I'm applying for Backend Intern (Job ID #4821); I built a FastAPI/SQLite platform with automated tests and completed a Python internship. If you're comfortable referring me, I've attached my 1-page resume—totally fine if not!",
+        "learning_outcome": "Compress a weak draft on referral request to placed seniors & alumni into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-referral-request-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Alumni advice: Seniors ignore referral DMs that don't include the exact Job ID and a 2-line pitch they can paste straight into the referral portal. Summarize this action rule in 15 seconds.",
+        "transcript": "Alumni advice: Seniors ignore referral DMs that don't include the exact Job ID and a 2-line pitch they can paste straight into the referral portal. Summarize this action rule in 15 seconds.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Always include the exact role title, Job ID/URL, two verifiable proof bullets, and an attached 1-page PDF so the senior can submit in 60 seconds.",
+        "learning_outcome": "Extract and summarize a spoken cue on referral request to placed seniors & alumni in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-cold-email-proof",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "recruiter-cold-outreach",
+    "level_id": "developing",
+    "title": "Cold Email With Concrete Proof Hook",
+    "summary": "Craft scannable 4-line cold emails with sharp subject lines and live links.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-referral-request"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Generic subject + archaic 'esteemed organization' template' in cold email with concrete proof hook",
+      "Shadow and deliver a crisp 15–30s model for cold email with concrete proof hook",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Before → After Rewrites",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Craft scannable 4-line cold emails with sharp subject lines and live links. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Subject: Job application. Respected Sir/Madam, I am writing this email to humbly apply for any vacancy in your esteemed organization.",
+      "after": "Subject: Backend Intern (Python/SQLite) — Alok Kumar | Shipped Local Voice Platform. Hi Priya, I saw your team's post on reducing API p99 latency. I recently built Prepped (FastAPI, SQLite migrations, 400+ pytest checks — GitHub link) and would love to be considered for Summer SDE Intern.",
+      "explanation": "Fixes 'Generic subject + archaic 'esteemed organization' template' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-cold-email-proof-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Subject: Job application. Respected Sir/Madam, I am writing this email to humbly apply for any vacancy in your esteemed organization.",
+        "transcript": "Subject: Job application. Respected Sir/Madam, I am writing this email to humbly apply for any vacancy in your esteemed organization.",
+        "slip_focus": "Generic subject + archaic 'esteemed organization' template",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Generic subject + archaic 'esteemed organization' template), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Generic subject + archaic 'esteemed organization' template. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Subject: Backend Intern (Python/SQLite) — Alok Kumar | Shipped Local Voice Platform. Hi Priya, I saw your team's post on reducing API p99 latency. I recently built Prepped (FastAPI, SQLite migrations, 400+ pytest checks — GitHub link) and would love to be considered for Summer SDE Intern.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Generic subject + archaic 'esteemed organization' template) in cold email with concrete proof hook.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-cold-email-proof-shadow",
+        "type": "shadowing",
+        "audio_text": "Subject: Backend Intern (Python/SQLite) — Alok Kumar | Shipped Local Voice Platform. Hi Priya, I saw your team's post on reducing API p99 latency. I recently built Prepped (FastAPI, SQLite migrations, 400+ pytest checks — GitHub link) and would love to be considered for Summer SDE Intern.",
+        "transcript": "Subject: Backend Intern (Python/SQLite) — Alok Kumar | Shipped Local Voice Platform. Hi Priya, I saw your team's post on reducing API p99 latency. I recently built Prepped (FastAPI, SQLite migrations, 400+ pytest checks — GitHub link) and would love to be considered for Summer SDE Intern.",
+        "pause_marked_text": "Subject: Backend Intern, Python and SQL — | Shipped Local Voice Platform. | I saw your post on API latency | and built a tested FastAPI engine — | would love to connect.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Subject: Backend Intern (Python/SQLite) — Alok Kumar | Shipped Local Voice Platform. Hi Priya, I saw your team's post on reducing API p99 latency. I recently built Prepped (FastAPI, SQLite migrations, 400+ pytest checks — GitHub link) and would love to be considered for Summer SDE Intern.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for cold email with concrete proof hook.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-cold-email-proof-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Subject: Resume attached. Dear Hiring Manager, I am a hardworking CSE student with good skills in Python and C++ looking for an internship opportunity in your company.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Subject: Backend Intern (Python/SQLite) — Alok Kumar | Shipped Local Voice Platform. Hi Priya, I saw your team's post on reducing API p99 latency. I recently built Prepped (FastAPI, SQLite migrations, 400+ pytest checks — GitHub link) and would love to be considered for Summer SDE Intern.",
+        "learning_outcome": "Compress a weak draft on cold email with concrete proof hook into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-cold-email-proof-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Hiring manager note: I read cold emails on my phone in ten seconds—put the role, one real GitHub/demo link, and why our product caught your eye above the fold.",
+        "transcript": "Hiring manager note: I read cold emails on my phone in ten seconds—put the role, one real GitHub/demo link, and why our product caught your eye above the fold.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Keep cold emails under 100 words: specific role + stack in subject, one specific company hook, one live proof link, and a crisp call to action.",
+        "learning_outcome": "Extract and summarize a spoken cue on cold email with concrete proof hook in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-polite-followup",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "recruiter-cold-outreach",
+    "level_id": "developing",
+    "title": "Following Up Politely After Silence",
+    "summary": "Nudge recruiters after 5–7 business days calmly without guilt-tripping.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-cold-email-proof"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Impatient punctuation + accusatory tone' in following up politely after silence",
+      "Shadow and deliver a crisp 15–30s model for following up politely after silence",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Before → After Rewrites",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Nudge recruiters after 5–7 business days calmly without guilt-tripping. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Why haven't you replied to my mail yet?? Please give me an update asap!",
+      "after": "Hi Neha, following up briefly on my application for the SDE Intern role (Job ID #4821) sent last Tuesday. Since then I shipped an automated voice-screening module with full test coverage on GitHub—still very excited about the team whenever timelines permit.",
+      "explanation": "Fixes 'Impatient punctuation + accusatory tone' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-polite-followup-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Why haven't you replied to my mail yet?? Please give me an update asap!",
+        "transcript": "Why haven't you replied to my mail yet?? Please give me an update asap!",
+        "slip_focus": "Impatient punctuation + accusatory tone",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Impatient punctuation + accusatory tone), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Impatient punctuation + accusatory tone. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Hi Neha, following up briefly on my application for the SDE Intern role (Job ID #4821) sent last Tuesday. Since then I shipped an automated voice-screening module with full test coverage on GitHub—still very excited about the team whenever timelines permit.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Impatient punctuation + accusatory tone) in following up politely after silence.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-polite-followup-shadow",
+        "type": "shadowing",
+        "audio_text": "Hi Neha, following up briefly on my application for the SDE Intern role (Job ID #4821) sent last Tuesday. Since then I shipped an automated voice-screening module with full test coverage on GitHub—still very excited about the team whenever timelines permit.",
+        "transcript": "Hi Neha, following up briefly on my application for the SDE Intern role (Job ID #4821) sent last Tuesday. Since then I shipped an automated voice-screening module with full test coverage on GitHub—still very excited about the team whenever timelines permit.",
+        "pause_marked_text": "Hi Neha, | following up briefly on my SDE Intern application | from last Tuesday. | Since then I shipped a tested voice module — | still excited whenever timelines permit.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Hi Neha, following up briefly on my application for the SDE Intern role (Job ID #4821) sent last Tuesday. Since then I shipped an automated voice-screening module with full test coverage on GitHub—still very excited about the team whenever timelines permit.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for following up politely after silence.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-polite-followup-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Hello ma'am I sent my resume one week ago and didn't hear back so I am checking again if there is any update on my shortlist status.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Hi Neha, following up briefly on my application for the SDE Intern role (Job ID #4821) sent last Tuesday. Since then I shipped an automated voice-screening module with full test coverage on GitHub—still very excited about the team whenever timelines permit.",
+        "learning_outcome": "Compress a weak draft on following up politely after silence into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-polite-followup-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Recruiter reminder: Wait five business days before nudging, reply in the same thread, and add one brief value update rather than just typing 'Any update?'.",
+        "transcript": "Recruiter reminder: Wait five business days before nudging, reply in the same thread, and add one brief value update rather than just typing 'Any update?'.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Reply in the original thread after 5 business days with one brief progress update and a low-pressure closing line.",
+        "learning_outcome": "Extract and summarize a spoken cue on following up politely after silence in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-polite-followup-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Following Up Politely After Silence'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Why haven't you replied to my mail yet?? Please give me an update asap!"
+          },
+          {
+            "id": "b",
+            "label": "Hi Neha, following up briefly on my application for the SDE Intern role (Job ID #4821) sent last Tuesday. Since then I shipped an automated voice-screening module with full test coverage on GitHub—still very excited about the team whenever timelines permit."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Impatient punctuation + accusatory tone' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in following up politely after silence.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-interview-thankyou",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "recruiter-cold-outreach",
+    "level_id": "developing",
+    "title": "Crisp Thank-You Note After Technical Rounds",
+    "summary": "Reinforce one memorable technical discussion within 24 hours cleanly.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-polite-followup"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Generic + transactional 'hope I pass'' in crisp thank-you note after technical rounds",
+      "Shadow and deliver a crisp 15–30s model for crisp thank-you note after technical rounds",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Before → After Rewrites",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Reinforce one memorable technical discussion within 24 hours cleanly. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Thanks for the interview today, hope I pass and get selected!",
+      "after": "Hi Siddharth, thanks for the thoughtful discussion today on indexing trade-offs and MVCC snapshots. Hearing how your team handles read-replica lag made me even more excited about the Backend SDE role—looking forward to next steps.",
+      "explanation": "Fixes 'Generic + transactional 'hope I pass'' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-interview-thankyou-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Thanks for the interview today, hope I pass and get selected!",
+        "transcript": "Thanks for the interview today, hope I pass and get selected!",
+        "slip_focus": "Generic + transactional 'hope I pass'",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Generic + transactional 'hope I pass'), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Generic + transactional 'hope I pass'. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Hi Siddharth, thanks for the thoughtful discussion today on indexing trade-offs and MVCC snapshots. Hearing how your team handles read-replica lag made me even more excited about the Backend SDE role—looking forward to next steps.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Generic + transactional 'hope I pass') in crisp thank-you note after technical rounds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-interview-thankyou-shadow",
+        "type": "shadowing",
+        "audio_text": "Hi Siddharth, thanks for the thoughtful discussion today on indexing trade-offs and MVCC snapshots. Hearing how your team handles read-replica lag made me even more excited about the Backend SDE role—looking forward to next steps.",
+        "transcript": "Hi Siddharth, thanks for the thoughtful discussion today on indexing trade-offs and MVCC snapshots. Hearing how your team handles read-replica lag made me even more excited about the Backend SDE role—looking forward to next steps.",
+        "pause_marked_text": "Hi Siddharth, | thanks for the thoughtful discussion | on indexing trade-offs and MVCC. | Hearing how your team handles replica lag | made me even more excited about the role.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Hi Siddharth, thanks for the thoughtful discussion today on indexing trade-offs and MVCC snapshots. Hearing how your team handles read-replica lag made me even more excited about the Backend SDE role—looking forward to next steps.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for crisp thank-you note after technical rounds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-interview-thankyou-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Thank you sir for taking my technical interview today, I really enjoyed talking to you and hope to hear positive news soon.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Hi Siddharth, thanks for the thoughtful discussion today on indexing trade-offs and MVCC snapshots. Hearing how your team handles read-replica lag made me even more excited about the Backend SDE role—looking forward to next steps.",
+        "learning_outcome": "Compress a weak draft on crisp thank-you note after technical rounds into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-interview-thankyou-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Mentor tip: Send a 3-sentence thank-you within 24 hours referencing one concrete technical topic you discussed so the interviewer remembers you immediately.",
+        "transcript": "Mentor tip: Send a 3-sentence thank-you within 24 hours referencing one concrete technical topic you discussed so the interviewer remembers you immediately.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Send a brief note within 24 hours referencing one specific technical topic from the round and reaffirming genuine interest in the team.",
+        "learning_outcome": "Extract and summarize a spoken cue on crisp thank-you note after technical rounds in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-reschedule-pro",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "recruiter-cold-outreach",
+    "level_id": "developing",
+    "title": "Rescheduling an Interview Professionally",
+    "summary": "Handle exam clashes or emergencies early with 2–3 concrete alternate slots.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-interview-thankyou"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Drops scheduling burden back onto recruiter with zero options' in rescheduling an interview professionally",
+      "Shadow and deliver a crisp 15–30s model for rescheduling an interview professionally",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Before → After Rewrites",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Handle exam clashes or emergencies early with 2–3 concrete alternate slots. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Sorry I can't attend tomorrow's interview because I have college exam, please tell me another date.",
+      "after": "Hi Meera, thank you for scheduling my technical round. I have a mandatory university practical exam overlapping Tuesday 2–4 PM IST. Would Wednesday 10 AM–1 PM or Thursday after 3 PM IST work instead? Apologies for the inconvenience.",
+      "explanation": "Fixes 'Drops scheduling burden back onto recruiter with zero options' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-reschedule-pro-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Sorry I can't attend tomorrow's interview because I have college exam, please tell me another date.",
+        "transcript": "Sorry I can't attend tomorrow's interview because I have college exam, please tell me another date.",
+        "slip_focus": "Drops scheduling burden back onto recruiter with zero options",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Drops scheduling burden back onto recruiter with zero options), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Drops scheduling burden back onto recruiter with zero options. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Hi Meera, thank you for scheduling my technical round. I have a mandatory university practical exam overlapping Tuesday 2–4 PM IST. Would Wednesday 10 AM–1 PM or Thursday after 3 PM IST work instead? Apologies for the inconvenience.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Drops scheduling burden back onto recruiter with zero options) in rescheduling an interview professionally.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-reschedule-pro-shadow",
+        "type": "shadowing",
+        "audio_text": "Hi Meera, thank you for scheduling my technical round. I have a mandatory university practical exam overlapping Tuesday 2–4 PM IST. Would Wednesday 10 AM–1 PM or Thursday after 3 PM IST work instead? Apologies for the inconvenience.",
+        "transcript": "Hi Meera, thank you for scheduling my technical round. I have a mandatory university practical exam overlapping Tuesday 2–4 PM IST. Would Wednesday 10 AM–1 PM or Thursday after 3 PM IST work instead? Apologies for the inconvenience.",
+        "pause_marked_text": "I have a mandatory university lab exam | overlapping Tuesday 2 to 4 PM IST. | Would Wednesday 10 AM to 1 PM | or Thursday after 3 PM IST work instead?",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Hi Meera, thank you for scheduling my technical round. I have a mandatory university practical exam overlapping Tuesday 2–4 PM IST. Would Wednesday 10 AM–1 PM or Thursday after 3 PM IST work instead? Apologies for the inconvenience.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for rescheduling an interview professionally.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-reschedule-pro-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Hello ma'am tomorrow at 2 PM I have my semester lab exam so I won't be free, kindly reschedule my interview to some other day.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Hi Meera, thank you for scheduling my technical round. I have a mandatory university practical exam overlapping Tuesday 2–4 PM IST. Would Wednesday 10 AM–1 PM or Thursday after 3 PM IST work instead? Apologies for the inconvenience.",
+        "learning_outcome": "Compress a weak draft on rescheduling an interview professionally into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-reschedule-pro-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "HR coordinator note: When requesting a reschedule, notify at least 24 hours early, include your timezone (IST), and offer three clear alternate windows.",
+        "transcript": "HR coordinator note: When requesting a reschedule, notify at least 24 hours early, include your timezone (IST), and offer three clear alternate windows.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Notify at least 24 hours ahead, state the brief reason cleanly, and propose 2–3 specific alternate slots with IST timezone.",
+        "learning_outcome": "Extract and summarize a spoken cue on rescheduling an interview professionally in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-clarify-job-scope",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "recruiter-cold-outreach",
+    "level_id": "developing",
+    "title": "Asking Written Clarifying Questions on Scope",
+    "summary": "Confirm round format, language choices, or assessment constraints professionally.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-reschedule-pro"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Demanding tone ('Tell me') + asks for leaked questions' in asking written clarifying questions on scope",
+      "Shadow and deliver a crisp 15–30s model for asking written clarifying questions on scope",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Before → After Rewrites",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Confirm round format, language choices, or assessment constraints professionally. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Tell me what questions will come in the coding round and can I use C++?",
+      "after": "Hi Rohan, looking forward to Friday's technical round. Quick logistics check: will the coding portion support C++17/Python 3, and should I prepare a short live walkthrough of one GitHub project? Thanks!",
+      "explanation": "Fixes 'Demanding tone ('Tell me') + asks for leaked questions' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-clarify-job-scope-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Tell me what questions will come in the coding round and can I use C++?",
+        "transcript": "Tell me what questions will come in the coding round and can I use C++?",
+        "slip_focus": "Demanding tone ('Tell me') + asks for leaked questions",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Demanding tone ('Tell me') + asks for leaked questions), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Demanding tone ('Tell me') + asks for leaked questions. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Hi Rohan, looking forward to Friday's technical round. Quick logistics check: will the coding portion support C++17/Python 3, and should I prepare a short live walkthrough of one GitHub project? Thanks!",
+        "learning_outcome": "Diagnose and repair a spoken slip (Demanding tone ('Tell me') + asks for leaked questions) in asking written clarifying questions on scope.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-clarify-job-scope-shadow",
+        "type": "shadowing",
+        "audio_text": "Hi Rohan, looking forward to Friday's technical round. Quick logistics check: will the coding portion support C++17/Python 3, and should I prepare a short live walkthrough of one GitHub project? Thanks!",
+        "transcript": "Hi Rohan, looking forward to Friday's technical round. Quick logistics check: will the coding portion support C++17/Python 3, and should I prepare a short live walkthrough of one GitHub project? Thanks!",
+        "pause_marked_text": "Quick logistics check: | will the coding portion support C++ or Python, | and should I prepare a live walkthrough | of one GitHub project?",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Hi Rohan, looking forward to Friday's technical round. Quick logistics check: will the coding portion support C++17/Python 3, and should I prepare a short live walkthrough of one GitHub project? Thanks!",
+        "learning_outcome": "Shadow a 12-second model oral delivery for asking written clarifying questions on scope.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-clarify-job-scope-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Hi sir please let me know what topics to prepare for Friday's interview and whether Python is allowed in the coding test.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Hi Rohan, looking forward to Friday's technical round. Quick logistics check: will the coding portion support C++17/Python 3, and should I prepare a short live walkthrough of one GitHub project? Thanks!",
+        "learning_outcome": "Compress a weak draft on asking written clarifying questions on scope into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-clarify-job-scope-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Recruiter cue: Candidates who confirm tool/format logistics politely a day before rarely get surprised by broken IDEs or missing demo environments.",
+        "transcript": "Recruiter cue: Candidates who confirm tool/format logistics politely a day before rarely get surprised by broken IDEs or missing demo environments.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Send a concise logistics note 24 hours early confirming supported languages, environment setup, and whether a live project demo is expected.",
+        "learning_outcome": "Extract and summarize a spoken cue on asking written clarifying questions on scope in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-clarify-job-scope-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Asking Written Clarifying Questions on Scope'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Tell me what questions will come in the coding round and can I use C++?"
+          },
+          {
+            "id": "b",
+            "label": "Hi Rohan, looking forward to Friday's technical round. Quick logistics check: will the coding portion support C++17/Python 3, and should I prepare a short live walkthrough of one GitHub project? Thanks!"
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Demanding tone ('Tell me') + asks for leaked questions' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in asking written clarifying questions on scope.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ww-offer-response",
+    "version": "1.0.0",
+    "track_id": "written-workplace-english",
+    "unit_id": "recruiter-cold-outreach",
+    "level_id": "developing",
+    "title": "Accepting, Asking Timeline, or Declining Gracefully",
+    "summary": "Respond to offers with professionalism that keeps doors open long-term.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "prerequisites": [
+      "ww-clarify-job-scope"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "swain-output-hypothesis",
+      "bc-present-simple"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Blunt bridge-burning tone' in accepting, asking timeline, or declining gracefully",
+      "Shadow and deliver a crisp 15–30s model for accepting, asking timeline, or declining gracefully",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Before → After Rewrites",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Respond to offers with professionalism that keeps doors open long-term. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "I got a better package somewhere else so I am rejecting your offer.",
+      "after": "Hi Kavita, thank you so much for the SDE-1 offer and the warm conversations with the engineering team. After careful consideration, I've decided to accept another role aligned with my systems focus, though I truly appreciate everyone's time and hope our paths cross again.",
+      "explanation": "Fixes 'Blunt bridge-burning tone' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ww-offer-response-slip",
+        "type": "spot_the_slip",
+        "audio_text": "I got a better package somewhere else so I am rejecting your offer.",
+        "transcript": "I got a better package somewhere else so I am rejecting your offer.",
+        "slip_focus": "Blunt bridge-burning tone",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Blunt bridge-burning tone), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Blunt bridge-burning tone. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Hi Kavita, thank you so much for the SDE-1 offer and the warm conversations with the engineering team. After careful consideration, I've decided to accept another role aligned with my systems focus, though I truly appreciate everyone's time and hope our paths cross again.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Blunt bridge-burning tone) in accepting, asking timeline, or declining gracefully.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-offer-response-shadow",
+        "type": "shadowing",
+        "audio_text": "Hi Kavita, thank you so much for the SDE-1 offer and the warm conversations with the engineering team. After careful consideration, I've decided to accept another role aligned with my systems focus, though I truly appreciate everyone's time and hope our paths cross again.",
+        "transcript": "Hi Kavita, thank you so much for the SDE-1 offer and the warm conversations with the engineering team. After careful consideration, I've decided to accept another role aligned with my systems focus, though I truly appreciate everyone's time and hope our paths cross again.",
+        "pause_marked_text": "Thank you for the SDE-1 offer | and warm team conversations. | After careful consideration, | I've accepted another role, | and truly appreciate your time.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Hi Kavita, thank you so much for the SDE-1 offer and the warm conversations with the engineering team. After careful consideration, I've decided to accept another role aligned with my systems focus, though I truly appreciate everyone's time and hope our paths cross again.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for accepting, asking timeline, or declining gracefully.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-offer-response-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Dear HR, thank you for offering me the job, however I have chosen another company with a better role so I will not be joining.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Hi Kavita, thank you so much for the SDE-1 offer and the warm conversations with the engineering team. After careful consideration, I've decided to accept another role aligned with my systems focus, though I truly appreciate everyone's time and hope our paths cross again.",
+        "learning_outcome": "Compress a weak draft on accepting, asking timeline, or declining gracefully into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      },
+      {
+        "id": "ww-offer-response-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Career coach note: Always respond promptly in writing—whether confirming acceptance, requesting a 3-day decision window politely, or declining gracefully to preserve alumni bridges.",
+        "transcript": "Career coach note: Always respond promptly in writing—whether confirming acceptance, requesting a 3-day decision window politely, or declining gracefully to preserve alumni bridges.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Respond promptly with gratitude, a clear decision (or specific date request), and bridge-preserving professionalism.",
+        "learning_outcome": "Extract and summarize a spoken cue on accepting, asking timeline, or declining gracefully in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.clarity",
+          "english.sentence-structure"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "swain-output-hypothesis",
+          "bc-present-simple"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

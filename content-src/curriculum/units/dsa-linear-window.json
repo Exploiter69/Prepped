@@ -1,0 +1,1235 @@
+[
+  {
+    "id": "dsa-ta-clarify-baseline",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-linear-window",
+    "level_id": "foundation",
+    "title": "Clarifying Constraints & Brute-Force Baseline",
+    "summary": "Open every coding round cleanly in 45s before writing a single line of code.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Skips clarifying edge cases and codes silently' in clarifying constraints & brute-force baseline",
+      "Shadow and deliver a crisp 15–30s model for clarifying constraints & brute-force baseline",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Open every coding round cleanly in 45s before writing a single line of code. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Okay I know this LeetCode question, let me just start typing the optimal code silently right away.",
+      "after": "Before coding, let me confirm input bounds N, whether numbers can be negative or duplicated, and what to return on empty input. A brute-force nested scan takes O(N^2), which violates N up to 10^5, so I'll target O(N) or O(N log N).",
+      "explanation": "Fixes 'Skips clarifying edge cases and codes silently' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-clarify-baseline-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Okay I know this LeetCode question, let me just start typing the optimal code silently right away.",
+        "transcript": "Okay I know this LeetCode question, let me just start typing the optimal code silently right away.",
+        "slip_focus": "Skips clarifying edge cases and codes silently",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Skips clarifying edge cases and codes silently), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Skips clarifying edge cases and codes silently. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Before coding, let me confirm input bounds N, whether numbers can be negative or duplicated, and what to return on empty input. A brute-force nested scan takes O(N^2), which violates N up to 10^5, so I'll target O(N) or O(N log N).",
+        "learning_outcome": "Diagnose and repair a spoken slip (Skips clarifying edge cases and codes silently) in clarifying constraints & brute-force baseline.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-clarify-baseline-shadow",
+        "type": "shadowing",
+        "audio_text": "Before coding, let me confirm input bounds N, whether numbers can be negative or duplicated, and what to return on empty input. A brute-force nested scan takes O(N^2), which violates N up to 10^5, so I'll target O(N) or O(N log N).",
+        "transcript": "Before coding, let me confirm input bounds N, whether numbers can be negative or duplicated, and what to return on empty input. A brute-force nested scan takes O(N^2), which violates N up to 10^5, so I'll target O(N) or O(N log N).",
+        "pause_marked_text": "Before coding, | let me confirm input bounds N, | negatives, and empty edge cases. | Brute force takes O(N^2), | so for N up to 10^5 | I'll target O(N).",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Before coding, let me confirm input bounds N, whether numbers can be negative or duplicated, and what to return on empty input. A brute-force nested scan takes O(N^2), which violates N up to 10^5, so I'll target O(N) or O(N log N).",
+        "learning_outcome": "Shadow a 12-second model oral delivery for clarifying constraints & brute-force baseline.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-clarify-baseline-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "First I always ask about array size, negative numbers, and empty input, then I mention the brute-force O(N squared) solution and explain why we need to optimize it based on constraints.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Before coding, let me confirm input bounds N, whether numbers can be negative or duplicated, and what to return on empty input. A brute-force nested scan takes O(N^2), which violates N up to 10^5, so I'll target O(N) or O(N log N).",
+        "learning_outcome": "Compress a weak draft on clarifying constraints & brute-force baseline into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-clarify-baseline-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer cue: Assume N can be up to two hundred thousand, integers can be negative, and memory is capped at O(N). Clarify your target complexity before touching the keyboard.",
+        "transcript": "Interviewer cue: Assume N can be up to two hundred thousand, integers can be negative, and memory is capped at O(N). Clarify your target complexity before touching the keyboard.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "With N up to 200,000 and negative integers allowed, target O(N) or O(N log N) time within O(N) space—skipping O(N^2) brute force.",
+        "learning_outcome": "Extract and summarize a spoken cue on clarifying constraints & brute-force baseline in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-clarify-baseline-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Clarifying Constraints & Brute-Force Baseline'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Okay I know this LeetCode question, let me just start typing the optimal code silently right away."
+          },
+          {
+            "id": "b",
+            "label": "Before coding, let me confirm input bounds N, whether numbers can be negative or duplicated, and what to return on empty input. A brute-force nested scan takes O(N^2), which violates N up to 10^5, so I'll target O(N) or O(N log N)."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Skips clarifying edge cases and codes silently' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in clarifying constraints & brute-force baseline.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-sliding-window",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-linear-window",
+    "level_id": "foundation",
+    "title": "Sliding Window Loop-Invariant Narration",
+    "summary": "Articulate why expanding right and shrinking left stays strictly O(N) total time.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-clarify-baseline"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Confuses amortized O(N) with O(N^2) + ignores non-negative constraint' in sliding window loop-invariant narration",
+      "Shadow and deliver a crisp 15–30s model for sliding window loop-invariant narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Articulate why expanding right and shrinking left stays strictly O(N) total time. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "There is a while loop inside a for loop so sliding window looks like O(N^2), and it works on negative numbers too.",
+      "after": "Because all elements are non-negative, expanding the right pointer grows the window monotonically and shrinking left restores the invariant. Although there's an inner while loop, each pointer advances at most N times—keeping total time strictly O(N) and space O(1).",
+      "explanation": "Fixes 'Confuses amortized O(N) with O(N^2) + ignores non-negative constraint' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-sliding-window-slip",
+        "type": "spot_the_slip",
+        "audio_text": "There is a while loop inside a for loop so sliding window looks like O(N^2), and it works on negative numbers too.",
+        "transcript": "There is a while loop inside a for loop so sliding window looks like O(N^2), and it works on negative numbers too.",
+        "slip_focus": "Confuses amortized O(N) with O(N^2) + ignores non-negative constraint",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Confuses amortized O(N) with O(N^2) + ignores non-negative constraint), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Confuses amortized O(N) with O(N^2) + ignores non-negative constraint. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Because all elements are non-negative, expanding the right pointer grows the window monotonically and shrinking left restores the invariant. Although there's an inner while loop, each pointer advances at most N times—keeping total time strictly O(N) and space O(1).",
+        "learning_outcome": "Diagnose and repair a spoken slip (Confuses amortized O(N) with O(N^2) + ignores non-negative constraint) in sliding window loop-invariant narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-sliding-window-shadow",
+        "type": "shadowing",
+        "audio_text": "Because all elements are non-negative, expanding the right pointer grows the window monotonically and shrinking left restores the invariant. Although there's an inner while loop, each pointer advances at most N times—keeping total time strictly O(N) and space O(1).",
+        "transcript": "Because all elements are non-negative, expanding the right pointer grows the window monotonically and shrinking left restores the invariant. Although there's an inner while loop, each pointer advances at most N times—keeping total time strictly O(N) and space O(1).",
+        "pause_marked_text": "Because elements are non-negative, | expanding right grows the window | and shrinking left restores the invariant. | Each pointer moves at most N times, | keeping total time strictly O(N).",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Because all elements are non-negative, expanding the right pointer grows the window monotonically and shrinking left restores the invariant. Although there's an inner while loop, each pointer advances at most N times—keeping total time strictly O(N) and space O(1).",
+        "learning_outcome": "Shadow a 12-second model oral delivery for sliding window loop-invariant narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-sliding-window-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Sliding window uses a left and right pointer and expands right until the condition breaks then shrinks left, which runs in O(N) time when all numbers are positive.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Because all elements are non-negative, expanding the right pointer grows the window monotonically and shrinking left restores the invariant. Although there's an inner while loop, each pointer advances at most N times—keeping total time strictly O(N) and space O(1).",
+        "learning_outcome": "Compress a weak draft on sliding window loop-invariant narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-sliding-window-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer probe: You wrote a while loop inside a for loop for longest substring with K distinct chars. Explain in 15 seconds why the time complexity is O(N) and not O(N^2).",
+        "transcript": "Interviewer probe: You wrote a while loop inside a for loop for longest substring with K distinct chars. Explain in 15 seconds why the time complexity is O(N) and not O(N^2).",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Both left and right pointers only move forward across the string, so every character enters and leaves the map at most once—strictly O(N) total work.",
+        "learning_outcome": "Extract and summarize a spoken cue on sliding window loop-invariant narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-two-pointers",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-linear-window",
+    "level_id": "foundation",
+    "title": "Two Pointers Monotonicity Narration",
+    "summary": "Explain why sorting unlocks inward pointer elimination in O(N) time and O(1) space.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-sliding-window"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Fails to state monotonicity elimination proof' in two pointers monotonicity narration",
+      "Shadow and deliver a crisp 15–30s model for two pointers monotonicity narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain why sorting unlocks inward pointer elimination in O(N) time and O(1) space. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "I put one pointer at start and one at end and move them randomly until the sum matches target.",
+      "after": "Sorting gives monotonic order, so when nums[L] + nums[R] is too large, decrementing R eliminates an entire column of larger pairs at once. That cuts 2-Sum on sorted input from O(N^2) to O(N) time and O(1) extra space.",
+      "explanation": "Fixes 'Fails to state monotonicity elimination proof' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-two-pointers-slip",
+        "type": "spot_the_slip",
+        "audio_text": "I put one pointer at start and one at end and move them randomly until the sum matches target.",
+        "transcript": "I put one pointer at start and one at end and move them randomly until the sum matches target.",
+        "slip_focus": "Fails to state monotonicity elimination proof",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Fails to state monotonicity elimination proof), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Fails to state monotonicity elimination proof. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Sorting gives monotonic order, so when nums[L] + nums[R] is too large, decrementing R eliminates an entire column of larger pairs at once. That cuts 2-Sum on sorted input from O(N^2) to O(N) time and O(1) extra space.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Fails to state monotonicity elimination proof) in two pointers monotonicity narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-two-pointers-shadow",
+        "type": "shadowing",
+        "audio_text": "Sorting gives monotonic order, so when nums[L] + nums[R] is too large, decrementing R eliminates an entire column of larger pairs at once. That cuts 2-Sum on sorted input from O(N^2) to O(N) time and O(1) extra space.",
+        "transcript": "Sorting gives monotonic order, so when nums[L] + nums[R] is too large, decrementing R eliminates an entire column of larger pairs at once. That cuts 2-Sum on sorted input from O(N^2) to O(N) time and O(1) extra space.",
+        "pause_marked_text": "Sorting gives monotonic order: | when the sum is too large, | decrementing R eliminates | an entire column of candidates, | cutting O(N^2) to O(N) | in O(1) space.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Sorting gives monotonic order, so when nums[L] + nums[R] is too large, decrementing R eliminates an entire column of larger pairs at once. That cuts 2-Sum on sorted input from O(N^2) to O(N) time and O(1) extra space.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for two pointers monotonicity narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-two-pointers-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "For two pointers on a sorted array, if the sum is too small move left forward and if too big move right backward, which saves memory compared to a hash map.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Sorting gives monotonic order, so when nums[L] + nums[R] is too large, decrementing R eliminates an entire column of larger pairs at once. That cuts 2-Sum on sorted input from O(N^2) to O(N) time and O(1) extra space.",
+        "learning_outcome": "Compress a weak draft on two pointers monotonicity narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-two-pointers-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer follow-up: We need all unique triplets summing to zero without duplicate triplets in the result. Explain how you skip duplicates cleanly during your two-pointer sweep.",
+        "transcript": "Interviewer follow-up: We need all unique triplets summing to zero without duplicate triplets in the result. Explain how you skip duplicates cleanly during your two-pointer sweep.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Sort first, skip duplicate anchor values when nums[i] == nums[i-1], and after recording a match advance L and R past adjacent duplicate values.",
+        "learning_outcome": "Extract and summarize a spoken cue on two pointers monotonicity narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-prefix-hashmap",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-linear-window",
+    "level_id": "foundation",
+    "title": "Prefix Sum + Hash Map for Negatives",
+    "summary": "Pivot smoothly from Sliding Window to Prefix Sum + Map when negative integers appear.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-two-pointers"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Applies sliding window where monotonicity fails' in prefix sum + hash map for negatives",
+      "Shadow and deliver a crisp 15–30s model for prefix sum + hash map for negatives",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Pivot smoothly from Sliding Window to Prefix Sum + Map when negative integers appear. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Since the array has negative numbers I will still try sliding window and hope shrinking left works.",
+      "after": "Negative numbers break sliding window monotonicity because expanding right can later lower the sum. Instead, I track running prefix sums in a hash map and check whether prefix - K occurred earlier—trading O(N) extra space to guarantee O(N) time across all integers.",
+      "explanation": "Fixes 'Applies sliding window where monotonicity fails' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-prefix-hashmap-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Since the array has negative numbers I will still try sliding window and hope shrinking left works.",
+        "transcript": "Since the array has negative numbers I will still try sliding window and hope shrinking left works.",
+        "slip_focus": "Applies sliding window where monotonicity fails",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Applies sliding window where monotonicity fails), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Applies sliding window where monotonicity fails. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Negative numbers break sliding window monotonicity because expanding right can later lower the sum. Instead, I track running prefix sums in a hash map and check whether prefix - K occurred earlier—trading O(N) extra space to guarantee O(N) time across all integers.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Applies sliding window where monotonicity fails) in prefix sum + hash map for negatives.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-prefix-hashmap-shadow",
+        "type": "shadowing",
+        "audio_text": "Negative numbers break sliding window monotonicity because expanding right can later lower the sum. Instead, I track running prefix sums in a hash map and check whether prefix - K occurred earlier—trading O(N) extra space to guarantee O(N) time across all integers.",
+        "transcript": "Negative numbers break sliding window monotonicity because expanding right can later lower the sum. Instead, I track running prefix sums in a hash map and check whether prefix - K occurred earlier—trading O(N) extra space to guarantee O(N) time across all integers.",
+        "pause_marked_text": "Negatives break sliding-window monotonicity. | Instead, I store prefix sums in a hash map | and look up prefix minus K — | trading O(N) space | for guaranteed O(N) time.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Negative numbers break sliding window monotonicity because expanding right can later lower the sum. Instead, I track running prefix sums in a hash map and check whether prefix - K occurred earlier—trading O(N) extra space to guarantee O(N) time across all integers.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for prefix sum + hash map for negatives.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-prefix-hashmap-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "When a subarray sum problem includes negative values you store cumulative prefix sums in a dictionary initialized with 0:1 so you can find subarrays equaling K in linear time.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Negative numbers break sliding window monotonicity because expanding right can later lower the sum. Instead, I track running prefix sums in a hash map and check whether prefix - K occurred earlier—trading O(N) extra space to guarantee O(N) time across all integers.",
+        "learning_outcome": "Compress a weak draft on prefix sum + hash map for negatives into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-prefix-hashmap-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer check: Don't forget subarrays starting right at index zero! Explain why initializing your prefix-sum map with {0: 1} (or {0: -1} for length) prevents an off-by-one miss.",
+        "transcript": "Interviewer check: Don't forget subarrays starting right at index zero! Explain why initializing your prefix-sum map with {0: 1} (or {0: -1} for length) prevents an off-by-one miss.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Seed the map with prefix sum 0 before index 0 ({0: 1} for counts, {0: -1} for max length) so subarrays starting at index 0 match cleanly.",
+        "learning_outcome": "Extract and summarize a spoken cue on prefix sum + hash map for negatives in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-prefix-hashmap-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Prefix Sum + Hash Map for Negatives'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Since the array has negative numbers I will still try sliding window and hope shrinking left works."
+          },
+          {
+            "id": "b",
+            "label": "Negative numbers break sliding window monotonicity because expanding right can later lower the sum. Instead, I track running prefix sums in a hash map and check whether prefix - K occurred earlier—trading O(N) extra space to guarantee O(N) time across all integers."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Applies sliding window where monotonicity fails' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in prefix sum + hash map for negatives.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-binary-search-answer",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-linear-window",
+    "level_id": "foundation",
+    "title": "Binary Search on Answer Monotonicity",
+    "summary": "Narrate 'minimize the maximum' feasibility checks and loop termination bounds cleanly.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-prefix-hashmap"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Misses monotonic answer-space binary search + infinite-loop mid trap' in binary search on answer monotonicity",
+      "Shadow and deliver a crisp 15–30s model for binary search on answer monotonicity",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Narrate 'minimize the maximum' feasibility checks and loop termination bounds cleanly. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Binary search only works when the input array itself is already sorted in ascending order.",
+      "after": "Even when the input array isn't sorted, any capacity above the minimum feasible speed also works—giving a monotonic F-F-T-T predicate. I binary search [low, high] using mid = low + (high - low) // 2 and test feasibility in O(N), yielding O(N log(Range)) time.",
+      "explanation": "Fixes 'Misses monotonic answer-space binary search + infinite-loop mid trap' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-binary-search-answer-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Binary search only works when the input array itself is already sorted in ascending order.",
+        "transcript": "Binary search only works when the input array itself is already sorted in ascending order.",
+        "slip_focus": "Misses monotonic answer-space binary search + infinite-loop mid trap",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Misses monotonic answer-space binary search + infinite-loop mid trap), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Misses monotonic answer-space binary search + infinite-loop mid trap. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Even when the input array isn't sorted, any capacity above the minimum feasible speed also works—giving a monotonic F-F-T-T predicate. I binary search [low, high] using mid = low + (high - low) // 2 and test feasibility in O(N), yielding O(N log(Range)) time.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Misses monotonic answer-space binary search + infinite-loop mid trap) in binary search on answer monotonicity.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-binary-search-answer-shadow",
+        "type": "shadowing",
+        "audio_text": "Even when the input array isn't sorted, any capacity above the minimum feasible speed also works—giving a monotonic F-F-T-T predicate. I binary search [low, high] using mid = low + (high - low) // 2 and test feasibility in O(N), yielding O(N log(Range)) time.",
+        "transcript": "Even when the input array isn't sorted, any capacity above the minimum feasible speed also works—giving a monotonic F-F-T-T predicate. I binary search [low, high] using mid = low + (high - low) // 2 and test feasibility in O(N), yielding O(N log(Range)) time.",
+        "pause_marked_text": "Any capacity above optimal also works — | giving a monotonic false-to-true curve. | I binary search the answer space | and check feasibility in O(N), | yielding O(N log Range).",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Even when the input array isn't sorted, any capacity above the minimum feasible speed also works—giving a monotonic F-F-T-T predicate. I binary search [low, high] using mid = low + (high - low) // 2 and test feasibility in O(N), yielding O(N log(Range)) time.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for binary search on answer monotonicity.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-binary-search-answer-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "For Koko eating bananas or ship capacity problems, you binary search between the smallest and largest possible answer and run a greedy check function to see if mid works.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Even when the input array isn't sorted, any capacity above the minimum feasible speed also works—giving a monotonic F-F-T-T predicate. I binary search [low, high] using mid = low + (high - low) // 2 and test feasibility in O(N), yielding O(N log(Range)) time.",
+        "learning_outcome": "Compress a weak draft on binary search on answer monotonicity into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-binary-search-answer-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer check: Your loop has `low = mid` without `+1`, risking an infinite loop when high == low + 1. State your invariant and exact update rule for finding the leftmost True.",
+        "transcript": "Interviewer check: Your loop has `low = mid` without `+1`, risking an infinite loop when high == low + 1. State your invariant and exact update rule for finding the leftmost True.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Use `while low < high` with `mid = low + (high - low) // 2`: if feasible set `high = mid`, else `low = mid + 1` so the interval strictly shrinks.",
+        "learning_outcome": "Extract and summarize a spoken cue on binary search on answer monotonicity in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-monotonic-stack",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-linear-window",
+    "level_id": "foundation",
+    "title": "Monotonic Stack Next-Greater Narration",
+    "summary": "Prove O(N) amortized complexity for Next Greater Element and Histogram problems aloud.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-binary-search-answer"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Misses each-index-pushed-and-popped-once proof' in monotonic stack next-greater narration",
+      "Shadow and deliver a crisp 15–30s model for monotonic stack next-greater narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Prove O(N) amortized complexity for Next Greater Element and Histogram problems aloud. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "For every element I scan right until I find a larger number, or use a stack which might take O(N^2).",
+      "after": "I maintain a decreasing monotonic stack of unresolved indices. Whenever a larger element arrives, it resolves and pops all smaller entries on top; because every index is pushed once and popped at most once, total time is strictly O(N).",
+      "explanation": "Fixes 'Misses each-index-pushed-and-popped-once proof' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-monotonic-stack-slip",
+        "type": "spot_the_slip",
+        "audio_text": "For every element I scan right until I find a larger number, or use a stack which might take O(N^2).",
+        "transcript": "For every element I scan right until I find a larger number, or use a stack which might take O(N^2).",
+        "slip_focus": "Misses each-index-pushed-and-popped-once proof",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Misses each-index-pushed-and-popped-once proof), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Misses each-index-pushed-and-popped-once proof. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "I maintain a decreasing monotonic stack of unresolved indices. Whenever a larger element arrives, it resolves and pops all smaller entries on top; because every index is pushed once and popped at most once, total time is strictly O(N).",
+        "learning_outcome": "Diagnose and repair a spoken slip (Misses each-index-pushed-and-popped-once proof) in monotonic stack next-greater narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-monotonic-stack-shadow",
+        "type": "shadowing",
+        "audio_text": "I maintain a decreasing monotonic stack of unresolved indices. Whenever a larger element arrives, it resolves and pops all smaller entries on top; because every index is pushed once and popped at most once, total time is strictly O(N).",
+        "transcript": "I maintain a decreasing monotonic stack of unresolved indices. Whenever a larger element arrives, it resolves and pops all smaller entries on top; because every index is pushed once and popped at most once, total time is strictly O(N).",
+        "pause_marked_text": "I keep a decreasing monotonic stack | of unresolved indices. | Every index is pushed once | and popped at most once, | proving strictly O(N) time.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "I maintain a decreasing monotonic stack of unresolved indices. Whenever a larger element arrives, it resolves and pops all smaller entries on top; because every index is pushed once and popped at most once, total time is strictly O(N).",
+        "learning_outcome": "Shadow a 12-second model oral delivery for monotonic stack next-greater narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-monotonic-stack-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "A monotonic stack solves daily temperatures and largest rectangle in histogram in linear time by popping elements that are smaller or larger than the current value.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "I maintain a decreasing monotonic stack of unresolved indices. Whenever a larger element arrives, it resolves and pops all smaller entries on top; because every index is pushed once and popped at most once, total time is strictly O(N).",
+        "learning_outcome": "Compress a weak draft on monotonic stack next-greater narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-monotonic-stack-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer twist: In Largest Rectangle in Histogram, what clean trick ensures remaining bars left inside the stack at the end of the array get flushed and calculated?",
+        "transcript": "Interviewer twist: In Largest Rectangle in Histogram, what clean trick ensures remaining bars left inside the stack at the end of the array get flushed and calculated?",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Append a sentinel height 0 at the end of the histogram (or loop to i == N with height 0) so every remaining bar pops and computes its full width.",
+        "learning_outcome": "Extract and summarize a spoken cue on monotonic stack next-greater narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-monotonic-deque",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-linear-window",
+    "level_id": "foundation",
+    "title": "Monotonic Deque Sliding Window Maximum",
+    "summary": "Contrast O(N) deque eviction against O(N log N) heap lazy deletion aloud.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-monotonic-stack"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'O(N K log K) brute sorting + misses deque domination invariant' in monotonic deque sliding window maximum",
+      "Shadow and deliver a crisp 15–30s model for monotonic deque sliding window maximum",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Contrast O(N) deque eviction against O(N log N) heap lazy deletion aloud. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "To get the maximum of every window of size K, I will sort each window which is fast enough.",
+      "after": "A decreasing monotonic deque holds candidate indices for the current window. I pop expired indices from the front and discard smaller dominated values from the back, so the front always gives the window maximum in O(1) amortized time—O(N) total instead of O(N log K) with a heap.",
+      "explanation": "Fixes 'O(N K log K) brute sorting + misses deque domination invariant' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-monotonic-deque-slip",
+        "type": "spot_the_slip",
+        "audio_text": "To get the maximum of every window of size K, I will sort each window which is fast enough.",
+        "transcript": "To get the maximum of every window of size K, I will sort each window which is fast enough.",
+        "slip_focus": "O(N K log K) brute sorting + misses deque domination invariant",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (O(N K log K) brute sorting + misses deque domination invariant), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: O(N K log K) brute sorting + misses deque domination invariant. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "A decreasing monotonic deque holds candidate indices for the current window. I pop expired indices from the front and discard smaller dominated values from the back, so the front always gives the window maximum in O(1) amortized time—O(N) total instead of O(N log K) with a heap.",
+        "learning_outcome": "Diagnose and repair a spoken slip (O(N K log K) brute sorting + misses deque domination invariant) in monotonic deque sliding window maximum.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-monotonic-deque-shadow",
+        "type": "shadowing",
+        "audio_text": "A decreasing monotonic deque holds candidate indices for the current window. I pop expired indices from the front and discard smaller dominated values from the back, so the front always gives the window maximum in O(1) amortized time—O(N) total instead of O(N log K) with a heap.",
+        "transcript": "A decreasing monotonic deque holds candidate indices for the current window. I pop expired indices from the front and discard smaller dominated values from the back, so the front always gives the window maximum in O(1) amortized time—O(N) total instead of O(N log K) with a heap.",
+        "pause_marked_text": "A decreasing deque holds candidate indices: | pop expired indices from the front, | discard dominated smaller values from the back, | so the front gives each maximum | in O(1) amortized time.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "A decreasing monotonic deque holds candidate indices for the current window. I pop expired indices from the front and discard smaller dominated values from the back, so the front always gives the window maximum in O(1) amortized time—O(N) total instead of O(N log K) with a heap.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for monotonic deque sliding window maximum.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-monotonic-deque-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "For sliding window maximum we use a double-ended queue storing indices so outdated elements drop from the left and smaller useless elements drop from the right.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "A decreasing monotonic deque holds candidate indices for the current window. I pop expired indices from the front and discard smaller dominated values from the back, so the front always gives the window maximum in O(1) amortized time—O(N) total instead of O(N log K) with a heap.",
+        "learning_outcome": "Compress a weak draft on monotonic deque sliding window maximum into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-monotonic-deque-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer check: Why do we store array *indices* rather than raw *values* inside the monotonic deque?",
+        "transcript": "Interviewer check: Why do we store array *indices* rather than raw *values* inside the monotonic deque?",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Store indices so we can tell in O(1) whether the front element has fallen outside the current window boundary (`dq[0] <= i - k`).",
+        "learning_outcome": "Extract and summarize a spoken cue on monotonic deque sliding window maximum in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-monotonic-deque-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Monotonic Deque Sliding Window Maximum'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "To get the maximum of every window of size K, I will sort each window which is fast enough."
+          },
+          {
+            "id": "b",
+            "label": "A decreasing monotonic deque holds candidate indices for the current window. I pop expired indices from the front and discard smaller dominated values from the back, so the front always gives the window maximum in O(1) amortized time—O(N) total instead of O(N log K) with a heap."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'O(N K log K) brute sorting + misses deque domination invariant' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in monotonic deque sliding window maximum.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-linked-list-ptrs",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-linear-window",
+    "level_id": "foundation",
+    "title": "Linked List Fast/Slow & Dummy Head Narration",
+    "summary": "Narrate Floyd's cycle check and 3-pointer in-place reversal without pointer bugs.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-monotonic-deque"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Unnecessary O(N) space + misses dummy-head edge-case guard' in linked list fast/slow & dummy head narration",
+      "Shadow and deliver a crisp 15–30s model for linked list fast/slow & dummy head narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Narrate Floyd's cycle check and 3-pointer in-place reversal without pointer bugs. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "To reverse a linked list or detect a cycle I copy all nodes into an array first since space doesn't matter.",
+      "after": "For cycle detection or midpoints, moving fast two steps and slow one step guarantees they meet inside any cycle in O(N) time and O(1) space. For reversal, a dummy head removes head-node edge cases while saving curr.next before rewiring curr.next = prev.",
+      "explanation": "Fixes 'Unnecessary O(N) space + misses dummy-head edge-case guard' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-linked-list-ptrs-slip",
+        "type": "spot_the_slip",
+        "audio_text": "To reverse a linked list or detect a cycle I copy all nodes into an array first since space doesn't matter.",
+        "transcript": "To reverse a linked list or detect a cycle I copy all nodes into an array first since space doesn't matter.",
+        "slip_focus": "Unnecessary O(N) space + misses dummy-head edge-case guard",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Unnecessary O(N) space + misses dummy-head edge-case guard), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Unnecessary O(N) space + misses dummy-head edge-case guard. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "For cycle detection or midpoints, moving fast two steps and slow one step guarantees they meet inside any cycle in O(N) time and O(1) space. For reversal, a dummy head removes head-node edge cases while saving curr.next before rewiring curr.next = prev.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Unnecessary O(N) space + misses dummy-head edge-case guard) in linked list fast/slow & dummy head narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-linked-list-ptrs-shadow",
+        "type": "shadowing",
+        "audio_text": "For cycle detection or midpoints, moving fast two steps and slow one step guarantees they meet inside any cycle in O(N) time and O(1) space. For reversal, a dummy head removes head-node edge cases while saving curr.next before rewiring curr.next = prev.",
+        "transcript": "For cycle detection or midpoints, moving fast two steps and slow one step guarantees they meet inside any cycle in O(N) time and O(1) space. For reversal, a dummy head removes head-node edge cases while saving curr.next before rewiring curr.next = prev.",
+        "pause_marked_text": "Fast moves two steps, | slow moves one — | guaranteeing cycle detection | in O(1) extra space. | A dummy head removes edge cases | during three-pointer reversal.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "For cycle detection or midpoints, moving fast two steps and slow one step guarantees they meet inside any cycle in O(N) time and O(1) space. For reversal, a dummy head removes head-node edge cases while saving curr.next before rewiring curr.next = prev.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for linked list fast/slow & dummy head narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-linked-list-ptrs-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Using fast and slow pointers finds linked list cycles and midpoints without a hash set, and saving next before changing curr.next reverses the list in place.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "For cycle detection or midpoints, moving fast two steps and slow one step guarantees they meet inside any cycle in O(N) time and O(1) space. For reversal, a dummy head removes head-node edge cases while saving curr.next before rewiring curr.next = prev.",
+        "learning_outcome": "Compress a weak draft on linked list fast/slow & dummy head narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-linked-list-ptrs-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer follow-up: Once fast and slow pointers meet inside a linked-list cycle, how do you find the exact *entry node* where the cycle begins in O(1) space?",
+        "transcript": "Interviewer follow-up: Once fast and slow pointers meet inside a linked-list cycle, how do you find the exact *entry node* where the cycle begins in O(1) space?",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Reset one pointer to head while keeping the other at the meeting point, then advance both one step at a time—they meet at the exact cycle start.",
+        "learning_outcome": "Extract and summarize a spoken cue on linked list fast/slow & dummy head narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

@@ -1,0 +1,1278 @@
+[
+  {
+    "id": "jam-hook-point-close",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "jam-fluency-persuasion",
+    "level_id": "placement-ready",
+    "title": "JAM 60s Hook-Point-Example-Close Blueprint",
+    "summary": "Structure any 60-second Just A Minute speech into 4 clean beats before speaking.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Generic filler opener + no concrete structure' in jam 60s hook-point-example-close blueprint",
+      "Shadow and deliver a crisp 15–30s model for jam 60s hook-point-example-close blueprint",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "JAM 60s Fluency",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Structure any 60-second Just A Minute speech into 4 clean beats before speaking. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Um today my topic is teamwork, so basically teamwork is very important in life and college and everywhere.",
+      "after": "Great software is rarely written alone. In a tight sprint, teamwork turns four individual coders into one reliable system—for instance, pairing on API contracts prevented integration bugs before our demo. That's why clear alignment beats solo speed.",
+      "explanation": "Fixes 'Generic filler opener + no concrete structure' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "jam-hook-point-close-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Um today my topic is teamwork, so basically teamwork is very important in life and college and everywhere.",
+        "transcript": "Um today my topic is teamwork, so basically teamwork is very important in life and college and everywhere.",
+        "slip_focus": "Generic filler opener + no concrete structure",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Generic filler opener + no concrete structure), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Generic filler opener + no concrete structure. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Great software is rarely written alone. In a tight sprint, teamwork turns four individual coders into one reliable system—for instance, pairing on API contracts prevented integration bugs before our demo. That's why clear alignment beats solo speed.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Generic filler opener + no concrete structure) in jam 60s hook-point-example-close blueprint.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-hook-point-close-shadow",
+        "type": "shadowing",
+        "audio_text": "Great software is rarely written alone. In a tight sprint, teamwork turns four individual coders into one reliable system—for instance, pairing on API contracts prevented integration bugs before our demo. That's why clear alignment beats solo speed.",
+        "transcript": "Great software is rarely written alone. In a tight sprint, teamwork turns four individual coders into one reliable system—for instance, pairing on API contracts prevented integration bugs before our demo. That's why clear alignment beats solo speed.",
+        "pause_marked_text": "Great software is rarely written alone. | In a tight sprint, | teamwork turns individual coders | into one reliable system — | clear alignment beats solo speed.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Great software is rarely written alone. In a tight sprint, teamwork turns four individual coders into one reliable system—for instance, pairing on API contracts prevented integration bugs before our demo. That's why clear alignment beats solo speed.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for jam 60s hook-point-example-close blueprint.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-hook-point-close-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Teamwork is really important for engineering students because when we do college projects together we divide backend and frontend and finish faster if we communicate properly.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Great software is rarely written alone. In a tight sprint, teamwork turns four individual coders into one reliable system—for instance, pairing on API contracts prevented integration bugs before our demo. That's why clear alignment beats solo speed.",
+        "learning_outcome": "Compress a weak draft on jam 60s hook-point-example-close blueprint into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-hook-point-close-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "JAM prompt (60s): 'Why Documentation Matters.' Summarize your 4-beat outline (Hook, Point, Example, Close) in 20 seconds.",
+        "transcript": "JAM prompt (60s): 'Why Documentation Matters.' Summarize your 4-beat outline (Hook, Point, Example, Close) in 20 seconds.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Hook: code is read 10x more than written; Point: docs save onboarding hours; Example: one setup script cut intern ramp-up to 5 minutes; Close: clean docs multiply team velocity.",
+        "learning_outcome": "Extract and summarize a spoken cue on jam 60s hook-point-example-close blueprint in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-hook-point-close-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'JAM 60s Hook-Point-Example-Close Blueprint'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Um today my topic is teamwork, so basically teamwork is very important in life and college and everywhere."
+          },
+          {
+            "id": "b",
+            "label": "Great software is rarely written alone. In a tight sprint, teamwork turns four individual coders into one reliable system—for instance, pairing on API contracts prevented integration bugs before our demo. That's why clear alignment beats solo speed."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Generic filler opener + no concrete structure' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in jam 60s hook-point-example-close blueprint.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "jam-zero-hesitation",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "jam-fluency-persuasion",
+    "level_id": "placement-ready",
+    "title": "Eliminating Hesitation & Dead Air in JAM",
+    "summary": "Replace 'um/uh/basically' with steady 135 WPM pacing and clean clause bridges.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "jam-hook-point-close"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix '5 fillers in 19 words—instant JAM buzzer penalty' in eliminating hesitation & dead air in jam",
+      "Shadow and deliver a crisp 15–30s model for eliminating hesitation & dead air in jam",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "JAM 60s Fluency",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Replace 'um/uh/basically' with steady 135 WPM pacing and clean clause bridges. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Um, cloud computing is, uh, basically like storing files on servers, you know, instead of, um, your laptop.",
+      "after": "Cloud computing shifts storage and compute from a single laptop to elastic remote servers. Teams spin up staging environments in minutes without buying hardware, trading recurring cloud bills for speed and resilience.",
+      "explanation": "Fixes '5 fillers in 19 words—instant JAM buzzer penalty' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "jam-zero-hesitation-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Um, cloud computing is, uh, basically like storing files on servers, you know, instead of, um, your laptop.",
+        "transcript": "Um, cloud computing is, uh, basically like storing files on servers, you know, instead of, um, your laptop.",
+        "slip_focus": "5 fillers in 19 words—instant JAM buzzer penalty",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (5 fillers in 19 words—instant JAM buzzer penalty), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: 5 fillers in 19 words—instant JAM buzzer penalty. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Cloud computing shifts storage and compute from a single laptop to elastic remote servers. Teams spin up staging environments in minutes without buying hardware, trading recurring cloud bills for speed and resilience.",
+        "learning_outcome": "Diagnose and repair a spoken slip (5 fillers in 19 words—instant JAM buzzer penalty) in eliminating hesitation & dead air in jam.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-zero-hesitation-shadow",
+        "type": "shadowing",
+        "audio_text": "Cloud computing shifts storage and compute from a single laptop to elastic remote servers. Teams spin up staging environments in minutes without buying hardware, trading recurring cloud bills for speed and resilience.",
+        "transcript": "Cloud computing shifts storage and compute from a single laptop to elastic remote servers. Teams spin up staging environments in minutes without buying hardware, trading recurring cloud bills for speed and resilience.",
+        "pause_marked_text": "Cloud computing shifts compute | from a single laptop | to elastic remote servers. | Teams launch environments in minutes, | trading recurring bills | for speed and resilience.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Cloud computing shifts storage and compute from a single laptop to elastic remote servers. Teams spin up staging environments in minutes without buying hardware, trading recurring cloud bills for speed and resilience.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for eliminating hesitation & dead air in jam.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-zero-hesitation-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Basically cloud computing lets companies rent servers online instead of buying machines, which is actually very helpful for startups to scale fast.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Cloud computing shifts storage and compute from a single laptop to elastic remote servers. Teams spin up staging environments in minutes without buying hardware, trading recurring cloud bills for speed and resilience.",
+        "learning_outcome": "Compress a weak draft on eliminating hesitation & dead air in jam into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-zero-hesitation-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "JAM coach cue: Whenever your mind blanks for one second during a 60s speech, avoid 'um'—pivot straight into a concrete example using 'For instance…'. Summarize this rule in 15 seconds.",
+        "transcript": "JAM coach cue: Whenever your mind blanks for one second during a 60s speech, avoid 'um'—pivot straight into a concrete example using 'For instance…'. Summarize this rule in 15 seconds.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Replace silent freezes or 'um' with an immediate example bridge like 'For instance…' or 'In practice…' to maintain unbroken JAM flow.",
+        "learning_outcome": "Extract and summarize a spoken cue on eliminating hesitation & dead air in jam in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "jam-zero-repetition",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "jam-fluency-persuasion",
+    "level_id": "placement-ready",
+    "title": "Stopping Word-Loop Repetition in JAM",
+    "summary": "Vary nouns and verbs across 60 seconds so you never trigger the Repetition buzzer.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "jam-zero-hesitation"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Repeats 'time management' 3 times in one sentence' in stopping word-loop repetition in jam",
+      "Shadow and deliver a crisp 15–30s model for stopping word-loop repetition in jam",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "JAM 60s Fluency",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Vary nouns and verbs across 60 seconds so you never trigger the Repetition buzzer. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Time management is important because good time management helps students do time management during exams and projects.",
+      "after": "Managing limited hours separates calm execution from midnight panic. Blocking two focused study sprints daily protects deep coding work, leaves room for debugging surprises, and keeps exam weeks predictable.",
+      "explanation": "Fixes 'Repeats 'time management' 3 times in one sentence' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "jam-zero-repetition-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Time management is important because good time management helps students do time management during exams and projects.",
+        "transcript": "Time management is important because good time management helps students do time management during exams and projects.",
+        "slip_focus": "Repeats 'time management' 3 times in one sentence",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Repeats 'time management' 3 times in one sentence), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Repeats 'time management' 3 times in one sentence. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Managing limited hours separates calm execution from midnight panic. Blocking two focused study sprints daily protects deep coding work, leaves room for debugging surprises, and keeps exam weeks predictable.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Repeats 'time management' 3 times in one sentence) in stopping word-loop repetition in jam.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-zero-repetition-shadow",
+        "type": "shadowing",
+        "audio_text": "Managing limited hours separates calm execution from midnight panic. Blocking two focused study sprints daily protects deep coding work, leaves room for debugging surprises, and keeps exam weeks predictable.",
+        "transcript": "Managing limited hours separates calm execution from midnight panic. Blocking two focused study sprints daily protects deep coding work, leaves room for debugging surprises, and keeps exam weeks predictable.",
+        "pause_marked_text": "Managing limited hours | separates calm execution | from midnight panic. | Blocking two focused sprints daily | protects deep work | and keeps exam weeks predictable.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Managing limited hours separates calm execution from midnight panic. Blocking two focused study sprints daily protects deep coding work, leaves room for debugging surprises, and keeps exam weeks predictable.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for stopping word-loop repetition in jam.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-zero-repetition-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Good habits are good because building good habits every day gives good results in placements and good confidence in interviews.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Managing limited hours separates calm execution from midnight panic. Blocking two focused study sprints daily protects deep coding work, leaves room for debugging surprises, and keeps exam weeks predictable.",
+        "learning_outcome": "Compress a weak draft on stopping word-loop repetition in jam into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-zero-repetition-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "JAM drill cue: Speak for 60 seconds on 'Consistency' without saying the word 'consistency' more than twice. State two synonyms or concrete action phrases you'll swap in.",
+        "transcript": "JAM drill cue: Speak for 60 seconds on 'Consistency' without saying the word 'consistency' more than twice. State two synonyms or concrete action phrases you'll swap in.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Swap repeated abstract nouns for concrete phrases like 'daily 15-minute cadence', 'showing up steadily', and 'compounding small reps'.",
+        "learning_outcome": "Extract and summarize a spoken cue on stopping word-loop repetition in jam in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "jam-zero-deviation",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "jam-fluency-persuasion",
+    "level_id": "placement-ready",
+    "title": "Staying Anchored Without Deviation",
+    "summary": "Keep every example tethered to the exact prompt so you never drift off-topic.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "jam-zero-repetition"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Drifts completely off Cyber Hygiene onto desktop ricing' in staying anchored without deviation",
+      "Shadow and deliver a crisp 15–30s model for staying anchored without deviation",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "JAM 60s Fluency",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Keep every example tethered to the exact prompt so you never drift off-topic. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "My topic is Cyber Hygiene—by the way I love Linux and last week I customized my desktop wallpaper and terminal theme.",
+      "after": "Cyber hygiene starts with small daily guardrails rather than expensive tools. Using a password manager, keeping OS patches current, and avoiding reused credentials blocks the vast majority of campus account takeovers.",
+      "explanation": "Fixes 'Drifts completely off Cyber Hygiene onto desktop ricing' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "jam-zero-deviation-slip",
+        "type": "spot_the_slip",
+        "audio_text": "My topic is Cyber Hygiene—by the way I love Linux and last week I customized my desktop wallpaper and terminal theme.",
+        "transcript": "My topic is Cyber Hygiene—by the way I love Linux and last week I customized my desktop wallpaper and terminal theme.",
+        "slip_focus": "Drifts completely off Cyber Hygiene onto desktop ricing",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Drifts completely off Cyber Hygiene onto desktop ricing), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Drifts completely off Cyber Hygiene onto desktop ricing. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Cyber hygiene starts with small daily guardrails rather than expensive tools. Using a password manager, keeping OS patches current, and avoiding reused credentials blocks the vast majority of campus account takeovers.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Drifts completely off Cyber Hygiene onto desktop ricing) in staying anchored without deviation.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-zero-deviation-shadow",
+        "type": "shadowing",
+        "audio_text": "Cyber hygiene starts with small daily guardrails rather than expensive tools. Using a password manager, keeping OS patches current, and avoiding reused credentials blocks the vast majority of campus account takeovers.",
+        "transcript": "Cyber hygiene starts with small daily guardrails rather than expensive tools. Using a password manager, keeping OS patches current, and avoiding reused credentials blocks the vast majority of campus account takeovers.",
+        "pause_marked_text": "Cyber hygiene starts with small guardrails | rather than expensive tools. | A password manager, | timely OS patches, | and unique credentials | block most account takeovers.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Cyber hygiene starts with small daily guardrails rather than expensive tools. Using a password manager, keeping OS patches current, and avoiding reused credentials blocks the vast majority of campus account takeovers.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for staying anchored without deviation.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-zero-deviation-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Cyber hygiene means staying safe online, and also computers are very useful in college labs and we should keep strong passwords and not click phishing links.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Cyber hygiene starts with small daily guardrails rather than expensive tools. Using a password manager, keeping OS patches current, and avoiding reused credentials blocks the vast majority of campus account takeovers.",
+        "learning_outcome": "Compress a weak draft on staying anchored without deviation into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-zero-deviation-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "JAM evaluator reminder: If your topic is 'Local-First Software', every beat must tie back to offline ownership, speed, or privacy—not generic web history. Summarize how you keep a 60s turn anchored.",
+        "transcript": "JAM evaluator reminder: If your topic is 'Local-First Software', every beat must tie back to offline ownership, speed, or privacy—not generic web history. Summarize how you keep a 60s turn anchored.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Open by naming the exact topic, link your example directly to its core benefit, and echo the topic's key tension in your closing sentence.",
+        "learning_outcome": "Extract and summarize a spoken cue on staying anchored without deviation in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-zero-deviation-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Staying Anchored Without Deviation'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "My topic is Cyber Hygiene—by the way I love Linux and last week I customized my desktop wallpaper and terminal theme."
+          },
+          {
+            "id": "b",
+            "label": "Cyber hygiene starts with small daily guardrails rather than expensive tools. Using a password manager, keeping OS patches current, and avoiding reused credentials blocks the vast majority of campus account takeovers."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Drifts completely off Cyber Hygiene onto desktop ricing' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in staying anchored without deviation.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "jam-tech-ai-topics",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "jam-fluency-persuasion",
+    "level_id": "placement-ready",
+    "title": "JAM Drill: Tech & AI Campus Topics",
+    "summary": "Deliver crisp 60-second takes on AI copilots, open source, and cybersecurity.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "jam-zero-deviation"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Vague generalities with zero technical lens' in jam drill: tech & ai campus topics",
+      "Shadow and deliver a crisp 15–30s model for jam drill: tech & ai campus topics",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "JAM 60s Fluency",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Deliver crisp 60-second takes on AI copilots, open source, and cybersecurity. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "AI is everywhere nowadays and everyone uses ChatGPT so coding is totally different and very interesting.",
+      "after": "AI coding assistants compress boilerplate from hours into minutes, shifting what makes a strong fresher. Today, reading diffs carefully, writing regression tests, and diagnosing real root causes separate dependable engineers from blind copy-pasters.",
+      "explanation": "Fixes 'Vague generalities with zero technical lens' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "jam-tech-ai-topics-slip",
+        "type": "spot_the_slip",
+        "audio_text": "AI is everywhere nowadays and everyone uses ChatGPT so coding is totally different and very interesting.",
+        "transcript": "AI is everywhere nowadays and everyone uses ChatGPT so coding is totally different and very interesting.",
+        "slip_focus": "Vague generalities with zero technical lens",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Vague generalities with zero technical lens), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Vague generalities with zero technical lens. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "AI coding assistants compress boilerplate from hours into minutes, shifting what makes a strong fresher. Today, reading diffs carefully, writing regression tests, and diagnosing real root causes separate dependable engineers from blind copy-pasters.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Vague generalities with zero technical lens) in jam drill: tech & ai campus topics.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-tech-ai-topics-shadow",
+        "type": "shadowing",
+        "audio_text": "AI coding assistants compress boilerplate from hours into minutes, shifting what makes a strong fresher. Today, reading diffs carefully, writing regression tests, and diagnosing real root causes separate dependable engineers from blind copy-pasters.",
+        "transcript": "AI coding assistants compress boilerplate from hours into minutes, shifting what makes a strong fresher. Today, reading diffs carefully, writing regression tests, and diagnosing real root causes separate dependable engineers from blind copy-pasters.",
+        "pause_marked_text": "AI coding assistants | compress boilerplate into minutes, | shifting what makes a strong fresher. | Reading diffs, | writing tests, | and root-cause debugging | now define dependable engineers.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "AI coding assistants compress boilerplate from hours into minutes, shifting what makes a strong fresher. Today, reading diffs carefully, writing regression tests, and diagnosing real root causes separate dependable engineers from blind copy-pasters.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for jam drill: tech & ai campus topics.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-tech-ai-topics-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "AI tools help students write code faster, though if you don't understand debugging and CS fundamentals you will get stuck in interviews when asked follow-up questions.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "AI coding assistants compress boilerplate from hours into minutes, shifting what makes a strong fresher. Today, reading diffs carefully, writing regression tests, and diagnosing real root causes separate dependable engineers from blind copy-pasters.",
+        "learning_outcome": "Compress a weak draft on jam drill: tech & ai campus topics into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-tech-ai-topics-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Briefing: Accenture's JAM round often assigns 'Open-Source Contributions for Students'. Give a 20-second pitch covering 1 concrete benefit and 1 takeaway.",
+        "transcript": "Briefing: Accenture's JAM round often assigns 'Open-Source Contributions for Students'. Give a 20-second pitch covering 1 concrete benefit and 1 takeaway.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Contributing to open source exposes students to real code reviews, issue triage, and documentation—turning classroom syntax into verifiable public engineering proof.",
+        "learning_outcome": "Extract and summarize a spoken cue on jam drill: tech & ai campus topics in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "jam-workplace-culture",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "jam-fluency-persuasion",
+    "level_id": "placement-ready",
+    "title": "JAM Drill: Workplace & Hybrid Culture Topics",
+    "summary": "Handle campus HR JAM topics on mentorship, feedback, and work-life balance cleanly.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "jam-tech-ai-topics"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Sounds disengaged rather than sustainably high-performing' in jam drill: workplace & hybrid culture topics",
+      "Shadow and deliver a crisp 15–30s model for jam drill: workplace & hybrid culture topics",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "JAM 60s Fluency",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Handle campus HR JAM topics on mentorship, feedback, and work-life balance cleanly. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Work life balance means you should not work too much and always take holidays so you don't get stressed.",
+      "after": "Sustainable pace beats burnout sprints in engineering. Protecting evening physical exercise or rest sharpens debugging judgment the next morning, letting teams ship clean releases week after week instead of fixing tired mistakes.",
+      "explanation": "Fixes 'Sounds disengaged rather than sustainably high-performing' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "jam-workplace-culture-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Work life balance means you should not work too much and always take holidays so you don't get stressed.",
+        "transcript": "Work life balance means you should not work too much and always take holidays so you don't get stressed.",
+        "slip_focus": "Sounds disengaged rather than sustainably high-performing",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Sounds disengaged rather than sustainably high-performing), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Sounds disengaged rather than sustainably high-performing. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Sustainable pace beats burnout sprints in engineering. Protecting evening physical exercise or rest sharpens debugging judgment the next morning, letting teams ship clean releases week after week instead of fixing tired mistakes.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Sounds disengaged rather than sustainably high-performing) in jam drill: workplace & hybrid culture topics.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-workplace-culture-shadow",
+        "type": "shadowing",
+        "audio_text": "Sustainable pace beats burnout sprints in engineering. Protecting evening physical exercise or rest sharpens debugging judgment the next morning, letting teams ship clean releases week after week instead of fixing tired mistakes.",
+        "transcript": "Sustainable pace beats burnout sprints in engineering. Protecting evening physical exercise or rest sharpens debugging judgment the next morning, letting teams ship clean releases week after week instead of fixing tired mistakes.",
+        "pause_marked_text": "Sustainable pace beats burnout sprints. | Protecting daily rest or exercise | sharpens debugging judgment, | letting teams ship clean releases | week after week.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Sustainable pace beats burnout sprints in engineering. Protecting evening physical exercise or rest sharpens debugging judgment the next morning, letting teams ship clean releases week after week instead of fixing tired mistakes.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for jam drill: workplace & hybrid culture topics.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-workplace-culture-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "If engineers work all night every day they make more bugs and get tired, so taking breaks and keeping a routine helps you perform better over the long run.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Sustainable pace beats burnout sprints in engineering. Protecting evening physical exercise or rest sharpens debugging judgment the next morning, letting teams ship clean releases week after week instead of fixing tired mistakes.",
+        "learning_outcome": "Compress a weak draft on jam drill: workplace & hybrid culture topics into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-workplace-culture-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Prompt cue: 'Why Constructive Code Review Beats Ego.' Summarize your core JAM stance and example in 20 seconds.",
+        "transcript": "Prompt cue: 'Why Constructive Code Review Beats Ego.' Summarize your core JAM stance and example in 20 seconds.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Stance: code reviews improve systems, not score personal worth; Example: spotting a missing null check early saves production outages; Close: low ego accelerates team velocity.",
+        "learning_outcome": "Extract and summarize a spoken cue on jam drill: workplace & hybrid culture topics in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "jam-digital-india-ethics",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "jam-fluency-persuasion",
+    "level_id": "placement-ready",
+    "title": "JAM Drill: UPI, Digital Public Infra & AI Ethics",
+    "summary": "Speak articulately on India's UPI stack, Tier-2 tech access, and data privacy.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "jam-workplace-culture"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Surface-level consumer remark without systems insight' in jam drill: upi, digital public infra & ai ethics",
+      "Shadow and deliver a crisp 15–30s model for jam drill: upi, digital public infra & ai ethics",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "JAM 60s Fluency",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Speak articulately on India's UPI stack, Tier-2 tech access, and data privacy. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "UPI is very famous in India and everyone pays with QR codes at shops which is super convenient.",
+      "after": "India's UPI stack proves that open, interoperable protocols can scale nationwide at near-zero cost. By decoupling payment apps from bank rails with strict uptime targets, UPI turned digital transactions from a metro luxury into everyday infrastructure.",
+      "explanation": "Fixes 'Surface-level consumer remark without systems insight' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "jam-digital-india-ethics-slip",
+        "type": "spot_the_slip",
+        "audio_text": "UPI is very famous in India and everyone pays with QR codes at shops which is super convenient.",
+        "transcript": "UPI is very famous in India and everyone pays with QR codes at shops which is super convenient.",
+        "slip_focus": "Surface-level consumer remark without systems insight",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Surface-level consumer remark without systems insight), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Surface-level consumer remark without systems insight. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "India's UPI stack proves that open, interoperable protocols can scale nationwide at near-zero cost. By decoupling payment apps from bank rails with strict uptime targets, UPI turned digital transactions from a metro luxury into everyday infrastructure.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Surface-level consumer remark without systems insight) in jam drill: upi, digital public infra & ai ethics.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-digital-india-ethics-shadow",
+        "type": "shadowing",
+        "audio_text": "India's UPI stack proves that open, interoperable protocols can scale nationwide at near-zero cost. By decoupling payment apps from bank rails with strict uptime targets, UPI turned digital transactions from a metro luxury into everyday infrastructure.",
+        "transcript": "India's UPI stack proves that open, interoperable protocols can scale nationwide at near-zero cost. By decoupling payment apps from bank rails with strict uptime targets, UPI turned digital transactions from a metro luxury into everyday infrastructure.",
+        "pause_marked_text": "India's UPI stack proves | open, interoperable protocols | scale nationwide at near-zero cost. | Decoupling apps from bank rails | turned digital payments | into everyday infrastructure.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "India's UPI stack proves that open, interoperable protocols can scale nationwide at near-zero cost. By decoupling payment apps from bank rails with strict uptime targets, UPI turned digital transactions from a metro luxury into everyday infrastructure.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for jam drill: upi, digital public infra & ai ethics.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-digital-india-ethics-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "UPI works across every bank and app in India so even street vendors accept instant digital payments, showing how open technical standards create huge adoption.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "India's UPI stack proves that open, interoperable protocols can scale nationwide at near-zero cost. By decoupling payment apps from bank rails with strict uptime targets, UPI turned digital transactions from a metro luxury into everyday infrastructure.",
+        "learning_outcome": "Compress a weak draft on jam drill: upi, digital public infra & ai ethics into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-digital-india-ethics-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Topic brief: 'How Online Open Docs Level Tier-2 Engineering Campuses.' Give a 20-second JAM angle with one concrete example.",
+        "transcript": "Topic brief: 'How Online Open Docs Level Tier-2 Engineering Campuses.' Give a 20-second JAM angle with one concrete example.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Open docs, GitHub portfolios, and local-first tools give Tier-2 students access to the exact same CS depth as metro campuses—letting shipped proof speak louder than college tags.",
+        "learning_outcome": "Extract and summarize a spoken cue on jam drill: upi, digital public infra & ai ethics in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-digital-india-ethics-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'JAM Drill: UPI, Digital Public Infra & AI Ethics'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "UPI is very famous in India and everyone pays with QR codes at shops which is super convenient."
+          },
+          {
+            "id": "b",
+            "label": "India's UPI stack proves that open, interoperable protocols can scale nationwide at near-zero cost. By decoupling payment apps from bank rails with strict uptime targets, UPI turned digital transactions from a metro luxury into everyday infrastructure."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Surface-level consumer remark without systems insight' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in jam drill: upi, digital public infra & ai ethics.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "jam-abstract-recovery",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "jam-fluency-persuasion",
+    "level_id": "placement-ready",
+    "title": "JAM Drill: Recovering on Abstract Topics",
+    "summary": "Bridge weird abstract JAM prompts ('Blue', 'Zero', 'A Bridge') into sharp tech metaphors in 5 seconds.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "jam-digital-india-ethics"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Literal trap + freezes after 5 seconds' in jam drill: recovering on abstract topics",
+      "Shadow and deliver a crisp 15–30s model for jam drill: recovering on abstract topics",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "JAM 60s Fluency",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Bridge weird abstract JAM prompts ('Blue', 'Zero', 'A Bridge') into sharp tech metaphors in 5 seconds. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Uh, my topic is 'Zero'… zero means nothing… I don't know what else to say for one minute.",
+      "after": "Zero looks empty, yet modern computing runs on it. From zero-based array indexing and binary logic to zero-downtime deployments, knowing how systems behave at zero—empty lists, zero balance, cold start—is where resilient engineering begins.",
+      "explanation": "Fixes 'Literal trap + freezes after 5 seconds' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "jam-abstract-recovery-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Uh, my topic is 'Zero'… zero means nothing… I don't know what else to say for one minute.",
+        "transcript": "Uh, my topic is 'Zero'… zero means nothing… I don't know what else to say for one minute.",
+        "slip_focus": "Literal trap + freezes after 5 seconds",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Literal trap + freezes after 5 seconds), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Literal trap + freezes after 5 seconds. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Zero looks empty, yet modern computing runs on it. From zero-based array indexing and binary logic to zero-downtime deployments, knowing how systems behave at zero—empty lists, zero balance, cold start—is where resilient engineering begins.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Literal trap + freezes after 5 seconds) in jam drill: recovering on abstract topics.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-abstract-recovery-shadow",
+        "type": "shadowing",
+        "audio_text": "Zero looks empty, yet modern computing runs on it. From zero-based array indexing and binary logic to zero-downtime deployments, knowing how systems behave at zero—empty lists, zero balance, cold start—is where resilient engineering begins.",
+        "transcript": "Zero looks empty, yet modern computing runs on it. From zero-based array indexing and binary logic to zero-downtime deployments, knowing how systems behave at zero—empty lists, zero balance, cold start—is where resilient engineering begins.",
+        "pause_marked_text": "Zero looks empty, | yet modern computing runs on it. | From binary logic | to zero-downtime releases, | handling empty and zero edge cases | defines resilient engineering.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Zero looks empty, yet modern computing runs on it. From zero-based array indexing and binary logic to zero-downtime deployments, knowing how systems behave at zero—empty lists, zero balance, cold start—is where resilient engineering begins.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for jam drill: recovering on abstract topics.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-abstract-recovery-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "When you get an abstract word like Bridge or Zero in a JAM round, connect it quickly to a concrete engineering or teamwork metaphor so you have plenty to say.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Zero looks empty, yet modern computing runs on it. From zero-based array indexing and binary logic to zero-downtime deployments, knowing how systems behave at zero—empty lists, zero balance, cold start—is where resilient engineering begins.",
+        "learning_outcome": "Compress a weak draft on jam drill: recovering on abstract topics into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "jam-abstract-recovery-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Surprise JAM prompt: 'A Bridge.' Connect it in 20 seconds to an engineering or communication angle with one crisp example.",
+        "transcript": "Surprise JAM prompt: 'A Bridge.' Connect it in 20 seconds to an engineering or communication angle with one crisp example.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "A bridge connects two isolated sides under load—just like clean API contracts bridge frontend and backend teams, or plain language bridges engineers and non-technical stakeholders.",
+        "learning_outcome": "Extract and summarize a spoken cue on jam drill: recovering on abstract topics in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

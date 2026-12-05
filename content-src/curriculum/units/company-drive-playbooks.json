@@ -1,0 +1,1142 @@
+[
+  {
+    "id": "ch-cd-tcs-nqt-prime",
+    "version": "1.0.0",
+    "track_id": "campus-hiring-playbooks",
+    "unit_id": "company-drive-playbooks",
+    "level_id": "placement-ready",
+    "title": "TCS NQT / Digital / Prime Oral Round Playbook",
+    "summary": "Navigate TCS Technical + Managerial + HR panels with solid CS basics and project depth.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Underestimates Digital/Prime technical depth and project cross-questioning' in tcs nqt / digital / prime oral round playbook",
+      "Shadow and deliver a crisp 15–30s model for tcs nqt / digital / prime oral round playbook",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Campus Drive Playbook",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Navigate TCS Technical + Managerial + HR panels with solid CS basics and project depth. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "I only prepared two coding questions for TCS because the interview is mostly basic HR.",
+      "after": "For TCS Digital and Prime rounds, expect deep probing on your flagship project's database schema, core OS/DBMS/OOPS viva questions, and honest scenarios on relocation, learning new stacks, and handling production deadlines.",
+      "explanation": "Fixes 'Underestimates Digital/Prime technical depth and project cross-questioning' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ch-cd-tcs-nqt-prime-slip",
+        "type": "spot_the_slip",
+        "audio_text": "I only prepared two coding questions for TCS because the interview is mostly basic HR.",
+        "transcript": "I only prepared two coding questions for TCS because the interview is mostly basic HR.",
+        "slip_focus": "Underestimates Digital/Prime technical depth and project cross-questioning",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Underestimates Digital/Prime technical depth and project cross-questioning), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Underestimates Digital/Prime technical depth and project cross-questioning. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "For TCS Digital and Prime rounds, expect deep probing on your flagship project's database schema, core OS/DBMS/OOPS viva questions, and honest scenarios on relocation, learning new stacks, and handling production deadlines.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Underestimates Digital/Prime technical depth and project cross-questioning) in tcs nqt / digital / prime oral round playbook.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-tcs-nqt-prime-shadow",
+        "type": "shadowing",
+        "audio_text": "For TCS Digital and Prime rounds, expect deep probing on your flagship project's database schema, core OS/DBMS/OOPS viva questions, and honest scenarios on relocation, learning new stacks, and handling production deadlines.",
+        "transcript": "For TCS Digital and Prime rounds, expect deep probing on your flagship project's database schema, core OS/DBMS/OOPS viva questions, and honest scenarios on relocation, learning new stacks, and handling production deadlines.",
+        "pause_marked_text": "For TCS Digital and Prime, | prepare deep schema and bug defense | on your flagship project, | crisp OS/DBMS/OOPS oral answers, | and honest HR adaptability.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "For TCS Digital and Prime rounds, expect deep probing on your flagship project's database schema, core OS/DBMS/OOPS viva questions, and honest scenarios on relocation, learning new stacks, and handling production deadlines.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for tcs nqt / digital / prime oral round playbook.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-tcs-nqt-prime-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "TCS interviews combine technical fundamentals, resume project defense, and managerial/HR checks on willingness to relocate, learn new technologies, and work in teams.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "For TCS Digital and Prime rounds, expect deep probing on your flagship project's database schema, core OS/DBMS/OOPS viva questions, and honest scenarios on relocation, learning new stacks, and handling production deadlines.",
+        "learning_outcome": "Compress a weak draft on tcs nqt / digital / prime oral round playbook into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-tcs-nqt-prime-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Panel simulation: 'Your resume lists Python, yet our Digital delivery unit runs Java Spring Boot—how will you ramp up?' Deliver a 20-second grounded answer.",
+        "transcript": "Panel simulation: 'Your resume lists Python, yet our Digital delivery unit runs Java Spring Boot—how will you ramp up?' Deliver a 20-second grounded answer.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "My CS fundamentals—SQL, HTTP APIs, OOPS, and automated testing—transfer directly, and in my last project I picked up a brand-new stack from official docs and shipped in four days.",
+        "learning_outcome": "Extract and summarize a spoken cue on tcs nqt / digital / prime oral round playbook in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-tcs-nqt-prime-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'TCS NQT / Digital / Prime Oral Round Playbook'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "I only prepared two coding questions for TCS because the interview is mostly basic HR."
+          },
+          {
+            "id": "b",
+            "label": "For TCS Digital and Prime rounds, expect deep probing on your flagship project's database schema, core OS/DBMS/OOPS viva questions, and honest scenarios on relocation, learning new stacks, and handling production deadlines."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Underestimates Digital/Prime technical depth and project cross-questioning' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in tcs nqt / digital / prime oral round playbook.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ch-cd-infosys-accenture",
+    "version": "1.0.0",
+    "track_id": "campus-hiring-playbooks",
+    "unit_id": "company-drive-playbooks",
+    "level_id": "placement-ready",
+    "title": "Infosys SP / DSE & Accenture Spoken Playbook",
+    "summary": "Combine Round-1 automated communication precision with clear DSA & project trade-offs.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "ch-cd-tcs-nqt-prime"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Ignores high Tier-2/3 Round-1 automated voice elimination rate' in infosys sp / dse & accenture spoken playbook",
+      "Shadow and deliver a crisp 15–30s model for infosys sp / dse & accenture spoken playbook",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Campus Drive Playbook",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Combine Round-1 automated communication precision with clear DSA & project trade-offs. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Accenture's communication round is easy so I don't need to practice Versant style prompts.",
+      "after": "Accenture and Infosys drives filter heavily on spoken clarity first—steady Read Aloud pacing, clean Repeat Sentence chunking, and 40s structured opinions—followed by project architecture, DBMS/OOPS contrasts, and collaborative STAR stories.",
+      "explanation": "Fixes 'Ignores high Tier-2/3 Round-1 automated voice elimination rate' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ch-cd-infosys-accenture-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Accenture's communication round is easy so I don't need to practice Versant style prompts.",
+        "transcript": "Accenture's communication round is easy so I don't need to practice Versant style prompts.",
+        "slip_focus": "Ignores high Tier-2/3 Round-1 automated voice elimination rate",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Ignores high Tier-2/3 Round-1 automated voice elimination rate), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Ignores high Tier-2/3 Round-1 automated voice elimination rate. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Accenture and Infosys drives filter heavily on spoken clarity first—steady Read Aloud pacing, clean Repeat Sentence chunking, and 40s structured opinions—followed by project architecture, DBMS/OOPS contrasts, and collaborative STAR stories.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Ignores high Tier-2/3 Round-1 automated voice elimination rate) in infosys sp / dse & accenture spoken playbook.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-infosys-accenture-shadow",
+        "type": "shadowing",
+        "audio_text": "Accenture and Infosys drives filter heavily on spoken clarity first—steady Read Aloud pacing, clean Repeat Sentence chunking, and 40s structured opinions—followed by project architecture, DBMS/OOPS contrasts, and collaborative STAR stories.",
+        "transcript": "Accenture and Infosys drives filter heavily on spoken clarity first—steady Read Aloud pacing, clean Repeat Sentence chunking, and 40s structured opinions—followed by project architecture, DBMS/OOPS contrasts, and collaborative STAR stories.",
+        "pause_marked_text": "First clear automated voice screening | with steady pacing and chunking; | next defend your project architecture, | DBMS/OOPS contrasts, | and collaborative STAR stories.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Accenture and Infosys drives filter heavily on spoken clarity first—steady Read Aloud pacing, clean Repeat Sentence chunking, and 40s structured opinions—followed by project architecture, DBMS/OOPS contrasts, and collaborative STAR stories.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for infosys sp / dse & accenture spoken playbook.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-infosys-accenture-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Many students with strong coding scores get eliminated in automated English rounds or struggle to explain their code aloud during Infosys SP/DSE and Accenture technical rounds.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Accenture and Infosys drives filter heavily on spoken clarity first—steady Read Aloud pacing, clean Repeat Sentence chunking, and 40s structured opinions—followed by project architecture, DBMS/OOPS contrasts, and collaborative STAR stories.",
+        "learning_outcome": "Compress a weak draft on infosys sp / dse & accenture spoken playbook into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-infosys-accenture-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Briefing: Accenture's panel asks how you handled a disagreement in a college team project. Summarize your 3-beat STAR pivot in 20 seconds.",
+        "transcript": "Briefing: Accenture's panel asks how you handled a disagreement in a college team project. Summarize your 3-beat STAR pivot in 20 seconds.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "State the conflicting design choices briefly, explain how you ran a quick objective comparison against shared constraints, and close with the verified team outcome.",
+        "learning_outcome": "Extract and summarize a spoken cue on infosys sp / dse & accenture spoken playbook in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ch-cd-capgemini-cognizant",
+    "version": "1.0.0",
+    "track_id": "campus-hiring-playbooks",
+    "unit_id": "company-drive-playbooks",
+    "level_id": "placement-ready",
+    "title": "Capgemini & Cognizant Communication Filter Playbook",
+    "summary": "Pass automated listening/speaking gates, pseudocode walkthroughs, and SQL/OOPS vivas.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "ch-cd-infosys-accenture"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Silent reading fails live oral viva and automated voice gates' in capgemini & cognizant communication filter playbook",
+      "Shadow and deliver a crisp 15–30s model for capgemini & cognizant communication filter playbook",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Campus Drive Playbook",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Pass automated listening/speaking gates, pseudocode walkthroughs, and SQL/OOPS vivas. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "I'll memorize fifty SQL queries silently without practicing explaining JOINs or indexes aloud.",
+      "after": "Capgemini and Cognizant combine automated English checks with live SQL, OOPS, and pseudocode rounds. Explaining *why* a LEFT JOIN differs from an INNER JOIN or tracing a loop invariant aloud in 30 seconds immediately separates you from silent memorizers.",
+      "explanation": "Fixes 'Silent reading fails live oral viva and automated voice gates' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ch-cd-capgemini-cognizant-slip",
+        "type": "spot_the_slip",
+        "audio_text": "I'll memorize fifty SQL queries silently without practicing explaining JOINs or indexes aloud.",
+        "transcript": "I'll memorize fifty SQL queries silently without practicing explaining JOINs or indexes aloud.",
+        "slip_focus": "Silent reading fails live oral viva and automated voice gates",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Silent reading fails live oral viva and automated voice gates), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Silent reading fails live oral viva and automated voice gates. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Capgemini and Cognizant combine automated English checks with live SQL, OOPS, and pseudocode rounds. Explaining *why* a LEFT JOIN differs from an INNER JOIN or tracing a loop invariant aloud in 30 seconds immediately separates you from silent memorizers.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Silent reading fails live oral viva and automated voice gates) in capgemini & cognizant communication filter playbook.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-capgemini-cognizant-shadow",
+        "type": "shadowing",
+        "audio_text": "Capgemini and Cognizant combine automated English checks with live SQL, OOPS, and pseudocode rounds. Explaining *why* a LEFT JOIN differs from an INNER JOIN or tracing a loop invariant aloud in 30 seconds immediately separates you from silent memorizers.",
+        "transcript": "Capgemini and Cognizant combine automated English checks with live SQL, OOPS, and pseudocode rounds. Explaining *why* a LEFT JOIN differs from an INNER JOIN or tracing a loop invariant aloud in 30 seconds immediately separates you from silent memorizers.",
+        "pause_marked_text": "Explaining WHY a LEFT JOIN differs | or tracing a loop invariant aloud | in thirty seconds | immediately separates you | from silent memorizers.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Capgemini and Cognizant combine automated English checks with live SQL, OOPS, and pseudocode rounds. Explaining *why* a LEFT JOIN differs from an INNER JOIN or tracing a loop invariant aloud in 30 seconds immediately separates you from silent memorizers.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for capgemini & cognizant communication filter playbook.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-capgemini-cognizant-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Practice speaking pseudocode logic, SQL joins, normalization, and OOPS pillars aloud alongside automated listening comprehension drills.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Capgemini and Cognizant combine automated English checks with live SQL, OOPS, and pseudocode rounds. Explaining *why* a LEFT JOIN differs from an INNER JOIN or tracing a loop invariant aloud in 30 seconds immediately separates you from silent memorizers.",
+        "learning_outcome": "Compress a weak draft on capgemini & cognizant communication filter playbook into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-capgemini-cognizant-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Oral check: Explain the difference between WHERE and HAVING in SQL in 15 seconds with one crisp example.",
+        "transcript": "Oral check: Explain the difference between WHERE and HAVING in SQL in 15 seconds with one crisp example.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "WHERE filters individual rows before grouping (faster), whereas HAVING filters aggregated groups after GROUP BY—like `HAVING COUNT(order_id) > 3`.",
+        "learning_outcome": "Extract and summarize a spoken cue on capgemini & cognizant communication filter playbook in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ch-cd-startup-sde1",
+    "version": "1.0.0",
+    "track_id": "campus-hiring-playbooks",
+    "unit_id": "company-drive-playbooks",
+    "level_id": "placement-ready",
+    "title": "Product Startup SDE-1 Engineering Defense",
+    "summary": "Defend end-to-end ownership, debugging logs, tradeoffs, and 'what breaks at 10x' cleanly.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "ch-cd-capgemini-cognizant"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Overclaims 'production ready' + misses real failure modes' in product startup sde-1 engineering defense",
+      "Shadow and deliver a crisp 15–30s model for product startup sde-1 engineering defense",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Campus Drive Playbook",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Defend end-to-end ownership, debugging logs, tradeoffs, and 'what breaks at 10x' cleanly. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "My college project works locally on my laptop, so it's basically production ready for any startup.",
+      "after": "Startup founders and SDE-1 panels hire for end-to-end ownership and pragmatic judgment: separate what you personally built, show real automated tests or profiling numbers, and explain clearly what breaks first at 10x traffic and how you'd evolve it.",
+      "explanation": "Fixes 'Overclaims 'production ready' + misses real failure modes' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ch-cd-startup-sde1-slip",
+        "type": "spot_the_slip",
+        "audio_text": "My college project works locally on my laptop, so it's basically production ready for any startup.",
+        "transcript": "My college project works locally on my laptop, so it's basically production ready for any startup.",
+        "slip_focus": "Overclaims 'production ready' + misses real failure modes",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Overclaims 'production ready' + misses real failure modes), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Overclaims 'production ready' + misses real failure modes. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Startup founders and SDE-1 panels hire for end-to-end ownership and pragmatic judgment: separate what you personally built, show real automated tests or profiling numbers, and explain clearly what breaks first at 10x traffic and how you'd evolve it.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Overclaims 'production ready' + misses real failure modes) in product startup sde-1 engineering defense.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-startup-sde1-shadow",
+        "type": "shadowing",
+        "audio_text": "Startup founders and SDE-1 panels hire for end-to-end ownership and pragmatic judgment: separate what you personally built, show real automated tests or profiling numbers, and explain clearly what breaks first at 10x traffic and how you'd evolve it.",
+        "transcript": "Startup founders and SDE-1 panels hire for end-to-end ownership and pragmatic judgment: separate what you personally built, show real automated tests or profiling numbers, and explain clearly what breaks first at 10x traffic and how you'd evolve it.",
+        "pause_marked_text": "Startup panels hire for pragmatic ownership: | separate what YOU built, | show real test evidence, | and diagnose clearly | what breaks first at 10x traffic.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Startup founders and SDE-1 panels hire for end-to-end ownership and pragmatic judgment: separate what you personally built, show real automated tests or profiling numbers, and explain clearly what breaks first at 10x traffic and how you'd evolve it.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for product startup sde-1 engineering defense.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-startup-sde1-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "When interviewing with product startups, skip buzzword lists and focus on real user problems solved, debugging depth, clean GitHub repos, and honest scaling limits.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Startup founders and SDE-1 panels hire for end-to-end ownership and pragmatic judgment: separate what you personally built, show real automated tests or profiling numbers, and explain clearly what breaks first at 10x traffic and how you'd evolve it.",
+        "learning_outcome": "Compress a weak draft on product startup sde-1 engineering defense into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-startup-sde1-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Founder pushback: 'Why should we hire a fresher instead of a 2-year experienced engineer?' Deliver a composed 20-second proof-backed answer.",
+        "transcript": "Founder pushback: 'Why should we hire a fresher instead of a 2-year experienced engineer?' Deliver a composed 20-second proof-backed answer.",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "I already practice production habits—shipping tested end-to-end APIs, diagnosing bugs from logs, and writing clean migrations—so I ramp quickly with high hunger and low ego.",
+        "learning_outcome": "Extract and summarize a spoken cue on product startup sde-1 engineering defense in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-startup-sde1-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Product Startup SDE-1 Engineering Defense'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "My college project works locally on my laptop, so it's basically production ready for any startup."
+          },
+          {
+            "id": "b",
+            "label": "Startup founders and SDE-1 panels hire for end-to-end ownership and pragmatic judgment: separate what you personally built, show real automated tests or profiling numbers, and explain clearly what breaks first at 10x traffic and how you'd evolve it."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Overclaims 'production ready' + misses real failure modes' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in product startup sde-1 engineering defense.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ch-cd-service-to-product",
+    "version": "1.0.0",
+    "track_id": "campus-hiring-playbooks",
+    "unit_id": "company-drive-playbooks",
+    "level_id": "placement-ready",
+    "title": "Reframing Campus Projects & Internships for Product Roles",
+    "summary": "Upgrade academic project descriptions into real systems-engineering stories.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "ch-cd-startup-sde1"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Diminishes own work as 'just a college assignment'' in reframing campus projects & internships for product roles",
+      "Shadow and deliver a crisp 15–30s model for reframing campus projects & internships for product roles",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Campus Drive Playbook",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Upgrade academic project descriptions into real systems-engineering stories. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "It was just a mandatory college assignment that our professor told us to submit for two credits.",
+      "after": "Even a semester project becomes high-signal when framed around engineering rigor: name the real bottleneck you eliminated, the schema or concurrency invariant you enforced, the automated tests verifying it, and one trade-off you consciously accepted.",
+      "explanation": "Fixes 'Diminishes own work as 'just a college assignment'' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ch-cd-service-to-product-slip",
+        "type": "spot_the_slip",
+        "audio_text": "It was just a mandatory college assignment that our professor told us to submit for two credits.",
+        "transcript": "It was just a mandatory college assignment that our professor told us to submit for two credits.",
+        "slip_focus": "Diminishes own work as 'just a college assignment'",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Diminishes own work as 'just a college assignment'), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Diminishes own work as 'just a college assignment'. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Even a semester project becomes high-signal when framed around engineering rigor: name the real bottleneck you eliminated, the schema or concurrency invariant you enforced, the automated tests verifying it, and one trade-off you consciously accepted.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Diminishes own work as 'just a college assignment') in reframing campus projects & internships for product roles.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-service-to-product-shadow",
+        "type": "shadowing",
+        "audio_text": "Even a semester project becomes high-signal when framed around engineering rigor: name the real bottleneck you eliminated, the schema or concurrency invariant you enforced, the automated tests verifying it, and one trade-off you consciously accepted.",
+        "transcript": "Even a semester project becomes high-signal when framed around engineering rigor: name the real bottleneck you eliminated, the schema or concurrency invariant you enforced, the automated tests verifying it, and one trade-off you consciously accepted.",
+        "pause_marked_text": "Frame every semester build | around engineering rigor: | the real bottleneck solved, | the invariant enforced, | automated test proof, | and one honest trade-off.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Even a semester project becomes high-signal when framed around engineering rigor: name the real bottleneck you eliminated, the schema or concurrency invariant you enforced, the automated tests verifying it, and one trade-off you consciously accepted.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for reframing campus projects & internships for product roles.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-service-to-product-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Never call your project 'just a small college project'—highlight the concrete architecture decisions, edge-case fixes, and verification suite you engineered.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Even a semester project becomes high-signal when framed around engineering rigor: name the real bottleneck you eliminated, the schema or concurrency invariant you enforced, the automated tests verifying it, and one trade-off you consciously accepted.",
+        "learning_outcome": "Compress a weak draft on reframing campus projects & internships for product roles into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-service-to-product-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Mentor cue: Rewrite 'I made a student attendance app for my semester submission' into a product-minded 1-sentence hook in 15 seconds.",
+        "transcript": "Mentor cue: Rewrite 'I made a student attendance app for my semester submission' into a product-minded 1-sentence hook in 15 seconds.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "I built an offline-first attendance and deadline tracker in Cloudflare Workers and D1 that replaces fragmented WhatsApp notices with instant validated lookup.",
+        "learning_outcome": "Extract and summarize a spoken cue on reframing campus projects & internships for product roles in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "ch-cd-day-before-warmup",
+    "version": "1.0.0",
+    "track_id": "campus-hiring-playbooks",
+    "unit_id": "company-drive-playbooks",
+    "level_id": "placement-ready",
+    "title": "Day-Before Campus Drive 15-Minute Warm-Up",
+    "summary": "Execute a calm, zero-cramming vocal and recall warm-up the night before interviews.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "prerequisites": [
+      "ch-cd-service-to-product"
+    ],
+    "source_ids": [
+      "levis-2005-intelligibility",
+      "dejong-perfetti-2011",
+      "nation-four-strands"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Sleep deprivation destroys working memory and vocal composure' in day-before campus drive 15-minute warm-up",
+      "Shadow and deliver a crisp 15–30s model for day-before campus drive 15-minute warm-up",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "Campus Drive Playbook",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Execute a calm, zero-cramming vocal and recall warm-up the night before interviews. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "I'll stay up till 4 AM cramming 500 LeetCode problems right before my 9 AM interview.",
+      "after": "The night before a drive, stop learning brand-new topics. Spend 15 minutes clearing your due FSRS-6 viva cards, skimming two 2-minute cheat sheets, rehearsing your 60-second intro and top two STAR stories aloud once, and getting seven hours of sleep.",
+      "explanation": "Fixes 'Sleep deprivation destroys working memory and vocal composure' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "ch-cd-day-before-warmup-slip",
+        "type": "spot_the_slip",
+        "audio_text": "I'll stay up till 4 AM cramming 500 LeetCode problems right before my 9 AM interview.",
+        "transcript": "I'll stay up till 4 AM cramming 500 LeetCode problems right before my 9 AM interview.",
+        "slip_focus": "Sleep deprivation destroys working memory and vocal composure",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Sleep deprivation destroys working memory and vocal composure), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Sleep deprivation destroys working memory and vocal composure. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "The night before a drive, stop learning brand-new topics. Spend 15 minutes clearing your due FSRS-6 viva cards, skimming two 2-minute cheat sheets, rehearsing your 60-second intro and top two STAR stories aloud once, and getting seven hours of sleep.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Sleep deprivation destroys working memory and vocal composure) in day-before campus drive 15-minute warm-up.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-day-before-warmup-shadow",
+        "type": "shadowing",
+        "audio_text": "The night before a drive, stop learning brand-new topics. Spend 15 minutes clearing your due FSRS-6 viva cards, skimming two 2-minute cheat sheets, rehearsing your 60-second intro and top two STAR stories aloud once, and getting seven hours of sleep.",
+        "transcript": "The night before a drive, stop learning brand-new topics. Spend 15 minutes clearing your due FSRS-6 viva cards, skimming two 2-minute cheat sheets, rehearsing your 60-second intro and top two STAR stories aloud once, and getting seven hours of sleep.",
+        "pause_marked_text": "Stop cramming new topics | the night before a drive. | Clear due FSRS-6 cards, | skim two cheat sheets, | rehearse your intro aloud once, | and protect sleep.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "The night before a drive, stop learning brand-new topics. Spend 15 minutes clearing your due FSRS-6 viva cards, skimming two 2-minute cheat sheets, rehearsing your 60-second intro and top two STAR stories aloud once, and getting seven hours of sleep.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for day-before campus drive 15-minute warm-up.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-day-before-warmup-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Cramming until 4 AM before a campus drive increases fillers and freezes; instead do a focused 15-minute spoken warm-up, check mic/resume logistics, and sleep well.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "The night before a drive, stop learning brand-new topics. Spend 15 minutes clearing your due FSRS-6 viva cards, skimming two 2-minute cheat sheets, rehearsing your 60-second intro and top two STAR stories aloud once, and getting seven hours of sleep.",
+        "learning_outcome": "Compress a weak draft on day-before campus drive 15-minute warm-up into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      },
+      {
+        "id": "ch-cd-day-before-warmup-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Final pre-drive checklist: Verify two printed resumes, ID card, quiet mic setup, 60s intro, and 3 closing questions. Summarize your calm 15-minute pre-interview routine.",
+        "transcript": "Final pre-drive checklist: Verify two printed resumes, ID card, quiet mic setup, 60s intro, and 3 closing questions. Summarize your calm 15-minute pre-interview routine.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Clear due FSRS-6 cards, skim core cheat sheets, speak my 60s intro and flagship project pitch aloud once, check mic/resumes, and sleep early.",
+        "learning_outcome": "Extract and summarize a spoken cue on day-before campus drive 15-minute warm-up in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "english.pronunciation",
+          "english.listening",
+          "english.fluency",
+          "communication.confidence",
+          "communication.professional",
+          "interview.hr-behavioural",
+          "communication.project-summary",
+          "communication.clarity",
+          "interview.project-explanation",
+          "interview.readiness"
+        ],
+        "source_ids": [
+          "levis-2005-intelligibility",
+          "dejong-perfetti-2011",
+          "nation-four-strands"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

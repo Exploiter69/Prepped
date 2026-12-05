@@ -278,9 +278,9 @@ def test_scientific_curriculum_and_fluency_432_drill(tmp_path: Path) -> None:
     with TestClient(app) as client:
         catalog = client.get("/api/learning/catalog").json()
         assert len(catalog["levels"]) == 3
-        assert len(catalog["units"]) == 14
+        assert len(catalog["units"]) == 29
         lessons_by_id = {lesson["id"]: lesson for track in catalog["tracks"] for lesson in track["lessons"]}
-        assert len(lessons_by_id) == 46
+        assert len(lessons_by_id) == 150
         fluency_lesson = lessons_by_id["speaking-432-fluency"]
         assert fluency_lesson["method_tag"] == "4/3/2 Fluency Proceduralization"
 

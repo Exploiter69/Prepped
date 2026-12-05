@@ -168,5 +168,246 @@
     "learning_outcomes": [
       "Capture a private starting snapshot of selected communication tasks without assigning a level or score"
     ]
+  },
+  {
+    "id": "core-cs-oral-viva",
+    "title": "Core CS Oral Viva Mastery",
+    "description": "Speak crisp 30–60 second oral answers across OS, DBMS, Computer Networks, OOPS, CSA, and Linux without freezing.",
+    "goal": "technical_interviews",
+    "level_id": "developing",
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "unit_ids": [
+      "cs-viva-os",
+      "cs-viva-dbms",
+      "cs-viva-cn",
+      "cs-viva-oops",
+      "cs-viva-csa-linux"
+    ],
+    "lesson_ids": [
+      "cs-os-process-thread",
+      "cs-os-context-switch",
+      "cs-os-deadlock-coffman",
+      "cs-os-mutex-semaphore",
+      "cs-os-virtual-memory",
+      "cs-os-fork-zombies",
+      "cs-db-acid-transactions",
+      "cs-db-isolation-levels",
+      "cs-db-btree-leftmost",
+      "cs-db-covering-write-cost",
+      "cs-db-mvcc-wal",
+      "cs-db-normalization-nplus1",
+      "cs-cn-url-wireflow",
+      "cs-cn-tcp-handshake",
+      "cs-cn-tcp-udp-congestion",
+      "cs-cn-http2-http3",
+      "cs-cn-tls13-https",
+      "cs-cn-auth-cors",
+      "cs-oop-encap-abstract",
+      "cs-oop-polymorphism-vtable",
+      "cs-oop-composition-diamond",
+      "cs-oop-raii-smartptrs",
+      "cs-oop-solid-30s",
+      "cs-oop-patterns-contrast",
+      "cs-csa-cache-locality",
+      "cs-csa-pipelining-branch",
+      "cs-csa-stack-heap",
+      "cs-linux-inodes-links",
+      "cs-linux-pipes-signals",
+      "cs-linux-log-triage"
+    ],
+    "studio_ids": [
+      "technical-fundamentals"
+    ],
+    "learning_outcomes": [
+      "Explain OS, DBMS, CN, OOPS, and CSA mechanisms aloud in 30–60 seconds",
+      "Spot and repair textbook clichés and missing trade-offs during oral vivas"
+    ]
+  },
+  {
+    "id": "dsa-think-aloud",
+    "title": "DSA Think-Aloud Language",
+    "description": "Pattern-by-pattern spoken coding narration for Sliding Window, Two Pointers, Binary Search, Trees, Graphs, Heaps, and DP.",
+    "goal": "technical_interviews",
+    "level_id": "developing",
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "unit_ids": [
+      "dsa-linear-window",
+      "dsa-trees-graphs-heaps",
+      "dsa-dp-greedy-tradeoffs"
+    ],
+    "lesson_ids": [
+      "dsa-ta-clarify-baseline",
+      "dsa-ta-sliding-window",
+      "dsa-ta-two-pointers",
+      "dsa-ta-prefix-hashmap",
+      "dsa-ta-binary-search-answer",
+      "dsa-ta-monotonic-stack",
+      "dsa-ta-monotonic-deque",
+      "dsa-ta-linked-list-ptrs",
+      "dsa-ta-hashmap-amortized",
+      "dsa-ta-heap-topk",
+      "dsa-ta-tree-postorder",
+      "dsa-ta-bst-invariants",
+      "dsa-ta-bfs-shortest",
+      "dsa-ta-dfs-cycles",
+      "dsa-ta-dijkstra-bellman",
+      "dsa-ta-topo-dsu",
+      "dsa-ta-trie-prefix",
+      "dsa-ta-intervals-greedy",
+      "dsa-ta-backtracking-prune",
+      "dsa-ta-dp-state-base",
+      "dsa-ta-knapsack-order",
+      "dsa-ta-2d-string-dp",
+      "dsa-ta-segtree-fenwick",
+      "dsa-ta-dryrun-close"
+    ],
+    "studio_ids": [
+      "technical-fundamentals"
+    ],
+    "learning_outcomes": [
+      "Narrate constraints, loop invariants, and Big-O trade-offs aloud while coding",
+      "Switch cleanly between patterns when constraints like negative numbers appear"
+    ]
+  },
+  {
+    "id": "gd-jam-mastery",
+    "title": "Group Discussion (GD) & JAM Studio",
+    "description": "Master polite GD entry, building on peers by name, handling aggressive speakers, neutral summaries, and 60-second JAM fluency.",
+    "goal": "placement_interviews",
+    "level_id": "developing",
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "unit_ids": [
+      "gd-turn-taking-control",
+      "jam-fluency-persuasion"
+    ],
+    "lesson_ids": [
+      "gd-cold-start-opener",
+      "gd-polite-entry-timing",
+      "gd-build-on-peer",
+      "gd-respectful-counter",
+      "gd-handle-aggressive",
+      "gd-redirect-chaos",
+      "gd-fish-market-framework",
+      "gd-neutral-summary",
+      "jam-hook-point-close",
+      "jam-zero-hesitation",
+      "jam-zero-repetition",
+      "jam-zero-deviation",
+      "jam-tech-ai-topics",
+      "jam-workplace-culture",
+      "jam-digital-india-ethics",
+      "jam-abstract-recovery"
+    ],
+    "studio_ids": [
+      "hr-behavioural"
+    ],
+    "learning_outcomes": [
+      "Enter, build on peers, counter respectfully, and summarize chaotic campus GD rooms",
+      "Speak 60 seconds straight in JAM rounds with zero hesitation, repetition, or deviation"
+    ]
+  },
+  {
+    "id": "written-workplace-english",
+    "title": "Written Workplace & Recruiter English",
+    "description": "Before → After rewrites for cold LinkedIn/email outreach, referral DMs, GitHub PR descriptions, bug reports, and BLUF Slack updates.",
+    "goal": "professional_communication",
+    "level_id": "developing",
+    "skill_ids": [
+      "communication.professional",
+      "communication.clarity",
+      "english.sentence-structure"
+    ],
+    "unit_ids": [
+      "recruiter-cold-outreach",
+      "engineering-async-writing"
+    ],
+    "lesson_ids": [
+      "ww-linkedin-cold-note",
+      "ww-referral-request",
+      "ww-cold-email-proof",
+      "ww-polite-followup",
+      "ww-interview-thankyou",
+      "ww-reschedule-pro",
+      "ww-clarify-job-scope",
+      "ww-offer-response",
+      "ww-pr-title-summary",
+      "ww-pr-risk-rollback",
+      "ww-bug-report-repro",
+      "ww-slack-bluf",
+      "ww-asking-help-3line",
+      "ww-blocker-escalation",
+      "ww-readme-quickstart",
+      "ww-postmortem-update"
+    ],
+    "studio_ids": [],
+    "learning_outcomes": [
+      "Write concise, high-signal recruiter notes, referral requests, and follow-ups",
+      "Author crisp GitHub PR summaries, reproducible bug tickets, and BLUF async updates"
+    ]
+  },
+  {
+    "id": "campus-hiring-playbooks",
+    "title": "Indian Campus Hiring Round Playbooks",
+    "description": "Targeted speaking and listening playbooks for Versant, SHL, AMCAT, CoCubes, HirePro, TCS, Infosys, Accenture, and SDE-1 drives.",
+    "goal": "placement_interviews",
+    "level_id": "foundation",
+    "skill_ids": [
+      "english.pronunciation",
+      "english.listening",
+      "english.fluency",
+      "communication.confidence",
+      "communication.professional",
+      "interview.hr-behavioural",
+      "communication.project-summary",
+      "communication.clarity",
+      "interview.project-explanation",
+      "interview.readiness"
+    ],
+    "unit_ids": [
+      "versant-shl-drills",
+      "amcat-cocubes-hirepro",
+      "company-drive-playbooks"
+    ],
+    "lesson_ids": [
+      "ch-vs-read-aloud-pace",
+      "ch-vs-repeat-chunking",
+      "ch-vs-minimal-pairs",
+      "ch-vs-endings-acronyms",
+      "ch-vs-short-answer",
+      "ch-vs-story-retell",
+      "ch-ah-40s-opinion",
+      "ch-ah-deadair-recovery",
+      "ch-ah-varied-accents",
+      "ch-ah-voicemail-summary",
+      "ch-ah-trends-charts",
+      "ch-ah-mic-hygiene",
+      "ch-cd-tcs-nqt-prime",
+      "ch-cd-infosys-accenture",
+      "ch-cd-capgemini-cognizant",
+      "ch-cd-startup-sde1",
+      "ch-cd-service-to-product",
+      "ch-cd-day-before-warmup"
+    ],
+    "studio_ids": [
+      "hr-behavioural",
+      "project-explanation"
+    ],
+    "learning_outcomes": [
+      "Clear Round-1 Versant, SHL, AMCAT, and HirePro automated voice filters calmly",
+      "Adapt project defense and HR framing to service and product-company campus drives"
+    ]
   }
 ]

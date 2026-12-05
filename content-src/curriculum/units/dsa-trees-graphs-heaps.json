@@ -1,0 +1,1235 @@
+[
+  {
+    "id": "dsa-ta-hashmap-amortized",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-trees-graphs-heaps",
+    "level_id": "developing",
+    "title": "Hash Map Lookup, Collisions & Resizing",
+    "summary": "Explain O(1) average lookup, load-factor rehashing, and worst-case O(N) clearly.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Claims guaranteed O(1) + falsely claims sorted keys' in hash map lookup, collisions & resizing",
+      "Shadow and deliver a crisp 15–30s model for hash map lookup, collisions & resizing",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain O(1) average lookup, load-factor rehashing, and worst-case O(N) clearly. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Hash maps are always O(1) guaranteed and keep keys in sorted order automatically.",
+      "after": "A hash map trades O(N) memory for O(1) average lookup via bucket hashing, resizing and doubling capacity around 0.7 load factor for O(1) amortized inserts. Keys are unordered and worst-case collisions degrade to O(N), so use a balanced BST when sorted order is required.",
+      "explanation": "Fixes 'Claims guaranteed O(1) + falsely claims sorted keys' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-hashmap-amortized-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Hash maps are always O(1) guaranteed and keep keys in sorted order automatically.",
+        "transcript": "Hash maps are always O(1) guaranteed and keep keys in sorted order automatically.",
+        "slip_focus": "Claims guaranteed O(1) + falsely claims sorted keys",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Claims guaranteed O(1) + falsely claims sorted keys), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Claims guaranteed O(1) + falsely claims sorted keys. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "A hash map trades O(N) memory for O(1) average lookup via bucket hashing, resizing and doubling capacity around 0.7 load factor for O(1) amortized inserts. Keys are unordered and worst-case collisions degrade to O(N), so use a balanced BST when sorted order is required.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Claims guaranteed O(1) + falsely claims sorted keys) in hash map lookup, collisions & resizing.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-hashmap-amortized-shadow",
+        "type": "shadowing",
+        "audio_text": "A hash map trades O(N) memory for O(1) average lookup via bucket hashing, resizing and doubling capacity around 0.7 load factor for O(1) amortized inserts. Keys are unordered and worst-case collisions degrade to O(N), so use a balanced BST when sorted order is required.",
+        "transcript": "A hash map trades O(N) memory for O(1) average lookup via bucket hashing, resizing and doubling capacity around 0.7 load factor for O(1) amortized inserts. Keys are unordered and worst-case collisions degrade to O(N), so use a balanced BST when sorted order is required.",
+        "pause_marked_text": "A hash map trades O(N) space | for O(1) average lookup, | resizing near 0.7 load factor. | When sorted order or strict O(log N) matters, | switch to a balanced BST.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "A hash map trades O(N) memory for O(1) average lookup via bucket hashing, resizing and doubling capacity around 0.7 load factor for O(1) amortized inserts. Keys are unordered and worst-case collisions degrade to O(N), so use a balanced BST when sorted order is required.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for hash map lookup, collisions & resizing.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-hashmap-amortized-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Dictionaries and unordered maps hash keys into buckets with O(1) average access and resize when full, whereas std::map uses a balanced tree for O(log N) sorted access.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "A hash map trades O(N) memory for O(1) average lookup via bucket hashing, resizing and doubling capacity around 0.7 load factor for O(1) amortized inserts. Keys are unordered and worst-case collisions degrade to O(N), so use a balanced BST when sorted order is required.",
+        "learning_outcome": "Compress a weak draft on hash map lookup, collisions & resizing into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-hashmap-amortized-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer probe: You used a hash map to group anagrams by sorting each string as the key. If strings have length L, what is the exact time complexity and how can you shave off the log L factor?",
+        "transcript": "Interviewer probe: You used a hash map to group anagrams by sorting each string as the key. If strings have length L, what is the exact time complexity and how can you shave off the log L factor?",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Sorting each key costs O(N * L log L); switching the key to a 26-letter frequency tuple cuts it to O(N * L) time.",
+        "learning_outcome": "Extract and summarize a spoken cue on hash map lookup, collisions & resizing in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-hashmap-amortized-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Hash Map Lookup, Collisions & Resizing'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Hash maps are always O(1) guaranteed and keep keys in sorted order automatically."
+          },
+          {
+            "id": "b",
+            "label": "A hash map trades O(N) memory for O(1) average lookup via bucket hashing, resizing and doubling capacity around 0.7 load factor for O(1) amortized inserts. Keys are unordered and worst-case collisions degrade to O(N), so use a balanced BST when sorted order is required."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Claims guaranteed O(1) + falsely claims sorted keys' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in hash map lookup, collisions & resizing.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-heap-topk",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-trees-graphs-heaps",
+    "level_id": "developing",
+    "title": "Min/Max Heap Top-K Streaming Narration",
+    "summary": "Justify a bounded size-K heap (O(N log K)) over full sorting (O(N log N)) aloud.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-hashmap-amortized"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'O(N log N) full sort + breaks streaming memory budget' in min/max heap top-k streaming narration",
+      "Shadow and deliver a crisp 15–30s model for min/max heap top-k streaming narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Justify a bounded size-K heap (O(N log K)) over full sorting (O(N log N)) aloud. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "To find the K largest elements in a stream of ten million items, I'll sort the entire array first.",
+      "after": "Sorting all N items costs O(N log N) time and O(N) memory. Keeping a bounded min-heap of size K evicts smaller values on the fly, cutting time to O(N log K) and working over unbounded streams in just O(K) memory.",
+      "explanation": "Fixes 'O(N log N) full sort + breaks streaming memory budget' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-heap-topk-slip",
+        "type": "spot_the_slip",
+        "audio_text": "To find the K largest elements in a stream of ten million items, I'll sort the entire array first.",
+        "transcript": "To find the K largest elements in a stream of ten million items, I'll sort the entire array first.",
+        "slip_focus": "O(N log N) full sort + breaks streaming memory budget",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (O(N log N) full sort + breaks streaming memory budget), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: O(N log N) full sort + breaks streaming memory budget. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Sorting all N items costs O(N log N) time and O(N) memory. Keeping a bounded min-heap of size K evicts smaller values on the fly, cutting time to O(N log K) and working over unbounded streams in just O(K) memory.",
+        "learning_outcome": "Diagnose and repair a spoken slip (O(N log N) full sort + breaks streaming memory budget) in min/max heap top-k streaming narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-heap-topk-shadow",
+        "type": "shadowing",
+        "audio_text": "Sorting all N items costs O(N log N) time and O(N) memory. Keeping a bounded min-heap of size K evicts smaller values on the fly, cutting time to O(N log K) and working over unbounded streams in just O(K) memory.",
+        "transcript": "Sorting all N items costs O(N log N) time and O(N) memory. Keeping a bounded min-heap of size K evicts smaller values on the fly, cutting time to O(N log K) and working over unbounded streams in just O(K) memory.",
+        "pause_marked_text": "Keeping a bounded min-heap of size K | evicts smaller items on the fly — | cutting O(N log N) to O(N log K) | and bounding memory to O(K).",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Sorting all N items costs O(N log N) time and O(N) memory. Keeping a bounded min-heap of size K evicts smaller values on the fly, cutting time to O(N log K) and working over unbounded streams in just O(K) memory.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for min/max heap top-k streaming narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-heap-topk-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "For Kth largest or top K frequent elements, use a min-heap of size K and pop whenever size exceeds K so the root always holds the Kth largest value.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Sorting all N items costs O(N log N) time and O(N) memory. Keeping a bounded min-heap of size K evicts smaller values on the fly, cutting time to O(N log K) and working over unbounded streams in just O(K) memory.",
+        "learning_outcome": "Compress a weak draft on min/max heap top-k streaming narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-heap-topk-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer question: Why do we use a *min*-heap of size K to track the K *largest* elements instead of a max-heap?",
+        "transcript": "Interviewer question: Why do we use a *min*-heap of size K to track the K *largest* elements instead of a max-heap?",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "A min-heap keeps the smallest of our top-K candidates at the root so we can compare and evict it in O(1)/O(log K) whenever a larger element arrives.",
+        "learning_outcome": "Extract and summarize a spoken cue on min/max heap top-k streaming narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-tree-postorder",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-trees-graphs-heaps",
+    "level_id": "developing",
+    "title": "Post-Order Tree DFS Bottom-Up Narration",
+    "summary": "Avoid O(N^2) repeated top-down height calls by returning subtree state bottom-up.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-heap-topk"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Misses hidden O(N^2) top-down recomputation' in post-order tree dfs bottom-up narration",
+      "Shadow and deliver a crisp 15–30s model for post-order tree dfs bottom-up narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Avoid O(N^2) repeated top-down height calls by returning subtree state bottom-up. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "At every tree node I will call getHeight on left and right subtrees recursively which is O(N).",
+      "after": "Calling getHeight top-down at every node repeats work and degrades to O(N^2) on skewed trees. Instead, a single post-order DFS returns each subtree's height (or -1 if unbalanced) bottom-up, updating the diameter or balance check in strictly O(N) time and O(H) stack space.",
+      "explanation": "Fixes 'Misses hidden O(N^2) top-down recomputation' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-tree-postorder-slip",
+        "type": "spot_the_slip",
+        "audio_text": "At every tree node I will call getHeight on left and right subtrees recursively which is O(N).",
+        "transcript": "At every tree node I will call getHeight on left and right subtrees recursively which is O(N).",
+        "slip_focus": "Misses hidden O(N^2) top-down recomputation",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Misses hidden O(N^2) top-down recomputation), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Misses hidden O(N^2) top-down recomputation. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Calling getHeight top-down at every node repeats work and degrades to O(N^2) on skewed trees. Instead, a single post-order DFS returns each subtree's height (or -1 if unbalanced) bottom-up, updating the diameter or balance check in strictly O(N) time and O(H) stack space.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Misses hidden O(N^2) top-down recomputation) in post-order tree dfs bottom-up narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-tree-postorder-shadow",
+        "type": "shadowing",
+        "audio_text": "Calling getHeight top-down at every node repeats work and degrades to O(N^2) on skewed trees. Instead, a single post-order DFS returns each subtree's height (or -1 if unbalanced) bottom-up, updating the diameter or balance check in strictly O(N) time and O(H) stack space.",
+        "transcript": "Calling getHeight top-down at every node repeats work and degrades to O(N^2) on skewed trees. Instead, a single post-order DFS returns each subtree's height (or -1 if unbalanced) bottom-up, updating the diameter or balance check in strictly O(N) time and O(H) stack space.",
+        "pause_marked_text": "Top-down height calls degrade to O(N^2). | A single post-order DFS | returns subtree state bottom-up, | keeping time strictly O(N) | and stack space O(H).",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Calling getHeight top-down at every node repeats work and degrades to O(N^2) on skewed trees. Instead, a single post-order DFS returns each subtree's height (or -1 if unbalanced) bottom-up, updating the diameter or balance check in strictly O(N) time and O(H) stack space.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for post-order tree dfs bottom-up narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-tree-postorder-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "For tree diameter, balanced tree, or lowest common ancestor, compute left and right subtree answers first in post-order and combine them once at the parent in O(N).",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Calling getHeight top-down at every node repeats work and degrades to O(N^2) on skewed trees. Instead, a single post-order DFS returns each subtree's height (or -1 if unbalanced) bottom-up, updating the diameter or balance check in strictly O(N) time and O(H) stack space.",
+        "learning_outcome": "Compress a weak draft on post-order tree dfs bottom-up narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-tree-postorder-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer check: What is the space complexity of recursive tree DFS—O(log N) or O(N)? Explain both cases clearly.",
+        "transcript": "Interviewer check: What is the space complexity of recursive tree DFS—O(log N) or O(N)? Explain both cases clearly.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Space is O(H) for recursion stack height: O(log N) on a balanced tree, but O(N) worst case on a completely skewed linked-list-shaped tree.",
+        "learning_outcome": "Extract and summarize a spoken cue on post-order tree dfs bottom-up narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-bst-invariants",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-trees-graphs-heaps",
+    "level_id": "developing",
+    "title": "BST Validation & In-Order Property Narration",
+    "summary": "Catch the classic local-parent-only BST validation bug aloud.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-tree-postorder"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Classic local-check bug (misses ancestor range bounds)' in bst validation & in-order property narration",
+      "Shadow and deliver a crisp 15–30s model for bst validation & in-order property narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Catch the classic local-parent-only BST validation bug aloud. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "To validate a BST, I just check that left child is less than node and right child is greater than node.",
+      "after": "Checking only immediate children misses violations deep in a subtree—like a right-left grandchild smaller than the root. I pass strict (min_bound, max_bound) ranges down recursion (or verify strictly increasing in-order traversal) in O(N) time.",
+      "explanation": "Fixes 'Classic local-check bug (misses ancestor range bounds)' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-bst-invariants-slip",
+        "type": "spot_the_slip",
+        "audio_text": "To validate a BST, I just check that left child is less than node and right child is greater than node.",
+        "transcript": "To validate a BST, I just check that left child is less than node and right child is greater than node.",
+        "slip_focus": "Classic local-check bug (misses ancestor range bounds)",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Classic local-check bug (misses ancestor range bounds)), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Classic local-check bug (misses ancestor range bounds). Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Checking only immediate children misses violations deep in a subtree—like a right-left grandchild smaller than the root. I pass strict (min_bound, max_bound) ranges down recursion (or verify strictly increasing in-order traversal) in O(N) time.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Classic local-check bug (misses ancestor range bounds)) in bst validation & in-order property narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-bst-invariants-shadow",
+        "type": "shadowing",
+        "audio_text": "Checking only immediate children misses violations deep in a subtree—like a right-left grandchild smaller than the root. I pass strict (min_bound, max_bound) ranges down recursion (or verify strictly increasing in-order traversal) in O(N) time.",
+        "transcript": "Checking only immediate children misses violations deep in a subtree—like a right-left grandchild smaller than the root. I pass strict (min_bound, max_bound) ranges down recursion (or verify strictly increasing in-order traversal) in O(N) time.",
+        "pause_marked_text": "Checking only immediate children | misses deep ancestor violations. | Passing strict (min, max) bounds down recursion | validates the entire BST | in O(N) time.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Checking only immediate children misses violations deep in a subtree—like a right-left grandchild smaller than the root. I pass strict (min_bound, max_bound) ranges down recursion (or verify strictly increasing in-order traversal) in O(N) time.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for bst validation & in-order property narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-bst-invariants-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "In a Binary Search Tree every node in the left subtree must be strictly less than the node and right strictly greater, so pass min and max limits or run in-order traversal.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Checking only immediate children misses violations deep in a subtree—like a right-left grandchild smaller than the root. I pass strict (min_bound, max_bound) ranges down recursion (or verify strictly increasing in-order traversal) in O(N) time.",
+        "learning_outcome": "Compress a weak draft on bst validation & in-order property narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-bst-invariants-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer edge case: What if the BST contains nodes with value equal to INT_MIN or INT_MAX—how do you initialize your min/max bounds safely in C++ or Python?",
+        "transcript": "Interviewer edge case: What if the BST contains nodes with value equal to INT_MIN or INT_MAX—how do you initialize your min/max bounds safely in C++ or Python?",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Use 64-bit `long long` sentinels (`LLONG_MIN`/`LLONG_MAX`), nullable node pointers, or Python `-inf`/`+inf` instead of 32-bit INT_MIN/INT_MAX.",
+        "learning_outcome": "Extract and summarize a spoken cue on bst validation & in-order property narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-bst-invariants-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'BST Validation & In-Order Property Narration'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "To validate a BST, I just check that left child is less than node and right child is greater than node."
+          },
+          {
+            "id": "b",
+            "label": "Checking only immediate children misses violations deep in a subtree—like a right-left grandchild smaller than the root. I pass strict (min_bound, max_bound) ranges down recursion (or verify strictly increasing in-order traversal) in O(N) time."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Classic local-check bug (misses ancestor range bounds)' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in bst validation & in-order property narration.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-bfs-shortest",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-trees-graphs-heaps",
+    "level_id": "developing",
+    "title": "Unweighted BFS Shortest-Path Narration",
+    "summary": "Explain level-order queue guarantees and mark-on-enqueue deduplication.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-bst-invariants"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'DFS doesn't guarantee shortest path + mark-on-pop duplicates queue entries' in unweighted bfs shortest-path narration",
+      "Shadow and deliver a crisp 15–30s model for unweighted bfs shortest-path narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Explain level-order queue guarantees and mark-on-enqueue deduplication. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "I'll run DFS to find the shortest path on a grid and mark nodes visited only when popping from the queue.",
+      "after": "BFS explores level by level, so the first time we reach the target guarantees minimum edges in O(V + E) time. I always mark cells visited immediately on *enqueue*—not on pop—so the same cell is never pushed multiple times into the queue.",
+      "explanation": "Fixes 'DFS doesn't guarantee shortest path + mark-on-pop duplicates queue entries' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-bfs-shortest-slip",
+        "type": "spot_the_slip",
+        "audio_text": "I'll run DFS to find the shortest path on a grid and mark nodes visited only when popping from the queue.",
+        "transcript": "I'll run DFS to find the shortest path on a grid and mark nodes visited only when popping from the queue.",
+        "slip_focus": "DFS doesn't guarantee shortest path + mark-on-pop duplicates queue entries",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (DFS doesn't guarantee shortest path + mark-on-pop duplicates queue entries), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: DFS doesn't guarantee shortest path + mark-on-pop duplicates queue entries. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "BFS explores level by level, so the first time we reach the target guarantees minimum edges in O(V + E) time. I always mark cells visited immediately on *enqueue*—not on pop—so the same cell is never pushed multiple times into the queue.",
+        "learning_outcome": "Diagnose and repair a spoken slip (DFS doesn't guarantee shortest path + mark-on-pop duplicates queue entries) in unweighted bfs shortest-path narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-bfs-shortest-shadow",
+        "type": "shadowing",
+        "audio_text": "BFS explores level by level, so the first time we reach the target guarantees minimum edges in O(V + E) time. I always mark cells visited immediately on *enqueue*—not on pop—so the same cell is never pushed multiple times into the queue.",
+        "transcript": "BFS explores level by level, so the first time we reach the target guarantees minimum edges in O(V + E) time. I always mark cells visited immediately on *enqueue*—not on pop—so the same cell is never pushed multiple times into the queue.",
+        "pause_marked_text": "BFS explores level by level, | guaranteeing minimum edges | in O(V + E) time. | Always mark nodes visited on enqueue | to prevent duplicate queue blowups.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "BFS explores level by level, so the first time we reach the target guarantees minimum edges in O(V + E) time. I always mark cells visited immediately on *enqueue*—not on pop—so the same cell is never pushed multiple times into the queue.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for unweighted bfs shortest-path narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-bfs-shortest-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "For minimum steps on a grid or unweighted graph use BFS with a queue, push starting nodes with distance zero, and mark neighbors visited before adding them.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "BFS explores level by level, so the first time we reach the target guarantees minimum edges in O(V + E) time. I always mark cells visited immediately on *enqueue*—not on pop—so the same cell is never pushed multiple times into the queue.",
+        "learning_outcome": "Compress a weak draft on unweighted bfs shortest-path narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-bfs-shortest-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer twist: In Rotting Oranges, multiple oranges start rotten at minute zero. Explain in 15 seconds how multi-source BFS handles that cleanly.",
+        "transcript": "Interviewer twist: In Rotting Oranges, multiple oranges start rotten at minute zero. Explain in 15 seconds how multi-source BFS handles that cleanly.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Enqueue all initially rotten oranges at distance 0 before starting the BFS loop so infection spreads simultaneously level by level in O(R*C).",
+        "learning_outcome": "Extract and summarize a spoken cue on unweighted bfs shortest-path narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-dfs-cycles",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-trees-graphs-heaps",
+    "level_id": "developing",
+    "title": "DFS Cycle Detection & Directed 3-Color States",
+    "summary": "Distinguish undirected parent checks from directed 3-color (unvisited/visiting/visited) cycles.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-bfs-shortest"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Conflates cross-edges in DAGs with true back-edges' in dfs cycle detection & directed 3-color states",
+      "Shadow and deliver a crisp 15–30s model for dfs cycle detection & directed 3-color states",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Distinguish undirected parent checks from directed 3-color (unvisited/visiting/visited) cycles. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "In a directed graph, seeing any already-visited node during DFS automatically means there is a cycle.",
+      "after": "In an undirected graph, hitting any visited neighbor other than the parent indicates a cycle. In a directed graph, a diamond DAG visits a finished node twice without a cycle—so I use 3 states (0 unvisited, 1 on-current-stack, 2 done) and flag a cycle only on hitting state 1.",
+      "explanation": "Fixes 'Conflates cross-edges in DAGs with true back-edges' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-dfs-cycles-slip",
+        "type": "spot_the_slip",
+        "audio_text": "In a directed graph, seeing any already-visited node during DFS automatically means there is a cycle.",
+        "transcript": "In a directed graph, seeing any already-visited node during DFS automatically means there is a cycle.",
+        "slip_focus": "Conflates cross-edges in DAGs with true back-edges",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Conflates cross-edges in DAGs with true back-edges), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Conflates cross-edges in DAGs with true back-edges. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "In an undirected graph, hitting any visited neighbor other than the parent indicates a cycle. In a directed graph, a diamond DAG visits a finished node twice without a cycle—so I use 3 states (0 unvisited, 1 on-current-stack, 2 done) and flag a cycle only on hitting state 1.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Conflates cross-edges in DAGs with true back-edges) in dfs cycle detection & directed 3-color states.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dfs-cycles-shadow",
+        "type": "shadowing",
+        "audio_text": "In an undirected graph, hitting any visited neighbor other than the parent indicates a cycle. In a directed graph, a diamond DAG visits a finished node twice without a cycle—so I use 3 states (0 unvisited, 1 on-current-stack, 2 done) and flag a cycle only on hitting state 1.",
+        "transcript": "In an undirected graph, hitting any visited neighbor other than the parent indicates a cycle. In a directed graph, a diamond DAG visits a finished node twice without a cycle—so I use 3 states (0 unvisited, 1 on-current-stack, 2 done) and flag a cycle only on hitting state 1.",
+        "pause_marked_text": "In a directed DAG, | revisiting a finished node is NOT a cycle. | Three-color DFS flags a cycle | ONLY when hitting a node | currently on the recursion stack.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "In an undirected graph, hitting any visited neighbor other than the parent indicates a cycle. In a directed graph, a diamond DAG visits a finished node twice without a cycle—so I use 3 states (0 unvisited, 1 on-current-stack, 2 done) and flag a cycle only on hitting state 1.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for dfs cycle detection & directed 3-color states.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dfs-cycles-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Use three states—unvisited, visiting, and visited—for directed cycle detection because a back-edge to an active path proves a cycle while a cross-edge to a finished node does not.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "In an undirected graph, hitting any visited neighbor other than the parent indicates a cycle. In a directed graph, a diamond DAG visits a finished node twice without a cycle—so I use 3 states (0 unvisited, 1 on-current-stack, 2 done) and flag a cycle only on hitting state 1.",
+        "learning_outcome": "Compress a weak draft on dfs cycle detection & directed 3-color states into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dfs-cycles-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer check: If your graph has 100,000 nodes in a chain, recursive Python DFS hits RecursionError. How do you avoid crashing?",
+        "transcript": "Interviewer check: If your graph has 100,000 nodes in a chain, recursive Python DFS hits RecursionError. How do you avoid crashing?",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Convert the traversal to an explicit iterative stack (or Kahn's BFS topological sort for directed cycle detection) to stay safe from recursion-depth limits.",
+        "learning_outcome": "Extract and summarize a spoken cue on dfs cycle detection & directed 3-color states in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-dijkstra-bellman",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-trees-graphs-heaps",
+    "level_id": "developing",
+    "title": "Dijkstra Min-Heap vs. Bellman-Ford Narration",
+    "summary": "Articulate greedy relaxation, stale-heap skipping, and negative-edge failure cleanly.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-dfs-cycles"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Wrong Big-O + misses negative-edge invariant failure' in dijkstra min-heap vs. bellman-ford narration",
+      "Shadow and deliver a crisp 15–30s model for dijkstra min-heap vs. bellman-ford narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Articulate greedy relaxation, stale-heap skipping, and negative-edge failure cleanly. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Dijkstra finds shortest paths in any weighted graph in O(V + E), even when edges are negative.",
+      "after": "With strictly non-negative weights, popping the minimum distance from a min-heap locks its shortest path in O((V + E) log V) time (skipping stale popped entries where d > dist[u]). Negative edges break that greedy lock, requiring Bellman-Ford in O(VE) or 0-1 deque BFS for 0/1 weights.",
+      "explanation": "Fixes 'Wrong Big-O + misses negative-edge invariant failure' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-dijkstra-bellman-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Dijkstra finds shortest paths in any weighted graph in O(V + E), even when edges are negative.",
+        "transcript": "Dijkstra finds shortest paths in any weighted graph in O(V + E), even when edges are negative.",
+        "slip_focus": "Wrong Big-O + misses negative-edge invariant failure",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Wrong Big-O + misses negative-edge invariant failure), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Wrong Big-O + misses negative-edge invariant failure. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "With strictly non-negative weights, popping the minimum distance from a min-heap locks its shortest path in O((V + E) log V) time (skipping stale popped entries where d > dist[u]). Negative edges break that greedy lock, requiring Bellman-Ford in O(VE) or 0-1 deque BFS for 0/1 weights.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Wrong Big-O + misses negative-edge invariant failure) in dijkstra min-heap vs. bellman-ford narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dijkstra-bellman-shadow",
+        "type": "shadowing",
+        "audio_text": "With strictly non-negative weights, popping the minimum distance from a min-heap locks its shortest path in O((V + E) log V) time (skipping stale popped entries where d > dist[u]). Negative edges break that greedy lock, requiring Bellman-Ford in O(VE) or 0-1 deque BFS for 0/1 weights.",
+        "transcript": "With strictly non-negative weights, popping the minimum distance from a min-heap locks its shortest path in O((V + E) log V) time (skipping stale popped entries where d > dist[u]). Negative edges break that greedy lock, requiring Bellman-Ford in O(VE) or 0-1 deque BFS for 0/1 weights.",
+        "pause_marked_text": "With non-negative weights, | Dijkstra locks minimum distances | in O((V + E) log V), | skipping stale heap entries. | Negative edges break that lock, | requiring Bellman-Ford in O(VE).",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "With strictly non-negative weights, popping the minimum distance from a min-heap locks its shortest path in O((V + E) log V) time (skipping stale popped entries where d > dist[u]). Negative edges break that greedy lock, requiring Bellman-Ford in O(VE) or 0-1 deque BFS for 0/1 weights.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for dijkstra min-heap vs. bellman-ford narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dijkstra-bellman-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Dijkstra uses a priority queue for positive weighted graphs and relaxes neighbor edges, while Bellman-Ford relaxes all edges V-1 times to support negative edges and detect negative cycles.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "With strictly non-negative weights, popping the minimum distance from a min-heap locks its shortest path in O((V + E) log V) time (skipping stale popped entries where d > dist[u]). Negative edges break that greedy lock, requiring Bellman-Ford in O(VE) or 0-1 deque BFS for 0/1 weights.",
+        "learning_outcome": "Compress a weak draft on dijkstra min-heap vs. bellman-ford narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dijkstra-bellman-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer follow-up: In Python's heapq there is no decrease-key operation. Explain how lazy deletion handles updated shorter distances without hurting Big-O.",
+        "transcript": "Interviewer follow-up: In Python's heapq there is no decrease-key operation. Explain how lazy deletion handles updated shorter distances without hurting Big-O.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Push the new (dist, node) pair into the heap and on pop immediately `if d > dist[u]: continue`—at most E entries exist so complexity stays O((V+E) log V).",
+        "learning_outcome": "Extract and summarize a spoken cue on dijkstra min-heap vs. bellman-ford narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-dijkstra-bellman-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Dijkstra Min-Heap vs. Bellman-Ford Narration'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Dijkstra finds shortest paths in any weighted graph in O(V + E), even when edges are negative."
+          },
+          {
+            "id": "b",
+            "label": "With strictly non-negative weights, popping the minimum distance from a min-heap locks its shortest path in O((V + E) log V) time (skipping stale popped entries where d > dist[u]). Negative edges break that greedy lock, requiring Bellman-Ford in O(VE) or 0-1 deque BFS for 0/1 weights."
+          },
+          {
+            "id": "c",
+            "label": "I memorized the textbook definition, though I cannot give an example right now."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Wrong Big-O + misses negative-edge invariant failure' with clear framing, concrete mechanism, and crisp spoken structure.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in dijkstra min-heap vs. bellman-ford narration.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "dsa-ta-topo-dsu",
+    "version": "1.0.0",
+    "track_id": "dsa-think-aloud",
+    "unit_id": "dsa-trees-graphs-heaps",
+    "level_id": "developing",
+    "title": "Topological Sort (Kahn's) & Union-Find Narration",
+    "summary": "Narrate dependency ordering, cycle detection via processed count, and DSU alpha(N).",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "interview.technical",
+      "communication.clarity",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "dsa-ta-dijkstra-bellman"
+    ],
+    "source_ids": [
+      "swain-output-hypothesis",
+      "dejong-perfetti-2011",
+      "roediger-karpicke-2006"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Omits path compression/rank + misses Kahn's cycle check' in topological sort (kahn's) & union-find narration",
+      "Shadow and deliver a crisp 15–30s model for topological sort (kahn's) & union-find narration",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "DSA Think-Aloud",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Narrate dependency ordering, cycle detection via processed count, and DSU alpha(N). Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Union-Find just checks parent pointers linearly in O(N), and Kahn's algorithm works even when there's a cycle.",
+      "after": "Kahn's BFS tracks in-degrees and pops zero-indegree nodes in O(V + E); if fewer than V nodes finish, a cycle makes dependency ordering impossible. For dynamic undirected connectivity, Disjoint Set Union with path compression and union by rank runs in nearly O(1) amortized—O(alpha(N)).",
+      "explanation": "Fixes 'Omits path compression/rank + misses Kahn's cycle check' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "dsa-ta-topo-dsu-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Union-Find just checks parent pointers linearly in O(N), and Kahn's algorithm works even when there's a cycle.",
+        "transcript": "Union-Find just checks parent pointers linearly in O(N), and Kahn's algorithm works even when there's a cycle.",
+        "slip_focus": "Omits path compression/rank + misses Kahn's cycle check",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Omits path compression/rank + misses Kahn's cycle check), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Omits path compression/rank + misses Kahn's cycle check. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Kahn's BFS tracks in-degrees and pops zero-indegree nodes in O(V + E); if fewer than V nodes finish, a cycle makes dependency ordering impossible. For dynamic undirected connectivity, Disjoint Set Union with path compression and union by rank runs in nearly O(1) amortized—O(alpha(N)).",
+        "learning_outcome": "Diagnose and repair a spoken slip (Omits path compression/rank + misses Kahn's cycle check) in topological sort (kahn's) & union-find narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-topo-dsu-shadow",
+        "type": "shadowing",
+        "audio_text": "Kahn's BFS tracks in-degrees and pops zero-indegree nodes in O(V + E); if fewer than V nodes finish, a cycle makes dependency ordering impossible. For dynamic undirected connectivity, Disjoint Set Union with path compression and union by rank runs in nearly O(1) amortized—O(alpha(N)).",
+        "transcript": "Kahn's BFS tracks in-degrees and pops zero-indegree nodes in O(V + E); if fewer than V nodes finish, a cycle makes dependency ordering impossible. For dynamic undirected connectivity, Disjoint Set Union with path compression and union by rank runs in nearly O(1) amortized—O(alpha(N)).",
+        "pause_marked_text": "Kahn's BFS pops zero-indegree nodes | in O(V + E) — | processing fewer than V nodes | proves a cycle. | Union-Find with path compression | runs in nearly O(1) amortized.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Kahn's BFS tracks in-degrees and pops zero-indegree nodes in O(V + E); if fewer than V nodes finish, a cycle makes dependency ordering impossible. For dynamic undirected connectivity, Disjoint Set Union with path compression and union by rank runs in nearly O(1) amortized—O(alpha(N)).",
+        "learning_outcome": "Shadow a 12-second model oral delivery for topological sort (kahn's) & union-find narration.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-topo-dsu-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Use Kahn's topological sort for course schedule dependencies using in-degrees and a queue, and use Disjoint Set Union with path compression and rank for merging components or Kruskal's MST.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/trade-off, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Kahn's BFS tracks in-degrees and pops zero-indegree nodes in O(V + E); if fewer than V nodes finish, a cycle makes dependency ordering impossible. For dynamic undirected connectivity, Disjoint Set Union with path compression and union by rank runs in nearly O(1) amortized—O(alpha(N)).",
+        "learning_outcome": "Compress a weak draft on topological sort (kahn's) & union-find narration into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      },
+      {
+        "id": "dsa-ta-topo-dsu-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Interviewer check: When adding edges one by one to an undirected graph, how does Union-Find detect the first redundant edge that creates a cycle?",
+        "transcript": "Interviewer check: When adding edges one by one to an undirected graph, how does Union-Find detect the first redundant edge that creates a cycle?",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Before calling union(u, v), check if find(u) == find(v); if both endpoints already share the same root, that edge forms a cycle.",
+        "learning_outcome": "Extract and summarize a spoken cue on topological sort (kahn's) & union-find narration in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "interview.technical",
+          "communication.clarity",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "swain-output-hypothesis",
+          "dejong-perfetti-2011",
+          "roediger-karpicke-2006"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]

@@ -603,15 +603,92 @@
       context.textContent = exercise.context;
       $("#learning-exercise").append(context);
     }
-    if (["listening", "pronunciation", "shadowing"].includes(exercise.type)) {
+    if (exercise.type === "rapid_rephrase" && exercise.source_text) {
+      const box = document.createElement("div");
+      box.className = "learning-drill-callout is-rephrase";
+      const head = document.createElement("div");
+      head.className = "learning-drill-head";
+      const badge = document.createElement("span");
+      badge.className = "chip a";
+      badge.textContent = "RAPID REPHRASE · " + (exercise.target_seconds || 25) + "s TARGET";
+      const timerBtn = document.createElement("button");
+      timerBtn.type = "button";
+      timerBtn.className = "button button-quiet";
+      timerBtn.textContent = "Start " + (exercise.target_seconds || 25) + "s timer";
+      timerBtn.addEventListener("click", () => {
+        let left = Number(exercise.target_seconds || 25);
+        timerBtn.disabled = true;
+        timerBtn.textContent = left + "s left";
+        const tick = window.setInterval(() => {
+          left -= 1;
+          if (left <= 0 || !document.body.contains(timerBtn)) {
+            window.clearInterval(tick);
+            timerBtn.disabled = false;
+            timerBtn.textContent = "Restart " + (exercise.target_seconds || 25) + "s timer";
+          } else {
+            timerBtn.textContent = left + "s left";
+          }
+        }, 1000);
+      });
+      head.append(badge, timerBtn);
+      const quote = document.createElement("blockquote");
+      quote.className = "learning-drill-quote";
+      quote.textContent = "“" + exercise.source_text + "”";
+      box.append(head, quote);
+      $("#learning-exercise").append(box);
+    }
+
+    if (["listening", "pronunciation", "shadowing", "spot_the_slip", "listening_comprehension"].includes(exercise.type)) {
       const pronunciation = exercise.type === "pronunciation" || exercise.type === "shadowing";
+      const isSlip = exercise.type === "spot_the_slip";
+      const isBriefing = exercise.type === "listening_comprehension";
       const controls = document.createElement("div");
       controls.className = "learning-listening-controls";
+      if (isSlip && exercise.slip_focus) {
+        const slipBanner = document.createElement("div");
+        slipBanner.className = "learning-drill-callout is-slip";
+        const badge = document.createElement("span");
+        badge.className = "chip a";
+        badge.textContent = "SPOT-THE-SLIP AUDIO · " + (exercise.target_seconds || 15) + "s";
+        const focusP = document.createElement("p");
+        focusP.className = "section-help";
+        focusP.textContent = "Listen for: " + exercise.slip_focus;
+        slipBanner.append(badge, focusP);
+        controls.append(slipBanner);
+      } else if (exercise.type === "shadowing" && exercise.pause_marked_text) {
+        const shadowBanner = document.createElement("div");
+        shadowBanner.className = "learning-drill-callout is-shadow";
+        const badge = document.createElement("span");
+        badge.className = "chip t";
+        badge.textContent = "SHADOWING CADENCE · PAUSE AT EACH |";
+        const markedP = document.createElement("p");
+        markedP.className = "learning-shadow-marked";
+        markedP.textContent = exercise.pause_marked_text;
+        shadowBanner.append(badge, markedP);
+        controls.append(shadowBanner);
+      } else if (isBriefing) {
+        const briefBanner = document.createElement("div");
+        briefBanner.className = "learning-drill-callout is-briefing";
+        const badge = document.createElement("span");
+        badge.className = "chip t";
+        badge.textContent = "TECH-LEAD BRIEFING (" + (exercise.playback_speed || 1.05) + "×) · 20s SUMMARY";
+        briefBanner.append(badge);
+        controls.append(briefBanner);
+      }
       const play = document.createElement("button");
       play.type = "button";
       play.className = "button button-secondary";
-      play.textContent = pronunciation ? "Play model phrase" : "Play spoken message";
-      play.addEventListener("click", () => playListeningAudio(exercise.audio_text));
+      play.textContent = isSlip
+        ? "Play flawed student clip"
+        : isBriefing
+          ? "Play spoken briefing"
+          : pronunciation ? "Play model phrase" : "Play spoken message";
+      play.addEventListener("click", () => {
+        if (isBriefing && exercise.playback_speed && window.PreppedPrefs) {
+          window.PreppedPrefs.ttsSpeed = Number(exercise.playback_speed);
+        }
+        playListeningAudio(exercise.audio_text);
+      });
       const stop = document.createElement("button");
       stop.type = "button";
       stop.className = "button button-quiet";
@@ -830,12 +907,15 @@
       status.textContent = item.status.replaceAll("_", " ");
       card.append(title, status);
       const detail = document.createElement("p");
-      if (["reflection", "short_response", "pronunciation"].includes(item.type)) {
-        detail.textContent = "Your response: " + (item.original_response || "(empty)");
+      const openTypes = ["reflection", "short_response", "pronunciation", "shadowing", "spot_the_slip", "rapid_rephrase", "listening_comprehension"];
+      if (openTypes.includes(item.type)) {
+        detail.textContent = "Your response: " + (item.original_response || "(empty)") + (item.drill_check ? " · " + item.drill_check : "");
       } else if (["choice", "vocabulary", "listening"].includes(item.type)) {
         detail.textContent = "Your choice: " + item.selected + ". Suggested answer: " + item.correct_answer + ". " + item.explanation;
+      } else if (item.type === "cloze_completion") {
+        detail.textContent = "Your blanks: " + (item.submitted_blanks || []).join(" | ") + ". Suggested: " + (item.expected_blanks || []).join(" | ") + ". " + item.explanation;
       } else {
-        detail.textContent = "Your order: " + item.your_order.join(" → ") + ". Suggested order: " + item.suggested_order.join(" → ") + ". " + item.explanation;
+        detail.textContent = "Your order: " + (item.your_order || []).join(" → ") + ". Suggested order: " + (item.suggested_order || []).join(" → ") + ". " + item.explanation;
       }
       card.append(detail);
       const save = document.createElement("button");
@@ -843,7 +923,7 @@
       save.className = "button button-quiet memory-save-suggestion";
       save.textContent = "Save a learning note…";
       save.addEventListener("click", () => {
-        const openResponse = ["reflection", "short_response", "pronunciation"].includes(item.type);
+        const openResponse = openTypes.includes(item.type);
         const back = openResponse
           ? [item.guidance, item.example_to_compare ? "Example to compare: " + item.example_to_compare : ""].filter(Boolean).join("\\n\\n")
           : ["Suggested answer: " + (item.correct_answer || (item.suggested_order || []).join(" → ")), item.explanation].filter(Boolean).join("\\n\\n");

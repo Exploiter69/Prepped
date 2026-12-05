@@ -530,3 +530,11 @@
 .program-step-card.is-done { border-color: var(--teal-700); background: var(--surface); }
 .program-step-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .program-asset-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* Wave 3.2 Active Spoken Drills (Spot-the-Slip, Shadowing, Rapid Rephrase, Listening Comprehension) */
+.learning-drill-callout { width: 100%; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); display: grid; gap: 6px; margin-bottom: 8px; }
+.learning-drill-callout.is-shadow { border-left: 3px solid var(--teal-700); }
+.learning-drill-callout.is-slip, .learning-drill-callout.is-rephrase { border-left: 3px solid var(--amber-600, #B45309); }
+.learning-drill-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.learning-drill-quote { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink); font-style: italic; }
+.learning-shadow-marked { margin: 0; font-family: Georgia, "Iowan Old Style", serif; font-size: 15.5px; line-height: 1.65; color: var(--ink); }

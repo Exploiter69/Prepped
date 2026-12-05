@@ -1,0 +1,1278 @@
+[
+  {
+    "id": "gd-cold-start-opener",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "gd-turn-taking-control",
+    "level_id": "developing",
+    "title": "Cold-Start GD Opener Framing",
+    "summary": "Open a silent GD table cleanly by defining the core tension and inviting peers.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Cliché 'Good morning friends' + empty 'good and bad' framing' in cold-start gd opener framing",
+      "Shadow and deliver a crisp 15–30s model for cold-start gd opener framing",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "GD Turn-Taking Mastery",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Open a silent GD table cleanly by defining the core tension and inviting peers. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Good morning friends, today our topic is AI in jobs and I think AI is very good and also very bad.",
+      "after": "To start us off, AI in entry-level engineering creates a clear trade-off: boilerplate coding shrinks fast, while testing and system debugging become even more valuable. I'd love to hear how everyone views that shift.",
+      "explanation": "Fixes 'Cliché 'Good morning friends' + empty 'good and bad' framing' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "gd-cold-start-opener-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Good morning friends, today our topic is AI in jobs and I think AI is very good and also very bad.",
+        "transcript": "Good morning friends, today our topic is AI in jobs and I think AI is very good and also very bad.",
+        "slip_focus": "Cliché 'Good morning friends' + empty 'good and bad' framing",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Cliché 'Good morning friends' + empty 'good and bad' framing), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Cliché 'Good morning friends' + empty 'good and bad' framing. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "To start us off, AI in entry-level engineering creates a clear trade-off: boilerplate coding shrinks fast, while testing and system debugging become even more valuable. I'd love to hear how everyone views that shift.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Cliché 'Good morning friends' + empty 'good and bad' framing) in cold-start gd opener framing.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-cold-start-opener-shadow",
+        "type": "shadowing",
+        "audio_text": "To start us off, AI in entry-level engineering creates a clear trade-off: boilerplate coding shrinks fast, while testing and system debugging become even more valuable. I'd love to hear how everyone views that shift.",
+        "transcript": "To start us off, AI in entry-level engineering creates a clear trade-off: boilerplate coding shrinks fast, while testing and system debugging become even more valuable. I'd love to hear how everyone views that shift.",
+        "pause_marked_text": "To start us off, | AI in entry-level engineering | creates a clear trade-off: | boilerplate shrinks fast, | while debugging and testing grow more valuable.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "To start us off, AI in entry-level engineering creates a clear trade-off: boilerplate coding shrinks fast, while testing and system debugging become even more valuable. I'd love to hear how everyone views that shift.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for cold-start gd opener framing.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-cold-start-opener-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Hello everyone, our topic today is AI in fresher jobs. Basically AI is changing IT companies a lot and some people think it is good while others worry about jobs.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "To start us off, AI in entry-level engineering creates a clear trade-off: boilerplate coding shrinks fast, while testing and system debugging become even more valuable. I'd love to hear how everyone views that shift.",
+        "learning_outcome": "Compress a weak draft on cold-start gd opener framing into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-cold-start-opener-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Evaluator briefing: You have ten minutes for an eight-student Group Discussion on 'Should Coding Be Mandatory Across All Branches?'. Open calmly within thirty seconds and define two dimensions.",
+        "transcript": "Evaluator briefing: You have ten minutes for an eight-student Group Discussion on 'Should Coding Be Mandatory Across All Branches?'. Open calmly within thirty seconds and define two dimensions.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Open in 30 seconds by framing two clear dimensions—productivity across core branches versus curriculum depth—without reciting generic greetings.",
+        "learning_outcome": "Extract and summarize a spoken cue on cold-start gd opener framing in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-cold-start-opener-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Cold-Start GD Opener Framing'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Good morning friends, today our topic is AI in jobs and I think AI is very good and also very bad."
+          },
+          {
+            "id": "b",
+            "label": "To start us off, AI in entry-level engineering creates a clear trade-off: boilerplate coding shrinks fast, while testing and system debugging become even more valuable. I'd love to hear how everyone views that shift."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Cliché 'Good morning friends' + empty 'good and bad' framing' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in cold-start gd opener framing.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "gd-polite-entry-timing",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "gd-turn-taking-control",
+    "level_id": "developing",
+    "title": "20-Second Polite Entry Timing",
+    "summary": "Spot natural breath pauses to enter a running GD cleanly without shouting.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "gd-cold-start-opener"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Aggressive shouting + zero link to active discussion' in 20-second polite entry timing",
+      "Shadow and deliver a crisp 15–30s model for 20-second polite entry timing",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "GD Turn-Taking Mastery",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Spot natural breath pauses to enter a running GD cleanly without shouting. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Wait wait listen to me! Let me speak first because I have a very important point!",
+      "after": "If I may add a quick angle here—looking at campus placements over the past two years, students who pair domain basics with small automation scripts stand out in both core and software rounds.",
+      "explanation": "Fixes 'Aggressive shouting + zero link to active discussion' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "gd-polite-entry-timing-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Wait wait listen to me! Let me speak first because I have a very important point!",
+        "transcript": "Wait wait listen to me! Let me speak first because I have a very important point!",
+        "slip_focus": "Aggressive shouting + zero link to active discussion",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Aggressive shouting + zero link to active discussion), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Aggressive shouting + zero link to active discussion. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "If I may add a quick angle here—looking at campus placements over the past two years, students who pair domain basics with small automation scripts stand out in both core and software rounds.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Aggressive shouting + zero link to active discussion) in 20-second polite entry timing.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-polite-entry-timing-shadow",
+        "type": "shadowing",
+        "audio_text": "If I may add a quick angle here—looking at campus placements over the past two years, students who pair domain basics with small automation scripts stand out in both core and software rounds.",
+        "transcript": "If I may add a quick angle here—looking at campus placements over the past two years, students who pair domain basics with small automation scripts stand out in both core and software rounds.",
+        "pause_marked_text": "If I may add a quick angle here — | looking at campus placements, | students who pair domain basics | with small automation scripts | stand out in both rounds.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "If I may add a quick angle here—looking at campus placements over the past two years, students who pair domain basics with small automation scripts stand out in both core and software rounds.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for 20-second polite entry timing.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-polite-entry-timing-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Excuse me everyone I want to say something too, I think coding helps mechanical and electrical students automate lab work easily.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "If I may add a quick angle here—looking at campus placements over the past two years, students who pair domain basics with small automation scripts stand out in both core and software rounds.",
+        "learning_outcome": "Compress a weak draft on 20-second polite entry timing into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-polite-entry-timing-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Moderator observation: Three candidates tried speaking over each other at minute two. Enter during the next sentence pause using a calm 20-second bridge phrase.",
+        "transcript": "Moderator observation: Three candidates tried speaking over each other at minute two. Enter during the next sentence pause using a calm 20-second bridge phrase.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Wait for a natural clause pause, use a polite bridge ('If I may add…'), and deliver one concrete point within 20 seconds.",
+        "learning_outcome": "Extract and summarize a spoken cue on 20-second polite entry timing in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "gd-build-on-peer",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "gd-turn-taking-control",
+    "level_id": "developing",
+    "title": "Building on a Peer's Point by Name",
+    "summary": "Elevate collaborative leadership by crediting a peer by name and adding evidence.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "gd-polite-entry-timing"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Vague 'agree with him' + adds zero new substance' in building on a peer's point by name",
+      "Shadow and deliver a crisp 15–30s model for building on a peer's point by name",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "GD Turn-Taking Mastery",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Elevate collaborative leadership by crediting a peer by name and adding evidence. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "I agree with him, yes hybrid work is nice because people save travel time.",
+      "after": "Building on Rohan's point about commute fatigue, hybrid work also lets companies hire strong graduates from Tier-2 campuses while still running in-person onboarding sprints during month one.",
+      "explanation": "Fixes 'Vague 'agree with him' + adds zero new substance' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "gd-build-on-peer-slip",
+        "type": "spot_the_slip",
+        "audio_text": "I agree with him, yes hybrid work is nice because people save travel time.",
+        "transcript": "I agree with him, yes hybrid work is nice because people save travel time.",
+        "slip_focus": "Vague 'agree with him' + adds zero new substance",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Vague 'agree with him' + adds zero new substance), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Vague 'agree with him' + adds zero new substance. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Building on Rohan's point about commute fatigue, hybrid work also lets companies hire strong graduates from Tier-2 campuses while still running in-person onboarding sprints during month one.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Vague 'agree with him' + adds zero new substance) in building on a peer's point by name.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-build-on-peer-shadow",
+        "type": "shadowing",
+        "audio_text": "Building on Rohan's point about commute fatigue, hybrid work also lets companies hire strong graduates from Tier-2 campuses while still running in-person onboarding sprints during month one.",
+        "transcript": "Building on Rohan's point about commute fatigue, hybrid work also lets companies hire strong graduates from Tier-2 campuses while still running in-person onboarding sprints during month one.",
+        "pause_marked_text": "Building on Rohan's point | about commute fatigue, | hybrid work also widens hiring | beyond metro cities | while keeping month-one onboarding in person.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Building on Rohan's point about commute fatigue, hybrid work also lets companies hire strong graduates from Tier-2 campuses while still running in-person onboarding sprints during month one.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for building on a peer's point by name.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-build-on-peer-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Yeah what the previous speaker said is totally right and I also support hybrid work because travel is tiring and companies get more candidates.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Building on Rohan's point about commute fatigue, hybrid work also lets companies hire strong graduates from Tier-2 campuses while still running in-person onboarding sprints during month one.",
+        "learning_outcome": "Compress a weak draft on building on a peer's point by name into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-build-on-peer-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Peer cue (Ananya): 'Remote internships gave students in Jaipur and Indore access to Bengaluru startups without paying metro hostel rent right away.' Build on Ananya's point with one employer-side benefit.",
+        "transcript": "Peer cue (Ananya): 'Remote internships gave students in Jaipur and Indore access to Bengaluru startups without paying metro hostel rent right away.' Build on Ananya's point with one employer-side benefit.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Credit Ananya by name and add the employer benefit—wider talent pipelines and lower initial relocation friction paired with structured remote onboarding.",
+        "learning_outcome": "Extract and summarize a spoken cue on building on a peer's point by name in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "gd-respectful-counter",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "gd-turn-taking-control",
+    "level_id": "developing",
+    "title": "Respectful Counter-Argument Framing",
+    "summary": "Disagree firmly without dismissing the other speaker or sounding hostile.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "gd-build-on-peer"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Combative 'you are completely wrong' + absolute claim' in respectful counter-argument framing",
+      "Shadow and deliver a crisp 15–30s model for respectful counter-argument framing",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "GD Turn-Taking Mastery",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Disagree firmly without dismissing the other speaker or sounding hostile. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "No, you are completely wrong—remote work never works for freshers and ruins productivity.",
+      "after": "While I see the access benefit of full remote work, another angle is that first-year engineers ramp up much faster when they can turn around and pair on tricky bugs in person.",
+      "explanation": "Fixes 'Combative 'you are completely wrong' + absolute claim' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "gd-respectful-counter-slip",
+        "type": "spot_the_slip",
+        "audio_text": "No, you are completely wrong—remote work never works for freshers and ruins productivity.",
+        "transcript": "No, you are completely wrong—remote work never works for freshers and ruins productivity.",
+        "slip_focus": "Combative 'you are completely wrong' + absolute claim",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Combative 'you are completely wrong' + absolute claim), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Combative 'you are completely wrong' + absolute claim. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "While I see the access benefit of full remote work, another angle is that first-year engineers ramp up much faster when they can turn around and pair on tricky bugs in person.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Combative 'you are completely wrong' + absolute claim) in respectful counter-argument framing.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-respectful-counter-shadow",
+        "type": "shadowing",
+        "audio_text": "While I see the access benefit of full remote work, another angle is that first-year engineers ramp up much faster when they can turn around and pair on tricky bugs in person.",
+        "transcript": "While I see the access benefit of full remote work, another angle is that first-year engineers ramp up much faster when they can turn around and pair on tricky bugs in person.",
+        "pause_marked_text": "While I see the access benefit | of full remote work, | another angle is that first-year engineers | ramp up much faster | through in-person pairing.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "While I see the access benefit of full remote work, another angle is that first-year engineers ramp up much faster when they can turn around and pair on tricky bugs in person.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for respectful counter-argument framing.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-respectful-counter-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "I disagree with remote work for freshers because new joiners get stuck on bugs alone at home and don't learn office culture properly.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "While I see the access benefit of full remote work, another angle is that first-year engineers ramp up much faster when they can turn around and pair on tricky bugs in person.",
+        "learning_outcome": "Compress a weak draft on respectful counter-argument framing into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-respectful-counter-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Peer cue (Kabir): 'Mandatory office attendance wastes two hours daily in traffic for work that happens on Slack anyway.' Counter Kabir respectfully in 20 seconds.",
+        "transcript": "Peer cue (Kabir): 'Mandatory office attendance wastes two hours daily in traffic for work that happens on Slack anyway.' Counter Kabir respectfully in 20 seconds.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Acknowledge Kabir's commute concern respectfully, then counter with the value of high-bandwidth mentorship and informal debugging during year one.",
+        "learning_outcome": "Extract and summarize a spoken cue on respectful counter-argument framing in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-respectful-counter-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Respectful Counter-Argument Framing'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "No, you are completely wrong—remote work never works for freshers and ruins productivity."
+          },
+          {
+            "id": "b",
+            "label": "While I see the access benefit of full remote work, another angle is that first-year engineers ramp up much faster when they can turn around and pair on tricky bugs in person."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Combative 'you are completely wrong' + absolute claim' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in respectful counter-argument framing.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "gd-handle-aggressive",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "gd-turn-taking-control",
+    "level_id": "developing",
+    "title": "Handling an Aggressive Interrupter Calmly",
+    "summary": "Reclaim the floor with composure when a louder peer cuts you off mid-sentence.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "gd-respectful-counter"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Matching hostility—panels disqualify both loud speakers' in handling an aggressive interrupter calmly",
+      "Shadow and deliver a crisp 15–30s model for handling an aggressive interrupter calmly",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "GD Turn-Taking Mastery",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Reclaim the floor with composure when a louder peer cuts you off mid-sentence. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Hey don't interrupt me! You already spoke twice, shut up and let me finish!",
+      "after": "I hear your concern, Rohan—if I may complete my thought in ten seconds, automating routine code actually raises the bar on verification, which is why testing skills matter more now.",
+      "explanation": "Fixes 'Matching hostility—panels disqualify both loud speakers' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "gd-handle-aggressive-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Hey don't interrupt me! You already spoke twice, shut up and let me finish!",
+        "transcript": "Hey don't interrupt me! You already spoke twice, shut up and let me finish!",
+        "slip_focus": "Matching hostility—panels disqualify both loud speakers",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Matching hostility—panels disqualify both loud speakers), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Matching hostility—panels disqualify both loud speakers. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "I hear your concern, Rohan—if I may complete my thought in ten seconds, automating routine code actually raises the bar on verification, which is why testing skills matter more now.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Matching hostility—panels disqualify both loud speakers) in handling an aggressive interrupter calmly.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-handle-aggressive-shadow",
+        "type": "shadowing",
+        "audio_text": "I hear your concern, Rohan—if I may complete my thought in ten seconds, automating routine code actually raises the bar on verification, which is why testing skills matter more now.",
+        "transcript": "I hear your concern, Rohan—if I may complete my thought in ten seconds, automating routine code actually raises the bar on verification, which is why testing skills matter more now.",
+        "pause_marked_text": "I hear your concern, Rohan — | if I may complete my thought | in ten seconds, | automating routine code | raises the bar on verification.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "I hear your concern, Rohan—if I may complete my thought in ten seconds, automating routine code actually raises the bar on verification, which is why testing skills matter more now.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for handling an aggressive interrupter calmly.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-handle-aggressive-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Wait Rohan let me finish my sentence first, you cut me off and what I was saying is that testing and debugging still matter even with AI tools.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "I hear your concern, Rohan—if I may complete my thought in ten seconds, automating routine code actually raises the bar on verification, which is why testing skills matter more now.",
+        "learning_outcome": "Compress a weak draft on handling an aggressive interrupter calmly into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-handle-aggressive-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Peer interruption (Rohan, fast): 'No, no, that's outdated! AI writes unit tests too, so freshers won't even need to debug!' Reclaim the floor calmly in 20 seconds.",
+        "transcript": "Peer interruption (Rohan, fast): 'No, no, that's outdated! AI writes unit tests too, so freshers won't even need to debug!' Reclaim the floor calmly in 20 seconds.",
+        "playback_speed": 1.15,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.15x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Acknowledge Rohan briefly without raising volume, reclaim with 'If I may finish my point…', and note that engineers still own edge-case specs and production root-cause triage.",
+        "learning_outcome": "Extract and summarize a spoken cue on handling an aggressive interrupter calmly in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "gd-redirect-chaos",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "gd-turn-taking-control",
+    "level_id": "developing",
+    "title": "Steering a Chaotic Off-Topic Room",
+    "summary": "Bridge derailed complaints smoothly back to the actual GD prompt without scolding.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "gd-handle-aggressive"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Scolding peers as 'talking nonsense' creates friction' in steering a chaotic off-topic room",
+      "Shadow and deliver a crisp 15–30s model for steering a chaotic off-topic room",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "GD Turn-Taking Mastery",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Bridge derailed complaints smoothly back to the actual GD prompt without scolding. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Guys stop talking nonsense about hostel food, you are all going off topic!",
+      "after": "Those campus frustrations are relatable—and tying that back to India's semiconductor push, upgrading college lab hardware is actually the exact bottleneck industry and universities must solve together.",
+      "explanation": "Fixes 'Scolding peers as 'talking nonsense' creates friction' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "gd-redirect-chaos-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Guys stop talking nonsense about hostel food, you are all going off topic!",
+        "transcript": "Guys stop talking nonsense about hostel food, you are all going off topic!",
+        "slip_focus": "Scolding peers as 'talking nonsense' creates friction",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Scolding peers as 'talking nonsense' creates friction), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Scolding peers as 'talking nonsense' creates friction. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Those campus frustrations are relatable—and tying that back to India's semiconductor push, upgrading college lab hardware is actually the exact bottleneck industry and universities must solve together.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Scolding peers as 'talking nonsense' creates friction) in steering a chaotic off-topic room.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-redirect-chaos-shadow",
+        "type": "shadowing",
+        "audio_text": "Those campus frustrations are relatable—and tying that back to India's semiconductor push, upgrading college lab hardware is actually the exact bottleneck industry and universities must solve together.",
+        "transcript": "Those campus frustrations are relatable—and tying that back to India's semiconductor push, upgrading college lab hardware is actually the exact bottleneck industry and universities must solve together.",
+        "pause_marked_text": "Those campus frustrations are relatable — | and tying that back | to India's semiconductor push, | upgrading college hardware labs | is the exact bottleneck we must solve.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Those campus frustrations are relatable—and tying that back to India's semiconductor push, upgrading college lab hardware is actually the exact bottleneck industry and universities must solve together.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for steering a chaotic off-topic room.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-redirect-chaos-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Everyone we are drifting away from semiconductors and talking about hostel Wi-Fi, let's please come back to the topic and discuss labs.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Those campus frustrations are relatable—and tying that back to India's semiconductor push, upgrading college lab hardware is actually the exact bottleneck industry and universities must solve together.",
+        "learning_outcome": "Compress a weak draft on steering a chaotic off-topic room into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-redirect-chaos-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Room cross-talk: Two peers spent 45 seconds arguing about canteen prices during a GD on 'Data Privacy & DPDP Act'. Redirect smoothly in 20 seconds.",
+        "transcript": "Room cross-talk: Two peers spent 45 seconds arguing about canteen prices during a GD on 'Data Privacy & DPDP Act'. Redirect smoothly in 20 seconds.",
+        "playback_speed": 1.05,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.05x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Validate briefly without scolding, then pivot back to DPDP data privacy by asking how student apps should handle consent and local storage.",
+        "learning_outcome": "Extract and summarize a spoken cue on steering a chaotic off-topic room in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "gd-fish-market-framework",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "gd-turn-taking-control",
+    "level_id": "developing",
+    "title": "Entering a Fast-Moving 'Fish Market' GD",
+    "summary": "Cut through repetitive noise with a crisp 2-axis framework evaluators remember.",
+    "estimated_minutes": 9,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "gd-redirect-chaos"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Repeats generic table noise with zero differentiation' in entering a fast-moving 'fish market' gd",
+      "Shadow and deliver a crisp 15–30s model for entering a fast-moving 'fish market' gd",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "GD Turn-Taking Mastery",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Cut through repetitive noise with a crisp 2-axis framework evaluators remember. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "Yes AI is good, AI helps us code fast, we should all learn AI quickly.",
+      "after": "If I may introduce a quick two-part lens—separating short-term hiring from long-term careers, entry filters are getting stricter today, while engineers who combine AI speed with core CS depth will grow faster.",
+      "explanation": "Fixes 'Repeats generic table noise with zero differentiation' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "gd-fish-market-framework-slip",
+        "type": "spot_the_slip",
+        "audio_text": "Yes AI is good, AI helps us code fast, we should all learn AI quickly.",
+        "transcript": "Yes AI is good, AI helps us code fast, we should all learn AI quickly.",
+        "slip_focus": "Repeats generic table noise with zero differentiation",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Repeats generic table noise with zero differentiation), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Repeats generic table noise with zero differentiation. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "If I may introduce a quick two-part lens—separating short-term hiring from long-term careers, entry filters are getting stricter today, while engineers who combine AI speed with core CS depth will grow faster.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Repeats generic table noise with zero differentiation) in entering a fast-moving 'fish market' gd.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-fish-market-framework-shadow",
+        "type": "shadowing",
+        "audio_text": "If I may introduce a quick two-part lens—separating short-term hiring from long-term careers, entry filters are getting stricter today, while engineers who combine AI speed with core CS depth will grow faster.",
+        "transcript": "If I may introduce a quick two-part lens—separating short-term hiring from long-term careers, entry filters are getting stricter today, while engineers who combine AI speed with core CS depth will grow faster.",
+        "pause_marked_text": "If I may introduce a two-part lens — | separating short-term hiring | from long-term careers, | entry filters are stricter today, | while strong CS fundamentals | multiply AI productivity.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "If I may introduce a quick two-part lens—separating short-term hiring from long-term careers, entry filters are getting stricter today, while engineers who combine AI speed with core CS depth will grow faster.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for entering a fast-moving 'fish market' gd.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-fish-market-framework-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "Everyone is saying AI is good or bad, I want to look at both short term and long term effects on fresher hiring and career growth.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "If I may introduce a quick two-part lens—separating short-term hiring from long-term careers, entry filters are getting stricter today, while engineers who combine AI speed with core CS depth will grow faster.",
+        "learning_outcome": "Compress a weak draft on entering a fast-moving 'fish market' gd into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-fish-market-framework-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Evaluator note: Six students have repeated 'degrees vs skills' without structure for four minutes. Enter with a crisp 2-stakeholder framework (students vs employers).",
+        "transcript": "Evaluator note: Six students have repeated 'degrees vs skills' without structure for four minutes. Enter with a crisp 2-stakeholder framework (students vs employers).",
+        "playback_speed": 1.1,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.1x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Frame the table across two stakeholders—students building verifiable portfolios and employers balancing screening speed with depth.",
+        "learning_outcome": "Extract and summarize a spoken cue on entering a fast-moving 'fish market' gd in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-fish-market-framework-check",
+        "type": "choice",
+        "prompt": "Which phrasing is strongest for 'Entering a Fast-Moving 'Fish Market' GD'?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes AI is good, AI helps us code fast, we should all learn AI quickly."
+          },
+          {
+            "id": "b",
+            "label": "If I may introduce a quick two-part lens—separating short-term hiring from long-term careers, entry filters are getting stricter today, while engineers who combine AI speed with core CS depth will grow faster."
+          },
+          {
+            "id": "c",
+            "label": "I will improvise silently without preparing a clear structure."
+          }
+        ],
+        "answer": "b",
+        "explanation": "Option B fixes 'Repeats generic table noise with zero differentiation' with clear framing, precision, and concrete proof.",
+        "learning_outcome": "Distinguish high-signal phrasing from weak phrasing in entering a fast-moving 'fish market' gd.",
+        "estimated_minutes": 1,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 5 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  },
+  {
+    "id": "gd-neutral-summary",
+    "version": "1.0.0",
+    "track_id": "gd-jam-mastery",
+    "unit_id": "gd-turn-taking-control",
+    "level_id": "developing",
+    "title": "Neutral 35-Second Consensus Summary",
+    "summary": "Close a split GD room by synthesizing both viewpoints without adding new topics.",
+    "estimated_minutes": 8,
+    "skill_ids": [
+      "communication.professional",
+      "communication.confidence",
+      "interview.hr-behavioural",
+      "english.fluency"
+    ],
+    "prerequisites": [
+      "gd-fish-market-framework"
+    ],
+    "source_ids": [
+      "nation-four-strands",
+      "dejong-perfetti-2011",
+      "swain-output-hypothesis"
+    ],
+    "learning_outcomes": [
+      "Spot and fix 'Biased victory lap instead of neutral room synthesis' in neutral 35-second consensus summary",
+      "Shadow and deliver a crisp 15–30s model for neutral 35-second consensus summary",
+      "Compress rambling drafts and summarize spoken cues under time limits"
+    ],
+    "method_tag": "GD Turn-Taking Mastery",
+    "method_note": "Active spoken output combining Spot-the-Slip repair, Prosodic Shadowing, Rapid Rephrase, and Realistic-Speed Listening.",
+    "introduction": "Close a split GD room by synthesizing both viewpoints without adding new topics. Practise spotting the weak phrasing, shadowing the paused model, and compressing drafts under realistic timers.",
+    "example": {
+      "label": "Before → After Contrast",
+      "before": "In conclusion, my side clearly won because everyone saw that startups are way better than MNCs.",
+      "after": "Bringing both perspectives together, we noted that startups accelerate end-to-end ownership while established enterprises offer structured mentorship and large-scale systems. Ultimately, the right first role depends on which learning environment a fresher prioritizes.",
+      "explanation": "Fixes 'Biased victory lap instead of neutral room synthesis' with crisp framing, concrete proof, and steady delivery."
+    },
+    "exercises": [
+      {
+        "id": "gd-neutral-summary-slip",
+        "type": "spot_the_slip",
+        "audio_text": "In conclusion, my side clearly won because everyone saw that startups are way better than MNCs.",
+        "transcript": "In conclusion, my side clearly won because everyone saw that startups are way better than MNCs.",
+        "slip_focus": "Biased victory lap instead of neutral room synthesis",
+        "target_seconds": 15,
+        "prompt": "Spot-the-Slip (15s): Listen to the flawed student clip, identify the slip (Biased victory lap instead of neutral room synthesis), and speak a sharper 15-second version.",
+        "placeholder": "Slip spotted: … Sharper 15s version: …",
+        "guidance": "Fix target: Biased victory lap instead of neutral room synthesis. Keep your re-recorded version direct, active, and concrete.",
+        "example_to_compare": "Bringing both perspectives together, we noted that startups accelerate end-to-end ownership while established enterprises offer structured mentorship and large-scale systems. Ultimately, the right first role depends on which learning environment a fresher prioritizes.",
+        "learning_outcome": "Diagnose and repair a spoken slip (Biased victory lap instead of neutral room synthesis) in neutral 35-second consensus summary.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-neutral-summary-shadow",
+        "type": "shadowing",
+        "audio_text": "Bringing both perspectives together, we noted that startups accelerate end-to-end ownership while established enterprises offer structured mentorship and large-scale systems. Ultimately, the right first role depends on which learning environment a fresher prioritizes.",
+        "transcript": "Bringing both perspectives together, we noted that startups accelerate end-to-end ownership while established enterprises offer structured mentorship and large-scale systems. Ultimately, the right first role depends on which learning environment a fresher prioritizes.",
+        "pause_marked_text": "Bringing both perspectives together: | startups accelerate ownership, | while enterprises offer structured mentorship | and large-scale systems. | The right fit depends on | a fresher's learning priority.",
+        "target_seconds": 12,
+        "prompt": "Shadowing Drill (12s): Play the clean model explanation, pause briefly at each '|' marker, and match the vocal stress aloud.",
+        "placeholder": "Optional self-review note or recorded transcript…",
+        "guidance": "Match steady 135–150 WPM rhythm; pause cleanly at each '|' rather than rushing through commas.",
+        "example_to_compare": "Bringing both perspectives together, we noted that startups accelerate end-to-end ownership while established enterprises offer structured mentorship and large-scale systems. Ultimately, the right first role depends on which learning environment a fresher prioritizes.",
+        "learning_outcome": "Shadow a 12-second model oral delivery for neutral 35-second consensus summary.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-neutral-summary-rephrase",
+        "type": "rapid_rephrase",
+        "source_text": "To sum up our GD, some people liked startups for fast learning and others liked MNCs for stability and training, so both have pros and cons depending on your goals.",
+        "target_seconds": 25,
+        "prompt": "Rapid Rephrase (25s): Turn the weak, rambling draft below into a crisp 2-sentence spoken version.",
+        "placeholder": "Crisp 2-sentence spoken version…",
+        "guidance": "Start the 25s timer, cut vague filler, name the concrete mechanism/ask, and finish cleanly in 2 sentences.",
+        "example_to_compare": "Bringing both perspectives together, we noted that startups accelerate end-to-end ownership while established enterprises offer structured mentorship and large-scale systems. Ultimately, the right first role depends on which learning environment a fresher prioritizes.",
+        "learning_outcome": "Compress a weak draft on neutral 35-second consensus summary into a crisp 2-sentence delivery.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      },
+      {
+        "id": "gd-neutral-summary-briefing",
+        "type": "listening_comprehension",
+        "audio_text": "Moderator signal: 'Thirty seconds left—please summarize the discussion on Open-Book vs Closed-Book Engineering Exams.' Deliver a neutral 20-second synthesis.",
+        "transcript": "Moderator signal: 'Thirty seconds left—please summarize the discussion on Open-Book vs Closed-Book Engineering Exams.' Deliver a neutral 20-second synthesis.",
+        "playback_speed": 1.0,
+        "target_seconds": 20,
+        "prompt": "Listening Comprehension (1.0x): Listen to the spoken cue, then summarize the key constraint and action item aloud in 20 seconds.",
+        "placeholder": "20s summary: Key point / action item…",
+        "guidance": "State the core point, action item, and constraint in 1–2 crisp sentences.",
+        "example_to_compare": "Synthesize both sides neutrally: closed-book tests verify rapid core recall, while open-book projects measure real debugging and architecture—suggesting a hybrid assessment.",
+        "learning_outcome": "Extract and summarize a spoken cue on neutral 35-second consensus summary in 20 seconds.",
+        "estimated_minutes": 2,
+        "skill_ids": [
+          "communication.professional",
+          "communication.confidence",
+          "interview.hr-behavioural",
+          "english.fluency"
+        ],
+        "source_ids": [
+          "nation-four-strands",
+          "dejong-perfetti-2011",
+          "swain-output-hypothesis"
+        ]
+      }
+    ],
+    "completion_condition": "Complete all 4 active drills; open responses are saved locally for self-review.",
+    "content_review": {
+      "status": "ai_assisted_editorial_review",
+      "reviewer": "Prepped Wave 3.2 Curriculum Expansion Audit (AI-assisted)",
+      "reviewed_on": "2026-12-05",
+      "human_review_required": true,
+      "note": "Grounded in cited SLA and cognitive-science literature with active spoken, shadowing, rapid-rephrase, and listening-comprehension drills. Pending independent human educator / placed-senior sign-off.",
+      "scope": "Lesson concept, worked example, active spoken drills, deterministic checks, and accessible text alternatives."
+    }
+  }
+]
