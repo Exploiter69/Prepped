@@ -20,6 +20,7 @@
 
   /* 1. Pack B3 & B5: Local Preferences */
   const prefs = { ttsSpeed: 1.0, theme: "light", textSize: "normal", ephemeralAudioReplay: true, l1Language: "hi" };
+  let prefsVersion = 0;
   window.PreppedPrefs = prefs;
 
   function applyPreferencesToDocument() {
@@ -58,6 +59,7 @@
   }
 
   async function cycleThemePreference() {
+    prefsVersion += 1;
     const order = ["light", "dark", "system"];
     const nextTheme = order[(order.indexOf(prefs.theme) + 1) % order.length];
     prefs.theme = nextTheme;
@@ -100,8 +102,10 @@
   }
 
   async function loadPreferences() {
+    const loadGen = prefsVersion;
     try {
       const data = await api("/api/preferences");
+      if (loadGen !== prefsVersion) return;
       const p = data.preferences || {};
       prefs.ttsSpeed = Number(p.tts_speed || 1.0);
       prefs.theme = p.theme || "light";
@@ -121,6 +125,7 @@
   });
 
   $("#preferences-save-btn")?.addEventListener("click", async () => {
+    prefsVersion += 1;
     const status = $("#preferences-status");
     const payload = {
       tts_speed: Number($("#pref-tts-speed")?.value || 1.0),

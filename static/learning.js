@@ -974,6 +974,7 @@
     state.attempt = attempt;
     $("#learning-runner").classList.remove("hidden");
     $("#learning-runner-title").textContent = attempt.lesson.title;
+    window.dispatchEvent(new CustomEvent("prepped:lesson-opened", { detail: { lessonId: attempt.lesson.id } }));
     $("#learning-runner-intro").textContent = attempt.lesson.introduction;
     const methodBox = $("#learning-method-box");
     if (methodBox) {

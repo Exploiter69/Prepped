@@ -353,9 +353,6 @@
       if (ev.detail?.view !== "learning-view") stopMedia();
     });
     window.addEventListener("pagehide", stopMedia);
-
-    loadDiagnostic();
-    loadMistakeDeck();
   }
 
   document.addEventListener("DOMContentLoaded", init);

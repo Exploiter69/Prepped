@@ -40,6 +40,7 @@
     <script src="/static/study-library.js?v=atelier-p10f" defer></script>
     <script src="/static/programs.js?v=atelier-p10f" defer></script>
     <script src="/static/diagnostic-mistakes.js?v=atelier-p10f" defer></script>
+    <script src="/static/sme-governance.js?v=atelier-p10f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -699,6 +700,83 @@
           </div>
         </details>
 
+        <details id="sme-governance-drawer" class="sme-governance-disclosure">
+          <summary>Editorial governance, SME reviewer sign-off &amp; content changelog</summary>
+          <div class="learn-secondary-body sme-governance-body">
+            <div class="screening-active-topbar">
+              <div>
+                <span class="meta-label">TRANSPARENT EDITORIAL GOVERNANCE</span>
+                <h4>SME Attribution &amp; Versioned Content Changelog</h4>
+                <p id="sme-transparency-note" class="section-help"></p>
+              </div>
+              <a id="sme-audit-download-link" class="button button-secondary" href="/api/governance/audit-report" download>Export Audit Report (.md)</a>
+            </div>
+            <p id="sme-governance-status" class="section-help" role="status" aria-live="polite"></p>
+            <div id="sme-governance-kpis" class="screening-kpi-grid"></div>
+
+            <form id="sme-review-form" class="sme-review-form">
+              <span class="meta-label">LOG HUMAN SME / PLACED-SENIOR / FACULTY REVIEW</span>
+              <div class="profile-fields">
+                <div>
+                  <label for="sme-target-type">Asset type</label>
+                  <select id="sme-target-type">
+                    <option value="lesson">Curriculum Lesson</option>
+                    <option value="studio_question">Career Studio Question</option>
+                    <option value="cheatsheet">2-Min Cheat Sheet</option>
+                    <option value="starter_deck">FSRS-6 Starter Deck</option>
+                    <option value="program">TPO Program Syllabus</option>
+                    <option value="community_pack">Company / Community Pack</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="sme-target-id">Asset ID / slug</label>
+                  <input id="sme-target-id" maxlength="120" required placeholder="e.g. cs-os-deadlock-coffman">
+                </div>
+              </div>
+              <div class="profile-fields">
+                <div>
+                  <label for="sme-reviewer-name">Reviewer name</label>
+                  <input id="sme-reviewer-name" maxlength="100" required placeholder="e.g. Ananya Verma">
+                </div>
+                <div>
+                  <label for="sme-reviewer-role">Role / Track</label>
+                  <input id="sme-reviewer-role" maxlength="120" required placeholder="e.g. SDE-1 / CSE Faculty">
+                </div>
+              </div>
+              <div class="profile-fields">
+                <div>
+                  <label for="sme-reviewer-affiliation">Company / Institution (optional)</label>
+                  <input id="sme-reviewer-affiliation" maxlength="140" placeholder="e.g. Razorpay / VGU Jaipur">
+                </div>
+                <div>
+                  <label for="sme-verification-tier">Verification status</label>
+                  <select id="sme-verification-tier">
+                    <option value="placed_senior_reviewed">Placed-Senior Verified</option>
+                    <option value="faculty_verified">Faculty / TPO Verified</option>
+                    <option value="needs_revision">Flagged for Revision</option>
+                  </select>
+                </div>
+              </div>
+              <label for="sme-review-notes">Editorial review notes (optional)</label>
+              <textarea id="sme-review-notes" rows="2" maxlength="1000" placeholder="What was verified or suggested for improvement?"></textarea>
+              <p id="sme-form-status" class="section-help" role="status" aria-live="polite"></p>
+              <div class="form-actions">
+                <button id="sme-submit-btn" class="button button-primary" type="submit">Log Human SME Sign-Off →</button>
+              </div>
+            </form>
+
+            <div>
+              <span class="meta-label">LOGGED HUMAN REVIEWS ON THIS DEVICE</span>
+              <div id="sme-reviews-list" class="sme-reviews-list"></div>
+            </div>
+
+            <div>
+              <span class="meta-label">VERSIONED CONTENT CHANGELOG</span>
+              <div id="sme-changelog-list" class="sme-changelog-list"></div>
+            </div>
+          </div>
+        </details>
+
         <section id="learning-runner" class="learning-runner hidden" aria-labelledby="learning-runner-title">
           <div class="lesson-focus-bar">
             <button id="learning-focus-exit" class="button button-quiet lesson-exit-icon" type="button" aria-label="Exit lesson">
@@ -713,6 +791,7 @@
             <div id="learning-step-progress" class="learning-step-progress" role="progressbar" aria-label="Lesson exercise progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="learning-step-progress-fill"></span></div>
           </div>
           <h3 id="learning-runner-title"></h3>
+          <div class="learning-sme-badge-row"><span id="learning-sme-badge" class="chip t">Editorial: AI-assisted audit · Human SME sign-off pending</span></div>
           <p id="learning-runner-intro" class="scenario-description"></p>
           <div id="learning-method-box" class="lesson-method-box hidden" role="note"></div>
           <div id="learning-hindi-wrap" class="learning-hindi-wrap hidden">
@@ -1740,6 +1819,7 @@
                   <a id="campus-viva-csv-link" class="button button-secondary" href="/api/realworld/viva-rubric/csv" download>Viva Rubric CSV</a>
                   <button id="campus-viva-print-pdf-btn" class="button button-quiet" type="button">Print PDF</button>
                   <button id="campus-open-aicte-syllabus-btn" class="button button-quiet" type="button">16-Week AICTE Lab Syllabus →</button>
+                  <a id="campus-editorial-audit-link" class="button button-quiet" href="/api/governance/audit-report" download>Editorial Audit (.md)</a>
                 </div>
               </div>
             </form>
